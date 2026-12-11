@@ -1,0 +1,11 @@
+<html>
+<head>
+<title>환경 이야기 제목</title>
+</head>
+
+<body>
+<FONT FACE="굴림" SIZE="5"><FONT COLOR="#00FF00">환</FONT><FONT COLOR="#00E633">경</FONT><FONT COLOR="#00CD66"> </FONT><FONT COLOR="#00B499">이</FONT><FONT COLOR="#009BCC">야</FONT><FONT COLOR="#0080FF">기</FONT></FONT>
+<a href="envstomn.html">환경&nbsp;이야기</a>
+<a href="http://www.speed.co.kr/sbc/CrazyWWWBoard.cgi?db="knt4">게시판</a>
+</body>
+</html>

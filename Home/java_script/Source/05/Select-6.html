@@ -1,0 +1,52 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Change(form)
+			{
+				str = "선택된 항목은\n";
+				for(i = 0; i < form.list.length; i++)
+				{
+					if(form.list.options[i].selected == true)
+					{
+						str += form.list.options[i].text + "\n";
+					}
+				}
+				alert(str);
+				result = confirm("초기값으로 되돌릴까요?");
+				if(result == true)
+				{
+					for(i = 0; i < form.list.length; i++)
+					{
+						if(form.list.options[i].defaultSelected == true)
+						{
+							form.list.options[i].selected = true;
+						}
+						else
+						{
+							form.list.options[i].selected = false;
+						}
+					}
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Select 객체 예제 </H1>
+		다음 단추를 누르면 선택된 항목의 내용을 알 수 있습니다.<P>
+		<FORM NAME="myForm">
+			<SELECT NAME="list" SIZE="5" MULTIPLE>
+				<OPTION SELECTED>야후
+				<OPTION>알타비스타
+				<OPTION SELECTED>라이코스
+				<OPTION>네이버
+				<OPTION SELECTED>심마니
+			</SELECT><P>
+			<INPUT TYPE="button" VALUE="선택 변경" onClick="Change(this.form)">
+		</FORM>
+	</BODY>
+</HTML>

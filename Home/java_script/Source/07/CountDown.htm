@@ -1,0 +1,43 @@
+<HTML>
+	<HEAD>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			var timerID;
+			var image = new Array()
+			var nextPage = "Count_Sub.html";
+			function Init()
+			{
+				for (i = 0; i < 6 ; i++)
+				{
+					image[i] = new Image()
+				        image[i].src = "Count_0" + i + ".gif";
+				}
+				CountDown(5);
+			}
+			function CountDown(count)
+			{
+				if (count < 0 )
+				{
+					clearTimeout(timerID);
+					location.replace(nextPage);
+				}
+				else
+				{
+					document.img.src = image[count].src;
+					timerID = setTimeout("CountDown(" + (count - 1) + ")", 1000);
+				}
+			}  
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad="Init()">
+		<CENTER>
+		<H1>5초의 카운트다운을 시작합니다.</H1>
+		<IMG NAME=img SRC="Count_05.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTNL>

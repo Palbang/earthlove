@@ -1,0 +1,333 @@
+<html>
+<head></head>
+
+<body>
+
+<h2 align="center">먹는물 및 먹는샘물의 수질기준 및 검사항목</h2>
+<p align="center"><img src="line.gif" width="550" border="0"> 
+<div align="center"><table border="0">
+<tr>
+<td valign="top"><p><img src="b1.gif" border="0"><a href="#a">먹는물 및 먹는샘물의 수질기준</a></td>
+<td></td>
+</tr><tr>
+<td><p><img src="b1.gif" border="0"><a href="#b">먹는물의 수질검사항목 및 주기 </a></td>
+<td><p><img src="b1.gif" border="0"><a href="#c">먹는샘물의 수질검사항목 및 주기 </a></td>
+</tr></table></div>
+<p align="center"><img src="line.gif" width="550" border="0"></p>
+<p><br>
+<br></p>
+<h3><font color="#005E2F"><a name="a"><img src="b1.gif" border="0"> 먹는물 및 먹는샘물의 수질기준</a></font></h3>
+<p><br>
+<br>
+<br>
+<div align="center"><table border cellpadding="2" width="660" height="1370"><caption align="bottom">
+</caption>
+<tr>
+<td width="11%" rowspan="2" colspan="2" bgcolor="#1D9CB8"><p align="center"><font face="굴림체" size="3"><b>구분</b></font><font face="굴림체" size="3">(항목)</font></td>
+<td width="34%" rowspan="2" colspan="2" bgcolor="#1D9CB8"><p align="center"><font face="굴림체" size="3"><b>물 질 명</b></font></td>
+<td width="18%" rowspan="2" bgcolor="#1D9CB8"><p align="center"><font face="굴림체" size="3"><b>먹는물</b></font></p>
+<p align="center"><font face="굴림체" size="3"><b>수질기준</b></font><font face="굴림체"> </font></p>
+<p align="center"><font face="굴림체" size="3">(45)</font></td>
+<td width="35%" colspan="2" bgcolor="#1D9CB8"><p align="center"><font face="굴림체" size="3"><b>먹는샘물 수질기준</b></font></td>
+</tr><tr>
+<td width="18%" bgcolor="#1D9CB8"><p align="center"><font face="굴림체" size="3"><b>원 수</b></font><font face="굴림체" size="3">(47)</font></td>
+<td width="17%" bgcolor="#1D9CB8"><p align="center"><font face="굴림체" size="3"><b>제품수</b></font><font face="굴림체" size="3">(51)</font></td>
+</tr><tr>
+<td width="11%" rowspan="8" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">미생물</font></td>
+<td width="16%" rowspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">일반세균 </font></td>
+<td width="18%" bgcolor="#F9CC82"><p><font face="굴림체" size="3">저온세균</font></td>
+<td bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">20cfu/㎖</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">100cfu/㎖</font></td>
+</tr><tr>
+<td width="18%" bgcolor="#F9CC82"><p><font face="굴림체" size="3">중온세균</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">100cfu/㎖</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">5cfu/㎖</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">20cfu/㎖</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">대장균군</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">ND/50㎖</font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND/250㎖</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">분원성연쇄상구균</font><font face="굴림체"><br></font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND/250㎖</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">녹농균</font><font face="굴림체"><br></font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND/250㎖</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">아황산환원염기성포자형성균</font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND/50㎖</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">살모넬라</font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND/250㎖</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">쉬겔라</font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND/250㎖</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="11%" rowspan="10" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">건강상 유해영향 
+무기물질</font></td>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">불소(F)</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">1.5㎎/ℓ</font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">2.0㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">납(Pb)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체">0</font><font face="굴림체" size="3">.05㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">비소(As)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.05㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">세레늄(Se)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체">0</font><font face="굴림체" size="3">.01㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" height="20" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">수은(Hg)</font></td>
+<td height="20" colspan="3" bgcolor="#F9CC82"><p><font face="굴림체">0.001</font><font face="굴림체" size="3">㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" height="20" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">시안(CN)</font></td>
+<td height="20" colspan="3" bgcolor="#F9CC82"><p><font face="굴림체">0.001</font><font face="굴림체" size="3">㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">6가크롬(Cr</font><font face="굴림체" size="3"><sup>+6</sup></font><font face="굴림체" size="3">)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체">0</font><font face="굴림체" size="3">.05㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">암모니아성 
+질소(NH</font><font face="굴림체" size="3"><sub>3</sub></font><font face="굴림체" size="3">-N)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.5㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">질산성 질소(NO</font><font face="굴림체" size="3"><sub>3</sub></font><font face="굴림체" size="3">-N)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">10㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">카드뮴(Cd)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.01㎎/ℓ</font></td>
+</tr><tr>
+<td width="68" rowspan="17" bgcolor="#F9CC82"><p><font face="굴림체" size="3">건강상 
+유해영향 
+유기물질</font><font face="굴림체"> 
+<br></font></td>
+<td width="5%" rowspan="10" bgcolor="#F9CC82"><p><font face="굴림체" size="3">휘발성</font><font face="굴림체"> </font></p>
+<p><font face="굴림체" size="3">유기화학물질</font></td>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">1.1.1-트리클로르 
+에탄</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.1㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">테트라클로르 
+에틸렌(PCE)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.01㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">트리클로르 
+에틸렌(TCE)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.03㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">디클로르 메탄</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.02㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">벤젠(Benzene)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.01㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">톨루엔(Toluene)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.7㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">에틸벤젠(Ethylbenzene)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.3㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">크실렌(Xylene)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.5㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">1.1디클로르 에틸렌</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.03㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" height="20" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">사염화탄소</font></td>
+<td height="20" colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.002㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="5%" rowspan="5" bgcolor="#F9CC82"><p><font face="굴림체" size="3">농약</font></td>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">다이아지논(Diazinon)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.02㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">파라티온(Parathion)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.06㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" height="21" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">말라티온(Malathion)</font></td>
+<td height="21" colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.25㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" height="21" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">페니트로티온</font></p>
+<p><font face="굴림체" size="3">(Penitrothion)</font></td>
+<td height="21" colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.04㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">카바릴(Cabaril)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.07㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="5%" rowspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">기타</font></td>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">폐놀(Phenol)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.005㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">총트리할로메탄(THMs)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.1㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="11%" rowspan="16" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">심미적</font><font face="굴림체"> </font></p>
+<p><font face="굴림체" size="3">영향물질</font></td>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">동(Cu)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">1㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">철(Fe)</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">0.3㎎/ℓ</font></td>
+<td bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font><font face="굴림체"><br></font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">0.3㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">망간(Mn)</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">0.3㎎/ℓ</font></td>
+<td bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font><font face="굴림체"><br></font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">0.3㎎/ℓ</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">아연(Zn)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">1㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">알루미늄(Al)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">0.2㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">황산이온(SO</font><font face="굴림체" size="3"><sub>4</sub></font><font face="굴림체" size="3"><sup>+</sup></font><font face="굴림체" size="3">)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">200㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">과망간산칼륨 소비량</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">10mg/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">냄새(소독외의 냄새)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">맛(소독외의 맛)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">탁도</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">2도</font><font face="굴림체">(1NTU이하:'99.7.1 부터)</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">색도</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">5도</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">경도</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">300㎎/ℓ</font></td>
+<td bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">300㎎/ℓ</font></td>
+</tr><tr>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">세제(음이온계면활성제) /ℓ</font><font face="굴림체"><br></font></td>
+<td colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">ND</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">수소이온농도(pH)</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">5.8∼8.5</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">5.0∼8.5</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">5.8-8.5</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">염소이온(Cl</font><font face="굴림체" size="3"><sup>-</sup></font><font face="굴림체" size="3">)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p><font face="굴림체" size="3">250㎎/ℓ</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">증발잔류물</font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">500㎎/ℓ</font></td>
+<td bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font><font face="굴림체"><br></font></td>
+<td bgcolor="#F9CC82"><p align="right"><font face="굴림체" size="3">500㎎/ℓ</font></td>
+</tr><tr>
+<td width="11%" rowspan="6" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">기 타</font></td>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">BOD</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">COD</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">부유물질(SS)</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">DO</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">유기인</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font><font face="굴림체"><br></font></td>
+</tr><tr>
+<td width="34%" colspan="2" bgcolor="#F9CC82"><p><font face="굴림체" size="3">PCB</font></td>
+<td colspan="3" bgcolor="#F9CC82"><p align="center"><font face="굴림체" size="3">―</font><font face="굴림체"><br></font></td>
+</tr></table></div>
+<ul><p><font size="2"><b>☆ ND : Not Detected</b></font> </p>
+<p><font size="2"><b>☆☆일반세균항목은 제품수의 경우 병입후 12시간내 4℃를 유지한 상태에서 검사</b></font></p>
+<p><font size="2"><b>☆☆☆ 탁도: 수돗물의 경우 2001년 7월 1일부터 0.5NTU 이하</b></font></p>
+</ul>
+<p><br></p>
+<h3><font color="#005E2F"><a name="b"><img src="b1.gif" border="0"> 먹는물의 검사항목 및 검사주기</a></font></h3>
+<p align="center"><br>
+<table border cellpadding="2" width="660" height="315"><caption align="bottom">
+</caption>
+<tr>
+<td width="15%" bgcolor="#71AFBD"><p align="center"><font size="3"><b>구 분</b></font></td>
+<td width="61%" bgcolor="#71AFBD"><p align="center"><font size="3"><b>검 사 항 목</b></font></td>
+<td width="22%" bgcolor="#71AFBD"><p align="center"><font size="3"><b>검 사 
+주 기</b></font></td>
+</tr><tr>
+<td width="15%" rowspan="3" bgcolor="#DA92FC"><p align="center"><font size="3">정수장</font></td>
+<td width="61%" bgcolor="#DA92FC"><p><font size="3">냄새·맛·색도·탁도·수소이온농도 및 잔류염소</font></td>
+<td width="22%" bgcolor="#DA92FC"><p align="center"><font size="3">매일 
+1회이상</font></td>
+</tr><tr>
+<td width="61%" bgcolor="#DA92FC"><p><font size="3">일반세균·대장균군·암모니아성질소·질산성</font> </p>
+<p><font size="3">질소·과망간산칼륨소비량 및 증발잔류물</font></td>
+<td width="22%" bgcolor="#DA92FC"><p align="center"><font size="3">매주 
+1회이상</font></td>
+</tr><tr>
+<td width="61%" bgcolor="#DA92FC"><p><font size="3">먹는물 수질기준 전항목</font></td>
+<td width="22%" bgcolor="#DA92FC"><p align="center"><font size="3">매월 
+1회이상</font></td>
+</tr><tr>
+<td width="15%" bgcolor="#DA92FC"><p align="center"><font size="3">수도꼭지</font></td>
+<td width="61%" bgcolor="#DA92FC"><p><font size="3">일반세균·대장균군 및 잔류염소</font></td>
+<td width="22%" bgcolor="#DA92FC"><p align="center"><font size="3">매월 
+1회이상</font></td>
+</tr><tr>
+<td width="15%" bgcolor="#DA92FC"><p align="center"><font size="3">간이·전용상수도 
+및 
+소규모급수시설</font></td>
+<td width="61%" bgcolor="#DA92FC"><p><font size="3">냄새·맛·색도·탁도·일반세균·대장균군·</font> </p>
+<p><font size="3">암모니아성질소 및 질산성질소</font></td>
+<td width="22%" bgcolor="#DA92FC"><p align="center"><font size="3">매분기 
+1회이상</font></td>
+</tr><tr>
+<td width="15%" rowspan="2" bgcolor="#DA92FC"><p align="center"><font size="3">먹는물</font> </p>
+<p align="center"><font size="3">공동시설</font></td>
+<td width="61%" bgcolor="#DA92FC"><p><font size="3">먹는물 수질기준 전항목(여시니아균 추가, 염소소독 실시하지 않을 경우 
+THMs 제외)</font></td>
+<td width="22%" bgcolor="#DA92FC"><p align="center"><font size="3">매년 
+1회이상</font></td>
+</tr><tr>
+<td width="61%" bgcolor="#DA92FC"><p><font size="3">일반세균·대장균군·암모니아성질소·질산성질소·과망간산칼륨소비량 
+및 증발잔류물</font></td>
+<td width="22%" bgcolor="#DA92FC"><p align="center"><font size="3">매분기 
+1회이상</font></td>
+</tr></table>
+<p><br>
+<br></p>
+<h3><font color="#005E2F"><a name="c"><img src="b1.gif" border="0"> 먹는샘물의 수질검사항목 및 주기</a></font></h3>
+<p></c> </p>
+<p><br>
+<div align="center"><table border cellpadding="2" width="686" height="309"><caption align="bottom">
+</caption>
+<tr>
+<td width="14%" bgcolor="#FF3333"><p align="center"><font size="3">구 분</font></td>
+<td width="68%" bgcolor="#FF3333"><p align="center"><font size="3">검 사 항 목</font></td>
+<td width="17%" bgcolor="#FF3333"><p align="center"><font size="3">검사주기</font></td>
+</tr><tr>
+<td width="14%" rowspan="2" bgcolor="#CCCC00"><p align="center"><font size="3">원 수</font></td>
+<td width="68%" bgcolor="#CCCC00"><p><font size="3">일반세균, 대장균군, 분원성연쇄상구균, 녹농균, 
+아황산환원혐기성포자형성균</font></td>
+<td width="17%" bgcolor="#CCCC00"><p align="center"><font size="3">주 1회</font></td>
+</tr><tr>
+<td width="68%" bgcolor="#CCCC00"><p><font size="3">원수기준 전항목</font></td>
+<td width="17%" bgcolor="#CCCC00"><p align="center"><font size="3">분기1회</font></td>
+</tr><tr>
+<td width="14%" rowspan="4" bgcolor="#CCCC00"><p align="center"><font size="3">제품수</font></td>
+<td width="68%" bgcolor="#CCCC00"><p><font size="3">냄새, 맛, 색도, 탁도, pH</font></td>
+<td width="17%" bgcolor="#CCCC00"><p align="center"><font size="3">일 1회</font></td>
+</tr><tr>
+<td width="68%" bgcolor="#CCCC00"><p><font size="3">일반세균, 대장균군, 녹농균</font></td>
+<td width="17%" bgcolor="#CCCC00"><p align="center"><font size="3">주 2회</font></td>
+</tr><tr>
+<td width="68%" bgcolor="#CCCC00"><p><font size="3">분원성연쇄상구균, 아황산환원혐기성포자형성균, 살모넬라, 
+쉬겔라</font></td>
+<td width="17%" bgcolor="#CCCC00"><p align="center"><font size="3">월 1회</font></td>
+</tr><tr>
+<td width="68%" bgcolor="#CCCC00"><p><font size="3">제품수기준 전항목</font></td>
+<td width="17%" bgcolor="#CCCC00"><p align="center"><font size="3">분기1회</font></td>
+</tr></table></div>
+
+</body>
+</html>

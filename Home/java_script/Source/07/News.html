@@ -1,0 +1,66 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			뉴스 속보 보여주기
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			var msgCnt = 0;
+			var charCnt = 0;
+			Msg = new Array();
+			Msg[0] = "안녕하세요. 제 홈페이지의 방문을 환영합니다.";
+			Msg[1] = "보다 즐거운 시간이 되시기를 바랍니다.";
+			Msg[2] = "항상 노력하는 자세로 좀더 나은 홈페이지를 제작하겠습니다.";
+			Msg[3] = "가실때에는 꼭 방명록에 자국을 남겨주세요.";
+			Msg[4] = "그럼 항상 건강하시고 활기찬 날이 되시기를 바랍니다.";
+			function MsgSet(messageCount)
+			{
+				var showMessage = "";
+				for(i = 1; i <= 120; i++)
+				{
+					showMessage += " ";
+				}
+				showMessage += Msg[messageCount];
+				return showMessage;
+			}
+			function News() 
+			{
+				if(charCnt == 0)
+				{
+					showMsg = MsgSet(msgCnt);
+					msgLen = showMsg.length;
+				}
+				document.myForm.textField.value = showMsg.substring(charCnt, charCnt 
+					+ 120);
+				charCnt++;
+				if(charCnt == msgLen)
+				{
+					charCnt = 0;
+					msgCnt++;
+					if(msgCnt > 4)
+					{
+						msgCnt = 0;
+					}
+					setTimeout("News()",1000);
+				}
+				else
+				{
+					setTimeout("News()",50);
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad = "News()">
+		<CENTER>
+		<H1> 뉴스 속보와 같이 문자가 입력 상자를 흘러갑니다. </H1>
+		<BR><BR>
+		<FORM NAME = "myForm">
+			<INPUT TYPE = "text" NAME = "textField" size = "60">
+		</FORM><P>
+		<IMG SRC = "Image_17.gif"><P>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		Copyright@2000 Kim, Myoung Whan
+		<CODE></FONT>
+	</BODY>
+</HTML>

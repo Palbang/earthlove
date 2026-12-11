@@ -1,0 +1,36 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<table width="490" border="1" cellspacing="2" cellpadding="5">
+  <tr> 
+    <td width=70> 
+      <div align="center"><font size="4" color="#000000">2002</font></div>
+    </td>
+    <td colspan="5"> 
+      <div align="center"><font size="4"></font></div>
+      <div align="center"><font size="4"></font></div>
+      <div align="center"><font size="5">7 월</font></div>
+    </td>
+    <td width=70> 
+      <div align="center"><font size="4">July</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td> 
+      <div align="center"><font size="4" color="#FF0000">일</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="4">월</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="4">화</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="4">수</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="4">목</font></div>

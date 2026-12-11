@@ -1,0 +1,684 @@
+
+<p><font color="#FF0000" size="5"><strong>중간 정리</strong><font color="#999999" size="2"><strong>(다중정렬까지이나 
+  CLUSTAX 돌려보기는 제외)</strong></font></font></p>
+<p><font color="#000099" size="2">중간시험 문제 풀이와 더불어 중간 정리를 하려합니다</font></p>
+<p><font color="#000099" size="3"><font color="#FF0000">첫날 : Historical Intro. 
+  &amp; Overview</font></font><font color="#000099" size="2">, 넘어갑니다. 다시 한 번 읽어보면 
+  더 좋겠지만... 여기서 무얼하려는지? 하는 윤곽이 나옵니다.</font></p>
+<p><font color="#FF0000" size="3">두째날 : 서열 형식(Sequence Format)</font><font color="#000099" size="2"> 
+  얘긴데... </font></p>
+<blockquote> 
+  <p><font color="#000099" size="2">기억에 남는 건 FASTA 형식 뿐입니다. 아주 단순무식하니까... 따라서 
+    여기저기서 많이 사용됩니다. &quot;LALIGN&quot; 에서도 입력을 &quot;FASTA&quot; 형식아니면 &quot;Access 
+    No.&quot; or &quot;gi No.&quot;를 사용합니다. (물론 LALIGN이 FASTA 제공하는 사이트에서 같이 제공하는 
+    S/W 이기에 그러기도...)</font></p>
+  <p><font color="#000099" size="2">&quot;CLUSTALX&quot; 에서도 FASTA 형식은 지원합니다. 
+    입력 파일 형식이나 출력 파일 형식으로... 이 메뉴얼에서 나오는 말입니다. 첫 줄에 &quot;&gt;&quot; 나오면 이 넘이나 
+    입니다(딴 넘도있지만... 따라서 &quot;&gt;&quot;를 첫 줄에 쓰면 'FASTA' 형식이 됩니다라고 말하는 게 더 좋을 
+    듯...).</font></p>
+  <p><font color="#000099" size="2">NCBI/Gene_Bank 형식은 복잡하지만 많은 정보를 줍니다. 이건 볼 
+    때만 이해하면 되고... 그런데 여기서는 Access No. 와 gi 가 나옵니다. 하여튼 최종적인 ID 는 gi 이다.</font></p>
+</blockquote>
+<p><font color="#FF0000" size="3">세째날은 짝정렬</font><font color="#000099" size="2">하는 
+  날입니다. 정렬에 대해 Why?, How? 가 중요하고 점수표 문제와 유의성 문제가 나옵니다.</font></p>
+<blockquote> 
+  <p><font color="#000099" size="2"><strong>Why?</strong> 짝정렬은 그 자체로는 중요성이 별로 
+    없고(?) 다중정렬을 위한 기본 정렬로서의 중요성이 더 큽니다. 전역정렬과 지역정렬로 구분될 수 있고 이에 따라 그 쓰임새가 정해집니다. 
+    물론 짝정렬보다는 다중정렬에서의 쓰임새 얘기가 더 맞겠습니다.</font></p>
+  <p><font color="#000099" size="2"><strong>How?</strong> 상동성/유사성이 가장 크게 나오도록 
+    하는 것, 즉, 점수가 가장 높게 나온 것을 최적정렬로 봅니다. 모든 경우의 수를 다 해보는(try) S-W(Smith and Waterman) 
+    Alogorithm(지역정렬)을 택하며 이는 동적 프로그램밀 알고리즘으로 말해집니다. Gap 처리가 주요 문제입니다. 전역정렬에는 N-W(Needleman-Wunach) 
+    알고리즘이 동적 프로그램으로 먼저 발표되었습니다. 모두 한 번씩 해보라고 과제물로도 중간시험 문제에도 선 보였습니다. 그러나 남의 것이나 
+    베껴 쓰고 아직도 뭐가 뭔지 모르는 분은 절대로 후회하게 될 겁니다.</font></p>
+  <p><font color="#000099" size="2"><strong>점수표</strong>는 PAM250과 BLOSUM62 를 앞에서 
+    봤는데 PAM에 대한 얘기는 앞에서 조금 얘기했고 BLOSUM 점수표는 다음 문제의 예를 들어 보면... 비슷한 아미노산끼리는 높은 
+    점수로 되어 있습니다. 다음의 F, Y, W 는 CLUSTAL 에서도 strong groups 으로 분류됩니다.</font></p>
+  <blockquote> 
+    <p><font color="#000099" size="2">* 다음 표는 BLOSUM62의 아미노산 치환점수표(Log Odd) 중 
+      일부이다. 보는 것처럼 3 아미노산의 치환점수가 무척 높다. 비슷한 성질의 아미노산으로 호환가능성이 높기 때문이다.</font></p>
+    <div align="justify"> 
+      <table width="248" border="1">
+        <tr align="center" bgcolor="#FFCCFF"> 
+          <td width="53" bordercolor="#FFCCFF" bgcolor="#FFCCFF">&nbsp;</td>
+          <td width="59"><font color="#000099" size="2">F</font></td>
+          <td width="56"><font color="#000099" size="2">Y</font></td>
+          <td width="52"><font color="#000099" size="2">W</font></td>
+        </tr>
+        <tr align="center"> 
+          <td bordercolor="#FFFFCC" bgcolor="#FFCCFF"><font color="#000099" size="2">F</font></td>
+          <td bgcolor="#FFFFCC"><font color="#000099" size="2">6</font></td>
+          <td bordercolor="#CCCCCC" bgcolor="#CCCCCC">&nbsp;</td>
+          <td bordercolor="#CCCCCC" bgcolor="#CCCCCC">&nbsp;</td>
+        </tr>
+        <tr align="center"> 
+          <td bordercolor="#FFFFCC" bgcolor="#FFCCFF"><font color="#000099" size="2">Y</font></td>
+          <td bgcolor="#FFFFCC"><font color="#000099" size="2">3</font></td>
+          <td bgcolor="#FFFFCC"><font color="#000099" size="2">7</font></td>
+          <td bgcolor="#CCCCCC">&nbsp;</td>
+        </tr>
+        <tr align="center"> 
+          <td bordercolor="#FFFFCC" bgcolor="#FFCCFF"><font color="#000099" size="2">W</font></td>
+          <td bgcolor="#FFFFCC"><font color="#000099" size="2">1</font></td>
+          <td bgcolor="#FFFFCC"><font color="#000099" size="2">2</font></td>
+          <td bgcolor="#FFFFCC"><font color="#000099" size="2">11</font></td>
+        </tr>
+      </table>
+    </div>
+    <p><font color="#000099" size="2">(1) 각 아미노산을 3자로 표시하면? <br>
+      F( <strong>Ph</strong>enylalanine ), Y( t<strong>Y</strong>rosyne ), W( 
+      <strong>t</strong>ryptophan )</font></p>
+    <p><font color="#000099" size="2"> (2) 아 아미노산을 공통적인 특성은? <br>
+      Uncharged aminoacid with a benzene ring(곁가지가 큰), 모두 nonpolar 인줄 알았더니 Tyr.은 
+      polar unchaged 이다.</font></p>
+    <p><font color="#000099" size="2"> (3) W-&gt;F 로 치환될 확률은(F 또는 W 가 나타날 배경확률은 
+      1/20이라 본다)?</font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2">배경빈도에 대한 치환확률을 로그2로 하여 나온 값에 2를 곱하여 Log 
+        Odds 표를 만들었기때문에 이를 거슬러 올라가는 계산을 한다.</font></p>
+      <p><font color="#000099" size="2">i) W-F = 1 이므로 이 값을 2로 나눈다. 1/2 = 0.5<br>
+        ii) 2<sup>0.5</sup> = 1.414 (전 수업에서는 서두르다가 그만 0.5를 보고 아니 그러면 배경빈도보다도 낮네. 
+        W-F 는 유사 아미노산으로서 작용한다고 보기가 어려우니 ..&quot; 라고 실수를 했다)<br>
+        iii) 1/20 * 1.141 = 0.005705 =&gt; 0.006, 즉 천번 중 6번 꼴로 Trp. 이 Phe. 으로 
+        바뀐다.</font></p>
+    </blockquote>
+  </blockquote>
+  <p><font color="#000099" size="2"><strong>유의성</strong> : 위 문제에는 없지만 FY - WY 
+    의 정렬은 2<sup>1/2</sup> * 2<sup>7/2</sup> = 2<sup>4</sup> = 16, 즉 무작위적으로 일어날 
+    수 있는 확률(아무렇게나 만날 수 있는 경우)보다 16배가 더 높은 특수한 경우이다. 따라서 FYW-WYW 정렬은 2<sup>1/2</sup> 
+    * 2<sup>7/2</sup> * 2<sup>11/2</sup> = 2<sup>9.5</sup> = 724 로 무작위적으로 이러한 
+    지역정렬이 나타날 확률(배경빈도)를 &quot;1&quot;로 보면 이러한 정렬이 나타날 가능성은 1/724 = 0.0014 로 매우 
+    낮으며 이 정렬은 유의성이 0.002이다(99.8% 신뢰한도 내에서 의미가 있다, 의미가 있을 확률이 99.8%가 된다. 이러한 가능성은 
+    일반적인 경우의 0.002이며 따라서 이렁 일이 그냥 일어났을 것을 가능성은 0.002(0.2%)에 불과하다)</font></p>
+  <blockquote>
+    <p><font color="#000099" size="2"> 앞의 유의성 문제는 흔히 극단값분포에 따른 확률분포 문제로 풀 것이다. 
+      또 PRSS S/W에서는 무작위적으로 섞은 서열과 여러번 정렬하여 얻은 분포도를 만들어 조사한다.</font></p>
+  </blockquote>
+</blockquote>
+<p><font color="#000099" size="2">네째 날도 짝정렬 계속하는데 다섯째 날이 M/T라 휴강, 그래서 다중정렬을 조금 
+  얘기했다.</font></p>
+<p><font color="#FF0000" size="3">여섯째 날은 물론 다중정렬</font><font color="#000099" size="2">, 
+  문제는 Why? How?</font></p>
+<blockquote> 
+  <p><font color="#000099" size="2"><strong>Why?</strong>는 전역정렬과 지역정렬에 따라 달라지며 
+    아래 문제에도 나온다. 이거는 다 아는 거므로 넘어갑니다.</font></p>
+  <p><font color="#000099" size="2"><strong>How?</strong> 전역과 지역정렬에서 실제적인 접근 방법이 
+    다르나 전체적인 개념은 같습니다. 전역정렬의 경우를 개념적인 기본으로 생각되며 이는 다중정렬에서는 경우의 수가 기하급수적으로 증가되므로 
+    모든 경우를 조사하는 동적 프로그램 알고리즘을 사용할 수 없고 근사적인 접근방법을 사용하여야 한다는 점입니다. 간단히 생각하여 1000 
+    글자 서열이 2개 있으면 가능한 경우 수는 대략 1000<sup>2</sup> = 1,000,000이고 100개 있으면 1000<sup>100</sup>으로 
+    이러한 조합의 정렬을 다 풀려면 컴퓨터로도 불가능합니다(시간이 어마어마하게 걸림). </font></p>
+  <blockquote> 
+    <p><font color="#FF00FF" size="2">1) Heuristic method :</font><font color="#000099" size="2"> 
+      각 서열 간에 짝정렬(동적 프로그램 알고리즘을 적용한 최적정렬)을 먼저 수행하여 이 자료를 기본으로 합니다. 여러 짝정렬에 어느 
+      정도의 변화율(오차범위)을 주고 이 한계 내에서 정렬을 변화시켜가면 다중정렬을 반복 수행합니다. 이 중 가장 나은 정렬을 최적정렬도 
+      합니다. MSA 프로그램은 이 방법을 적용한 S/W입니다. 문제는 찾아낸 다중정렬이 최적정렬이 아닐 가능성이 존재합니다. 변화율을 
+      크게 할수록 최적정렬일 가능성이 커지겠지만 정렬 경우 수는 크게 증가됩니다.</font></p>
+    <p><font color="#FF00FF" size="2">2) Progressive method :</font><font color="#000099" size="2"> 
+      CLUSTALX 에서 적용하는 방법입니다. </font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2">i) 위에서와 같이 먼저 짝정렬을 수행하고 서열 유사성을 근거로 서열 
+        간 점수표를 만들고 이어 계략적인 계통발생학적인 분지도를 만듭니다. 이는 Guide Tree 라 불리며 다음의 다중정렬하는 참고 
+        지도가 됩니다.</font></p>
+      <p><font color="#000099" size="2"> ii) 가까운 두 정렬(정렬이 가장 잘 되어진)을 기준 서열들로 놓고 
+        다음에 근사한(멋있다는 뜻이 아니고 다음으로 유사성이 큰) 서열을 비교정렬 대상으로 하여 정렬합니다. 서열 1과 2가 가깝고 
+        서열 2와 3이 다음으로 가까우면 [서열 1 과 2 + 서열 3]으로, 서열 1, 2가 가깝고 서열 3, 4가 가까우면 [서열 
+        1 과 2 + 서열 3과 4]를 정렬합니다. 여러 서열이 차례로 정렬 대상으로 추가되며 모든 서열을 순차적으로 정렬하여 다중정렬을 
+        마치게 됩니다.</font></p>
+      <p><font color="#000099" size="2">iii) 문제는 처음 기준 정렬에 의한 영향이 매우 크며 따라서 이러한 
+        편차를 줄이기 위해 &quot;Weight&quot;를 고려하는 방안도 있습니다. 보통은 유사성이 적은 서열에 큰 weight를 
+        줍니다.</font></p>
+    </blockquote>
+    <p><font color="#FF00FF" size="2">3) Iterative method :</font><font color="#000099" size="2"> 
+      progressive 한 방법을 사용하나 1차로 다중정렬된 결과의 서열을 가지고 다시 서열간 거리표(계통발생학적 분지도)를 다시 
+      만든다. 가중치도 다시 계산하고 이에 따라 2차 다중정렬을 하게된다. 앞의 과정을 다시 반복하여 2차 다중정렬 결과를 새로운 기준으로 
+      3차 다중정렬에 들어간다. 이러한 시도를 다중정렬 결과가 변하지 않게 될 때(다중정렬 점수가 더 이상 증가되지 않을 때)까지 반복한다. 
+      PRRP S/W가 이 방법을 사용한다. DIALIGN은 다른 방법의 &quot;Iterative method&quot;를 사용한다. 
+      </font></p>
+  </blockquote>
+  <p><font color="#000099" size="2"><strong>지역정렬 </strong></font></p>
+  <blockquote> 
+    <p><font color="#FF00FF" size="2">PSSM(Position Specific Score Matrix) :</font><font color="#000099" size="2"> 
+      잘 보존된 염기서열이나 아미노산 서열에 대한 정보를 갖고 있다. 이는 다중 지역정렬을 통해 여러 서열에서 공통적으로 나타나는 서열에 
+      대한 위치별, 염기별(아미노산 별)로 나타날 빈도(확률) 표이다. 만들어진 PSSR을 이용하여 다른 서열에서 이와 같은 보전서열이 
+      존재하는지 탐색할 수 있으며 이 결과를 다시 PSSR에 반영할 수 있다. </font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2">이러한 Blocks 정보는 DB화(PSSM을 통해, 여러 사이트에서 
+        제공)되어 있는 것이 많다. 또한 Profile 이나 Blocsk, Motif 검색 S/W 도 웹상에서 제공하는 사이트가 많다.</font></p>
+    </blockquote>
+    <p><font color="#000099" size="2">Profile 분석 S/W : PSSM with gaps, 몇 군데 서버가 
+      지원한다.</font></p>
+    <p><font color="#000099" size="2">Block 분석 S/W : PSSM without gaps, BLOCKS 
+      server.</font></p>
+    <p><font color="#000099" size="2">eMOTIF method of Motif analysis : 정규 패턴식을 
+      이용하여 motif 표현.</font></p>
+    <p><font color="#000099" size="2">PSSM에 대한 문제를 풀어보므로서 이를 이해해보자.</font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2">다중정렬에서 잘 보존된 서열을 찾는 지역정렬에 대한 문제이다. 밑의 
+        예는 4 염기서열에 대한 위치별 출현빈도(확률)을 나타낸 표이다.<span style='font-size:11.0pt;
+mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:bold'> 조사대상 서열<span
+lang=EN-US> : TGAGCTAA<o:p></o:p></span></span></font></p>
+      <table border=1 cellpadding=0 cellspacing=0 bordercolor="#999999" style='border-collapse:collapse;
+ border:none;mso-border-alt:solid windowtext .5pt;mso-padding-alt:0cm 4.95pt 0cm 4.95pt'>
+        <tr bordercolor="#CCCCCC" bgcolor="#FFCCFF"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'> 
+              <font color="#000099" size="2"> &nbsp; <span
+  lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:
+  굴림;mso-bidi-font-weight:bold'><o:p></o:p></span></font></p></td>
+          <td width=144 valign=top style='width:108.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span style='font-size:11.0pt;
+  mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:bold'>첫째 열 출현빈도<span
+  lang=EN-US><o:p></o:p></span></span></font></p></td>
+          <td width=144 valign=top style='width:108.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span style='font-size:11.0pt;
+  mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:bold'>두째 열 출현빈도<span
+  lang=EN-US><o:p></o:p></span></span></font></p></td>
+          <td width=120 valign=top style='width:90.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>3 열 출현빈도<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top style='width:97.15pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>4 열 출현빈도<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>A<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.6<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.2<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>G<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.7<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>C<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.6<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>T<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.2<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.1<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>0.7<o:p></o:p></span></font></p></td>
+        </tr>
+      </table>
+      <p class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2">A. 
+        각 염기의 배경 빈도(확률)을 0.25라 하고 위 표를 log odds 점수표로 바꾸세요. 다시 말하면 각 위치에 따른 염기의 
+        기대확률(위 표의 값들)에 밑을 2로하는 대수를 취하면 됩니다.</font></p>
+      <p><font color="#000099" size="2">(답)첫째열에 A가 나오는 상대적 출현빈도 계산을 예를 들며 다른 염기는 
+        같은 방법으로 계산한다.</font></p>
+      <p><font color="#000099" size="2">odds 점수값 = 관측된 빈도/배경 빈도 = 0.6/0.25 = 2.4 
+        <br>
+        </font><font color="#000099" size="2">log odds 점수 = log2(odds 점수) = log2(2.4) 
+        = 1.26 (bits)</font></p>
+      <p> <font color="#000099" size="2">전체 Odds Score Matrix 는 아래와 같다</font></p>
+      <table border=1 cellspacing=0 cellpadding=0 style='border-collapse:collapse;
+ border:none;mso-border-alt:solid windowtext .5pt;mso-padding-alt:0cm 4.95pt 0cm 4.95pt'>
+        <tr bordercolor="#CCCCCC" bgcolor="#FFCCFF"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'> 
+              <font color="#000099" size="2"> &nbsp; <span
+  lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:
+  굴림;mso-bidi-font-weight:bold'><o:p></o:p></span></font></p></td>
+          <td width=144 valign=top style='width:108.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span style='font-size:11.0pt;
+  mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:bold'>첫째 열<span
+  lang=EN-US> Log Odds<o:p></o:p></span></span></font></p></td>
+          <td width=144 valign=top style='width:108.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span style='font-size:11.0pt;
+  mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:bold'>두째 열<span
+  lang=EN-US> Log Odds<o:p></o:p></span></span></font></p></td>
+          <td width=120 valign=top style='width:90.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>3 열 Log Odds<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top style='width:97.15pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>4 열 Log Odds<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC" bgcolor="#FFFFFF"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>A<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'><span style="mso-spacerun: yes">&nbsp;</span>1.26<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-0.32<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC" bgcolor="#FFFFFF"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>G<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'><span style="mso-spacerun: yes">&nbsp;</span>1.49<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC" bgcolor="#FFFFFF"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>C<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'><span style="mso-spacerun: yes">&nbsp;</span>1.26<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+        </tr>
+        <tr bordercolor="#CCCCCC" bgcolor="#FFFFFF"> 
+          <td width=43 valign=top bgcolor="#FFCCFF" style='width:31.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'> 
+            <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>T<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-0.32<o:p></o:p></span></font></p></td>
+          <td width=144 valign=top bgcolor="#FFFFCC" style='width:108.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+          <td width=120 valign=top bgcolor="#FFFFCC" style='width:90.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'>-1.32<o:p></o:p></span></font></p></td>
+          <td width=130 valign=top bgcolor="#FFFFCC" style='width:97.15pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'> <p align="center" class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2"><span lang=EN-US
+  style='font-size:11.0pt;mso-bidi-font-size:12.0pt;font-family:굴림;mso-bidi-font-weight:
+  bold'><span style="mso-spacerun: yes">&nbsp;</span>1.49<o:p></o:p></span></font></p></td>
+        </tr>
+      </table>
+      <p class=MsoNormal style='word-break:keep-all'><font color="#000099" size="2">B. 
+        계산된 Log Odds 점수표를 사용하여 다음 서열에서 연속되는 4 염기 서열의 점수를 산출하세요. 즉, 다음 서열에서 1-4번 
+        염기서열, 2-5, 3-6 …의 염속되는 4 염기의 위치에 따른 점수 계산을 하여 의미 있는 4염기 서열이 있는지 조사하는 뜻입니다.</font></p>
+      <p><font color="#000099" size="2">(답) TGAGCTAA -&gt; 4개씩 자름</font></p>
+      <p><font color="#000099" size="2">site 1 = TGAG -0.32 + 1.49 - 0.32 - 1.32 
+        = -0.47<br>
+        site 2 = GAGC -1.32 - 1.32 - 1.32 - 1.32 = -5.28<br>
+        site 3 = AGCT 1.26 + 1.49 + 1.26 + 1.49 = 5.50<br>
+        site 4 = GCTA -1.32 - 1.32 - 1.32 - 1.32 = -5.28<br>
+        site 5 = CTAA -1.32 - 1.32 - 0.32 - 1.32 = -4.28 </font></p>
+      <p><font color="#000099" size="2">C. 정렬점수를 Odds 점수값으로 바꾸고 이를 합산하여 본 서열에서 
+        가장 잘 맞은 4염기 서열부위의 확률(이 서열에서 나타난 모든 4염기서열부위의 가능성에 대한)을 계산하세요.</font></p>
+      <p><font color="#000099" size="2">(답) 5가지 경우의 4염기 서열의 로그합산 점수를 계산하였다.</font></p>
+      <p><font color="#000099" size="2">그리고 이는 로그값 이므로 2<sup><font size="3">구한 
+        로그 값</font></sup> 을 구한다. 출현빈도(확률)은 상대적 출현빈도를 전체 Odds 값의 합으로 나눈 값이된다. </font></p>
+      <p><font color="#000099" size="2">site 1 = TGAG odds score = 2<sup><font size="3">-0.47</font></sup> 
+        = 0.72<br>
+        </font><font color="#000099" size="2">site 2 = GAGC odds score = 0.026<br>
+        </font><font color="#000099" size="2">site 3 = AGCT odds score = 45.255<br>
+        </font><font color="#000099" size="2">site 4 = GCTA odds score = 0.026<br>
+        </font><font color="#000099" size="2">site 5 = CTAA odds score = 0.051</font></p>
+      <p><font color="#000099" size="2">odds 점수의 합 = 46.079. 이 값과 위에서 계산된 상대적인 
+        출현빈도를 가지고 이 서열에서의 각 4염기서열의 확률(유의성)을 구하면</font></p>
+      <p><font color="#000099" size="2">1) TGAG = 0.72 / 46.179 = 0.016<br>
+        </font><font color="#000099" size="2">2) GAGC = 0.026 / 46.179 = 0.0489<br>
+        </font><font color="#000099" size="2">3) AGCT = 45.255 / 46.179 = 0.982<br>
+        </font><font color="#000099" size="2">4) GCTA = 0.001<br>
+        </font><font color="#000099" size="2">5) CTAA = 0.001</font></p>
+      <p><font color="#000099" size="2">가장 큰값인 45.255를 5개 값을 전부 합한 값으로 나누면</font></p>
+      <p><font color="#000099" size="2">45.255 / 46.179 = 0.982 라는 AGCT 서열의 기대값을 
+        얻었다. 다시 말하면 이 서열에서 다른 여러 서열에서 찾은 4염기서열의 위치별 점수표에 근거에 조사해보니 가장 가능성이 큰 4염기서열 
+        AGCT를 하나 찾아냈다.</font></p>
+      <p><font color="#000099" size="2">D. AGCT 염기서열을 잘 보존된 서열이라고 할 수 있는가?</font></p>
+      <p><font color="#000099" size="2">(답) AGCT 가 나타날 확률은 배경빈도에 비해 45.255 높은 
+        특별한 것이고 이는 0.022( 1/45.255 ) 유의성을 갖는다. 따라서 일반적인 기대값 0.05 수준에서는 잘 보존된 서열이라 
+        말할 수 있으나 0.01 수준에서는 그렇다고 할 수는 없다. </font></p>
+      <blockquote> 
+        <p><font color="#000099" size="2">이는 PSSM를 만든 서열들에서 얻어낸 정보(위치별 각 염기 출현 
+          빈도)에 근거한 것이므로 탐색 서열 수가 많고, 그러한 Motif(보존서열)을 공유하는 서열에서는 위에서 언급한 사항이 맞을 
+          가능성이 커진다. 즉, 위에서 만든 PSSM이 어느 서열에서도 완벽히 적용되다는 전제가 있으면 앞의 말은 사실이나 그렇지는 
+          않으므로 좀 더 엄격한 수준을 생각하는 것이 좋겠다. 정렬 등에서 기대값을 일반적으로 0.05 로 하는 것은 의미있는 정렬(또는 
+          보존서열)을 놓칠 수 있기에 낮춘 것이며 이 정렬(또는 보존서열)이 의미가 있는지는 다른 방법을 통해서도 조사되어야 한다. 
+          그러나 찾은 그 정렬(또는 보존서열)이 다른 조사 수단 없이 의미가 있나를 물을 때면 이 값은 엄격하게도 0.01 이나 그 
+          이하 값이 적용되는 것이 좋다고 생각된다.</font></p>
+      </blockquote>
+      <p><font color="#000099" size="2">따라서 AGCT는 잘 보존된 서열이라고 단정할 수 없다.</font> 
+        <font color="#000099" size="2">이는 염기 수가 적기 때문이기도 하다.</font></p>
+    </blockquote>
+  </blockquote>
+  <p><font color="#FF0000" size="3">문제를 통해 지금까지 생각해 본 내용을 정리하기로 하자.</font></p>
+  <p><font color="#FF0000" size="2">2004년 봄학기 생물정보학 중간시험문제</font></p>
+  <blockquote> 
+    <p><font color="#000099" size="2">1. Dot Matrix 를 잘 이용하면 서열에 대한 많은 정보를 간단히 
+      시각적으로 찾아낼 수 있습니다. 다음의 결과를 간단히 설명(900bp 서열 하나를 스스로 비교한 것).<br>
+      <img src="img/dot_matrix_p1.gif" width="223" height="223" align="right"> 
+      <br>
+      </font><font color="#000099" size="2">(답)<br>
+      (1)가운데 대각선은 같은 서열을 비교한 것임을 나타낸다.</font></p>
+    <p><font color="#000099" size="2"> (2)50-100 bp, 150-200 bp, 250-300 bp, 350-400 
+      bp 에서 모두 50 bp 길이의 서열이 4번 반복된다.</font></p>
+    <p><font color="#000099" size="2"> (3) 650-750 bp 위치에서 50 bp 길이의 서열이 2번 반복되어 
+      나타난다.<br>
+      Reverse repeat 구조는 빨간 선에서 나타난다(500-550 bp). </font></p>
+    <p><font color="#000099" size="2">무작위로 조금씩 맞는 부위가 많이 나타나므로 보기 편하고 의미 있는 일치서열만 
+      선택하기 위해 잡음(noisy)은 적당히 제거되었다.<br>
+      </font></p>
+    <p><font color="#000099" size="2">2. 두 단백질(?)의 정렬 계산표를 만들고 경로도 표시하세요. <br>
+      서열 1 : DLCY<br>
+      서열 2 : VELCY<br>
+      GOP = -11, GEP = -2</font></p>
+    <p><font color="#000099" size="2">(답)은 생략, 각자 해보기를...</font></p>
+    <p><font color="#000099" size="2">3. 다음 표는 BLOSUM62의 아미노산 치환점수표(Log Odd) 중 
+      일부이다. 보는 것처럼 3 아미노산의 치환점수가 무척 높다. 비슷한 성질의 아미노산으로 호환가능성이 높기 때문이다.</font></p>
+    <p><font color="#000099" size="2">(이어지는 문제와 답)은 위에 짝정렬에서 나옵니다.</font></p>
+    <p><font color="#000099" size="2">4. 다음 3 서열을 정렬한 것이 1), 2) 두 정렬이 있다. 최적 정렬과 
+      그 점수는?</font></p>
+    <table width="343" border="1">
+      <tr> 
+        <td width="12"><div align="center"><font size="2">1)</font></div></td>
+        <td width="20"><div align="center"><font size="2">V</font></div></td>
+        <td width="17"><div align="center"><font size="2">-</font></div></td>
+        <td width="15"><div align="center"><font size="2">D</font></div></td>
+        <td width="16"><div align="center"><font size="2">E</font></div></td>
+        <td width="18"><div align="center"><font size="2">L</font></div></td>
+        <td width="49" rowspan="3"><div align="center"><font size="2"></font></div>
+          <div align="center"><font size="2"></font></div>
+          <div align="center"><font size="2"></font></div></td>
+        <td width="21"><div align="center"><font size="2">2)</font></div></td>
+        <td width="22"><div align="center"><font size="2">V</font></div></td>
+        <td width="15"><div align="center"><font size="2">-</font></div></td>
+        <td width="16"><div align="center"><font size="2">D</font></div></td>
+        <td width="18"><div align="center"><font size="2">E</font></div></td>
+        <td width="22"><div align="center"><font size="2">L</font></div></td>
+      </tr>
+      <tr> 
+        <td><div align="center"><font size="2"></font></div></td>
+        <td><div align="center"><font size="2">V</font></div></td>
+        <td><div align="center"><font size="2">C</font></div></td>
+        <td><div align="center"><font size="2">D</font></div></td>
+        <td><div align="center"><font size="2">E</font></div></td>
+        <td><div align="center"><font size="2">L</font></div></td>
+        <td><div align="center"><font size="2"></font></div></td>
+        <td><div align="center"><font size="2">V</font></div></td>
+        <td><div align="center"><font size="2">C</font></div></td>
+        <td><div align="center"><font size="2">D</font></div></td>
+        <td><div align="center"><font size="2">E</font></div></td>
+        <td><div align="center"><font size="2">L</font></div></td>
+      </tr>
+      <tr> 
+        <td><div align="center"><font size="2"></font></div></td>
+        <td><div align="center"><font size="2">V</font></div></td>
+        <td><div align="center"><font size="2">-</font></div></td>
+        <td><div align="center"><font size="2">Y</font></div></td>
+        <td><div align="center"><font size="2">E</font></div></td>
+        <td><div align="center"><font size="2">L</font></div></td>
+        <td><div align="center"><font size="2"></font></div></td>
+        <td><div align="center"><font size="2">V</font></div></td>
+        <td><div align="center"><font size="2">Y</font></div></td>
+        <td><div align="center"><font size="2">-</font></div></td>
+        <td><div align="center"><font size="2">E</font></div></td>
+        <td><div align="center"><font size="2">L</font></div></td>
+      </tr>
+    </table>
+    <blockquote> 
+      <p><font color="#000099" size="2"> (위 PAM250 점수표 참조, GOP = -5, GEP=-1)<br>
+        <br>
+        (답) 생략, -- 와 - 비교도 없으므로 쉽게 접근할 수 있다.</font></p>
+      <blockquote> 
+        <p><font color="#FF00FF" size="2">공백 비교 문제</font></p>
+        <p><font color="#0000CC" size="2">N Y - - T 와 N Y T T T 비교에서 물론 &quot;- 
+          -&quot; 하나 GOP 하나는 GEP로 계산됩니다. 서열정렬 점수계산에서 N Y - - T의 두번째 &quot;-&quot;와 
+          N T T - T 는&quot;-&quot;는 비교되어 점수계산 되지 않습니다. 따라서 두번째 공백(gap)을 &quot;GEP&quot;로 
+          보면 GEP-GOP(두째서열의 공백)= 0 점이 됩니다. </font><font color="#0000CC" size="2">물론 
+          다르게 접근할 수도 있습니다. 타당한 근거에 생각한 것이면</font></p>
+      </blockquote>
+    </blockquote>
+    <p><font color="#0000CC" size="2">5. 250 a.a 길이의 두 서열을 PAM250 점수표를 써서 지역정렬한 
+      결과 다음과 같은 서열을 찾아냈다.<br>
+      서열-1 FWLEVEGNSMTAPTG<br>
+      서열-2 FWLDVQGDSMTAPAG</font></p>
+    <blockquote> 
+      <p><font color="#0000CC" size="2"> a. 이 서열정렬 점수는?</font></p>
+      <p><font color="#0000CC" size="2">(답) 9 + 17 + 6 + 3 + 4 + 2 + 5 + 2 + 2 
+        + 6 + 3 + 2 + 6 + 1 + 5 = 73</font></p>
+      <p><font color="#0000CC" size="2"> b. 서열-1을 기준으로 하여 20개 아미노산이 무작위적인 방법으로 
+        선택되어질 때 위와 같은 서열정렬이 나타날 확률은? (아미노산은 모두 같은 빈도인 1/20로 선택된다)</font></p>
+      <p><font color="#0000CC" size="2">(답) (1/20)<sup>15</sup> = 3.05 x 10<sup>-20</sup></font></p>
+      <p><font color="#0000CC" size="2"> C. 이 정렬의 기대값(유의도, 중요도)은? <br>
+        (PAM250 과 일반적인 아미노산 서열에서 K=0.09, λ=0.229)</font></p>
+      <p><font color="#0000CC" size="2">(<font color="#000099">답) </font></font><font color="#000099" size="2">기대값 
+        3.2 x 10<sup><font size="3">-</font></sup></font><font size="2"><font color="#0000FF"><sup><font size="3">4</font></sup></font> 
+        , 0.001 수준에서(도) 유의성이 있다.</font></p>
+      <blockquote> 
+        <p><font color="#000099" size="2">P(S&gt;s') = e<sup><font size="3">-s'</font></sup> 
+          [s' =&nbsp;&lambda;s - ln(Kmn)]<br>
+          s' = 0.229 * 73 - ln(0.09 * 250 * 250) = 8.082<br>
+          e<sup><font size="3">-s'</font></sup> = e<sup><font size="3">-8.052</font></sup> 
+          = 3.2 x 10<sup><font size="3">-</font></sup></font><font size="2"><font color="#0000FF"><sup><font size="3">4</font></sup></font></font></p>
+      </blockquote>
+    </blockquote>
+    <p><font color="#000099" size="2">6. LALIGN ? 과제물 이 프로그램을 사용해보도록 했는데 실제로 했는지를 
+      묻고 있음.</font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2"> 1) L 은? ( Local )</font></p>
+      <p><font color="#000099" size="2"> 2) 이 서버 프로그램 사이트에서 제공하는 다른 서버 소프트웨어는? 
+        <br>
+        가. BLAST <font color="#FF0000">나. FASTA</font> 다. PSSR 라. CLUSTAL</font></p>
+      <p><font color="#000099" size="2"> 3) 비교할 서열을 넣어야 하는데 여기에는 어떤 방법이 있는가?<br>
+        ( FASTA format )<br>
+        ( Access NO. or gi No. )</font></p>
+      <p><font color="#000099" size="2"> 4) Other options: 아래에서 처음에 나오는 E(limit)와 
+        마지막에 나오는 ext 의 뜻은?<br>
+        (E = Expected value (기대값,)<br>
+        (ext = Gap Extention Penalty(공백연장벌점)</font></p>
+    </blockquote>
+    <p><font color="#000099" size="2">7. Clustal 의 다중정렬 방법을 간단히 설명해보면? (답 생략, 
+      위나 다중정렬 참조)</font></p>
+    <p><font color="#000099" size="2"> (1)<br>
+      (2)<br>
+      (3)<br>
+      (4)</font></p>
+    <p><font color="#000099" size="2">8. PRSS에 대해 간단히 설명하세요. (답 생략)</font></p>
+    <p><font color="#000099" size="2">9. 다중정렬에서 잘 보존된 서열을 찾는 지역정렬에 대한 문제이다. 밑의 
+      예는 4 염기서열에 대한 위치별 출현빈도(확률)을 나타낸 표이다.</font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2">(답) 위의 다중정렬 내용에서 이 문제에 대한 물음과 답이 있음)</font></p>
+    </blockquote>
+    <p><font color="#000099" size="2">10. 다중정렬에서 전역정렬과 지역정렬의 주요 쓰임새(목적?)에 대해 간단히 
+      말하세요.</font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2">(답)은 여기저기를 찾아보세요.</font></p>
+    </blockquote>
+    <p><font color="#000099" size="2">11. 다중정렬에 관한 물음에 아주 간단히 한 두 줄로 답하세요. ( 답은 
+      위 설명 참조 )</font></p>
+    <blockquote> 
+      <p><font color="#000099" size="2"> (1) 짝정렬에서 사용하는 동적정렬이란? <br>
+        (2) 동적정렬 방법을 사용하지 못하는 까닭은?<br>
+        (3) 이에 대한 접근 방법에는 다음과 같은 것이 있다. 간단히 설명.</font></p>
+      <p><font color="#000099" size="2">a. Heuristic Method<br>
+        b. Progressive Method<br>
+        c. Iterative Method</font></p>
+      <p>&nbsp;</p>
+    </blockquote>
+    <p><font color="#999999" size="2">[The end] By knt on May 2nd 2004.</font> 
+    </p>
+  </blockquote>
+</blockquote>
+

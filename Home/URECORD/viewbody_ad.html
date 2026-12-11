@@ -1,0 +1,25 @@
+
+<body>
+
+<?
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+
+
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT *FROM $code";
+$result = mysql_query($query);
+if(!$result) {
+   echo("에러발생!");
+   exit;
+}
+
+for $i = 1;$i <= $no; $i++)
+{
+	$r.$i = mysql_field_name($result, 1);
+	echo $r.$i;
+	Echo "<br>";
+}
+
+</body>
+</html>

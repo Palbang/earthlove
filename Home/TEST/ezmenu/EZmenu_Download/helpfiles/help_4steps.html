@@ -1,0 +1,205 @@
+<html>
+<head><title>EZmenu Installation Guide</title>
+<style type="text/css">
+<!--
+h1 {font-family: arial; font-size: 11pt; color: #000080; }
+h2 {font-family: arial; font-size: 10pt; color: #000080; }
+h3 {font-family: arial; font-size: 12pt; color: #000080; }
+p {font-family: arial; font-size: 10pt; color: #111111;}
+.f1 {font-family: arial; font-size: 10pt; color: #3300FF;}
+.f2 {font-family: arial; font-size: 9pt; color: #3300FF;}
+-->
+
+</style>
+
+</head>
+
+<body topmargin="5" leftmargin="5" marginwidth="10" marginheight="10" >
+
+<table width=550 border=0 cellspacing=0 cellpadding=10 >
+<tr><td align=center>
+<h3>Four Easy Steps to Creating Menus</h3>
+</td></tr>
+
+<tr><td>
+<img src='images/line.gif' height=5 width=530><br><br><br>
+<h1><b>Step One: Copy the Necessary Files</b></h1>
+<p>The following files are required to run EZmenu: 
+<p>ezloader.js<br>
+ezmenuie.js<br>
+ezmenuns.js 
+<p>These files can be found in the "code/" subdirectory in this download. 
+We recommend you also create a subdirectory to hold these files. 
+
+
+<br><br><br><img src='images/line.gif' height=5 width=530><br><br><br>
+<h1><b>Step Two: Design menu panels with the Menu Maker</b></h1>
+
+<h2>What is a Menu Panel?</h2>
+<p>A menu system is made up of individual menu panels linked together. 
+A menu panel may be horizontal or vertical as illustrated below. 
+
+<p><img src="images/panels.gif">
+
+<h2>Using the Menu Maker to generate Menu Panels</h2>
+
+<p>
+<b>2.1</b>&nbsp&nbsp The <a href='../menumaker.html' target='mmaker'>Menu&nbsp;Maker</a> allows you to generate the menu panels without knowledge of
+javascript. You will find at the beginning of the Menu Maker a form for you to specify
+the properties of the menu panels. Modify the properties as desired.
+<p>
+<b>2.2</b>&nbsp&nbsp Next, click the "Generate Header" button. This will add a Panel Header 
+to the "Panel Entries" Box. This line contains all the formatting information that 
+you have entered above, and will govern the appearance of all the panels that are 
+defined below it unless it is superseded by another Panel Header.
+<p>
+<b>2.3</b>&nbsp&nbsp Next you can define your menu panels after the header. For the above example, there 
+are three panels (i.e. the main bar panel, the links panel and the search engine panel).
+See the table below for the panel entries for this example. 
+<p>
+<b>2.4</b>&nbsp&nbsp Finally, click on the "Generate Code" button. This will translate your
+Panel entries into Javascript code in the "Menu Javascript Code" box in the Menu Maker. 
+Copy and paste the javascript code in a text editor and save it as "ezdata.js" (or any name *.js). 
+
+
+<p><h2><u>Menu Maker Panel Entries For Above Example</u></h2>
+<table width=460 border=1 cellpadding=2>
+<tr><td bgcolor=#abcdef align=center style='font-size:8pt; font-family:verdana; color:#000000'>
+<b>Panel Entries</b>
+</td></tr>
+<tr><td style='font-size:8pt; font-family:verdana; color:#000000'>
+Type:Bar,.....
+<br><b>
+<br>Panel=Main
+<br>Web-Nova^http://web-nova.com
+<br>Some Links^^Links
+<br>Contact Us^mailto:support@web-nova.com
+<br></b>
+<br>Type:Vertical,.....
+<br><b>
+<br>Panel=Links
+<br>!&lt;b>Links&lt;/b>
+<br>CNET Central^http://cnet.com
+<br>Search Engines^^Search
+<br>
+<br>Panel=Search
+<br>Yahoo^http://yahoo.com
+<br>Google^http://google.com
+<br></b>
+</td></tr></table>
+
+<h2>Notes</h2>
+<p>1.&nbsp&nbsp The keyword "Panel=" signifies the start of a new panel (<b>Important:</b> 
+There is no space before or after the"="). This is followed by the name of the panel. 
+You may give a panel any name you like.
+
+<p>2.&nbsp&nbsp What follows are the individual menu items. 
+The format is :<br><br>
+<b> "Item Name^^Child_Panel_Name"</b>
+<br>or<br>
+<b> "Item Name^http://url.com^Child_Panel_Name"</b>
+<br>or<br>
+<b>"Item Name^http://url.com,Frame_Or_Window_Name^Child_Panel_Name"</b>
+<br>or<br>
+<b> "Item Name^javascript:yourownfunction()^Child_Panel_Name"</b>
+<br><br>
+If you specify the Frame_Or_Window_Name, the link will open in that frame or window.
+The prefix </i>javascript:</i> allows you to call your own javascript function when the menu
+item is clicked.
+
+<p>3.&nbsp&nbsp To specify an item as a title item, prefix the item name with a "!" (as in !&lt;b>Links&lt;/b>). 
+
+
+<br><br><br><img src='images/line.gif' height=5 width=530><br><br><br>
+<h1>Step Three: Cut and Paste Script on Webpage</h1>
+
+<p>Now that you have generated the menu panels, the next step is to tell your web page to load them.
+
+<p>You will need to copy and paste the following script to your web page between 
+the &lt;BODY&gt; and &lt;/BODY&gt; tags (You may also need to configure lines 1 and 2, see below):
+
+<p>
+<table width=460 border=1 cellpadding=10>
+<tr><td>
+<p> &lt;BODY&gt;
+<p><b>
+&lt;script language="JavaScript" src="ezdata.js"&gt;&lt;/script&gt;<br>
+&lt;script language="JavaScript"&gt; ez_codePath = "code/" &lt;/script&gt;<br>
+&lt;script language="JavaScript"&gt; <br>
+ document.write("&lt;SCR" + "IPT  SRC='" + ez_codePath + "ezloader.js'&gt;&lt;\/SCR" + "IPT&gt;");
+&lt;/script&gt; <br>
+&lt;script language="JavaScript">menusGo()&lt;/script&gt;<br>
+</b><br>
+<p>....Your Own HTML Code....
+<p>&lt;/BODY&gt;<br>
+
+</td></tr>
+</table>
+
+<h2><a name='dir'>Path and Filename Configuration (Important!)</a></h2>
+
+<p>The first line of the above script assumes that the menu contents (generated by the Menu Maker)
+are specified in the file "ezdata.js" which is stored in the same directory as the web page. If it is named differently
+or stored in a different directory, you can specify the name and path accordingly,
+e.g. <b>src="http://yoursite.com/directory/yourfile.js"</b>.
+
+
+<p>The second line ez_codePath="code/" tells the webpage that the EZMenu source files (i.e. ezloader.js, ezmenuie.js
+and ezmenuns.js) are stored in the subdirectory "code/" relative to the webpage.
+You may need to change it to reflect your own path e.g <b>ez_codePath="http://yoursite.com/dir/" </b>,
+if the files are stored in a different directory.
+
+
+<br><br><br><img src='images/line.gif' height=5 width=530><br><br><br>
+<h1><b>Step Four: Select Panels to Display Premanently on Webpage</b></h1>
+<p>Now that you have told your webpage to load the menu panels, the final step is to tell it which panels to display first on page load.
+
+<p>You do this by using the built-in command showPermPanel, ie:
+<p><b>&lt;script&gt; showPermPanel('Panel Name', x-coordinate, y-coordinate) &lt;/script&gt;</b>
+
+<p>Panel Name = Name of the panel to be displayed (This is the name as entered in the Menu Maker). <b>Remember to enclose
+the name within single quotes.</b>
+<p>x-coordinate, y-coordinate = The location of the point on the webpage where the upper left corner of the panel will be placed.
+
+<p>
+<table width=460 border=1 cellpadding=10>
+<tr><td>
+<p> &lt;BODY&gt;
+<p>
+&lt;script language="JavaScript" src="ezdata.js"&gt;&lt;/script&gt;<br>
+&lt;script language="JavaScript"&gt; ez_codePath = "code/" &lt;/script&gt;<br>
+&lt;script language="JavaScript"&gt; <br>
+ document.write("&lt;SCR" + "IPT  SRC='" + ez_codePath + "ezloader.js'&gt;&lt;\/SCR" + "IPT&gt;");
+&lt;/script&gt; <br>
+&lt;script language="JavaScript">menusGo()&lt;/script&gt;<br>
+<p>
+<b>&lt;script&gt; showPermPanel('Main', 10, 80) &lt;/script&gt;</b><br>
+<p>....Your Own HTML Code....
+<p>&lt;/BODY&gt;<br>
+
+
+</td></tr>
+</table>
+
+<p>Instead of using <b>showPermPanel</b> to display permanent panels, you may also use the
+command <b>showPermPanelCentered</b>. Panels displayed using this command will be centered around 
+the x and y coordinates specified.
+
+<p>The format is :
+<p><b>&lt;script&gt; showPermPanelCentered('Panel Name', x-coordinate, y-coordinate) &lt;/script&gt;</b>
+
+<p>The difference between showPermPanel and showPermPanelCentered is that the former will
+display the upper left corner of the panel at the specified co-ordinates, while the latter will
+position the center point of the panel at the same co-ordinates.
+
+<h1>That's all to it!</h1>
+
+
+</td>
+</tr>
+</table>
+
+
+</body>
+
+</html>

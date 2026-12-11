@@ -1,0 +1,28 @@
+<?php
+// Modified by Kwag.
+?>
+
+<STYLE type=text/css>BODY {
+        }
+<htm>BODY {
+        }
+A:link {
+        COLOR: blue; TEXT-DECORATION: none
+}
+A:visited {
+        COLOR: white; TEXT-DECORATION: none
+}
+A:active {
+        COLOR: white; TEXT-DECORATION: none
+}
+A:hover {
+        COLOR: yellow;  TEXT-DECORATION: none
+}
+</STYLE>  
+
+<?php
+include "./connect.inc" ;
+
+if(!$code)
+  {
+         echo(" <scri

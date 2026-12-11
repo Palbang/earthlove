@@ -1,0 +1,888 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p><font size="2" color="#000099">본문은 <a href="http://cny.new21.net/index.html" target="_blank">(최)내윤의 
+  생명과학 이야기</a> 중에서 KAIST 박기정 교수의<a href="http://cny.new21.net/bioinformatics.html" 
+  target="_blank"> "Sequence alignment Algolithms"</a> 강의 요약을 가져 온 것입니다. 보기가 불편하고 
+  보이지 않는 부분이 있어 조금 바꿨습니다. 정렬에 대해 압축 요약되어 있습니다.</font> </p>
+<p><font size="5" color="#000099">제목 : 서열정렬 알고리즘과 유전체 연구에의 응용</font><font size="4" color="#990000"><br>
+  (Sequence Alignment Algorithms and the Application to Genome Research) </font> 
+</p>
+<p>running title : Sequence Alignment </p>
+<p><font size="2">저자 : 박기정*<br>
+  소속기관 : 대전광역시 유성구 어은동 52번지 생명공학연구소*<br>
+  우편번호 : 305-333<br>
+  전화번호 : (042) 860-4472</font></p>
+<p>Key words : alignment, algorithm, multialignment, homology search</p>
+<p><font size="4" color="#FF0000">I. 서론</font></p>
+<p><b>Sequence alignment</b><br>
+  Sequence alignment는 sequence 간의 상관관계를 보여주기 위해, 특히 상동성(homology)을 나타내기 위해 핵산이나 
+  단백질의 sequence를 alignment하는 것을 말한다. 이것은 몇 개의 sequence를 alignment하는가에 따라, alignment의 
+  목표인 상동성의 종류에 따라 다음과 같이 구분한다.</p>
+<p>alignment하는 sequence의 갯수에 따라,<br>
+  pairwise alignment - 2개의 sequence에 대한 alignment<br>
+  multialignment - 3개 이상의 sequence에 대한 alignment<br>
+  상동성의 종류에 따라,<br>
+  global alignment - global homology에 대한 alignment<br>
+  local alignment - local homology에 대한 alignment</p>
+<p> Alignment는, 관심 대상인 하나의 sequence와 상동성이 높은 sequence들을 알아내어 sequence의 기능을 유추하거나, 
+  관련 있는 sequence들간의 정량적인 상관관계(진화적인 연관성과 같은)나 관련 기능 부위 등을 예측하기 위한 목적으로 이용된다. Pairwise 
+  alignment는 상동성 검색을 위한 모든 문제의 기본이 되는 가장 기초적인 문제이므로, 보다 복잡한 문제의 알고리즘들은 대부분 pairwise 
+  alignment 알고리즘과 연관되어 있다. Alignment할 sequence pair는 핵산-핵산, 또는 단백질-단백질과 같이 같은 
+  종류의 sequence이며, 이는 multialignment의 경우도 마찬가지이다. </p>
+<p>두 sequence를 비교하는 경우, 서로 동일한 종류의 핵산이나 단백질 sequence이어서 비교하는 sequence를 전체적으로 비교하여 
+  최대의 상동성이 나타나도록 alignment하는 경우, 그러한 상동성을 global homology라고 하며, 이러한 alignment를 
+  global alignment라고 한다. 반면, 두 sequence의 어떤 부분 sequence가 높은 상동성을 가지는가를 나타내기 위해 
+  alignment하는 경우, 그러한 상동성을 local homology라고 하고, 그 alignment를 local alignment라고 
+  한다. </p>
+<p>높은 global homology를 나타내는, 같은 기능을 가진 단백질이나 핵산의 경우, local homology는 global homology를 
+  보이는 부분과 유사한 부분을 나타내게 된다. 즉, global alignment와 local alignment가 유사한 결과를 보여주게 
+  되는 것이다. 한편, 기능적으로 일부분만이 관련되어 있어서, 진화적으로도 일부분만이 상동성을 보여줄 수 있을 경우는, local alignment를 
+  실행하는 것이 효과적일 것이다. 또한 유사한 기능의 sequence이나 global homology가 낮아서 쉽게 상동성을 나타내지 못하지만, 
+  일부분에서는 높은 상동성을 보이는, 즉, 일부분에서 높은 local homology가 있는 경우도 local alignment를 실행하는 
+  것이 효과적이다. 따라서, 많은 경우, local alignment가 상동성 sequence를 검색하기 위한 용도로 사용된다.</p>
+<p><b>Sequence alignment의 파라메터</b><br>
+  Sequence alignment에서 공통적으로 관련되는 주요 파라메터는 scoring matrix와 gap이다. 두 sequence 간의 
+  상동성은, alignment에서 연결된 모든 염기쌍, 혹은 아미노산쌍의 상동성의 합으로 계산되는데, 각 염기쌍과 아미노산쌍에 대해 상동성 
+  값을 미리 정해둔 것이 바로 scoring matrix이다. 따라서, 각 alignment를 구하는 과정에서 scoring matrix는 
+  alignment의 형태와 선택에 있어 결정적인 역할을 하게 된다. 염기쌍에 대한 상동성은 문자적인 의미의 상동성만이(예로 1, 0과 같이) 
+  일반적으로 사용되며, 일반적으로 scoring matrix 문제는 단백질에 대한, 즉 아미노산쌍에 대한 값을 나타낸다. Alignment에서 
+  gap 발생에 대한 penalty를 얼마의 값으로 두느냐에 따라 gap 발생 장소와 길이, 횟수가 결정되어 alignment의 형태에 역시 
+  중요한 영향을 주게 된다. 따라서, 현재의 alignment 알고리즘과 프로그램들의 지능화 수준을 고려할 때, 이들 파라메터의 의미를 파악하고 
+  이에 맞추어 적용하는 것이 보다 의미 있는 alignment를 구하기 위한 시작인 것이다.</p>
+<p><b>Sequence alignment 관련 연구의 역사</b><br>
+  1970년 Needleman &amp; Wunsch(25)의 dynamic programming 기법에 의한 pairwise alignment 
+  algorithm이 발표된 이후, Smith &amp; Waterman(27) 등이 일반적인 길이의 gap에 대해 이 algorithm을 
+  확장함으로써, 두 sequence 간의 alignment를 위한 실용 가능한 프로그램들이 구현되기 시작하였다. 이들 연구에 기반 하여, 
+  전산학의 graph algorithm 이론이나, pattern matching algorithm 등이 주로 생물학 패턴의 검색에 많이 응용되어 
+  여러 응용 알고리즘들이 개발되어 왔으며, 데이터베이스의 개발과 함께 대량의 데이터를 대상으로 하여 빠른 실행 시간이 요구되어 여러 heuristic 
+  algorithm들이 개발되었다. Lipman, Wilbur, Pearson 등이 hashing과 window 설정의 방법을 사용하여 고안한 
+  FASTP/FASTN(21,31,32)는 local homology alignment를 포함한 FASTA(26)로 발전하여 데이터베이스 
+  대상의 homology search에 사용되었고, Altschul과 Karlin이 homologous candidate fragment 
+  선정과 extension 방법을 사용하여 개발한 BLAST(3,18,19)는 데이터베이스 대상의 local homology search를 
+  위해 가장 많이 활용되어 왔으며, 최근에는 BLAST의 결정적인 단점으로 gap 처리가 안되던 것을 해결한 BLAST2(5)가 발표되어 
+  BLAST를 대체하고 있다. 같은 목적으로 MPP 기종에서 병렬 프로그래밍된 MPsrch가 상용 프로그램으로 개발되어 있다.<br>
+</p>
+<p><font size="4" color="#FF0000">II. Scoring matrix와 gap</font></p>
+<p>핵산 sequence내의 염기간의 치환에 대한 통계는 일반적으로 사용되기 어려운 점이 있기 때문에 기능과 관련된 단백질</p>
+<p> sequence의 아미노산에 대한 치환에 대해 scoring matrix 연구가 이루어져 왔다. Sequence alignment를 
+  위한 scoring matrix 연구는 1969년 M. Dayhoff(8)가 최초의 scoring matrix인 <b><font color="#0000FF">PAM</font></b>을 
+  발표하였는데, mutation data matrix인 PAM을 1970년대 이후에도 계속 개선시켜 나가서(9) 최근까지도 많이 사용되어 
+  왔다. McLachlan은 아미노산의 genetic, structural similarity 등을 나름대로 분석한 alternative 
+  amino acids 방법에 근거한 AAAM matrix(혹은, McLachlan matrix)를 개발하였다(22). Altschul은 
+  Information theory에 근거한 matrix(4)를 발표하였으며 기존의 scoring matrix에 대한 평가 방법을 연구하였다. 
+  이러한 여러 가지 다른 scoring matrix가 발표되었음에도, 실용적인 면에서 PAM이 alignment에서 좋은 결과를 보여주어, 
+  거의 PAM만이 표준적인 scoring matrix로 사용되어 왔다. </p>
+<p>1992년 S. Henikoff와 J. Henikoff가 protein block으로부터(13) 구성한 matrix인 <b><font color="#0000FF">BLOSUM</font></b>(14)이라는 
+  새로운 matrix를 발표하고, 그 효용성이 인정되면서, 최근에는 PAM과 함께 표준적인 scoring matrix로 사용되고 있으며, 
+  여러 alignment 관련 프로그램에서 PAM에 우선하여 표준적인 scoring matrix로 채택되고 있다. <br>
+  이와 함께 gap cost에 대한 연구도 시작되어 Gotoh와 Smith 등에 의해 constant cost(10), affine gap 
+  cost(11), long gap 처리(12) 등이 연구되었고, Altschul, Erickson 등에 의해서도 affine gap cost(1)와 
+  multialignment에서의 gap cost(2) 문제 등이 연구되었다. 표준적으로 결정하기 어려운 파라메터인 gap에 대한 이러한 
+  여러 모델 중, 효용성과 프로그램으로의 구현 가능성 면에서 affine gap 모델이 일반적으로 채택된다.</p>
+<p><b>PAM</b><br>
+  M. Dayhoff는 1960년대 말부터 1970년대까지 발표된 단백질 sequence로부터 계통관계 분석과 연관성 등을 연구하는 과정에서, 
+  각 아미노산간의 치환 정도를 정량적으로 구하기 위한 방법을 고안하였다. 여기서 Dayhoff는 진화적인 과정의 사건으로서의 치환이 일정 
+  시간에 일정한 치환률을 가지고 발생한다는 간단한 가정을 설정하였다. 이 matrix를 구하는 전체과정을 요약하면 다음과 같다.</p>
+<p>1) 단백질을 family로 나누어 구성하고 alignment를 구성한다. 이 때 사용된 단백질 family는 매우 상동성이 높은 family(cytochrome 
+  c와 같은)들이 사용되었으며, 따라서 pairwise alignment나 수작업에 의해서도 multialignment를 구성하였다.<br>
+  2) 기존에 가지고 있는 계통수로부터 alignment상의 각 자리에서 발생한 치환(accepted point mutation)을 계산한다. 
+  이때 gap을 포함한 자리는 계산에서 제외한다.<br>
+  3) 모든 자리의 치환을 합산하여 각 아미노산쌍간의 치환정도를 구한다.<br>
+  4) 3)의 matrix에 log를 취하여 Log-odd-matrix를 구한다.</p>
+<p>위와 같이 구한 matrix는 각 아미노산간의 치환정도를 계통수 상의 각 분기(branch)에 대한 사건으로부터 구한 것이며, Dayhoff는 
+  이들 branch를 모두 같은 정도의 단위 진화 시간(unit evolutionary time)으로 가정하여, 위의 4) 단계에서 얻어진 
+  최초의 matrix를 PAM 1이라고 하고(PAM은 Accepted Point Mutation에서 발음 편의상 APM--&gt;PAM으로 
+  바꾼 것임), 이러한 단위 진화 시간이 N번 반복될 경우에 나타나는 아미노산간의 치환 정도를 PAM(N)으로 표시하였고, 실제로 PAM(N) 
+  = PAM(N-1) x PAM 1 과 같이 matrix 곱에 의해 구하였다. </p>
+<p>최근에 일반적으로 사용되는 PAM120, PAM200 등은 이와 같이 일정한 진화적인 시간을 설정하고 그 시간동안의 아미노산간의 치환정도를 
+  나타내는 것이다. 따라서, 비교되는 sequence 쌍의 진화적 거리가 이 scoring matrix가 생성된 시간과 차이가 클 경우, 
+  alignment의 정확성은 약해진다고 예측할 수 있다. 최초의 발표 이후부터 Dayhoff는 1970년대에 여러 차례 추가된 단백질 family와 
+  이로부터 변경된 PAM matrix를 발표하였다. 이후 최근에 급격히 증가한 단백질 family로부터 PAM을 재구성하는 작업들이 몇 몇 
+  연구자에 의해 진행되고 있지만, 초기의 PAM 값과 큰 차이를 보이고 있지는 않다. </p>
+<p>한편, 비교하는 sequence 쌍에 적합한 PAM(N)을 dynamic하게 적용시키는 연구도 진행되었으나, 일반적으로 사용되고 있지는 
+  않다. Alignment 프로그램에서 PAM을 선택할 경우, 비교하는 두 sequence의 진화적 거리가 큰 경우에는 높은 N값의 PAM을 
+  선택하는 것이 비교적 정확한 alignment를 기대할 수 있다. 데이터베이스 상의 상동성 검색에서도, 이론적으로는, N값이 작은 경우는 
+  진화적 거리가 작은 경우에 대해, N값이 큰 경우에는 진화적 거리가 큰 경우에 대해, 각각 나은 결과를 기대할 수 있다.</p>
+<p><b>BLOSUM</b><br>
+  S. Henikoff와 J.G. Henikoff는 1991년 단백질 family sequence로부터 서로 중첩되지 않는 region의 
+  단위로서 단백질 block을 구하는 방법을 구안하여 PROTOMAT이라는 프로그램으로 구현하였고, 1992년 이들 block들로부터 아미노산간의 
+  치환정도를 계산하여 PAM과 유사한 의미의 scoring matrix를 구성하였다. PAM과의 차별성은, 우선 전체의 단백질 family 
+  대신 단백질 block을 사용하는 것인데, 이는 실제로 기능과 관련 있는 부분을 차별적으로 선정한다는 점에서 의의가 있다. 또 한가지는 
+  계통수에 의한 치환 사건을 계산하지 않고(진화적인 단위 시간 대신 현재 구한 block에 대한 전체 진화 시간을 고려), multialignment상에서 
+  각 자리에 나타난 아미노산간의 치환 값을 직접 계산한다. 마지막 단계에서 Log-odd-matrix를 구하는 것은 동일하다. </p>
+<p>한편, 이 matrix는 진화적인 단위 시간을 사용하지 않기 때문에 PAM과 같이 matrix 곱에 의해 BLOSUM(N)을 구하지 않는다. 
+  BLOSUM(N)은 N % 이상의 상동성을 가진 sequence segment로부터 clustering된 block 들로부터 계산되었다는 
+  의미이다. Henikoff들은 자체 분석을 통해 BLAST, FASTA, Smith &amp; Waterman 등의 프로그램 실행에서 BLOSUM 
+  series가 PAM series 보다 거의 모든 경우 나은 것으로 발표하였고, 현재 많은 프로그램들이 BLOSUM series를 표준 
+  scoring matrix로 채택하고 있다. Alignment 프로그램에서 BLOSUM을 선택할 경우, 비교하는 두 sequence의 homology가 
+  비교적 큰 경우에는 높은 N값의 BLOSUM을 선택하는 것이 비교적 정확한 alignment를 기대할 수 있다. 데이터베이스 상의 상동성 
+  검색에서도, 이론적으로는, N값이 작은 경우는 약한 상동성을 가지는 sequence들에 대해, N값이 큰 경우에는 큰 상동성을 가지는 sequence들에 
+  대해, 각각 나은 결과를 기대할 수 있다.</p>
+<p><b>Gap</b><br>
+  Alignment에서 gap 발생의 효과는 gap penalty로 표시하는데, 여러 가지 모델들이 제시되고 구현되었다. 가장 간단한 것이 
+  길이에 상관없이 모든 gap에 대해 상수인 GP를 설정하는 것이다. 이에 비해 생물학적인 의미를 좀 더 부여해서, 길이가 긴 gap일수록 
+  짧은 gap에 비해 insertion/deletion의 사건이 반복되었을 가능성이 큰 것으로 가정하여, 길이에 따라 증가하는 모델들이 제시되었다. 
+</p>
+<p>즉, gap 길이에 비례하여 gap penalty가 증가하는 GP=g*L (L은 gap의 길이, g는 상수)과 같은 모델, GP=GOP+GEP*L 
+  (L은 gap의 길이, GOP는 gap opening penalty, GEP는 gap extension penalty) 등의 모델이 제시되었고, 
+  GP(L)=GP(L-1)+gL (gL&lt; gL-1) 등의 모델도 제시되었지만 구현이 어려워 실용화되고 있지는 않다. 가장 일반적으로 
+  사용되는 모델은 Gotoh가 제안한 affine gap cost라 불리는 GP=GOP+GEP*L 의 모델이다. 현재 이 모델은 많은 pairwise 
+  alignment algorithm에서 구현되어 있으며, multialignment 알고리즘에서도 채택하고 있다. </p>
+<p>Gotoh의 알고리즘은 이러한 affine gap cost를 구현하는데 있어 별도의 계산량의 복잡도가 증가하지 않고 기존의 계산 방식에 
+  약간의 변경을 준 것으로 매우 실용적인 알고리즘으로 평가되고 있다. 한편, multialignment 상에서 발생하는 gap 처리의 복잡한 
+  문제에 대한 연구도 Altschul 등에 의해 이루어진 바 있다.</p>
+<p><font size="4" color="#FF0000">III. Sequence alignment 알고리즘</font></p>
+<p>Dynamic programming 알고리즘<br>
+  Dynamic programming은 전산학의 알고리즘 중의 한 유형으로, global alignment로서의 pairwise alignment에 
+  대한 최적화(optimal) 알고리즘으로 사용된다. 단백질 sequence의 한 예를 보자. ACDDDEFGR과 ACDEFHR의 두 sequence를 
+  alignment하면, 다음과 같이 될 것이다.<br>
+</p>
+<table width="567" border="0">
+  <tr> 
+    <td width="10"> 
+      <div align="center">A</div>
+    </td>
+    <td width="11"> 
+      <div align="center">C</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">E</div>
+    </td>
+    <td width="9"> 
+      <div align="center">F</div>
+    </td>
+    <td width="11"> 
+      <div align="center">G</div>
+    </td>
+    <td width="10"> 
+      <div align="center">R</div>
+    </td>
+    <td width="35"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">A</div>
+    </td>
+    <td width="11"> 
+      <div align="center">C</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">E</div>
+    </td>
+    <td width="9"> 
+      <div align="center">F</div>
+    </td>
+    <td width="11"> 
+      <div align="center">G</div>
+    </td>
+    <td width="10"> 
+      <div align="center">R</div>
+    </td>
+    <td width="47"> 
+      <div align="center"></div>
+    </td>
+    <td width="18"> 
+      <div align="center">A</div>
+    </td>
+    <td width="11"> 
+      <div align="center">C</div>
+    </td>
+    <td width="12"> 
+      <div align="center">D</div>
+    </td>
+    <td width="15"> 
+      <div align="center">D</div>
+    </td>
+    <td width="19"> 
+      <div align="center">D</div>
+    </td>
+    <td width="20"> 
+      <div align="center">E</div>
+    </td>
+    <td width="9"> 
+      <div align="center">F</div>
+    </td>
+    <td width="11"> 
+      <div align="center">G</div>
+    </td>
+    <td width="10"> 
+      <div align="center">R</div>
+    </td>
+    <td width="56"> 
+      <div align="center"></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="11"> 
+      <div align="center">|</div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="10"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="9"> 
+      <div align="center">|</div>
+    </td>
+    <td width="11"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="35"> 
+      <div align="center">또는</div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="11"> 
+      <div align="center">|</div>
+    </td>
+    <td width="10"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="10"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="9"> 
+      <div align="center">|</div>
+    </td>
+    <td width="11"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="47"> 
+      <div align="center">또는</div>
+    </td>
+    <td width="18"> 
+      <div align="center">|</div>
+    </td>
+    <td width="11"> 
+      <div align="center">|</div>
+    </td>
+    <td width="12"> 
+      <div align="center"></div>
+    </td>
+    <td width="15"> 
+      <div align="center"></div>
+    </td>
+    <td width="19"> 
+      <div align="center">|</div>
+    </td>
+    <td width="20"> 
+      <div align="center">|</div>
+    </td>
+    <td width="9"> 
+      <div align="center">|</div>
+    </td>
+    <td width="11"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">|</div>
+    </td>
+    <td width="56"> 
+      <div align="center">등 등</div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="10"> 
+      <div align="center">A</div>
+    </td>
+    <td width="11"> 
+      <div align="center">C</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">-</div>
+    </td>
+    <td width="10"> 
+      <div align="center">-</div>
+    </td>
+    <td width="10"> 
+      <div align="center">E</div>
+    </td>
+    <td width="9"> 
+      <div align="center">F</div>
+    </td>
+    <td width="11"> 
+      <div align="center">H</div>
+    </td>
+    <td width="10"> 
+      <div align="center">R</div>
+    </td>
+    <td width="35"> 
+      <div align="center"></div>
+    </td>
+    <td width="10"> 
+      <div align="center">A</div>
+    </td>
+    <td width="11"> 
+      <div align="center">C</div>
+    </td>
+    <td width="10"> 
+      <div align="center">-</div>
+    </td>
+    <td width="10"> 
+      <div align="center">D</div>
+    </td>
+    <td width="10"> 
+      <div align="center">-</div>
+    </td>
+    <td width="10"> 
+      <div align="center">E</div>
+    </td>
+    <td width="9"> 
+      <div align="center">F</div>
+    </td>
+    <td width="11"> 
+      <div align="center">H</div>
+    </td>
+    <td width="10"> 
+      <div align="center">R</div>
+    </td>
+    <td width="47"> 
+      <div align="center"></div>
+    </td>
+    <td width="18"> 
+      <div align="center">A</div>
+    </td>
+    <td width="11"> 
+      <div align="center">C</div>
+    </td>
+    <td width="12"> 
+      <div align="center">-</div>
+    </td>
+    <td width="15"> 
+      <div align="center">-</div>
+    </td>
+    <td width="19"> 
+      <div align="center">D</div>
+    </td>
+    <td width="20"> 
+      <div align="center">E</div>
+    </td>
+    <td width="9"> 
+      <div align="center">F</div>
+    </td>
+    <td width="11"> 
+      <div align="center">H</div>
+    </td>
+    <td width="10"> 
+      <div align="center">R</div>
+    </td>
+    <td width="56"> 
+      <div align="center"></div>
+    </td>
+  </tr>
+</table>
+<p>이러한 alignment를 정량적으로 얻기 위해 몇 가지 가정이나 조건이 필요하다. Alignment에서 서로 같은 자리로 연결된 각 
+  아미노산쌍에 대해 어떤 값을 줄 것인가 하는 것이 첫 번 째 고려 사항이다. 간단히, 같은 아미노산쌍에게는 1을, 다른 경우에는 0을 준다고 
+  하자. </p>
+<p>또 하나는 위의 alignment에서 '-'로 표시된 gap이 발생하는 경우의 처리이다. 즉. gap에 대해서는 어떤 값을 줄 것인가 
+  하는 것이다. Gap의 생물학적 의미는 하나의 sequence에서 insertion이 발생했거나, 혹은 다른 sequence에서 deletion이 
+  발생했다는 것이다. 실험실에서의 경험적인 통계와 계통관계 연구로부터 이러한 insertion/deletion은 다른 아미노산(핵산에서는 
+  염기)로의 치환보다는 드문 사건이라고 일반적으로 생각할 수 있다. 따라서, 이것은 치환의 경우보다 상대적으로 낮은 값을 준다. </p>
+<p>엄격히 말하면, insertion과 deletion에 대해서는 다른 값을 주어야 하지만, 두 sequence를 비교할 경우, insertion과 
+  deletion을 판정할 수가 없으며, 판정이 가능하다 해도(multialignment의 경우는 예측은 할 수 있다), 두 값에 대해 서로 
+  상대적인 값을 줄 근거(계산방법)가 현재 불충분하다. 치환이 0으로 주어지면 이러한 gap에 대해서는 -2와 같이 임의의 더 작은 값을 
+  설정할 수 있다. </p>
+<p>이러한 조건에 의하면, 위의 세 alignment는 각각, 4,2,4의 값은 가지게 된다. 이러한 값을 상동성 값(homology value)라고 
+  하는데, 자연히 최대치를 가진 alignment를 선택하게 된다(첫 번째와 세 번째 alignment). <br>
+  먼저, 두 sequence의 각 자리를 행과 열로 하는 2차원 matrix가 만들어지는데, 이 matrix의 각 값은, sequence의 
+  시작 위치로부터 해당 행과열의 자리까지 두 sequence가 alignment되기 위한 최대의 homology 값을 나타내도록 한다. 이 
+  값은 현재의 자리에 이를 수 있는 모든 alignment에서 현재 위치로 올 때의 각 경우의 최대치를 구하면 된다. 두 개의 sequence 
+  a1a2....am, b1b2....bn 이 각각 세로, 가로 방향으로 놓여 있을 때, ai와 bj가 구성하는 자리의 값 Hij는 다음과 
+  같이 구한다.</p>
+<p> Hij = maxk,ㅣ(Hi-1k+gp, Hlj-1+gp, Hi-1j-1) + S(ai,bj)<br>
+  (단, gp=-2, 1 k j-1, 1 l i-1이고, S(a,b)=1 (a=b일 때), S(a,b)=0 (a b일 때))</p>
+<p> 이렇게 구한 H의 마지막 행과 마지막 열 중에서 최대치를 구하면, 그것이 원하는 alignment를 이루는 최종 값이 되며, 이 값이 
+  구성되는 경로를 구하면, 바로 alignment가 이루어진다. 예의 matrix에서는 4가 최대치가 되며, 4를 이루는 경로는 따라가면, 
+  다음의 alignment를 이루게 된다.</p>
+<table width="249" border="0">
+  <tr> 
+    <td> 
+      <div align="center">A</div>
+    </td>
+    <td> 
+      <div align="center">C</div>
+    </td>
+    <td> 
+      <div align="center">D</div>
+    </td>
+    <td> 
+      <div align="center">D</div>
+    </td>
+    <td> 
+      <div align="center">D</div>
+    </td>
+    <td> 
+      <div align="center">E</div>
+    </td>
+    <td> 
+      <div align="center">F</div>
+    </td>
+    <td> 
+      <div align="center">G</div>
+    </td>
+    <td> 
+      <div align="center">R</div>
+    </td>
+  </tr>
+  <tr> 
+    <td> 
+      <div align="center">|</div>
+    </td>
+    <td> 
+      <div align="center">|</div>
+    </td>
+    <td> 
+      <div align="center">|</div>
+    </td>
+    <td> 
+      <div align="center"></div>
+    </td>
+    <td> 
+      <div align="center"></div>
+    </td>
+    <td> 
+      <div align="center">|</div>
+    </td>
+    <td> 
+      <div align="center">|</div>
+    </td>
+    <td> 
+      <div align="center"></div>
+    </td>
+    <td> 
+      <div align="center">|</div>
+    </td>
+  </tr>
+  <tr> 
+    <td> 
+      <div align="center">A</div>
+    </td>
+    <td> 
+      <div align="center">C</div>
+    </td>
+    <td> 
+      <div align="center">D</div>
+    </td>
+    <td> 
+      <div align="center">-</div>
+    </td>
+    <td> 
+      <div align="center">-</div>
+    </td>
+    <td> 
+      <div align="center">E</div>
+    </td>
+    <td> 
+      <div align="center">F</div>
+    </td>
+    <td> 
+      <div align="center">H</div>
+    </td>
+    <td> 
+      <div align="center">R</div>
+    </td>
+  </tr>
+</table>
+<p>가장 간단한 조건을 주었을 때의 global homology를 구하는 pairwise alignment 알고리즘은 위와 같은 dynamic 
+  programming 알고리즘으로 구성된다. 위 알고리즘은 Needleman &amp; Wunsch와 Smith &amp; Waterman에 
+  의해 발표된 것으로 실제의 alignment program으로 실용화되기보다는 alignment를 위한 초기의 이론으로 사용되었다.</p>
+<p>실제 핵산이나 단백질 sequence에 대한 alignment를 할 때 고려할 몇 가지 점과 관련하여, 실용적인 알고리즘을 위해 추가해야 
+  할 부분을 살펴보자. 아미노산쌍이나 염기쌍에 대한 연결 값을 나타내는 scoring matrix(혹은 substitution matrix)는 
+  아미노산간의 진화적인 연관성이나, 기능적인 연관성을 반영하는 값을 사용한다. 위에서는 아미노산쌍에 대한 연결 값으로 1또는 0만을 사용했는데, 
+  이것은 초기에 단순한 알고리즘 시험을 위해 사용되었던 UM(unitary matrix)이다. <br>
+  <br>
+  실제로는 PAM이나 BLOSUM 등이 사용된다. Gap 발생에 대해 주는 값인 gap penalty는 scoring matrix의 최저치보다 
+  작은 값을 사용하는 것이 일반적이다. 위에서는 하나의 gap penalty만을 사용하였는데, 이는 진화적인 사건인 insertion / 
+  deletion은 하나의 gap에 대해 하나씩 연결된다고 단순화한 것이다. Gap의 길이에 따라 여러 형태의 gap penalty model을 
+  설정할 수 있으나, 일반적으로는 affine gap cost를 사용한다. </p>
+<p>위의 dynamic programming 알고리즘은 sequence 길이를 L이라고 할 때, 각각 L2에 비례하는 실행시간과 memory를 
+  요구한다. 데이터베이스를 대상으로 상동성 검색을 하는 경우, NL2에 비례하는 실행시간이 필요하므로 용량이 큰 서버에서도 실행에 대한 부담이 
+  매우 크다고 할 수 있다. Local homology 검색에</p>
+<p> 대한 필요성과 이와 같은 실행 시간의 문제를 해결하기 위한 해결책으로 heuristic을 사용한 빠른 알고리즘들이 개발되어 BLAST, 
+  FASTA 등의 프로그램으로 사용되고 있다. Memory 사용에 대한 문제의 해결책으로는 linear space를 사용하는 alignment 
+  알고리즘이(15,24) 개발되었다.</p>
+<p><b>상동성 검색 알고리즘</b><br>
+  기존에 알려진 sequence를 대상으로 하는 상동성 검색을 통해 연관성 있는 sequence의 전부나 일부분을 알아내는 것은 가장 생물학자들이 
+  가장 빈번히 사용하는 분석이다. 앞에서 설명한 pairwise alignment를 그대로 적용하면 이러한 목적을 수행할 수 있으나, 실제로 
+  실행 시간이 너무 길어서 실용적이지 못하다. 따라서, 위의 알고리즘의 취지를 살리되 빠른 알고리즘을 사용해야만 한다. </p>
+<p>이러한 시도로 최초로 발표되고 또 실용화된 것이 Lipman, Wilbur, Pearson 등에 의해 개발된 FASTP/FASTN이다. 
+  이후 이 알고리즘의 sensitivity를 더욱 증가시키고, Local alignment 알고리즘인 FASTA가 1988년 Pearson과 
+  Lipman에 의해 발표되었다. 한편, local homology에 의한 데이터베이스 상동성 검색을 위한 새로운 알고리즘으로 BLAST가 
+  1990년 Altschul 등에 의해 발표되었다. 최근까지 BLAST는 sensitivity와 속도 등의 면에서 가장 나은 해결책으로서 
+  사용되고 있다. 한편에서는, MPsrch등과 같이 MPP 기종에서 실행되는 parallel programming에 의한 프로그램들도 개발되고 
+  있으며, 이러한 프로그램들은 차츰 더 보편화될 것이다. </p>
+<p><b>FASTP/FASTN</b><br>
+  1983년 발표된 FASTP/FASTN 알고리즘의 핵심은 해싱(hashing)을 사용하여 질의 sequence와 상동성이 있는 부분을 sub-linear 
+  time에 검출하고, 가장 상동성이 높을 것으로 예측되는 부분에 대해서만 alignment를 시행함으로써, 실행 시간을 급격히 감소시킨 
+  것이다. 이 알고리즘의 개요는 다음과 같다.</p>
+<p>1) 질의 sequence에 대해 k-mer(k tuple)를 해싱 함수를 사용하여 인덱싱하고, 해당되는 위치(즉, k-mer의 sequence 
+  상의 위치)를 기록해 둔다.<br>
+</p>
+<p>2) 데이터베이스상에서 비교할 sequence를 추출한다.<br>
+  3) 비교 sequence를 차례대로 scan하면서 k-mer가 질의 sequence에 있는지를 조사한다.<br>
+</p>
+<p>4) 질의 sequence의 위치 i와 비교 sequence의 위치 j에서 k-mer가 일치할 경우, (i-j) diagonal에 일치된 
+  것을 표시한다.<br>
+  5) 가장 많은 일치가 나타난 diagonal을 찾아내고, 이 diagonal의 주변 W만큼에 대해서만, score를 계산하고 최종 상동성 
+  값을 구한다.<br>
+</p>
+<p>6) 모든 데이터베이스 sequence에 대해 2)에서 5)를 반복한다.<br>
+  7) 최대 N개의 score를 보이는 sequence룰 순서대로 선택하고, 이들 각각을 질의 sequence와 dynamic programming 
+  알고리즘에 의해 alignment를 구한다.</p>
+<p>2)에서 4)까지의 과정은, gap 없이 alignment되었다고 가정할 경우 가장 많은 일치를 보이는 diagonal(dynamic 
+  programming 알고리즘에서 Hij를 구하는 matrix에서)을 구하는 과정이다. 과정 1)의 해싱 함수는 임의의 문자열 또는 검색키를 
+  단시간에 접근하여 추출하기 위해 기억 장소 위치와 저장 데이터의 값을 연결하는 함수로 자료 저장 및 검색을 위해 사용되는 방법 중의 하나이다. 
+</p>
+<p>5)에서는 윈도우라 부르는 W만큼에 대해서만 Hij를 구하면 되므로, L2의 계산량 대신 LxW 만큼의 계산만을 필요로 한다. 이 부분은 
+  heuristic으로 최대의 상동성을 보이는 alignment는 일반적으로 최대 일치 diagonal 주위에서 이루어진다고 가정한 것이다. 
+</p>
+<p>7)에서 각 sequence와 질의 sequence와의 잠정적인 최대치(heuristic에 의해 계산된)로 최종적으로 alignment할 
+  sequence를 선택하고, 선택된 sequence와의 alignment는 optimal pairwise alignment를 통해 구한다. 
+  7)에서 optimal alignment를 사용했지만, 이것은 최종적으로 선택된 sequence에 대해서만이고, 2)에서 5) 과정에서는 
+  optimal alignment에 비해 훨씬 빨리 최대치 alignment(<b><font color="#FF0000">heuristic</font></b>에 
+  의한)값을 구하므로 전체적으로 실행 시간은 급격히 감소하게 된다. </p>
+<p><b>FASTA</b><br>
+  FASTA는 FASTP/FASTN에 비해 sensitivity가 증가되었고, local alignment이나 전체적에 걸친 local alignment를 
+  고려하므로 global alignment의 효과를 가진다(FASTA는 엄밀히 global alignment와 local alignment의 
+  중도적인 alignment를 수행하는 알고리즘이다). 알고리즘의 개요는 다음과 같다.</p>
+<p>1) 질의 sequence에 대해 hashing table (논문에서 lookup table)을 구성한다.<br>
+  2) 데이터베이스의 각 비교 sequence를 추출한다.<br>
+</p>
+<p>3) 각 비교 sequence에 대해 k tuple이 일치하는 것을 조사한다.<br>
+  4) 최대 일치를 보이는 10개의 diagonal region을 구한다.<br>
+</p>
+<p>5) 각 diagonal region에 대해 scoring matrix를 사용하여 비일치(mismatch)된 부분을 포함하여 score를 
+  다시 계산하고, 각 region에 대해 maximal score를 나타내는 region을 구한다. (initial region)<br>
+</p>
+<p>6) 특정 threshold 값 이상인 initial region 들로 구성할 수 있는 (joining penalty를 사용하여) 값을 
+  구하고 이를 비교 sequence의 최종 선택에서 사용한다.<br>
+</p>
+<p>7) 모든 데이터베이스 sequence에 대해 2)에서 6)를 반복한다.<br>
+  8) 최종적으로 구한 비교 sequence 각각에 대해 6)에서 연결된 initial region에 대해 FASTP와 같이 특정 윈도우 
+  내에서 optimal alignment를 구한다.</p>
+<p>3)의 과정은 FASTP/FASTN에서와 동일하다. 4)는 일치의 수와 일치된 자리간의 거리에 대한 공식에 의해 결정되며, FASTP/FASTN에서 
+  1개의 diagonal을 선택한 것과는 달리 10개의 diagonal region을 선택한다. </p>
+<p>5)에서 scoring matrix를 사용하고 또한, 일치되지 않은 부분도 scoring matrix를 사용하여 score에 포함시킴으로써, 
+  optimal alignment에 의한 score에 근접한 값을 구할 가능성이 커지므로 결과적으로 sensitivity가 향상되는 것이다. 
+  특히 한 diagonal이 아닌 여러 diagonal region을 joining하여 계산하므로, optimal alignment에서의 
+  alignment와 유사한 결과를 기대할 수 있으며, 따라서 sensitivity가 증가하게 된다. </p>
+<p>8)에서는 처음부터 optimal alignment를 구하지 않고 윈도우 내에서만 alignment를 하지만, 사실상 optimal alignment에 
+  가까운 alignment를 기대할 수 있다. LFASTA는 이 알고리즘을 다소 수정하여 local alignment만을 수행한다. 5)에서 
+  각 diagonal region 당 하나씩의 initial region을 구하는 대신(즉, 전체적으로 10개의 initial region을 
+  구하는 대신), 특정 threshold 이상 되는 모든 region을 저장하고, 6)에서 region 간의 joining 대신, 각 initial 
+  region에 대한 local alignment를 좌우를 확장해 가면서 찾는다.<br>
+</p>
+<p>FASTP/FASTN은 heuristic을 사용한 데이터베이스 상동성 검색으로서 local homology를 찾는 듯이 보이지만 전체적으로 
+  global homology를 계산하는 알고리즘이다. 한편, FASTA는 FASTP/FASTN에 비해서 sensitivity가 향상되고, 
+  또한 LFASTA를 통해 local homology를 계산해 주기도 한다. 이들 프로그램들은 최근에도 나름대로 유용성을 가지고 여전히 사용되고 
+  있다.</p>
+<p><b>BLAST</b><br>
+  1990년에 Karlin과 Altschul 등이 발표한 BLAST(Basic Local alignment Search Tool)는 FASTA 
+  알고리즘과 같이 heuristic을 사용하여 homology를 검색하기 위한 알고리즘으로 여러 가지 면에서 FASTA보다 진보된 방법이다. 
+  알고리즘의 개요는 다음과 같다.</p>
+<p>1) 질의 sequence를 분석하여 질의 sequence의 &lt;W-mer&gt;와 score T 이상의 상동성을 가지는 &lt;W-mer&gt;를 
+  모두 생성하여 이를 검색하기 위한 automata를 구성한다(Automata는 연관된 일련의 pattern을 효율적으로 검색하기 위해 일반적으로 
+  사용될 수 있는 기법으로 이 경우 매우 적절한 활용으로 생각됨).<br>
+</p>
+<p>2) 데이터베이스의 각 비교 sequence를 scan하면서 대해 1)에서 구성한 &lt;W-mer&gt;와 일치되는 것이 있는가를 automata를 
+  따라 검사한다. 일치된 W-mer는 local alignment를 위한 seed sequence로 사용된다.<br>
+</p>
+<p>3) 각 seed sequence에 대해 질의 sequence와 비교 sequence의 좌우를 확장해 간다. 확장해 가는 도중 최대치 
+  값보다 일정값 이상 차이가 나는 경우에 확장을 중단하고 이를 MSP(maximal segment pair)로 한다. 이 MSP가 특정 cutoff 
+  값 S 이상이면, 이를 저장한다.</p>
+<p> BLAST는 local alignment 만을 처리하며, 특히 gap이 없는 local alignment만을 처리한다(gap을 포함하도록 
+  확장하면 속도가 급격히 떨어지고, 특히 gap을 포함했을 떄의 유용성이 별로 없는 것으로 예측되므로 실제 프로그램에서는 gap을 처리하지 
+  않는다). </p>
+<p>2)에서 W-mer 검색에서 핵산 sequence의 경우는 비교 sequence들을 4 base 당 하나의 byte로 압축시켜 비교하기 
+  때문에(BLAST 실행을 위한 sequence 데이터베이스가 핵산에 대해서는 압축파일로 구성되어 있다), scan 속도가 더욱 빨라진다. 
+  Sensitivity에 영향을 주는 주요 parameter는 W와 T 값이다. 즉, 동일한 W에 대해 T가 작을 수롤 automata를 
+  이루는 W-mer의 list가 커지게 되고, 결과적으로 sensitivity는 증가하지만, 실행시간은 비례적으로 증가한다.<br>
+</p>
+<p>Karlin 등은 데이터베이스가 특정 composition을 가질 경우에, 특정 score를 가진 sequence segment가 N개 
+  나타날 확률을 구하는 방법을 공식화하였다(17). 따라서, BLAST에서 cutoff score S 이상을 가지는 MSP가 임의로 나타날 
+  수 있는 기대치 E를 구할 수 있으며, 실제로 MSP가 N개 나타났을 경우, random하게 이 MSP가 나타날 확률을 구할 수 있다. 
+  따라서 BLAST 실행에서 S와 E는 동일한 의미를 나타내기 위해 사용되며, BLAST 결과에서 보여주는 확률 값은 검색된 MSP가 검색된 
+  개수만큼 임의로 나타날 수 있는 확률이므로, 그 값이 작을수록 상동성의 중요도(significancy)가 있는 것으로 생각할 수 있다.<br>
+</p>
+<p>BLAST는 여러 개의 프로그램으로 구현되었는데, 단백질 sequence를 PIR이나 SwissProt과 같은 단백질 데이터베이스에 대해 
+  상동성 검색하는 blastp, 핵산 sequence를 GenBank와 같은 핵산 데이터베이스에 대해 상동성 검색하는 blastn, 단백질 
+  sequence를 핵산 데이터베이스에 대해 상동성 검색하는(각 핵산 sequence를 6개의 reading frame으로 translation) 
+  tblastn, 핵산 sequence를 단백질 데이터베이스에 대해 상동성 검색하는(핵산 sequence를 6개의 reading frame으로 
+  translation) blastx, 핵산 sequence를 핵산 데이터베이스에 대해 단백질로 변환하여 상동성 검색하는(각 핵산 sequence를 
+  6개의 reading frame으로 translation) tblastx 등이 있다.</p>
+<p><b>BLAST2</b><br>
+  BLAST2는 크게 gapped BLAST와 PSI-BLAST의 두 가지 프로그램으로 구성된다. BLAST에서 문제가 되어 왔고 BLAST 
+  연구자들이 초기 논문에서 밝힌 것은 gap을 사용할 수 없고 gap을 처리하도록 확장하는 것이 별 의미가 없다는 것이었다. 그러나 BLAST의 
+  새로운 version인 gapped BLAST에서는 알고리즘을 달리하여 gap을 처리할 수 있도록 하였고, 동시에 같은 정도의 sensitivity를 
+  유지하면서도 실행 속도를 3배 가량 향상시켰다. 알고리즘에서 달라진 부분은 다음과 같다.</p>
+<p>변경 1) BLAST에서는 발견되는 W-mer를 seed로 사용하였다. gapped BLAST에서는 같은 diagonal에서 일정 distance 
+  이내에 single hit들이 겹치지 않으면서 존재할 때, 이것을 extension을 시작할 candidate의 list에 둔다.<br>
+</p>
+<p>변경 2) 특정 Sg 값 이상인 HSP에 대해 gapped extension을 실행한다.</p>
+<p> BLAST2의 근간이 되는 중요한 observation의 하나는, HSP를 이루는 segment는 같은 diagonal에 multiple 
+  hit을 가진다는 것이다. 즉, 발견된 W-mer로부터 최종적으로 HSP가 형성되는 경우에, 이 HSP는 일반적으로 또 다른 W-mer와도 
+  관련이 되어 있다는 것이다. 바꾸어 말하면, 최소 2개의 hit을 가지지 않는 W-mer들은 HSP를 형성할 가능성이 거의 없으므로 seed로 
+  선택할 필요가 없으며, 또한 두 개의 W-mer에 대해 동일한 HSP를 구하는 계산의 반복도 피할 수 있는 것이다. </p>
+<p>이 방법은 seed의 selectivity를 향상시켜 전체적인 속도 향상에 크게 기여하는 부분이다. 이 방법에서 BLAST와 같은 sensitivity를 
+  유지하려면, T 값을 더 낮게 설정해야 하는데, 이것은 W-mer의 개수를 증가시키게 된다. 그러나, 반면, 2 hit을 가지는 W-mer만을 
+  선택하게 됨으로써 최종적으로 extension에 포함되는 W-mer의 개수는 줄게 된다. 실제로 extension에 필요한 계산 시간이 
+  W-mer 선정에 걸리는 시간보다 훨씬 많이 필요하므로, 이 방법은 실행 시간을 대폭 향상시키게 되는 것이다.<br>
+</p>
+<p>변경 2)는 gap을 처리하기 위해 extension에서 gap을 고려하는 것이다. 그런데, 여기서 gapped extension은 이미 
+  extension한 HSP 중 Sg 이상의 score를 가지는 것에 대해서만 실행하게 된다. Gapped extension은 upgapped 
+  extension에 비해 훨씬 많은 시간을 필요로 하나 Sg 에 의해 filter된 HSP의 개수는 그 중 적은 부분에 해당하므로 전체 
+  실행 시간에 미치는 영향을 크지 않다. Gapped alignment는 몇 개의 HSP를 연결시키게 되므로 같은 score에서 특정 HSP들을 
+  놓칠 가능성을 줄이기 된다. 따라서, 실험적으로 T=13으로 설정해도 BLAST에서 T=11로 설정할 때에 해당하는 sensitivity가 
+  나타나게 된다. 변경 1)에서는 T값이 반대로 설정되어야 하는데, 이 두 가지 효과를 합하면, 결국 같은 T를 설정해도 같은 정도의 sensitivity가 
+  나타난다는 의미가 된다. 이와 같은 변경 조건에서는 실험적으로 gapped BLAST가 약 3배정도 실행 속도가 향상된 것으로 나타났다.<br>
+</p>
+<p><b>PSI-BLAST</b>는(Position Specific Iterated BLAST), 각 iteration에서 상동성이 높은 
+  sequence들을 추출하여 이로부터 질의 sequence의 각 자리에 적합한 scoring matrix를 결정하여, 이 scoring 
+  matrix set을 다음 iteration에서 사용하는 것이다. 즉, 길이가 L인 질의 sequence에 대해 각 iteration마다 
+  L x 20의 scoring matrix를 만드는 것이다. </p>
+<p>이러한 방법은 약한 상동성을 보이는 sequence의 추출을 보다 sensitive하게 추출하기 위해 사용될 수 있다. 즉, 동일한 sequence 
+  쌍을 서로 다른 scoring matrix를 사용해서 상동성을 계산했을 때, 보다 진화적인 관계에 적합한 scoring matrix를 사용한 
+  경우에 더 높은 상동성을 구할 수 있을 것이다. 이를 확장하여, 각 자리마다에 적합한(실제로 각 자리마다 임의의 서로 다른 치환율을 설정할 
+  수 있다면 보다 정교한 상동성을 가지게 되므로) scoring matrix를 구하여 사용하면, 일반적인 scoring matrix로는 검출되지 
+  않던 상동성이 검출될 가능성이 커질 것으로 기대할 수 있는 것이다. </p>
+<p>실제로, sensitivity 면에서 상동성 검색의 가장 중요한 문제는, long (evolutionary) distance, 혹은 weak 
+  similarity를 가지는 sequence에 대한 검출 문제이다. PSI-BLAST의 방법은 현재 시범적으로 시도되는 것이지만, 상동성 
+  검색의 한계가 안고 있는 문제점을 극복하는 주요 방법 중의 하나로서, 매우 유용한 프로그램이 될 것이다.</p>
+<p><b>상동성 중요도 판정</b><br>
+  여러 가지 alignment나 상동성 검색 프로그램의 결과에서 상동성 값은 여러 가지 형태로 나타난다. 지금까지 언급한 scoring matrix에 
+  의한 score 값 자체, alignment 상에서 동일하거나 유사한 것끼리의 비율을 나타내는 % 상동성 값 등이 일반적으로 사용되는 수치이다. 
+  그러나 이러한 절대치는 composition이나 질의 sequence의 길이, local alignment의 경우 검출된 sequence 
+  segment의 길이와 composition에 따라 해석이 달라질 수 있으므로, 이들 값을 통일된 기준치로 사용하기 어렵다. 또한 이들 
+  값은 확률적으로 random하게 나타날 수 있는 상동성에 비해 어느 정도 중요도가 있는 상동성(significant homology)인지를 
+  나타내 주지 못한다.<br>
+</p>
+<p>FASTP/FASTN과 FASTA에서는 검색되어 alignment된 sequence에 대한 상동성의 중요도를 random sequence와의 
+  비교로 나타내는 별도의 프로그램으로 RDF, RDF2를 구현하였다. 이들 프로그램은 alignment된 부분을 random sequence들과 
+  alignment했을 때의 score의 분포에 대해 평균과 표준 편차를 구하고, 각 alignment의 score가 그 분포 상에서 어디에 
+  위치하는 가를 정규화 하여 나타냄으로써 그 중요성을 직관적으로 표시한다. 한편, BLAST는 특정 composition과 score에 대한 
+  통계 분석에 근거하여 score S를 가지는 N개의 MSP가 random하게 나타날 확률을 공식화하였으므로, 쉽게 이들 확률을 구하여, 
+  결과 리스트에 이를 표시하므로, score와 더불어 이 확률을 참조함으로써 매우 직관적으로 상동성 중요도를 판정할 수 있다.<br>
+</p>
+<p><font size="4" color="#FF0000">IV. Multialignment</font><br>
+  <br>
+  Multialignment는 3개 이상의 sequence를 하나의 alignment로 나타내는 것으로, family 분석, 계통관계 분석, 
+  domain 분석 등의 functional analysis 등을 위해 매우 다양하게 사용된다. DNA sequence 결정이 급속히 진전되면서 
+  같은 그룹의 여러 개의 핵산이나 단백질 sequence에 대한 비교가 필요하게 되고, 단백질 family나 관련 핵산의 motif sequence 
+  등에 대한 자료가 증가하고 기능 분석 연구가 활발해지고 있으므로, 보다 나은 multialignment 알고리즘에 대한 필요성은 지속적으로 
+  제기되고 있다.</p>
+<p> Multialignment의 개념은 Needleman &amp; Wunsch의 논문에서 이미 희미하게나마 언급되었으며, 1986년부터 
+  알고리즘들이 선을 보이기 시작하였다. 이보다 일찍 1985년 Murata 등은 dynamic programming 방법을 3개의 sequence에 
+  적용시킨 THREE(23)를 발표하였으나 계산 복잡도가 O(LN)(길이 L인 N 개의 sequence에 대해)이어서 실용적이지 못하였다. 
+  즉, N개의 sequence에 대해 이 방법을 그대로 확장할 경우, 각각 LN에 비례하는 실행 시간과 memory가 필요하게 되어 사실상 
+  실행이 불가능한 것이다. </p>
+<p>따라서, 이를 극복하기 위한 <b><font color="#FF0000">heuristic</font></b> 알고리즘들이 발표되어 왔다. 
+  1986년 Sobel 등은 substring matching에 의한 pairwise alignment 방법을 확장한 알고리즘(28)을 발표하였고, 
+  Bains는 template sequence와의 pairwise alignment의 결과를 dynamic하게 반영하는 알고리즘(6)을 개발하였고, 
+  Taylor는 3차구조가 밝혀진 단백질에 대해 같은 그룹에 속하는 단백질의 sequence를 구조 정보를 이용하여 align하는 알고리즘(29)을 
+  발표하였다.</p>
+<p> Barton이 pairwise alignment에 근거해 결정한 order에 따라 한 sequence씩 merge해 나가는 방법(7)을 
+  발표한 이후 ordering과 merging의 방법의 다양한 조합에 의한 algorithm들이 계속 발표되었다. 실용적인 프로그램으로서 
+  gap 처리와 ordering에 있어서 비교적 안정적인 결과를 보인 ClustalV(16)가 Higgins 등에 의해 발표되었고, gap 
+  cost를 dynamic하게 처리하는 방법을 도입하여 개선한 ClustalW(30)가 발표되어 최근 가장 많이 사용되고 있다.</p>
+<p><b>Multialignment 알고리즘의 일반적인 구성</b><br>
+  최근까지 발표된 대부분의 multialignment 알고리즘들은 공통된 틀을 가지고 있다. 대부분의 multialignment 알고리즘은 
+  pairwise alignment 알고리즘에서 사용된 기법을 반복하는 방식을 취하며 다음과 같이 구성된다.</p>
+<p>1) 각 pair에 대해 pairwise alignment 알고리즘을 사용하여 homology score를 구한다.<br>
+  2) 1)의 결과로부터 alignment해 나갈 순서를 정한다.<br>
+  3) 2)에서 결정된 순서와 alignment 방법에 의해 하나의 consensus sequence가 형성될 때까지 alignment해 
+  나간다.</p>
+<p>1)의 과정에서는 dynamic programming이나 FASTA에서 사용된 방법 등이 선택적으로 사용된다. </p>
+<p>2)에서 alignment 순서는 각 알고리즘에 따라 다양하게 결정된다. 상동성이 우선적으로 높은 것을 먼저 선정하여 clustering하게 
+  되는데, cluster들간의 상동성을 비교하는 방법이 다양하기 때문에 최종적으로 clustering 되어 가는 결과 또한 다양하게 나타날 
+  수 있다. </p>
+<p>3)에서 alignment 방법은, 다음 clustering의 alignment에서 기존 cluster내의 alignment된 sequence를 
+  profile로 간주하는 경우와 하나의 sequence만을 결정하여 alignment하는 경우 등과 같이 여러 가지 방법들이 사용된다.</p>
+<p><b>ClustalW</b><br>
+  ClustalW는 1988년부터 여러 차례 발표되고 개선되어온 Clustal series multialignment 프로그램의 최근 version으로 
+  1994년 발표되었다. 이 알고리즘도 위에서 설명한 일반적인 multialignment 알고리즘과 같은 구조를 이루고 있다. 먼저 pairwise 
+  alignment를 위해 FAST/SLOW 두 가지 알고리즘을 선택할 수 있다. 즉 FASTA 방법과 dynamic programming을 
+  선택적으로 사용할 수 있다. 또한 GOP, GEP를 설정할 수 있다. </p>
+<p>다음, clustering은 Neighbor-Joining 방식에 따라 이루어지며, 그 결과는 guide tree로 저장되어 마지막 단계의 
+  alignment에서 사용된다. Multialignment는 전체적으로 guide tree에 따라 이루어지는 progressive alignment 
+  방식으로 이루어진다. Sensitivity를 높이기 위해, alignment 단계에서 sequence weighting이라는 방법을 사용하여 
+  각 sequence에 대해 각각의 가중치를 사용하게 되는데, 이 가중치는 guide tree에서 sequence의 상동성 정도에 따라, 
+  상동성이 클수록 낮은 가중치를 주는 방식으로 결정된다. 또, alignment해 가면서 dynamic하게 gap penalty를 각 자리별로 
+  설정한다. 즉, gap 발생 빈도가 높은 곳은 낮은 penalty를 gap 발생이 적은 곳에는 높은 penalty를 준다. 이외에도 ClustalW에는 
+  세부적인 구현작업이 프로그램에 반영되었고, 계통수 구성을 위한 기능도 포함되어 있다. </p>
+<p><b>계통관계 분석과의 관계</b><br>
+  핵산의 경우는 alignment된 sequence로부터 진화적 분기 시간을 계산하는 간단한 모델과 이에 따른 계산 방법이 개발되어 있다. 
+  Kimura는 transition과 transversion의 두 가지 사건에 대해 확률적인 모델을 설정하고, 일정 기간이 경과했을 때, 
+  이 시간을 축적된 transition이 transversion의 량에 따라 예측하는 다음과 같은 공식을 고안하였다(20).<br>
+  <br>
+  <img src="kimura_2para.gif" width="410" height="33"><br>
+  (P,Q는 각각 두 sequence 간의 transition, transversion 비율, D<font size="3"><sub>K</sub></font>는 
+  진화적 분기 시간)<br>
+  <br>
+  따라서, multialignment가 얻어지면, 각 pair에 대해 multialignment 상에서 위와 같이 각 쌍간의 진화적 거리를 
+  구하고, 이 값으로부터 여러 가지 clustering 방법에(UPGMA, WPGMA, Neighbor-Joining) 의해 계통수를 구성한다. 
+  계통관계를 위한 프로그램 패키지로는 J. Felsenstein이 제작한 Phylip이 있는데, 여기에는 여러 가지 clustering 방법과 
+  간단한 계통수 그림 제작 tool 등이 포함되어 있으며, ClustalW와도 서로 파일 호환되는 부분이 있다. </p>
+<p>그러나, 실제로 논문으로 발표할 수준의 계통수 구성을 위해서는 위의 두 가지 프로그램을 능숙하게 사용할 뿐만 아니라, 계통수를 윈도우 
+  환경에서 그려주고 편집할 수 있는 전용 프로그램의 구현이 필요한 상황이다.</p>
+<p><b>V. Sequence alignment의 유전체 연구에의 응용</b><br>
+  Pairwise alignment는 유전자를 서로 비교하고자 할 때 가장 일반적인 도구가 된다. 유전체 연구가 급진전되어 데이터베이스의 
+  크기가 수십 기가급에 이르고 있으므로, 데이터베이스를 대상으로 하는 상동성 검색에서는 실행 시간상 보다 효과적인 alignment 알고리즘이 
+  점차로 필요하게 될 것이다. 또한, 이미 EST에 대해 이루어지고 있는 작업처럼, 데이터베이스의 각 sequence를 GenBank나 PIR과 
+  같은 주요 데이터베이스와 비교하는, 즉, 데이터베이스 대 데이터베이스의 상동성 검색과 같은 연구는, 오직 고성능의 컴퓨팅과 잘 조율된 sequence 
+  analysis 도구를 통해서만 수행이 될 수 있다. </p>
+<p>한편, genome과 genome의 전체 sequence 분석과 같은 대용량의 작업도 기종 analysis 도구에 근거하여 특수하게 제작된 
+  도구에 의해 이루어진다. Post-genome 프로젝트에 이르면, 이러한 분석은 방대하게 공개된 raw data인 sequence 데이타베이스로부터 
+  기능 분석과 같은 복잡한 연구를 수행하는 주 연구 방법이 될 것이다. Sequence alignment는 ORF 예측, scoring matrix의 
+  개량, multialignment와 protein domain 분석, motif 생성, structural prediction 등의 거의 
+  모든 sequence analysis에 있어 직접 적용되거나 하부 module로 연결되어 있다.<br>
+</p>
+<p>Post-genome 연구를 위해 sequence alignment에서 개선을 필요로 하는 부분 또한 전반에 걸쳐 있다. Sequence 
+  alignment는 sequence analysis의 여러 응용에서 가장 기본 module로 포함되어 있기 때문에 실행시간에서 중요한 역할을 
+  하게 된다. Sensitivity를 높이기 위한 파라메터의 조절과 실행 시간의 단축이라는 두 가지가 상충되므로, 현재의 알고리즘으로 일정의 
+  sensitivity를 유지하면서 대량으로 생산되고 있는 데이터의 계산을 처리하기는 매우 어렵다. 간단한 예로, domain 분석을 위해 
+  500개의 단백질에 대해 multialignment를 실행할 경우 50개의 단백질에 대한 경우보다 약 100배 이상의 시간이 필요하다. 
+</p>
+<p>하나의 family가 아니라 전 단백질에 걸쳐 domain 분석을 하는 경우, 약 50000개의 단백질만을 대상으로 하는 경우에도 약 
+  1000000배의 시간이 필요하다. 또한, memory도 단백질의 수에 비례하여(실제로는 그 이상) 필요하게 된다. 따라서, 50개에 대해 
+  초 단위의 실행시간이(현재 SGI의 서버급인 Origin 2000속도를 기준) 필요하다면, 50000개에 대해서는 몇 십일 혹은 몇 백일이 
+  필요한 것이다. 따라서, 현재의 알고리즘을 개선이 이루어져야 하고, 또한 대용량의 데이터 처리라는 면에서 개량할 필요성이 제기되는 것이다.<br>
+</p>
+<p>하나의 유전자 분석을 위해 데이터베이스를 대상으로 수십만의 sequence alignment를 수행하는 것은 일반적으로 사용되고 있다. 
+  한편, 상동성 분석을 통해 발견할 수 있는 기능 연관성은 일부에 지나지 않는다. Weak homology를 검출할 수 있는 열쇠는 scoring 
+  matrix에 있고, 이러한 scoring matrix의 개량과 sequence alignment 알고리즘은 순환적으로 연관되어 있다. 
+  유전체 연구의 병목이자 주 방법론이 될 유전자 분석의 효율성은, 가장 고전적인 alignment 알고리즘 이론의 개량과 응용 프로그램 수준에서의 
+  알고리즘 개량이라는 두 가지 문제와 깊이 관련되어 있는 것이다.</p>
+<p><font size="3" color="#FF0000">참고문헌</font><br>
+  <br>
+  <font size="2">1. Altschul, S.F., and B.W. Erickson, 1986. Optimal sequence 
+  alignment using affine gap costs. Bull. Math. Biol. 48, 603-616.<br>
+  2. Altschul, S.F., 1989. Gap costs for multiple sequence alignment. J. Theor. 
+  Biol.. 138, 297-309.<br>
+  3. Altschul, S.F. et. al., 1990. Basic local alignment search tool. J. Mol. 
+  Biol. 215, 403-410.<br>
+  4. Altschul, S.F., 1991. Amino acid substitution matrices from an information 
+  theoretic perspective. J. Mol. Biol. 219, 555-565.<br>
+  5. Altschul, S.F., et. al., 1997. Gapped BLAST and PSI-BLAST:a new generation 
+  of protein database search programs. Nucleic Acids Res. 25, 3389-3402.<br>
+  6. Bains, W., 1986. MULTAN : A program to align multiple DNA sequences. Nucl. 
+  Acids Res., 14, 157-177.<br>
+  7. Barton, G.J., and M.J.E. Sternberg, 1987. A strategy for the rapid multiple 
+  alignment of protein sequences:confidence levels from tertiary structure comparisons. 
+  J. Mol. Biol., 198, 327-337<br>
+  8. Dayhoff, M.O., R.V. Eck, and C.M. Park, 1969. A model of evolutionary change 
+  in proteins, p. 75-83. In Dayhoff, M. O. (ed.), Atlas of Protein sequence and 
+  Structure, vol. 4, Nat. Biomed. Res. Found., Silver Spring, Maryland.<br>
+  9. Dayhoff, M.O., R.M. Schwartz, and B.C. Orcutt, 1978. A model of evolutionary 
+  change in proteins, p. 345-352. In Dayhoff, M. O. (ed.), Atlas of Protein sequence 
+  and Structure, vol. 5, suppl. 3, Nat. Biomed. Res. Found., Washington, DC.<br>
+  10. Gotoh, O., 1982. An improved algorithm for matching biological sequences. 
+  J. Mol. Biol. 162, 705-708.<br>
+  11. Gotoh, O., 1986. Alignment of three of three biological sequences with an 
+  efficient traceback procedure. J. Theor. Biol. 121, 327-337.<br>
+  12. Gotoh, O., 1990. Optimal sequence alignment allowing for long gaps. Bull. 
+  Math. Biol. 52, 359-373.<br>
+  13. Henikoff, S., and J.G. Henikoff, 1991. Automated assembly of protein blocks 
+  for database searching. Nucleic Acids Res. 17, 2421-2435.<br>
+  14. Henikoff, S., and J.G. Henikoff, 1992. Amino acid substitution matrices 
+  from protein blocks. Proc. Natl. Acad. Sci. USA 89, 10915-10919.<br>
+  15. Hirscherg, D.S., 1975. A linear space algorithm for computing maximal common 
+  subsequences. Communication of the ACM 18, 341-343.<br>
+  16. Higgins, D.G., A.J. Bleasby, and R. Fuchs, 1992. CLUSTAL V:improved software 
+  for multiple sequence alignment. Comp. Appl. Biosci. 8, 189-191<br>
+  17. Karlin, S., and S.F. Altschul, 1990. Methods for assessing the statistical 
+  significance of molecular sequence features by using general scoring schemes. 
+  Proc. Natl. Acad. Sci. USA 87, 2264-2268.<br>
+  18. Karlin, S., A. Dembo, and T. Kawabata, 1990. Statistical composition of 
+  high-scoring segments from molecular sequences. The Annals. of Statistics 18, 
+  571-581. <br>
+  19. Karlin, S., and S.F. Altschul, 1993. Applications and statistics for multiple 
+  high-scoring segments in molecular sequences. Proc. Natl. Acad. Sci. USA 90, 
+  5873-5877.<br>
+  20. Kimura, M., 1980. A simple method for estimating evolutionary rates of base 
+  substitutions through comparative studies of nucleic acid sequences. J. Mol. 
+  Evol. 16, 111-120.<br>
+  21. Lipman, D.J., and W.R. Pearson, 1985. Rapid and sensitive protein similarity 
+  searches. Science 227, 1435-1441.<br>
+  22. McLachlan, A.D. 1971. Tests for comparing related amino acid sequences. 
+  J. Mol. Biol. 61, 409-424.<br>
+  23. Murata, M.J., J.S. Richardson, and J.L. Sussman, 1985. Simultaneous comparison 
+  of three protein sequences. Proc. Natl. Acad. Sci. USA 82, 3073-3077.<br>
+  24. Myers, E.W., and W. Miller, 1988. Optimal Alignments in linear space. Comp. 
+  Appl. Biosci. 4, 11-17.<br>
+  25. Needleman, S.B., and C.D. Wunsch, 1970. A general method applicable to the 
+  search for similarities in the amino acid sequences of two proteins. J. Mol. 
+  Biol. 48, 443-453.<br>
+  26. Pearson, W.R., and D.J. Lipman, 1988. Improved tools for biological sequence 
+  comparison. Proc. Natl. Acad. Sci. USA 85, 2444-2448.<br>
+  27. Smith, T.F., and M.S. Waterman, 1981. Identification of common molecular 
+  subsequences. J. Mol. Biol. 147, 195-197.<br>
+  28. Sobel, E., and H.M. Martinez, 1986. A multiple sequence alignment program, 
+  Nucl. Acids Res. 14, 363-374.<br>
+  29. Taylor, W.R., 1986. Identification of protein sequence homology by consensus 
+  template alignment. J. Mol. Biol. 188, 233-258.<br>
+  30. Tompson, J.D., D.G. Higgins, and T.J. Gibson, 1994. Improved sensitivity 
+  of profile searches through the use of sequence weights and gap excision. Comput. 
+  Appilc. Biosci. 10, 19-29.<br>
+  31. Wilbur, W.J., and D.J. Lipman, 1983. Rapid similarity searches of nucleic 
+  acid and protein data banks. Proc. Natl. Acad. Sci. USA 80, 726-730.<br>
+  32. Wilbur, W.J., and D.J. Lipman, 1984. The context dependent comparison of 
+  biological sequences. Siam. J. Appl. Math. 44, 557-567.</font></p>
+<p> </p>
+<p></p>
+<p></p>
+<p><font size="2" color="#000099">본문은 <a href="http://cny.new21.net/index.html" target="_blank">(최)내윤의 
+  생명과학 이야기</a> 중에서 KAIST 박기정 교수의<a href="http://cny.new21.net/bioinformatics.html" 
+  target="_blank"> "Sequence alignment Algolithms"</a> 강의 요약을 가져 온 것입니다. 보기가 불편하고 
+  보이지 않는 부분이 있어 조금 바꿨습니다. 정렬에 대해 압축 요약되어 있습니다.</font> <br>
+</p>
+</body>
+</html>

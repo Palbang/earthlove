@@ -1,0 +1,43 @@
+<html>
+<head>
+</head>
+<body  background="../urecord/images/bg-chalk.jpg">
+<div align="center"><font size="4" color="blue"> </font> <font color=blue size=4><b>학생 자료실에 연결</b></font> </div>
+<center>
+<p>
+<table border="0">
+<form method="post" action="login.php3?code=<? echo"$code"; ?>">
+<tr>
+<th align="right" bgcolor="#eeeeee">
+<font face="Arial" size="2" color="#000099">User ID:</font>
+</th>
+<td bgcolor="#eeeeee"><font size="4">
+<input type="text" name=id width="40"></font>
+</td>
+</tr>
+<tr>
+<th align="right" bgcolor="#eeeeee">
+<font face="Arial" size="2" color="#000099">Password:</font>
+</th>
+<td bgcolor="#eeeeee">
+          <font size="4"> 
+            <input type="password" name=passwd width="40">
+            <font size="2"> <br>&nbsp;&nbsp;
+            맨 앞의 숫자&quot;0&quot;은 제외</font></font> 
+        </td>
+</tr>
+<tr>
+<td colspan=2 align=center>
+<input type="submit" value="접 속">
+</td>
+</tr>
+</form>
+</table>
+  <p><font color=blue size='2'><br>
+    
+    <font color=blue size='2'>먼저 등록해야하며 ID는 학번(8-10 자리)을 쓰세요.</font></p>
+  <p><font color=black size='2'>"-"가 있으면 이것은 빼고 입력하세요!</font></br>
+  <p><a href="postform.html?code=<? echo $code; ?>&div=<? echo $div; ?>"> <font color=blue size='2'>등 록</font></a> 
+</center>
+</body>
+</html>

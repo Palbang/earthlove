@@ -1,0 +1,43 @@
+<html>
+<head><title>EZmenu Example 1</title></head>
+
+<body topmargin="20" leftmargin="20" >
+
+<script language="JavaScript" src="menus_data/example_relative.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+<script>menusGo()</script>
+
+
+<table width=520 style='font-size:10pt; font-family:arial; color:#000000;'>
+<tr><td>
+
+<p><b><i>Relative Positioning</i></b>
+<p><a href=# onmouseover="showRelativePanel('Menu1',event)" onmouseout="hidePanel()">Mouse Mouse Over Here</a>&nbsp&nbsp&nbsp
+<p><a href=#b name=b onclick="showRelativePanel('Menu1',event)" onmouseout="hidePanel()">Click Mouse Here</a>
+<p><b><i>Absolute Positioning</i></b>
+<p><a href=# onmouseover="showPanel('Menu1',150,150)" onmouseout="hidePanel()"><img src="images/mouse.gif" border=0></a>
+
+<p><b>Invoke Menus from Images/Text and Relative Positioning</b>
+
+<p>You can display a menu panel when the mouse is moved over or clicked on an
+image, text or hyperlink by using the EZmenu commands "showPanel", "showRelativePanel" 
+and "hidePanel" together with Javascript event handlers "onmouseover", "onclick"
+and "onmouseout". For example: 
+
+<p>&lt;a href=# onmouseover="showPanel('Panel Name', x-coordinate, y-coordinate)" onmouseout="hidePanel()">&lt;img src='picture.gif'>&lt;/a>
+<p>&lt;a href=# onmouseover="showRelativePanel('Panel Name', event)" onmouseout="hidePanel()">Move Mouse Over Here&lt;/a>
+
+<p>The difference between showPanel and showRelativePanel is that in the former 
+you can specify the exact position to display the menu, whereas in the latter 
+the menu is displayed at the position of the mouse cursor. (Note that the argument
+<i>event</i> used in showRelativePanel is a built in javascript keyword. You do not have to
+vary this.)
+
+<p><a href='helptext/example_relative_js.txt'>See Menu Maker input for this menu</a>
+<p><a href='helptext/example_relative.txt'>See HTML for this page</a>
+</td></tr></table>
+
+</body>
+</html>

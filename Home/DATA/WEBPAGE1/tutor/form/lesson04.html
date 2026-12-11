@@ -1,0 +1,117 @@
+<HTML>
+<HEAD>
+<TITLE>Form Tutor- Lesson 4</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#17" tppabs="http://ad.linkexchange.com/11/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="images/logoshowad-free4.gif" tppabs="http://ad.linkexchange.com/11/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+
+<FONT SIZE=6><STRONG>Form Tutor- Lesson 4</STRONG></FONT><P>
+
+<A NAME="hidden">그리고</A> input의 또다른 형태로 <KBD>HIDDEN</KBD> input이 있습니다.<P>
+
+<KBD>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=HIDDEN NAME="FORMNAME" VALUE="Friend Form 1"&gt;</FONT><P>
+</KBD>
+
+<KBD>HIDDEN</KBD> input은 여러분에게 돌려주는 name/value pair이며, 웹페이지에서는 나타나지 않습니다. 
+위의 hidden input은 Mailto Formatter를 사용하는데 필요합니다. 
+이렇게 하여 MFT가 전송하려는 정보의 폼의 이해하게 됩니다. <P>
+
+여러분이 신제품을 생산하려는 회사에 있다고 가정해 봅시다. 
+여러분은 이름, 회사, 전화번호, 흥미있는 제품 등등의 정보를 수집하려는 표준안을 가지고 있을 겁니다. 
+문제가 되는 것은 6개의 장소에 각기 조금씩 다른 6개의 폼이 있다는 것입니다. 
+여러분은 어디에서 무엇이 오는지 알아야 하겠죠. 어떻게 할까요?<P>
+
+여러분은 문서에 아래와 같은 <KBD>HIDDEN</KBD> input을 추가할 수 있을 겁니다....<P>
+<KBD>&lt;INPUT TYPE=HIDDEN NAME="FORMNAME" <FONT COLOR="#FF0000">VALUE="Version 1"</FONT>&gt;</KBD>
+...첫째판<BR>
+<KBD>&lt;INPUT TYPE=HIDDEN NAME="FORMNAME" <FONT COLOR="#FF0000">VALUE="Version 2"</FONT>&gt;</KBD>
+...둘째판<BR>
+<KBD>&lt;INPUT TYPE=HIDDEN NAME="FORMNAME" <FONT COLOR="#FF0000">VALUE="Version 3"</FONT>&gt;</KBD>
+...세째판<BR>
+기타 등등 드르릉~~<P>
+
+그건 그렇고, hidden input 안에 어떠한 the name/value pair가 있는지는 중요하지 않습니다. (또는 그것에 관해서 <EM>어떤</EM> input도 마찬가지). 
+입력을 줄이기 위해, <KBD>"FORMNAME"</KBD>을 사용했습니다.
+이것은 아주 적절한 <KBD>HIDDEN</KBD> input이 될 것입니다...<P>
+
+<KBD>&lt;INPUT TYPE=HIDDEN <FONT COLOR="#FF0000">NAME="E" VALUE="Mc^2"</FONT>&gt;</KBD> ...You would get back <KBD>E=Mc^2</KBD><P>
+
+<KBD>HIDDEN</KBD> input은 cgi script에도 유용합니다. 예를들어, 
+많은 ISP는 폼을 전송해야하는 스크립트를 가지고 있습니다. 
+그렇다면 소비에 적절하도록 폼을 멋있고, 깔끔하게 여러분에게 전달해야 합니다.
+hidden input은 cgi script에게 여러분이 누구인지, 입력된 자료를 어디로 보내야 하는 지 등을 알려줍니다. <BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+
+<A NAME="submit">목록</A>의 마지막에는 <KBD>SUBMIT</KBD>와 <KBD>RESET</KBD> 버튼이 있습니다.<P>
+이것은 정말 간단하죠...<P>
+
+<KBD>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=SUBMIT&gt;</FONT><P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=SUBMIT>
+</FORM><P>
+<KBD>SUBMIT</KBD>는 자료를 전송합니다...<br>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+...그리고 <KBD>RESET</KBD>은 폼을 삭제합니다.<P>
+
+<KBD>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=RESET&gt;</FONT><P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=RESET>
+</FORM><P>
+
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+버튼 이름도 쉽게 바꿀 수가 있습니다.<P>
+
+<KBD>
+&lt;INPUT TYPE=SUBMIT <FONT COLOR="#FF0000">VALUE="당장전송!"</FONT>&gt;&lt;BR&gt;<BR>
+&lt;INPUT TYPE=RESET <FONT COLOR="#FF0000">VALUE="입력취소!"</FONT>&gt;&lt;P&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=SUBMIT VALUE="당장전송!"><BR>
+<INPUT TYPE=RESET VALUE="입력취소!">
+</FORM><P>
+필요하다면, <KBD>SUBMIT</KBD> 버튼도 <KBD>NAME</KBD>을 가질 수 있습니다. 
+이것은 어떤 이유로해서 하나 이상의 <KBD>SUBMIT</KBD> 버튼이 있을 때, 필요할 것입니다.<P>
+
+
+<CENTER>
+<A HREF="lesson03.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson03.html"><FONT SIZE=5><STRONG><KBD>&lt;--BACK&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson05.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson05.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER><P>
+
+<CENTER><TABLE WIDTH=470 BORDER=1 CELLSPACING=0 CELLPADDING=8><TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson01.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson01.html">Lesson 1</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson02.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson02.html">Lesson 2</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson03.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson03.html">Lesson 3</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 4</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html#index" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson05.html#index">Index</A></TD>
+</TR><TR><TD ALIGN=center VALIGN=bottom COLSPAN=7>
+<EM><STRONG><FONT SIZE=5><A HREF="../../../../tppmsgs/msgs0.htm#3" tppabs="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD></TR></TABLE></CENTER>
+
+</BODY>
+</HTML>

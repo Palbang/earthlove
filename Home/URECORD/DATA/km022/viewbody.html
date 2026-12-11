@@ -1,0 +1,170 @@
+<? if (!$cooki_sid) 
+{
+   echo ("
+   	<script>
+   	window.alert('정식 Login 절차를 받으세요!')
+ 	history.go(-1)
+	</script>
+	 	");
+	exit;	 
+}  
+include "header.inc"; 
+?>  
+
+<body bgColor="<?echo("$BG_COLOR")?>">
+<? 
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT id, div, name, email, absent , report, midexam, rmidexam, finalexam, rfinalexam, total, final_eval, passwd FROM $code WHERE id = $cooki_number"; 
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+
+$row = mysql_fetch_array($result); 
+$my_id = $row["id"]; 
+$my_div = $row["div"]; 
+$my_name = $row["name"]; 
+$my_dept = $row["dept"]; 
+$my_email = $row["email"]; 
+$my_attend = $row["absent"];
+$my_passwd = $row["passwd"]; 
+$my_report = $row["report"]; 
+$my_midexam = $row["midexam"];
+$my_rmidexam = $row["rmidexam"]; 
+$my_finalexam = $row["finalexam"]; 
+$my_rfinalexam = $row["rfinalexam"]; 
+$my_total = $row["total"];
+$my_eval = $row["final_eval"];
+
+$my_realmidexam = $my_midexam + $my_rmidexam + $my_finalexam;
+
+$my_total = $row["total"];
+$my_eval = $row["final_eval"];  
+
+
+######## 평점 결정 ###############################################
+if ($my_div == "A") 
+{
+if ($my_total >=85) { $my_eval = "A+"; }
+elseif ($my_total >=80) { $my_eval = "A"; }
+elseif ($my_total >=68) { $my_eval = "B+"; }
+elseif ($my_total >=59) { $my_eval = "B"; }
+elseif ($my_total >=44) { $my_eval = "C+"; }
+elseif ($my_total >=30) { $my_eval = "C"; }
+elseif ($my_total >=5) { $my_eval = "D"; }
+else $my_eval = "F";
+}
+if ($my_div == "B") 
+{
+if ($my_total >=85) { $my_eval = "A+"; }
+elseif ($my_total >=80) { $my_eval = "A"; }
+elseif ($my_total >=68) { $my_eval = "B+"; }
+elseif ($my_total >=59) { $my_eval = "B"; }
+elseif ($my_total >=44) { $my_eval = "C+"; }
+elseif ($my_total >=30) { $my_eval = "C"; }
+elseif ($my_total >=5) { $my_eval = "D"; }
+else $my_eval = "F";
+}
+if ($my_div == "D") 
+{
+if ($my_total >=76.5) { $my_eval = "A+"; }
+elseif ($my_total >=65) { $my_eval = "A"; }
+elseif ($my_total >=59) { $my_eval = "B+"; }
+elseif ($my_total >=50) { $my_eval = "B"; }
+elseif ($my_total >=44) { $my_eval = "C+"; }
+elseif ($my_total >=30) { $my_eval = "C"; }
+elseif ($my_total >=5) { $my_eval = "D"; }
+else $my_eval = "F";
+}
+
+
+######### 등수 정함 ##############################################
+
+$query = "select id, div, midexam, total from $code order by div, total desc";
+$result = mysql_query($query);
+$t_no = mysql_num_rows($result);
+
+$grade_low=0;$grade_high=0;$t_div=0;$same_no=0;
+
+for ($i=0; $i<$t_no; $i++)
+{
+         mysql_data_seek($result,$i);
+	 $row = mysql_fetch_array($result);
+	 $div = $row["div"];
+	 $id = $row["id"];
+	$total = $row["total"]; 
+
+//	$total = (int)($total * 100 + 0.5 ) / 100;
+
+if ($my_div == $div)
+ {
+  if ($total  > $my_total)
+	{ $grade_low = $grade_low+1;
+    	}
+  elseif ($total  == $my_total)
+	{ $same_no = $same_no + 1;
+    	}
+
+  $t_div = $t_div + 1;
+  }
+} 
+
+$grade_high = $grade_low + $same_no;
+$grade_low = $grade_low +1;
+
+########## 원칙상 제목에는 HTML 태그를 허용하지 않는다. ########## 
+$my_subject = htmlspecialchars($my_subject);
+	
+?> 
+
+<p> <center> <font size=5><?echo"$coll_name";?></font> </center> <p>  
+<table width=400 border=0 cellpadding=1 cellspacing="0" align="center"> 
+<tr>    <td bgColor="<?echo("$VW_FRAME_BG")?>">  
+<table width=400 border=0 cellpadding=5 cellspacing="1" align="center">
+
+<tr><td width="100" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">학 번</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_id")?></font></td> </tr>
+        
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">반</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_div")?></font></td></tr>
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">이름</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_name")?></font></td></tr>
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">e-mail</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_email")?></font></td> </tr>
+
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">출석 점수</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_attend")?></font></td> </tr>
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">과제물 점수</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_report")?></font></td> </tr>
+
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">중간 시험</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_realmidexam")?></font></td> </tr>        
+<tr><td align="right" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("#cccccc")?>" size="2">간이 시험</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2" color="#555555"><?echo("&nbsp;&nbsp;&nbsp;&nbsp;$my_midexam")?></font><font color="red" size="2"></font></td> </tr>
+<tr><td align="right" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("#cccccc")?>" size="2">Flowsheet</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2" color="#555555"><?echo("&nbsp;&nbsp;&nbsp;&nbsp;$my_rmidexam")?></font></td> </tr>
+<tr><td align="right" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("#cccccc")?>" size="2">Layout</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2" color="#555555"><?echo("&nbsp;&nbsp;&nbsp;&nbsp;$my_finalexam")?></font></td> </tr>
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">기말 성적</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_rfinalexam")?></font></td> </tr>
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">종합 성적</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_total")?></font></td> </tr>
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">평 점</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_eval")?></font></td> </tr>
+<tr><td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">등 수</font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$grade_low")?><?echo(" - ")?><?echo("$grade_high")?><?echo("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")?><?echo("$t_div ")?><?echo("명 시험응시자 중")?>
+	<?echo("동점자 수 : ")?><?echo("$same_no")?>
+</font></td> </tr>
+</table>
+  </td></tr>
+</table> 
+
+<center> 
+<p><a href="javascript:history.go(-1)">Return</a> </p>
+</center>
+</body> 
+</html> 

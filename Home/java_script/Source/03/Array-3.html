@@ -1,0 +1,46 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+	</HEAD>
+	<BODY>
+		<H1> Array 객체 예제 </H1>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			str1 = new Array("apple", "banana", "orange");
+			str2 = new Array("lion", "tiger", "monkey");
+			str3 = new Array();
+			str4 = new Array();
+			document.write("str1의 원래의 내용은 다음과 같습니다.<BR>");
+			document.write(str1.join("   ") + "<P>");
+			str1.reverse();
+			document.write("str1을 역으로 배열한 결과입니다.<BR>");
+			document.write(str1.join("   ") + "<P>");
+			str1.sort();
+			document.write("str1을 오름차순으로 정렬한 결과입니다.<BR>");
+			document.write(str1.join("   ") + "<P>");
+			str2.sort(compare);
+			document.write("str2를 내림차순으로 정렬한 결과입니다.<BR>");
+			document.write(str2.join("   ") + "<P>");
+			str3 = str1.concat(str2);
+			document.write("str1과 str2를 결합해 보았습니다.<BR>");
+			document.write(str3.join("   ") + "<P>");
+			str4 = str3.slice(2, 5);
+			document.write("str3의 내용 중 일 부분만 추출한 결과입니다.<BR>");
+			document.write(str4.join("   ") + "<P>");
+			function compare(a, b)
+			{
+				if (a > b)
+				{
+					return -1;
+				}
+				else
+				{
+					return 1;
+				}
+			}
+			//-->
+		</SCRIPT>
+	</BODY>
+</HTML>

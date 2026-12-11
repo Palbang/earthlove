@@ -1,0 +1,111 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p><font color="#FF0000">6-2번 문제와 답에 대한 생각</font></p>
+<p><font size="2">6-2번 문제는 모두 잘못 생각한 듯합니다. 잘못될가 봐 한번 다시 생각해보기로 했습니다.</font></p>
+<table width="287" border="1">
+  <tr> 
+    <td width="89"><font size="2">A 서열</font></td>
+    <td width="24"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">F</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">H</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89">&nbsp;</td>
+    <td width="24"> 
+      <div align="center"></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"><font size="2">B 서열</font></td>
+    <td width="24"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+  </tr>
+</table>
+<p><font size="2">1) G→T : GGN → ACN 으로 2번</font></p>
+<p><font size="2">2) I → L :</font></p>
+<blockquote> 
+  <p><font size="2">ATT → CTT --&gt; 1번<br>
+    ATT→ TTA, TTG, CTA, CTG, CTC --&gt; 2번<br>
+    ATC → CTC --&gt; 1번<br>
+    ATC→ TTA, TTG, CTA, CTT, CTG --&gt; 2번<br>
+    ATA → TTA, CTA --&gt; 1번<br>
+    ATA→ TTG, CTT, CTG, CTC --&gt; 2번 <br>
+    </font></p>
+  <p><font size="2">이므로 1번 또는 2번이라 했으나, 다시 생각해보면 ATT&lt;-&gt;ATC&lt;-&gt;ATA 는 
+    가능한 변이이고(같은 아미노산을 번역하므로 이러한 변이는 의미가 없다.) ATT, ATC, ATA 에서 한 번의 변이로 Leu으로 갈 
+    수 있으므로 한 과정으로 봐야한다. 즉 1번이다.</font></p>
+</blockquote>
+<p><font size="2">3) F → L : </font></p>
+<blockquote> 
+  <p><font size="2">TTT → TTA, TTG, CTT --&gt; 1번<br>
+    TTT→ CTA, CTG, CTC --&gt; 2번<br>
+    TTC → TTA, TTG, CTC --&gt; 1번<br>
+    TTC→ CTA, CTT, CTG --&gt; 2번<br>
+    </font></p>
+  <p><font size="2">이것도 1번의 과정으로 Phe-&gt;Leu 이 가능하다.</font></p>
+  <p><font size="2">TTT → TTA, TTG, CTT --&gt; 1번<br>
+    TTT→ CTA, CTG, CTC --&gt; 2번<br>
+    TTC→ CTA, CTT, CTG --&gt; 2번</font> <font size="2">이라도(즉 TTC 에서는 1번 과정이 없다하여도)</font> 
+    <font size="2">앞에서 생각해본대로 TTC-&gt;TTT 는 가능한 과정이도(즉 0번) 따라서 F-&gt;L 은 1번 과정이다. 
+    Leu 내의 변화도 쉽게 가능한 변이이다.</font></p>
+  <p><font size="2">따라서 가장 적은 수의 변화가 가능한 변화 단계이고 실제 적용 단계 수로 볼 수 있다.</font></p>
+</blockquote>
+<p><font size="2">4) H → Q : CAC, CAT → CAA, CAG --&gt; 1번</font></p>
+<p><font size="2">따라서 A 서열이 B서열로 바뀌는데는 모두 4번만 염기가 바뀌면 된다. 이 정도의 확율로 일어난다고 보는것이 
+  타당하다. 물론 여기에는 다른 것(피리미딘&lt;-&gt;피리미딘 등의다른 염기 치환 확률 정도)은 감안하지 않은 것이다.<br>
+  </font><br>
+</p>
+<p>&nbsp; </p>
+</body>
+</html>

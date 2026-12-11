@@ -1,0 +1,10 @@
+Type:Vertical,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,,images/arrow.gif,images/arrow.gif,10,0,0,{},{}
+
+Panel=Menu1
+Panel Item
+Panel Item^^Menu2
+Panel Item
+
+Panel=Menu2
+Panel Item
+Panel Item

@@ -1,0 +1,34 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Show()
+			{
+				str = "Sub Layer Left : " + document.myLayer.layers[0].left + "\n";
+				str += "Sub Layer Top : " + document.myLayer.layers[0].top + "\n";
+				str += "Sub Layer PageX : " + document.myLayer.layers[0].pageX + "\n";
+				str += "Sub Layer PageY : " + document.myLayer.layers[0].pageY + "\n";
+				str += "\n"
+				str += "Parent Layer : " + document.myLayer.layers[0].parentLayer.name;
+				alert(str)
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 단추를 누르면 레이어의 정보가 나타납니다.<P>
+		<LAYER ID="myLayer" TOP = 150 LEFT = 10 WIDTH = 200 HEIGHT = 100 BGCOLOR="yellow">
+		반가와요.
+			<LAYER ID="subLayer" TOP = 20 LEFT = 30 WIDTH = 140 HEIGHT = 60 BGCOLOR="red">
+				안녕
+			</LAYER>
+		</LAYER>
+		<FORM>
+			<INPUT TYPE="button" VALUE="보기" onClick="Show()">
+		</FORM>
+	</BODY>
+</HTML>

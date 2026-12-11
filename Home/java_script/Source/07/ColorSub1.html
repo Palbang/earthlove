@@ -1,0 +1,45 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			크기와 색상이 바뀌는 메뉴
+		</TITLE>
+		<SCRIPT language="Javascript">
+			<!--
+			function mouseOver(index)
+			{
+				link = document.all.tags("A").item(index);
+				link.style.color = "blue";
+				link.style.textDecoration = "underline";
+				link.style.fontSize = "16pt";
+			}
+			function mouseOut(index)
+			{
+				link = document.all.tags("A").item(index);
+				link.style.color = "red";
+				link.style.textDecoration = "none";
+				link.style.fontSize = "12pt"
+			}
+			-->
+		</SCRIPT>
+		<STYLE TYPE = "text/css">
+			A
+			{
+				text-decoration:none;color:red;
+				fontSize:12pt;
+			}
+		</STYLE>
+	</HEAD>
+	<BODY>
+		<IMG SRC = "Image_19.gif"><P>
+		<A HREF = "http://channel.shinbiro.com" onMouseOver = "mouseOver(0)" 
+			onMouseOut = "mouseOut(0)">신비로</A><P>
+		<A HREF = "http://www.netsgo.com" onMouseOver = "mouseOver(1)" 
+			onMouseOut = "mouseOut(1)">레츠고</A><P>
+		<A HREF = "http://www.channeli.net" onMouseOver = "mouseOver(2)" 
+			onMouseOut = "mouseOut(2)">채널아이</A><P>
+		<A HREF = "http://www.unitel.co.kr" onMouseOver = "mouseOver(3)" 
+			onMouseOut = "mouseOut(3)">유니텔</A><P>
+		<A HREF = "http://www.chollian.net" onMouseOver = "mouseOver(4)" 
+			onMouseOut = "mouseOut(4)">천리안</A><P>
+	</BODY>
+</HTML>

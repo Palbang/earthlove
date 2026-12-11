@@ -1,0 +1,246 @@
+<?
+
+Function Calendar($year, $month, $iday) {
+/*  This calendar is not very pretty as-is, but it is functional and fast. 
+    Formatting to suit your needs should be fairly simple.   
+
+    The latest version of this calendar is formatted much more niceley.  It 
+    also includes a full-featured "Community Calendar" which is linked to a  
+    MySQL database for reporting upcoming events. 
+
+    The latest copy of the calendar can be viewed and/or downloaded from: 
+    http://modems.rosenet.net/mysql/   */  
+
+/*  Set some variables  */  
+$date=01; 
+$day=01; 
+$off=0; 
+
+// $cur_day = date('d');
+
+/*  The month and year variables can (should) be passed from a preceding 
+    web page rather than hard coded  */  
+// $month = '08';  
+// $year = '1999';  
+
+   $cur_year = date( 'Y');
+   $cur_month = date( 'm');
+   if ( $month == $cur_month ) {
+      $cur_day = date ( 'd') - 1;
+   } else {
+      $cur_day = 32;
+   }
+
+/*  Figure out how many days are in this month  */  
+while (checkdate($month,$date,$year)): 
+   $date++; 
+endwhile; 
+
+/*  Create a table with days of the week headers  */  
+echo  "<center><font size=3><b> $year 년 $month 월 </b>";
+echo  "<table border='1' cellpaddig='1' cellspacing='1' width='200'><tr>"; 
+echo  "<th bgcolor=red><b><font size=2>일</font></b></th>"; 
+echo  "<th><b><font size=3>월</font></b></th>"; 
+echo  "<th><b><font size=3>화</font></b></th>"; 
+echo  "<th><b><font size=3>수</font></b></th>"; 
+echo  "<th><b><font size=3>목</font></b></th>"; 
+echo  "<th><b><font size=3>금</font></b></th>"; 
+echo  "<th bgcolor=green><b><font face='Arial' size=2>토</font></b></th>"; 
+
+/*  Start the table data and make sure the number of days does not exceed 
+    the total for the month  - $date will always be one more than the total 
+    number of days in the momth  */  
+echo  "<tr>"; 
+while ($day<$date): 
+
+/*  Figure what day of the week the first falls on and set the number of  
+    preceding and trailing cells accordingly  */  
+if ($day ==  '01' and date( 'l', mktime(0,0,0,$month,$day,$year)) ==  'Sunday') { 
+   echo  "<td align=center>";
+   if ( $day < $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+   $off =  '01'; 
+}  
+   elseif ($day ==  '01' and date( 'l', mktime(0,0,0,$month,$day,$year)) == 'Monday') { 
+   echo  "<td></td><td align=center>";
+   if ( $day < $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+   $off=  '02'; 
+}  
+elseif ($day ==  '01' and date( 'l', mktime(0,0,0,$month,$day,$year)) == 'Tuesday') { 
+   echo  "<td></td><td></td><td align=center>";
+   if ( $day < $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+   $off=  '03'; 
+}  
+elseif ($day ==  '01' and date( 'l', mktime(0,0,0,$month,$day,$year)) == 'Wednesday') { 
+echo  "<td></td><td></td><td></td><td align=center>";
+   if ( $day <= $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+   $off=  '04'; 
+}  
+elseif ($day ==  '01' and date( 'l', mktime(0,0,0,$month,$day,$year)) == 'Thursday') { 
+   echo  "<td></td><td></td><td></td><td></td><td align=center>";
+   if ( $day <= $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+   $off=  '05'; 
+}  
+elseif ($day ==  '01' and date( 'l', mktime(0,0,0,$month,$day,$year)) == 'Friday') { 
+   echo  "<td></td><td></td><td></td><td></td><td></td><td>";
+   if ( $day <= $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+   $off=  '06'; 
+}  
+elseif ($day ==  '01' and date( 'l', mktime(0,0,0,$month,$day,$year)) == 'Saturday') { 
+   echo  "<td></td><td></td><td></td><td></td><td></td><td></td><td align=center>";
+   if ( $day <= $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+   $off=  '07'; 
+}  
+else { 
+   echo  "<td align=center>";
+   if ( $day <= $cur_day ) {
+      echo "<a href='./day_statics.php3?y=" . $year . "&m=" . $month . "&d=" . $day . "'>" . $day . "</a>";
+   } else {
+      echo "$day</td>"; 
+   }
+} 
+
+/*  Increment the day and increment the cells that go before the end of the row 
+    and end the row when appropriate */  
+$day++; 
+$off++; 
+
+if ($off>7) { 
+   echo  "</tr><tr>"; 
+   $off= '01'; 
+} else { 
+   echo  ""; 
+} 
+
+endwhile; 
+
+echo  "</table><br>";
+for ( $i = 1999 ; $i <= $year ; $i++ ) {
+   if ( $i == $year ) {
+      $TempMonth = $month;
+   } else {
+      $TempMonth = 13;
+   }
+   for ( $j = 1 ; $j <=  $cur_month ; $j++ ) {
+      if ( $i >= "1999" && $j >= "9" && $j != $month ) {
+         echo "<font size=2 color=blue>[<a href='./day_statics.php3?y=" . $i . "&m=" . $j . "'>" . $i . "/" . $j . "</a>] </font>";
+      } else if ( $i >= "1999" && $j >= "9" && $j == $month ) {
+         echo "<font size=2 color=black>[" . $i . "/" . $j . "] </font>";
+      }
+   }  // End of For Routiine $j
+}  // End of For Routine $i
+echo "</center>"; 
+
+}  // End of Function Calendar()
+
+Function DayStatics($year, $month, $day) {
+
+    include "./function.php3";
+
+    echo "<center><b>" . $year . "년 " . $month . "월 " . $day . "일</b>";
+    echo "</font>&nbsp;&nbsp;<br>
+        	<table border='0' cellspacing='1' width='330'>
+                <tr>
+                    <td width='150' height='20' align='center' bgcolor='#85BEFF'><p
+                         align='center'><font face='굴림' size='2' color='navy'>구 
+                        &nbsp;&nbsp;분</font></td>
+                    <td width='80' height='20' align='center' bgcolor='#85BEFF' align='center'>
+                    <font face='굴림' size='2' color='navy'>금액</font></td>
+                    <td width='100' height='20' align='center' bgcolor='#85BEFF' align='center'>
+                    <font face='굴림' size='2' color='navy'>전일 합계</font></td>
+                </tr>";
+   $CodeArray = array (
+                "1" => array (
+                       "1" => "click",
+                       "2" => "THEGOOD 클릭" ),
+                "2" => array (
+                       "1" => "shop",
+                       "2" => "THEGOOD 쇼핑" ),
+                "3" => array (
+                       "1" => "auction",
+                       "2" => "THEGOOD 경매" ),
+                "4" => array (
+                       "1" => "event",
+                       "2" => "THEGOOD 테마 이벤트" ),
+                "5" => array (
+                       "1" => "register",
+                       "2" => "THEGOOD 회원등록" ),
+                "6" => array (
+                       "1" => "online",
+                       "2" => "THEGOOD 온라인")
+                );  
+   for ( $i = 1 ; $i < 6 ; $i++ ) {
+        if ( $i == "2" ) $i++;
+   //   if ( $year == "1999" && $month == "9" && $i == 5 ) $i++;
+         echo "<tr><td width='150' height='20' align='center' bgcolor='#DDE4EA'>
+                <p align='center'><font face='굴림' size='2' color='navy'>";
+         echo $CodeArray["$i"]["2"];
+         echo "</font></td>
+                <td width='80' height='20' align='right' bgcolor='#DDE4EA'>
+                <font face='굴림' size='2' color='navy'>";
+         if ( $i == "5" ) {
+            $te = GiveSum($CodeArray["$i"]["1"],"last", $year, $month, $day) + GiveSum("survey","last", $year, $month, $day);
+            echo ConvPrice($te);
+            $SumLast += $te;
+         } else {
+            echo ConvPrice(GiveSum($CodeArray["$i"]["1"],"last", $year, $month, $day));
+            $SumLast += GiveSum($CodeArray["$i"]["1"],"last", $year, $month, $day);
+         }
+         echo "원</font></td>
+                <td width='100' height='20' align='right' bgcolor='#DDE4EA'>
+                <font face='굴림' size='2' color='navy'>";
+         if ( $i == "5" ) {
+            $te = GiveSum($CodeArray["$i"]["1"],"tolast", $year, $month, $day) + GiveSum("survey","tolast", $year, $month, $day);
+            echo ConvPrice($te);
+            $SumToLast += $te;
+         } else {
+            echo ConvPrice(GiveSum($CodeArray["$i"]["1"],"tolast", $year, $month, $day));
+            $SumToLast += GiveSum($CodeArray["$i"]["1"],"tolast", $year, $month, $day);
+         }
+         echo "원</font></td></tr>";
+   }
+   echo "<tr><td width='150' height='20' align='center' bgcolor='#85BEFF'>
+          <p align='center'><font face='굴림' size='2' color='navy'> 합 계 </font></td>
+          <td width='80' height='20' align='right' bgcolor='#85BEFF' align='center'>
+          <font face='굴림' size='2' color='navy'>";
+   echo ConvPrice($SumLast);
+   echo "원</font></td>
+          <td width='100' height='20' align='right' bgcolor='#85BEFF' align='center'>
+          <font face='굴림' size='2' color='navy'>";
+   echo ConvPrice($SumToLast);
+   echo "원</font></td></tr>";
+   echo "</table></center>";
+
+
+
+}  // End of DayStatics ()
+
+
+?>

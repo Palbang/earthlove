@@ -1,0 +1,503 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+<STYLE type=text/css>
+A:link {
+        COLOR: blue; TEXT-DECORATION: none
+}
+A:visited {
+        COLOR: blue TEXT-DECORATION: none
+}
+A:active {
+        COLOR: red; TEXT-DECORATION: none
+}
+A:hover {
+        COLOR: black; TEXT-DECORATION: bold
+}
+</style>
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+  
+<table>
+  <td width=5>&nbsp;</td>
+  <td width=700> 
+<table><td bgcolor="#ffddff">  
+|
+<a href="../drawing_1.html">제도용구와...</a>
+|
+<a href="dwg_office.html">토목제도통칙</a>
+|
+ </td></table>
+  
+    <p>한국공업규격 토목제도 통칙 KS F 1001</p>
+      <p><font size="4" color="#0000FF"><b>토목제도통칙</b></font> Drawing Office Practice 
+        For Civle Engineering Works</p>
+    <p>1. 적용범위<br>
+      이 규격은 토목 제도의 공통이며 기본적인 사항에 대하여 규정한다.</p>
+    <p>2. 도면의 크기<br>
+      (1) 도면의 크기는 KS A 5201(종이재단치수)로 하고, 다음 표와 같은 크기를 원칙으로 한다.</p>
+      <table width="90%" border="1" cellpadding="2">
+        <tr> 
+        <td colspan="2"> 
+          <div align="center">번 호</div>
+        </td>
+        <td> 
+          <div align="center">0</div>
+        </td>
+        <td> 
+          <div align="center">1</div>
+        </td>
+        <td> 
+          <div align="center">2</div>
+        </td>
+        <td> 
+          <div align="center">3</div>
+        </td>
+        <td> 
+          <div align="center">4</div>
+        </td>
+        <td> 
+          <div align="center">5</div>
+        </td>
+        <td> 
+          <div align="center">6</div>
+        </td>
+      </tr>
+      <tr> 
+        <td rowspan="2"> 
+          <div align="center">치 수</div>
+        </td>
+        <td> 
+          <div align="center">A 열</div>
+        </td>
+        <td> 
+          <div align="center">841x1189</div>
+        </td>
+        <td> 
+          <div align="center">594x841</div>
+        </td>
+        <td> 
+          <div align="center">420x594</div>
+        </td>
+        <td> 
+          <div align="center">297x420</div>
+        </td>
+        <td> 
+          <div align="center">210x297</div>
+        </td>
+        <td> 
+          <div align="center">148x210</div>
+        </td>
+        <td> 
+          <div align="center">105x148</div>
+        </td>
+      </tr>
+      <tr> 
+        <td> 
+          <div align="center">B 열</div>
+        </td>
+        <td> 
+          <div align="center">1000x1414</div>
+        </td>
+        <td> 
+          <div align="center">707x1000</div>
+        </td>
+        <td> 
+          <div align="center">500x707</div>
+        </td>
+        <td> 
+          <div align="center">353x500</div>
+        </td>
+        <td> 
+          <div align="center">250x353</div>
+        </td>
+        <td> 
+          <div align="center">176x250</div>
+        </td>
+        <td> 
+          <div align="center">125x176</div>
+        </td>
+      </tr>
+    </table>
+    <p>다만, 필요에 따라 장변으로 연장할 수 있다.</p>
+    <p>(2) 도면은 그 길이 방향을 좌우 방향으로 놓은 것을 정위치로 한다. 다만, 번호 4-6의 도면은 이에 따르지 않아도 좋다.</p>
+    <p>(3) 도면에 테두리를 만들 때에는, 테두리 여백을 도면 번호 0-2는 10mm정도로 하고 3-6은 5mm이상으로 한다.</p>
+    <p>(4) 도면의 테두리를 만들지 않을 때에는 도면의 주위에 2.(3)과 같은 여백을 둔다.</p>
+    <p>(5) 도면을 철할 때에는 죄측을 원칙으로한다. 철하는 도면은 철하는 쪽에 25mm이상의 여백을 둔다.</p>
+    <p>(6) 도면을 접을 때에는, 그 접은 크기는 도면번호 4를 표준으로 한다.</p>
+    <p>(7) 청사진의 재단 치수는 2.(1)에 따른다.</p>
+    <p>3. 축적</p>
+    <p>(1) 재도의 축적은 다음 22종을 원칙으로 하고, 목적에 따라 적당한 것을 선택하기도 한다.</p>
+      <table width="90%" border="0">
+        <tr> 
+          <td> 
+            <div align="center">1/1</div>
+          </td>
+          <td> 
+            <div align="center">1/2</div>
+          </td>
+          <td> 
+            <div align="center">1/10</div>
+          </td>
+          <td> 
+            <div align="center">1/5</div>
+          </td>
+          <td> 
+            <div align="center">1/20</div>
+          </td>
+          <td> 
+            <div align="center">1/25</div>
+          </td>
+          <td> 
+            <div align="center">1/30</div>
+          </td>
+          <td> 
+            <div align="center">1/40</div>
+          </td>
+          <td> 
+            <div align="center">1/50</div>
+          </td>
+          <td> 
+            <div align="center">1/100</div>
+          </td>
+        </tr>
+        <tr> 
+          <td> 
+            <div align="center">1/200</div>
+          </td>
+          <td> 
+            <div align="center">1/250</div>
+          </td>
+          <td> 
+            <div align="center">1/400</div>
+          </td>
+          <td> 
+            <div align="center">1/500</div>
+          </td>
+          <td> 
+            <div align="center">1/600</div>
+          </td>
+          <td> 
+            <div align="center">1/1000</div>
+          </td>
+          <td> 
+            <div align="center">1/1200</div>
+          </td>
+          <td> 
+            <div align="center">1/2500</div>
+          </td>
+          <td> 
+            <div align="center">1/3000</div>
+          </td>
+          <td> 
+            <div align="center">1/5000</div>
+          </td>
+        </tr>
+      </table>
+      <p>관련규격 : KS A 0521 (종이 재단 치수)</p>
+      <p>(2) 축적은 도면마다 기입한다. 같은 도면 중의 다른 축적을 사용할 때에는 그림마다 그 축척을 기입한다. 다만, 일부분에만 
+        다른 축척을 사용할 대에는 도면 중 대부분을 점하는 그림의 축적을 표제란에 기입하고 다른 축적만을 그 축적에 따라서 작성된 그림 
+        가까이에 기입하여도 좋다.</p>
+      <p>(3) 그림의 치수에 비례하지 않아 착각될 우려가 있을 때에는 적당한 방법(no scale 등)으로 이것을 명기한다.</p>
+      <p>4. 선</p>
+      <p>(1) 선의종류는 다음에 4종으로 한다. 다만, 구조도, 배관도, 계통도, 측량도에는 필요에 따라 이외의 선을 사용할 수 있다.</p>
+      <p>(2) 선의 용법은 다음과 같이 한다.</p>
+      <p>(a) 굵은 실선은 보이는 부분의 모양을 표시하는 선에, 치수선, 치수보조선, 인출선, 파단선, 테두리선 등에는 가는 실선을사용한다.</p>
+      <p>(b) 파선(점선)은 보이지 않는 부분의 모양을 표시하는 선 등에 사용한다.</p>
+      <p>(c) 1점 쇄선은 중심선, 절단선, 기준선, 경계선, 참고선 등으로 1점 쇄선과 구별할 필요가 있을 때에는 사용한다.</p>
+      <p>(d) 2점 쇄선은 상상선 또는 기준선, 경계선, 참고선 등으로 1점 쇄선과 구별할 필요가 있을 때에 사용한다.</p>
+      <p>(3) 선의 굵기는 다음의 것을 기준한다.</p>
+      <p>(a) 실선</p>
+      <p>i) 모양을 표시하는 선, 테두리선 0.2-0.8mm<br>
+        ii) 치수선, 치수조선, 인출선 0.2mm 이하</p>
+      <p>(b) 보이지 않는 부분의 모양을 표시하는 파선은 보이는 부분의 모양을 표시하는 실선보다 약간 가늘게 하는 한편, 중심선, 
+        치수선 등 보다는 훨씬 굵게 하고 경우에 사용하는 파선은 그 목적에 따라 적당한 굵기로 한다.</p>
+      <p>(c) 1점 쉐선을 중심선, 절단선 등에 사용할 때에는 0.2mm 이하의 굵기로 하고 기타의 경우 및 2점 쉐선은 그 목적에 
+        따라 적당한 굵기로 한다.</p>
+      <p>5. 글자</p>
+      <p>(1) 글자는 명확히 한다.<br>
+        (2) 문장은 가로 왼쪽에서부터 오른쪽으로 쓰기를 원칙으로 한다.<br>
+        (3) 글자체는 고딕체로 하고 수직 또는 15<sup>o</sup> 오른쪽 경사로 씀을 원칙으로 한다.<br>
+        (4) 숫자는 아리비아 숫자를 원칙으로 한다.<br>
+        (5) 로마자 및 숫자는 그림 5-1과 같이 쓰는 것을 원칙으로 한다.</p>
+      <table width="90%" border="0">
+        <tr> 
+          <td> 
+            <div align="center"><b><font size="4"><i>1</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>2</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>3</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>4</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>5</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>6</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>7</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>8</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>9</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>0</i></font></b></div>
+          </td>
+        </tr>
+        <tr> 
+          <td> 
+            <div align="center"><b><font size="4"><i>A</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>B</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>C</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>D</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>E</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>F</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>G</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>H</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>I</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>J</i></font></b></div>
+          </td>
+        </tr>
+        <tr> 
+          <td> 
+            <div align="center"><b><font size="4"><i>K</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>L</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>M</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>N</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>O</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>P</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>Q</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>R</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>S</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>T</i></font></b></div>
+          </td>
+        </tr>
+        <tr> 
+          <td> 
+            <div align="center"><b><font size="4"><i>U</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>V</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>W</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>X</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>Y</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>Z</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+        </tr>
+        <tr> 
+          <td> 
+            <div align="center"><b><font size="4"><i>a</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>b</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>c</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>d</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>e</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>f</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>g</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>h</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>i</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>j</i></font></b></div>
+          </td>
+        </tr>
+        <tr> 
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>k</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>l</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>m</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>n</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>o</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>p</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>q</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>r</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>s</i></font></b></div>
+          </td>
+          <td height="16"> 
+            <div align="center"><b><font size="4"><i>t</i></font></b></div>
+          </td>
+        </tr>
+        <tr> 
+          <td> 
+            <div align="center"><b><font size="4"><i>u</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>v</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>w</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>x</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>y</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"><b><font size="4"><i>z</i></font></b></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+          <td> 
+            <div align="center"></div>
+          </td>
+        </tr>
+      </table>
+      <p align="center"><b>그림 5-1</b></p>
+      <p>(6) 글자 크기는 원칙적으로 높이 16, 10, 8, 5, 4, 3.2mm의 6종류를 표준으로 한다. 다만, 구조물 도면에는 
+        보통 4mm로 한다.<br>
+        (7) 문자는 정규 컴퍼스를 사용하여 써야 하고 장식 문자는 특별한 경우 외에는 사용하지 않는다.<br>
+        (8) 4자리 이상의 숫자는 3자리마다 자리 표시를 하든지 간격을 두는 것을 원칙으로 한다. 다만, 4자리 수는 이에 따르지 
+        않아도 좋다. 소숫점은 밑에 찍는다.<br>
+        (9) 단위는 다음 보기에 따라 기호를 사용한다.<br>
+        보기 : mm, cm, m, mm2, m2, kg, kg/m, kg/cm2, kg/m2, 60<sup>o</sup> 등</p>
+      <p>6. 잉킹(Inking)<br>
+        (1) 장기간 보존을 요하는 도면은 잉킹하는 것이 좋다.<br>
+        (2) 특별한 때 이외에는 도면에 채색하지 않는다.</p>
+      <p>7. 도면의 변경<br>
+        도면을 변경할 때에는 변경한 곳에 적당한 기호로 표시하고 변경 전의 모양 및 숫자는 적당히 보존한다.</p>
+      <p>8. 표제란<br>
+        (1)도면에는 오른쪽 아래 끝에 표제란을 설정하고, 다음 사항을 기입함을 원칙으로한다. 계획, 공사, 구조물 등의 명칭, 도면 
+        명, 도면 번호, 축적, 설계 또는 계획자 명, 제도자명, 심사자명, 책임자명, 도면 작성 기관명, 도면 작성 년, 월, 일, 
+        기타 필요한 사항<br>
+        (2) 범례, 기타 주의 사항은 표제란 가까이 기입함을 원칙으로 한다.</p>
+      <p>9. 작도의 통칙</p>
+      <p>(1) 그림은 될 수 있는 대로 간명히 하고 중복을 피한다. 그림은 그 배치와 선의 굵기에 조심하여 명확히 그린다.</p>
+      <p>(2) 도면에는 부필요한 것은 기입하지 않는다. 테두리는 원칙적으로 1개의 굵은 시선으로 하고 장식적인 것은 특별한 때 이외에는 
+        사용하지 않는다.</p>
+      <p>(3) 그림은 될 수 있는 대로 실선으로 표시하고, 파선으로 표시함을 피한다.</p>
+      <p>(4) 대칭적인 것은 중심선의 한쪽은 외형도로, 다른쪽을 단면도로 표시하는 것을 원칙으로 한다(그림 5-2 참조)</p>
+      <p>(5) 사면을 가진 구조물에서는 그 사면의 모양을 표시하기 위해 될 수 있는 대로 그림 5-3과 같이 사면부만의 보조도를 넣는다.</p>
+      <p><img src="fig_53.jpg" width="502" height="267"></p>
+      <p>(6) 지형 등의 평면도에 있어서 사면을 표시할 필요가 있을 때에는 원칙적으로 그림 5-4에 따른다.<br>
+        <img src="fig_54.jpg" width="500" height="500"><br>
+        (7) 그림으로 표시하는 것이 오히려 도면을 복잡하게 하는 때 도는 곤란한 때에는 그림 대신에 적당한 주기를 달 수도 있다.</p>
+      <p>10. 단면</p>
+      <p>(1) 단면은 기본 중심선으로 절단한 면을 표시함을 원칙으로 한다. 기본 중심선이 아닌 곳에서 절단한 면을 표시할 때에는 그 
+        절단선을 표시하기로 한다.</p>
+      <p>(2) 절단선에는 기호흫 분텨 단면도와 대조할 수 있도록 한다. 이 때 단면을 보는 방향을 표시할 필요가 있을 때에는 절단선의 
+        양끝에 시선의 방향으로 화살표를 붙인다(그림 5-5 참조)<img src="fig_55.jpg" width="500" height="291"><br>
+        (3) 절단을 반드시 일직선만이 아니고 2개 이상의 연속된 직선 또는 곡선으로 할 수 있다. 이 때 단면도는 이를 직선으로 절단된 
+        면을 연결한 것으로 하고 절단부를 표시한다(그림 5-6 참조).<br>
+        <img src="fig_56.jpg" width="503" height="340"> <br>
+        (5) 파단선은 외형을 표시하는 선보다 약간 가는 굽은 곡선으로 그리는 것을 원칙으로 한다(그림 5-7-1 참조). 또 때에 
+        따라서는 파단면에는 가는 1점 쇄선을 사용해도 좋다(그림 5-7-2 참조). 긴 파단선은 직선과 파단선을 조합한 가는 실선으로 
+        할 수 있다(그림 5-7-3 참조).<br>
+        <img src="fig_57.jpg" width="606" height="341"><br>
+      </p>
+      <p> (6) 파단선을 넣지 않아도 파단되어 있음이 명백할 때 또는 해칭 단면에는 파단선을 생략해도 좋다(그림 5-8 참조).<br>
+        <img src="fig_58.jpg" width="574" height="196"> </p>
+      <p>(7) 단면에는 해칭<font size="2">(Hatching, 빗금표시, 음영표시)</font>을 하지 않음을 원칙으로 
+        한다. 다만, 특히 필요한 때에는 해칭, 연한 먹칠 또는 기타 표시 방법에 따른다.</p>
+      <p>(8) 단면으로 특히 재료를 표시할 필요가 있을 때에는 그림 5-9 및 기타 표시 방법에 따를 수 있다.<br>
+        <img src="fig_59.jpg" width="593" height="243"> </p>
+  </td>
+  </table>
+</body>
+</html>
+</style>                                                                     

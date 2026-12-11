@@ -1,0 +1,24 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+<?
+include "pcounter_th.inc";
+function counter();
+?>
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p>Counter_th.html</p>
+ <table width='220' cellsapcing=5 cellpadding=5 border=2 bgcolor=black><td>
+<center>
+<font size=2 color=cyan>You are a&nbsp;
+<font color=yellow><b> <? echo $Count; ?></b></font>'<? echo $Ser; ?>&nbsp;Visitor.</font>
+</center>
+</td></table>
+<form method='post' action='$pcounter_th.html'>
+<input type='submit' name='submit' value='counter +'>
+                     <input type='reset'  name='reset' value='reset'>
+</form>
+<p>&nbsp;</p></body>
+</html>

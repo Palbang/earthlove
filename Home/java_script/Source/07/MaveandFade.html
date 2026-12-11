@@ -1,0 +1,219 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			글자가 올라가는 스크립트
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			var upCnt = 0;
+			var msgCnt = 0;
+			var colorCode;
+			var BaseY;
+			var msg = new Array();
+			msg[0] = "<== Welcom to my Homepage ==>";
+			msg[1] = "This page make by Java Script";
+			msg[2] = "Have a good time and nice day";
+			msg[3] = "*Program by  Kim Myoung Whan*";
+			msg[4] = ">>See you late and Good bye<<";
+			var redHexa, greenHexa, blueHexa;
+			var lastRed = 255, lastGreen = 0, lastBlue = 0;
+			var StartRed = 255, StartGreen = 255, StartBlue = 255;
+			var red = StartRed;
+			var green = StartGreen;
+			var blue = StartBlue;
+			var colorHexa = new Array()
+			function ColorHexaSetting()
+			{
+				var cnt = 0;
+				var hexa = new Array("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F");
+				for (first = 0; first < 16; first++)
+				{
+					for (second = 0; second < 16; second++)
+					{
+						colorHexa[cnt] = hexa[first] + hexa[second];
+						cnt++;
+					}
+				}
+			}
+			function start()
+			{
+				textanim.innerHTML='<P CLASS = "main" ALIGN = "Center">' + msg[msgCnt] + '</P>';
+				BaseY = textanim.style.top;
+				Light();
+			}
+			function Light()
+			{
+				if (red < lastRed)
+				{
+					red += 5;
+					if(red > lastRed)
+					{
+						red = lastRed;
+					}
+				}
+				else
+				{
+					red -= 5;
+					if(red < lastRed)
+					{
+						red = lastRed;
+					}
+				}
+				if (green < lastGreen)
+				{
+					green += 5;
+					if(green > lastGreen)
+					{
+						green = lastGreen;
+					}
+				}
+				else
+				{
+					green -= 5;
+					if(green < lastGreen)
+					{
+						green = lastGreen;
+					}
+				}
+				if (blue < lastBlue)
+				{
+					blue += 5;
+					if(blue > lastBlue)
+					{
+						blue = lastBlue;
+					}
+				}
+				else
+				{
+					blue -= 5;
+					if(blue < lastBlue)
+					{
+						blue = lastBlue;
+					}
+				}
+				redHexa = colorHexa[red];
+				greenHexa = colorHexa[green];
+				blueHexa = colorHexa[blue];
+				colorCode = "#" + redHexa + greenHexa + blueHexa;
+				textanim.style.color = colorCode;
+				if (upCnt < 52)
+				{
+					textanim.style.posTop--
+					upCnt++;
+					setTimeout("Light()", 50)
+				}
+				else
+				{
+					Dark()
+				}
+			}
+			function Dark()
+			{
+				if (red < StartRed)
+				{
+					red += 5;
+					if (red > StartRed)
+					{
+						red = StartRed;
+					}
+				}
+				else
+				{
+					red -= 5;
+					if (red < StartRed)
+					{
+						red = StartRed;
+					}
+				}
+				if (green < StartGreen)
+				{
+					green += 5;
+					if (green > StartGreen)
+					{
+						green = StartGreen;
+					}
+				}
+				else
+				{
+					green -= 5;
+					if (green < StartGreen)
+					{
+						green = StartGreen;
+					}
+				}
+				if (blue < StartBlue)
+				{
+					blue += 5;
+					if (blue > StartBlue)
+					{
+						blue = StartBlue;
+					}
+				}
+				else
+				{
+					blue -= 5;
+					if (blue < StartBlue)
+					{
+						blue = StartBlue;
+					}
+				}
+				redHexa = colorHexa[red];
+				greenHexa = colorHexa[green];
+				blueHexa = colorHexa[blue];
+				colorCode = "#" + redHexa + greenHexa + blueHexa;
+				textanim.style.color = colorCode;
+				if (upCnt < 104)
+				{
+					textanim.style.posTop--
+					upCnt++;
+					setTimeout("Dark()", 20)
+				}
+				else
+				{
+					textanim.innerHTML='';
+					if(msgCnt<msg.length-1)
+					{
+						msgCnt++;
+						upCnt = 0;
+						textanim.style.top = BaseY;
+					}
+					else
+					{
+						msgCnt=0;
+						upCnt = 0;
+						textanim.style.top = BaseY;
+					}
+					setTimeout("start()", 500);
+				}
+			}
+			function Init()
+			{
+				ColorHexaSetting();
+				start();
+			}
+			//-->
+		</SCRIPT>
+		<STYLE TYPE = "text/css">
+			<!-- 
+			.main
+			{
+				font-family : Comic Sans Ms;
+				font-size : 16pt;
+				font-weight : bold;
+			}
+			-->
+		</STYLE>
+	</HEAD>
+	<BODY onLoad="Init()">
+		<CENTER>
+		<H1> 글자가 올라가면서 색상이 변화됩니다. </H1>
+		<DIV ID = "textanim" style="position: absolute; left:200; top:150"></DIV>
+		<BR><BR><BR><BR><BR><BR><BR>
+		<IMG SRC = "Image_15.gif">
+		<BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

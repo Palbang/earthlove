@@ -1,0 +1,30 @@
+<?
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+
+for ($i=1; $i<=171; $i++)
+{
+$j = $i *2 + 1; $k = $j +1;
+
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "delete from $code where sid = $j";
+$result = mysql_query($query, $sock);
+if ($result) {
+########## 리스트 출력화면으로 이동한다. ##########
+  echo ("삭제 완료!");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "delete from $code where sid = $k";
+$result = mysql_query($query, $sock);
+if ($result) {
+########## 리스트 출력화면으로 이동한다. ##########
+  echo ("삭제 완료!");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+}
+?>

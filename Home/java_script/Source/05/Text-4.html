@@ -1,0 +1,47 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Start()
+			{
+				document.myForm.result.focus();
+			}
+			function Check()
+			{
+				myDap = num1 + num2;
+				yourDap = document.myForm.result.value;
+				if(myDap == yourDap)
+				{
+					alert("맞았습니다.");
+					document.myForm.result.value = "";
+					document.myForm.result.blur();
+				}
+				else
+				{
+					alert("틀렸습니다. 다시하세요.");
+					document.myForm.result.focus();
+					document.myForm.result.select();
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad="Start()">
+		<H1> Text 객체 예제 </H1>
+		다음 더하기 문제를 풀어 입력상자에 답을 넣으세요.<P>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			num1 = Math.round(Math.random() * (100 - 10) + 10);
+			num2 = Math.round(Math.random() * (100 - 10) + 10);
+			document.write("<H3>" + num1 + " + " + num2 + " =</H3>");
+			//-->
+		</SCRIPT>
+		<FORM NAME="myForm">
+			<INPUT TYPE="text" NAME="result">
+			<INPUT TYPE="button" VALUE="확인" onClick="Check()">
+		</FORM>
+	</BODY>
+</HTML>

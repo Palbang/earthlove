@@ -1,0 +1,34 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			cnt = 0;
+			function Change()
+			{
+				first = cnt % 3;
+				document.layers[first].zIndex = 1;
+				cnt++;
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 단추를 누르면 레이어의 순서가 변경되면서 나타납니다.<P>
+		<LAYER ID="myLayer1" TOP = 200 LEFT = 50 WIDTH = 200 HEIGHT = 200 BGCOLOR="yellow">
+			안녕하세요.
+		</LAYER>
+		<LAYER ID="myLayer2" TOP = 220 LEFT = 70 WIDTH = 200 HEIGHT = 200 BGCOLOR="red">
+			반가습니다.
+		</LAYER>
+		<LAYER ID="myLayer3" TOP = 240 LEFT = 90 WIDTH = 200 HEIGHT = 200 BGCOLOR="pink">
+			안녕히 가세요.
+		</LAYER>
+		<FORM>
+			<INPUT TYPE="button" VALUE="위치변경" onClick="Change()">
+		</FORM>
+	</BODY>
+</HTML>

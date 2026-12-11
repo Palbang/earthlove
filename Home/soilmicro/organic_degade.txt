@@ -1,0 +1,66 @@
+Table 11.3 k-uncorrected -> k' corrected (diviede by Y, efficiecy)
+Y는 쉽게 이용간으한 유기물의 경우는 크고, wax, cellulose와 같이 난분해성의 경우는 작다.
+Cometabolism의 난분해성 생물질의 경우 Y는 작다. 이때 쉽게 이용가능한 기질 필요.
+분해가능한 c, N을 측정하는 화학 추출법은 아직도 절 유용하다.
+따라서 tracer 방법이 아니면 long-termed incubation 방법으로 C pool이 파악 가능하다.
+Fig. 7.4
+Manure : 미생물 활성이 크다.
+Fertilizer
+
+Lab. 결정 k -> field 적용, 환경요인(온도, 습도 등). Tt가 3-4배 증가.
+
+Modeling of Plant & soil Data
+C input within 1.5% d.w of soil -> k 변화는 거의 같다.
+		고농도		-> 분해율 감소, 토양 특성변화로
+		성분 구성 중요, 온도, 습도 중요
+		기후 조건	-> 큰 관련 없음. 미생물 product는 비슷(초기 분해단계가 틀려도) 쉽게 이용가능한 물질 이용, 
+Curve fitting과 통계분석이 여러 유용한 개면을 얻ㄷ는데 좋으나, 여러 자료균, 토양 깊이별 새물량 전화, 온도, 습도량에 따른 -> Model 식 필요
+
+Rothamsted Model : 장기간에 걸친 SOM 전환
+(1) 14C 식물잔재 분해 실험 	: 10 년		-> 식물잔재
+(2) SOM			: 100-3000 년	-> 식물잔재
+(3)			: 5-30 년
+(4) CFI, biomass		: 0.014 년	-> 2.5 년
+(5) Plant input
+(6) 장기간 실험, SOM 분해
+
+경작지의 DOM 전환 예측에 유용. Microbial N flux 중요 <--> 경작율
+
+식물잔재 분해 Model
+식물잔재 분해와 미생물 증식, 분해 Model
+식물 	(1) Sugar, a.a
+	(2) Cellulose, Hemicellulose 	-> M/O biomass (Cytoplasm, C/W)	-> decomposing
+	(3) Lignin
+
+14C, 15N tracer 사용, 최근에 유입된 유기물 분해율 측정 자료 입력(Y 포함)
+	온도 등 현장 보정 계수 <- Table 7.5
+결과 -> Fig 7.5 실제 식물 잔재 분해 속도와 토양 유기물 측정치와는 다르다.
+식물잔재 분해 	<- 토양 종류에 큰 영향이 없다. sraw->macro.	 -> 비교적 빠른 시간
+SOM 형성	<- 토양 종류에 영향			-> 장기간에 걸쳐 점진적 변화
+미생물량 형성 	<- SOM 양, 최근 유입 유기물, clay contents
+
+Century Model
+Plant -> L.N 비율로 분류, 리그닌 함량에 따라 분해 속도 영향(k 값)
+그림 7.6
+cellulose 일정, 리그닌 + hemicellulose -> 일정   표 6.1
+
+전환 기간	구조 성분 : 3 년
+		반응 성분 : 0.5 년
+활성 유기물 성분 : 1.5 년
+Slow 	-> 25 년
+Passive 	-> 1000 년
+환경 요인 : 강우량, 온도, C, N 량, 토양 종류(silt, clay 함량, 이는 slow, passive O/M protection에 영향)
+그림 7.7 여러 식물 잔재(Manure, 톱밥 등)에 따른 N 이용가능량(분해속도) 예측
+지구 CO2 관리에 필요한 정보를 얻기 위해서는 다른 요인 추가 필요
+
+혐기성 상태에서의 유기물 분해
+산화, 환원 지수에 따른 Final e- acceptor 이용
+논, 습지	-> 생성 CH4 37%, 75% 다시 산화
+벼	+ 토양을 aerobic으로 CH4 산화 촉진
+	- CH4 확산 대기로
+강우, 홍수, 관개 -> guarltjd -> CH4 산화 촉진
+C-N-S 연결
+쉽게 연구 중요
+
+
+

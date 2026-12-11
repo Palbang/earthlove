@@ -1,0 +1,166 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			2003년 여름학기 생명의 이해
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			function OnMenu(currentMenu)
+			{
+			 for(i=1;i<=4;i++)
+			   {
+			   menu=eval("document.all.menu"+i+".style");
+			   menu.visibility="hidden";
+			   }
+			   menu=eval("document.all."+currentMenu+".style");
+			   menu.visibility="visible";
+			   menu.pixelLeft=34;
+			//   menu.pixelTop =30;
+			   menu.pixelTop=event.clientY-20;
+			}
+			function MouseLocationCheck(e)
+			{
+			   xLocation=window.event.x;
+			   if(xLocation>150)
+			 {
+			   for(i=1;i<=4;i++)
+			      {
+			      menu=eval("document.all.menu"+i+".style");
+			      menu.visibility="hidden";
+			      }
+			 }
+			}
+			document.onmousemove=MouseLocationCheck;
+
+			function showSubMenu(currMenu)
+			{		   
+			   for (i=1;i<=5;i++)
+			   {
+				menu = eval("document.all.menu" + i + ".style") 
+				if ("menu"+i == currMenu) 
+				{
+					if (menu.display == "block")
+					{
+					menu.display = "none";
+						if (currMenu == 'menu2') {		
+							parent.frames[2].location.href = "http://www.earthlove.co.kr/cgi_bin/CrazyWWWBoard.cgi?db=2003suq";}
+					}
+					else
+					{
+					menu.display = "block";
+						if (currMenu == 'menu2') {
+							parent.frames[2].location.href = "http://www.earthlove.co.kr/cgi_bin/CrazyWWWBoard.cgi?db=2003sup";}
+					}
+				}
+			   	else 
+				{	 
+					menu.display = "none";
+			        }
+			   }
+			}   				
+			//-->
+		</SCRIPT>
+		<STYLE TYPE="TEXT/CSS">
+			<!--
+			A.mainmenu
+			{	color:"#000000";
+				text-decoration:none;
+				font:15px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.submenu
+			{	color : "#0000dd";
+				text-decoration:none;
+				font:13px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.susubmenu
+			{	color : "#0000dd";
+				text-decoration:none;
+				font:12px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			#menu1
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu2
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu3
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu4
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu5
+			{	display:none;
+				margin-left:8px;
+			}
+			A:Hover
+			{	color:"#FF0000";
+				text-decoration:underline;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY bgcolor="#dddddd">
+	<table border="1" bordercolor="black" bordercolordark="white" bordercolorlight="black" bgcolor="#d0d0d0" cellpadding="3">
+	<tr>
+    <td width="89"><a href="../../mainmn.html" target="_top" class="mainmenu">Home 
+      Again !</a> </td>
+  </tr><tr>
+    <td valign="top" width="89" align="center" height="128"> <img src="nimo_1_s.jpg" width="90" height="116"> 
+    </td>
+  </tr><tr>
+    <td valign="top" width="89"> <A HREF ="sm03_schedule.html" target="main" CLASS = "mainmenu" onClick = "showSubMenu('menu1')"> 
+      강의 일정</A><br>
+		<SPAN ID="menu1">
+		</SPAN>
+	</td></tr><tr>
+    <td valign="top" width="89"> <A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu2')" title="묻고답하기는 한번 더 클릭!"> 
+      알림<font size="2"><-></font>문답</A><br>
+		<SPAN ID="menu2">
+		</SPAN>
+	</td></tr><tr>
+    <td valign="top" height="40" width="89"> <A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu3')"> 
+      강의 요약</A><br>
+      <SPAN ID="menu3"> 
+	  <a href = "../inst/inst0.html" target="main" class = "submenu">생명이란</a><br>
+      <A HREF = "../inst/cell_stru.html" target="main" CLASS = "submenu">세포구조</A><BR>
+      <A HREF = "../inst/life_class.html" target="main" CLASS = "submenu">생물분류</A><BR>
+      <A HREF = "../inst/gene_stru.html" target="main" CLASS = "submenu">유전자</A><BR>
+      <A HREF = "../inst/cancer.html" target="main" CLASS = "submenu">암(Cancer)</A><BR>
+      <A HREF = "../inst/aging.html" target="main" CLASS = "submenu">노화(Aging)</A><BR>
+      <A HREF = "../inst/clonning.html" target="main" CLASS = "submenu">인간복제</A><BR>
+      </SPAN> </td>
+  </tr><tr>
+    <td valign="top" height="50" width="89"> <A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu4')"> 
+      .ppt 자료</A><br>
+      <SPAN ID="menu4"> <A HREF = "../video/micro_oun_1.html" target="main" CLASS = "susubmenu"><font color="#CCCCCC">1.</font></A><font color="#CCCCCC">역사, 
+      개요</font><BR>
+			<A HREF = "../video/micro_ebs_1.html" target="main" CLASS = "susubmenu">생명의 기원</A><BR>
+			<A HREF = "../../bionind/bbcspc3.html" target="main" CLASS = "susubmenu">BBC 암</A><BR>
+			<A HREF = "../video/runx3.html" target="main" CLASS = "susubmenu">KBS 암</A><BR>
+			<A HREF = "../video/genom_4.html" target="main" CLASS = "susubmenu">NHK 노화</A><BR>
+			<A HREF = "../video/aging_11.html" target="main" CLASS = "susubmenu">NGC 노화</A><BR>
+			<A HREF = "../video/superhuman_6.html" target="main" CLASS = "susubmenu">NGC 배아복제</A><BR>
+		</SPAN>
+	</td></tr><tr>
+    <td valign="top" height="50" width="89"> <A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu5')"> 
+      관련 자료</A><br>
+		<SPAN ID="menu5">
+			<A HREF = "http://www.earthlove.co.kr/life/links/dolly/dolly_clone.html" target="main" CLASS = "submenu">복제양 돌리
+				</A><BR>
+		<A HREF = "http://www.earthlove.co.kr/life/inst/clonning/act_1st.html" target="main" CLASS = "submenu">배아세포복제
+				</A><BR>
+		</SPAN>
+	</td></tr><table>
+	</table></table></BODY>
+</HTML>

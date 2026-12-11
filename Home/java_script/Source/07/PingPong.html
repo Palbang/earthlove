@@ -1,0 +1,57 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			글자가 상태 표시줄에서 왕복하기
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			var msg = "";
+			var showMsg;
+			word = "<== WellCome to My HomePage ==>";
+			direction = true;
+			for(i = 1; i <=40; i++)
+			{
+				msg += " ";
+			}
+			msg += word;
+			for(i = 1; i <=40; i++)
+			{
+				msg += " ";
+			}
+			function PingPong()
+			{
+				if (direction == "left")
+				{
+					showMsg = msg.substring(2, msg.length) + "  ";
+					window.status = showMsg;
+					msg = showMsg;
+					if (msg.substring(0, 1) == "<")
+					{
+						direction = "right";
+					}
+				}
+				else
+				{
+					showMsg = "  " + msg.substring(0, msg.length-2);
+					window.status = showMsg;
+					msg = showMsg;
+					if (msg.substring(msg.length-1, msg.length) == ">")
+					{
+						direction = "left";
+					}
+				}
+				setTimeout("PingPong()", 100);
+			}
+			// -->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad="PingPong()">
+		<CENTER>
+		<H1> 아래쪽 상태 지시바를 보세요. </H1>
+		<IMG SRC="Image_05.gif">
+		<BR><BR><BR><BR><BR><BR>
+		<FONT COLOR="blue" SIZE="3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

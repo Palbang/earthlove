@@ -1,0 +1,58 @@
+<?
+########## 입력값에 대한 타당성 검사를 수행한다. ###########
+include "user_function.inc";
+
+if(!ereg("([^[:space:]]+)", $id)) {
+   error("INVALID_NAME");
+   exit;
+}
+
+if(!ereg("([^[:space:]]+)", $report)) {
+   error("INVALID_NAME");
+   exit;
+}
+
+//if(!ereg("([^[:space:]]+)", $midexam)) {
+//   error("INVALID_NAME");
+//   exit;
+//}
+
+//if(!ereg("([^[:space:]]+)", $finalexam)) {
+//   error("INVALID_NAME");
+//   exit;
+//}
+
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT sid, id, div, attend , report, midexam, finalexam FROM $code WHERE id = $id"; 
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+$row = mysql_fetch_array($result); 
+$my_sid = $row["sid"];
+$my_id = $row["id"]; 
+$my_div = $row["div"];
+$my_midexam = $row["midexam"]; 
+
+if ($my_div == 'wlf') {
+$total = $attend + $report+ $my_midexam + $finalexam;
+	}
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "update $code set attend = '$attend', report = '$report', finalexam = '$finalexam', total = '$total' where id = '$id'";
+$result = mysql_query($query, $sock);
+
+
+if ($result) {
+   ########## 리스트 출력화면으로 이동한다. ##########
+  echo ("<meta http-equiv='Refresh' content='0; URL=klogin_fin.html?code=$code'>");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+
+?>

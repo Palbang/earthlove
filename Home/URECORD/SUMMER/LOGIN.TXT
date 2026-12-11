@@ -1,0 +1,44 @@
+<? // login.php3 ?>
+<html><head></head>
+<body  background=images/bg-chalk.jpg>
+<br><br>
+<center>
+<font color=blue size=4><b>학생 자료실에 연결</b></font>
+<p>
+<table border="0">
+<? // transfer id, passwd to login2.php3 ?>
+<form method="post" action="login2.php3?code=<? echo"$code"; ?>">
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">User ID:</font>
+</th>
+<td bgcolor="eeeeee"><p><font size="4">
+<input type="text" name=id width="40"></font>
+</td>
+</tr>
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">Password:</font>
+</th>
+<td bgcolor="#eeeeee"><p><font size="4">
+<input type="password" name=passwd width="40"></font>
+</td>
+</tr>
+<tr>
+<td colspan=2 align=center>
+<input type="submit" value="접 속">
+</td>
+</tr>
+</form>
+</table>
+<p>
+<font color=blue size='2'>시험 성적을 올렸습니다.
+<p>서울 중간 평균은 76.5, 기말은 70점이며
+<br>용인은 중간 평균이 74.5, 기말은 69.4입니다.
+<p> 먼저 등록해야하며 ID는 학번(7자리)을 쓰세요.
+<p>
+<a href="postform.html?code=iu002lf">Registration</a>
+</center>
+
+</body>
+</html>

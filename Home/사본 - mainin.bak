@@ -1,0 +1,149 @@
+<HTML><HEAD><TITLE>KNT Main-Index</TITLE>
+<META content="text/html; charset=ks_c_5601-1987" http-equiv=Content-Type>
+<script>
+<!--
+function OnMenu(currentMenu)
+{
+ for(i=1;i<=3;i++)
+   {
+   menu=eval("document.all.menu"+i+".style");
+   menu.visibility="hidden";
+   }
+   menu=eval("document.all."+currentMenu+".style");
+   menu.visibility="visible";
+   menu.pixelLeft=30;
+//   menu.pixelTop =30;
+   menu.pixelTop=event.clientY-10;
+}
+function MouseLocationCheck(e)
+{
+   xLocation=window.event.x;
+   if(xLocation>150)
+ {
+   for(i=1;i<=3;i++)
+      { 
+      menu=eval("document.all.menu"+i+".style");
+      menu.visibility="hidden"; 
+      } 
+ }
+}
+document.onmousemove=MouseLocationCheck;
+
+function showSubMenu(currMenu)
+{
+	thisMenu = eval("document.all." + currMenu + ".style")
+	if (thisMenu.display == "block")
+	{
+		thisMenu.display = "none";
+	}
+	else
+	{
+		thisMenu.display = "block";
+	}
+}
+
+//-->
+</script>
+
+<STYLE type=text/css>
+<!--
+A:link {
+	COLOR: #444444; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #444444; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #aa4444; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #444444; TEXT-DECORATION: underline
+}
+A:hover {
+	COLOR: #444444; TEXT-DECORATION: overline
+}
+
+A.mainmenu
+{
+	color="#3399ff";
+	text-decoration:none;
+	font:13px;
+	font:Verdana,Arial,Helvetica,sans-serif;
+	font-weight:none;
+}
+A.submenu
+{
+	color="#0000ff";
+	text-decoration:none;
+	font:13px;
+	font:Verdana,Arial,Helvetica,sans-serif;
+	font-weight:none;
+}
+#menu10
+{
+	display:none;
+	margin-left:0px;
+}
+
+//-->
+</style>
+
+<bgsound src="silver.mid" loop="3">
+</HEAD>
+<BODY bgColor=#ddffdd link=#00e0 text=#444444 vLink=grey >
+
+<img src="isl_03.gif">
+<P><FONT color=#3399ff size=2>&nbsp;[어디로?] </FONT>
+<P>
+<TABLE bgColor=#ddffdd width=102>
+  <TBODY>
+  <TR>
+    <TD><font size=2>
+      <P><A href="#imsi" onMouseOver="OnMenu('menu1')">
+     <font color="#444444">&nbsp;생&nbsp; 각</font></A>
+   <DIV ID="menu1" Style="position:absolute; visibility:hidden; top:30">
+   <table border=0 bgcolor="#ccffcc" cellpadding=2>
+   <tr><td><a href="http://knt.speed.co.kr/cgi-bin/CrazyWWWBoard.cgi?db=knt1" target="windowrd">
+      <font size=2 color="#dd3333">한 생각</font></a></td></tr>
+   <tr><td><a href="http://knt.speed.co.kr/mtblue/mtblumn.html" target=_blank>
+      <font size=2 color="#dd3333">청계산행</font></a></td></tr>
+   <tr><td><a href="http://knt.speed.co.kr/comsto/comstomn.html" target="_blank">
+      <font size=2 color="#dd3333">컴 이야기</font></a></td></tr>
+   <tr><td><a href="http://knt.speed.co.kr/enviro/envisto1.html" target="windowrd">
+      <font size=2 color="#dd3333">환경이야기</font></a></td></tr>
+   </table>
+</DIV>
+<p>   
+<A href="http://knt.speed.co.kr/space/spacemn.html" target=_top title="조금 더 기다려주세요" onMouseOver="OnMenu('menu2')">
+<font color="#444444">&nbsp;우&nbsp; 주</font></a> 
+<DIV ID="menu2"></div>
+
+<P><FONT color=#3399ff size=2>[생물,환경] </FONT>
+<p>
+      <A href="http://knt.speed.co.kr/life/life_main.html" 
+      target=_top onMouseOver="OnMenu('menu3')">생명의&nbsp;이해</A>
+<DIV ID="menu3"></div>
+      <A href="http://knt.speed.co.kr/man_env/me_main.html" 
+      target="windowrd">인간과&nbsp;환경</A>
+      <BR><A href="http://knt.speed.co.kr/eutro/eutro_main.html" 
+      target=_top>담수부영양화</A> 
+
+
+<P><a href="#imsi" CLASS = "mainmenu" onClick="showSubMenu('menu10')"><FONT color=#3399ff size=2>[지난 강의] </FONT></a>
+<br>
+<span id = "menu10">
+      <BR><A href="http://knt.speed.co.kr/bionind/bioninmn.html" target=_top class="submenu">생물과 산업</A> 
+<BR><A 
+      href="http://knt.speed.co.kr/enviromicro/enviromicromn.html" 
+      target=_top>환경미생물</A> <BR><A 
+      href="http://knt.speed.co.kr/envmic/envmicmn.html" target=_top>환미 특강</A> 
+      <BR><A href="http://knt.speed.co.kr/biorem/bioremmn.html" 
+      target=_top>생물환경정화</A>
+<BR><A href="wtrpoll/envimn.html" 
+      target=_top>수질오염</A> <BR><A 
+      href="kmenmi/kmenmi_main.html" target=_top>환경미생물2</A> 
+      <P>
+</span>
+
+
+<BR></P></TD></font></TR></TBODY></TABLE></BODY></HTML>

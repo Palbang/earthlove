@@ -1,0 +1,63 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+<STYLE type=text/css>
+A:link {
+        COLOR: blue; TEXT-DECORATION: none
+}
+A:visited {
+        COLOR: blue; TEXT-DECORATION: none
+}
+A:active {
+        COLOR: red; TEXT-DECORATION: none
+}
+A:hover {
+        COLOR: black; TEXT-DECORATION: bold
+}
+</style>
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<table>
+  <td width=5>&nbsp;</td>
+  <td width=700> 
+<table><td bgcolor="#ffddff">  
+|
+<a href="drawing_1.html">제도용구와...</a>
+|
+<a href="civil_dwg_office/dwg_office.html">토목제도통칙</a>
+|
+ </td></table>
+<p>환경제도의 기본사항</p>
+<p>모든 (폐)수처리장은 설계도에 의해 시공된다. (폐)수처리장을 설계하기 위해서는 도면 작성을 위한 기본적인 제도방법을 익혀야 한다. 여기서는 
+  제도용구 사용법과 도면작도에 필요한 기본적인 사항을 익히도록 하다.</p>
+<p>1. 기본설계제도</p>
+<p>기본설계제도는 (폐)수처리장의 기본설계와 제도를 통칭하며, 기본설계는 고객이 요구한 사항에 충실하며 설계자가 전문가적인 판단아래 (폐)수처리장(설비)를 
+  효율적으로 창조하는 기초작업으로 이어지는 상세설계(토목, 건축, 기계, 배관, 전기, 계장 등)에 기본이 된다.</p>
+<p>제도는 이러한 작업을 도면으로 정확하고, 명료하게 그 뜻을 전하도록 표현하는 것이다. 즉 계획을 세우는 것을 설계라 하고, 이설계를 통하여 
+  정리한 도면을 설계도하 한다. 도한 이 설계를 정리하여 작도하는 것을 제도라 한다.</p>
+<p>2. 제도 용구 및 용품</p>
+      <p>제도용구 : 제도하는 데 필요한 도구의 총칭으로 제도기·제도판·제도기계·제도용지·자·눈금자·연필·분도기 등이 있다. 최근에는 
+        컴퓨터를 이용한 설계제도(CAD)가 많이 활용되고 있다.</p>
+      <p>1) 제도판 + 제도대<br>
+        <br>
+        제도판은 제도할 때 제도용지를 붙이는 판재로서 표면이 잘 다듬어져 있어야 하고, 왼쪽 측면을 축으로 하여 T자를 상하 이동하면서 
+        평행선을 긋기 때문에 정확하게 만들어야 한다. 제도판은 잘 건조한 젓나무 ·박달나무 등의 판재가 사용되고 있으며, 규격에는 대형판(A0용) 
+        1,200mm×900mm, 중형판(A1용) 900mm×600mm, 소형판(A2용) 600mm×460mm 등이 있다. </p>
+<p><img src="dwg_table.jpg" width="250" height="250"><br>
+</p>
+      <p> 회사에서는 만능제도기계(Drafter로 불린다)가 사용되고 있다.</p>
+<p><img src="drafter.jpg" width="494" height="286"></p>
+<p></p>
+<p>2) T자<br>
+</p>
+<p>a. 수평선을 긋기 위한 T자형 자는 크기가 1200, 1050, 900, 750, 600(mm)의 종류가 있다.<br>
+  b. T자는 주로 수평선을 극는데 사용된다.<br>
+  c. 삼각자와 조합하여 수직선, 사선을 그을 수 있다.<br>
+  d. T자의 왼쪽 끝부분을 제도판 가장자리 부분에 밀착시켜 수평선을 긋는다.<br>
+  e. 수평선을 그을 때는 왼쪽에서 오른쪽으로 선을 긋는다.<br>
+  f. T자는 왼쪽 부분을 제도판에 완전 밀착시킨 후 상하로 이동하면서 수평선을 그린다.</p>
+<p><img src="t.jpg" width="400" height="248"></p>
+<p>3) 삼각자</p>
+<p>a. 삼

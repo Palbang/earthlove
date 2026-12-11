@@ -1,0 +1,65 @@
+<? // login.php3 ?>
+
+<html><head></head>
+
+<body  background=images/bg-chalk.jpg>
+<br><br>
+
+<center>
+<font color=blue size=4><b>학생 성적 입력</b></font>
+<p>
+<table border="0">
+<? // transfer id, passwd to klogin2.php3 ?>
+<form method="post" action="kpostall.html?code=<? echo"$code"; ?>">
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">학 번:</font>
+</th>
+<td bgcolor="eeeeee"><p><font size="4">
+<input type="text" name=id width="40"></font>
+</td>
+</tr>
+
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">출석:</font>
+</th>
+<td bgcolor="eeeeee"><p><font size="4">
+<input type="text" name=absent width="40"></font>
+</td>
+</tr>
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">과제 점수:</font>
+</th>
+<td><input type="text" name=report width="40"></font>
+</td>
+</tr>
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">합계 점수:</font>
+</th>
+<td><input type="text" name=ever_eval width="40"></font>
+</td>
+</tr>  
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">평점:</font>
+</th>
+<td bgcolor="#eeeeee"><p><font size="4">
+<input type="text" name=final_eval width="40"></font>
+</td>
+</tr>
+<tr>
+<td colspan=2 align=center>
+<input type="submit" value="접 속">
+</td>
+</tr>
+</form>
+</table>
+<p>
+<p>
+</center>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+sid	id	div	name	dept	passwd	mail	home	attendance	report	midexam	fin	total	final_eval
+362	52021104	bf	강경필	미생물학과	55157944	udora1011@hotmail.com		16	14	8	1600	54	B
+385	52022839	bf	고명화	미생물학과	2104	rhaudghk@hanmail.net		20	16	9	0	45	C
+363	52021114	bf	구예모	미생물학과	3507	yemongflower@lycos.co.kr		20	16	17	1805.5	76.5	A+
+359	52001147	bf	김경민	미생물학과	0	ulixis@hotmail.com		20	16	10	1800.5	64.5	B+
+360	52001148	bf	김경민	미생물학과	1296km	steviakm@hanmail.net	cyworld.com/doodugemisa	18	16	4	1803.5	59.5	B
+364	52021129	bf	김미사	미생물학과	misa2458	ccjmfamily@hanmail.net		17.4	14	12	1806.5	67.9	B+
+365	52021130	bf	김미주	미생물학과	sogood			19.4	16	5	1601	57.4	B
+366	52021143	bf	김선화	미생물학과	kimari	megsunhwa@hanmail.com		20	16	7	1802	63	B+
+367	52021178	bf	김효진	미생물학과	668855	yojiny999@hanmail.net		20	16	14	1804	72	A
+353	51986328	bf	박상인	미생물학과	bbc2	parkbbc2@hanmai;.net		18	0	2	1602.5	38.5	D
+361	52011190	bf	박성한	미생물과	zerocool	psh0923@hotmail.com		18.8	16	5	1801	58.8	B
+368	52021200	bf	박은진	미생물학과	2059116	cb991315@hanmail.net		17.4	16	9	1804	64.4	B+
+354	51996210	bf	박준영	미생물	3125	pjymed@hanmail.net		20	16	9	2006	71	A
+369	52021236	bf	우지영	미생물	lalla09	evaperon0@nate.com		18	14	4	1805.5	59.5	B
+370	52021237	bf	위경민	미생물학과	1120119	beautywi@hanmail.net		19.4	16	11	1810.5	74.9	A
+371	52021244	bf	유주혜	미생물학과	eun59890	yooion@hanmail.net		16	16	7	0	39	D
+372	52021257	bf	이나영	미생물학과	8896	na8896@hanmail.net		20	16	6	0	42	C
+355	51996318	bf	이재은	미생물학과	316	jsocool79@hotmail.com		20	16	12	1802	68	B+
+373	52021281	bf	이지선	미생물	828			19.4	12	2	1600.5	49.9	C+
+374	52021287	bf	이현지	미생물학과	chapel	cian004@hanmail.net		20	16	12	1812	78	A+
+375	52021290	bf	이혜진	미생물학과	3015	yamakohj@hanmail.net		20	16	9	1201	58	B
+376	52021294	bf	인수미	미생물학과	2476018	myinsum@hanmail.net		17.4	16	7	2	42.4	C
+377	52021296	bf	임유지	미생물학과	112	yuglim@hanmail.net		16	16	12	0	44	C
+378	52021300	bf	장미	미생물학과	rosejm4u	ddok-key@hanmail.net		20	16	14	2005.5	75.5	A
+379	52021303	bf	장한별	미생물학과	142	hbjjang37@hanmail.net		19.4	16	6	2001	62.4	B+
+356	51996368	bf	정권진	미생물학과	4632	winstop@daum.net		20	16	20	1811.5	85.5	A+
+380	52021309	bf	정미나	미생물학과	rmatjd	onlyonemina@hanmail.net		20	16	5	1506	62	B
+381	52021315	bf	정지숙	미생물학과	6010	js840106756@hotmail.com		19.4	16	14	0	49.4	C+
+357	51996399	bf	진용주	미생물학과	991358	thisplus81@hotmail.com		17.4	10	6	1800	51.4	C+
+382	52021327	bf	최슬기	미생물학과	ac72871	27-princess@hanmail.net		20	16	14	1802.5	70.5	A
+383	52021332	bf	최지혜	미생물학과	2147	ysji-hye@hanmail.net		20	16	18	1808.5	80.5	A+
+358	51996430	bf	하헌석	미생물	30645ha	halee810@naver.com		18	8	5	1601.5	48.5	C+
+384	52021343	bf						20	16	21	1813	88	A+

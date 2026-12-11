@@ -1,0 +1,31 @@
+<html>
+<head><title>EZmenu Example</title></head>
+
+<body topmargin="20" leftmargin="20" >
+
+<script language="JavaScript" src="menus_data/example_html_def.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+<script>menusGo()</script>
+
+<script>showPermPanel('Bar', 20, 25) </script>
+
+<table width=520 style='font-size:10pt; font-family:arial; color:#000000'>
+<tr><td>
+
+<img src='images/dot.gif' width=0 height=50><br>
+<b>HTML Definitions in Menu Items</b>
+<p>The usual normal html definitions may be used in the menu items to achieve 
+effects such as italicised text, bold text, multiple lines or to include 
+images in the menu item. Essentially any html definition can be used.
+<p>Note that it is recommended that you specify the dimensions of any image used
+so that the menu will know how to arrange the item (e.g. &lt;img src='image.gif' width=10 height=10>).
+It is also important that you enclose the image filename in <b>single</b> quotes.
+
+<p><a href='helptext/example_html_def_js.txt'>See Menu Maker input for this menu</a>
+<p><a href='helptext/example_html_def.txt'>See HTML for this page</a>
+</td></tr></table>
+
+</body>
+</html>

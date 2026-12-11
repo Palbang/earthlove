@@ -1,0 +1,170 @@
+<HTML>
+	<HEAD>
+		<TITLE>생명의 이해</TITLE>
+		<SCRIPT>
+			<!--
+			swidth=screen.width/2-400;
+			menu3_width=swidth+290;menu4_width=swidth+440;menu5_width=swidth+560;
+			function OnMenu(currentMenu)
+			{
+				cu_menu = currentMenu;
+				for( i = 1; i <= 5; i++)
+				{
+					menu = eval("document.all.menu" + i + ".style");
+					menu.visibility = "hidden";
+				}
+				menu = eval("document.all." + currentMenu + ".style");
+				menu.visibility = "Visible";
+				menu_width = eval(currentMenu + "_width");
+				menu.pixelLeft = menu_width;
+			}
+				
+			function MouseLocationCheck()
+			{
+				yLocation = window.event.y;
+				xLocation = window.event.x;
+				menu_width = eval(cu_menu + "_width");
+				if(yLocation > 240 || xLocation < menu_width || xLocation > menu_width+100)  
+				{
+					for( i = 1; i <= 5; i++)
+					{
+						menu = eval("document.all.menu" + i + ".style");
+						menu.visibility = "hidden";
+					}
+				}
+				
+			}
+			document.onmousemove = MouseLocationCheck;
+			//-->
+		</SCRIPT>
+		<STYLE>
+			<!--
+			A.mainmenu
+			{
+				color : "#000099";
+				text-decoration:none;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.submenu
+			{
+				color:"#4444ee";
+				font:12px;
+				text-decoration:none;
+			}
+			A:Hover
+			{
+				color:"#FF0000";
+				bgcolor:"#eeffff";
+				text-decoration:none;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY>
+
+<table align="center" border="0" bgcolor="#eeffff"><td width=780>
+
+		<CENTER>
+<img src="2003spg_title.jpg">
+
+<table border=1 bgcolor="#bbbbff" cellspacing=1 cellpadding=2 bordercolor="#ff0000" bordercolordark="#ff0000" bordercolorlight="#ff9999">
+<tr align=center><td width=130>
+		<A HREF = "../../mainmn.html" target="_top" CLASS = "mainmenu" onMouseOver = "OnMenu('menu1')">
+			Back to Main</A>
+		<DIV ID = "menu1" STYLE = "position:absolute; visibility:hidden; top:30">
+			
+		</DIV>
+</td><td width=130>
+		<A HREF = "03spg_schedule.html" target="inner" CLASS = "mainmenu" onMouseOver = "OnMenu('menu2')">
+			강의 일정</A>
+		<DIV ID = "menu2" STYLE = "position:absolute; visibility:hidden; top:30">
+
+		</DIV>
+</td><td width=130>
+		<A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu3')">
+			강의 요약</A>
+		<DIV ID = "menu3" STYLE = "position:absolute; visibility:hidden; top:90px"> 
+          <TABLE BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd" width='90'>
+				<TR>
+				<TD><A HREF = "../inst/inst0.html"  target="inner" CLASS = "submenu">
+					생물학<font size=1>의</font> 변천</A></TD></tr><tr>
+				<TD><A HREF = "../inst/cell_stru.html" target="inner" CLASS = "submenu">
+					&nbsp;세포 구조</A></TD></tr><tr>
+				<TD><A HREF = "../inst/gene_stru.html"  target="inner" CLASS = "submenu">
+					유전자</A></TD></tr><tr>
+				<TD><A HREF = "../inst/dna_stru_01.html"  target="inner" CLASS = "submenu">
+					DNA 구조</A></TD></tr><tr>	
+				<TD><A HREF = "../inst/cancer.html"  target="inner" CLASS = "submenu">
+					암(Cancer)</A></TD></tr><tr>
+				<TD><A HREF = "../inst/aging.html"  target="inner" CLASS = "submenu">
+					&nbsp;노&nbsp;&nbsp;화&nbsp;</A></TD></tr><tr>
+				<TD><A HREF = "../inst/clonning.html"  target="inner" CLASS = "submenu">
+					생명복제</A></TD></tr><tr>
+				<TD><A HREF = "../inst/forensic.html"  target="inner" CLASS = "submenu">
+					법의학</A></TD></TR>
+			</TABLE>
+		</DIV>
+</td><td width=130>
+		<A HREF = "./wlink.html" class = "mainmenu" onMouseOver = "OnMenu('menu4')">
+			자료 링크</A>
+		<DIV ID = "menu4" STYLE = "position:absolute; visibility:hidden; top:90px; left: 100px"> 
+          <TABLE BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd" width='90'>
+				<TR>
+				<TD><A HREF = "../video/micro_oun_1.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font>세포</A></TD></tr><tr>
+				<TD><A HREF = "../video/genom_1.html"  target="inner" CLASS = "submenu">
+					<font size=1>비디오</font>HGP</A></TD></tr><tr>
+				<TD><A HREF = "../video/micro_ebs_1.html"  target="inner" CLASS = "submenu" title="OUN 미생물과 인류 1, 2편">
+					<font size=1>비디오</font>생명수</A></TD></tr><tr>
+				<TD><A HREF = "../../bionind/bbcspc3.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font> 암</A></TD></tr><tr>
+				<TD><A HREF = "../links/aging_v.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font> 노화</A></TD></tr><tr>
+				
+				<TD><A HREF = "http://www.blc.arizona.edu/Molecular_Graphics/DNA_Structure/DNA_Tutorial.HTML"  target="inner" title="DNA 구조" CLASS = "submenu">
+					DNA 구조</A></TD></tr><tr>
+				<TD><A HREF = "../inst/genom_newton.html"  target="inner" CLASS = "submenu">
+				HGP</A></TD></tr><tr>
+				<TD><A HREF = "./links/aging_l.html"  target="main" title="Newton 과학지에 실린 유전자가 해명하는 삶과 죽음" CLASS = "submenu">
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</A></TD></tr><tr>
+				
+				<TD><A HREF = "../../bionind/dna/do53dn.html"  target="inner" CLASS = "submenu">
+					DNA<font size=1>구조발견</font></A></TD></TR>
+			</TABLE>			
+		</DIV>
+</td><td width=130>
+		<A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu5')">
+			게 시 판</A>
+		<DIV ID = "menu5" STYLE = "position:absolute; visibility:hidden; top:90px; left: 550px"> 
+          <TABLE width='90' BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd">
+				<TR><TD><A HREF = "http://www.earthlove.co.kr/cgi-bin/CrazyWWWBoard.cgi?db=life03sp" target="inner" CLASS = "submenu">
+					알 림 판</A></TD></tr><tr>
+
+				<TD><A HREF = "../../pastel/board.php3?db=life03spg_qna" target="inner" CLASS = "submenu">
+					Q & A</A></TD>
+</TR>
+			</TABLE>
+		</DIV>
+
+<td width=80>
+		<A HREF = "../../urecord/w2000/login2.html?code=iu00wlf" target="main" CLASS = "mainmenu">
+			평  가</A>
+		</td>
+
+</tr>
+</table>
+
+		</CENTER>
+
+<?
+include $content;
+?>
+
+</td></table>
+
+	</BODY>
+</HTML>

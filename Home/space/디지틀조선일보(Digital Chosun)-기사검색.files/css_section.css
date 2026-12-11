@@ -1,0 +1,120 @@
+A:link {
+	TEXT-DECORATION: none
+}
+A:visited {
+	TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: red; TEXT-DECORATION: underline
+}
+.font8 {
+	FONT-SIZE: 8pt
+}
+.font9 {
+	FONT-SIZE: 9pt
+}
+.font10 {
+	FONT-SIZE: 10pt
+}
+.font12 {
+	FONT-SIZE: 12pt
+}
+.f9black {
+	COLOR: black; FONT-SIZE: 9pt
+}
+.f9black A {
+	COLOR: black
+}
+.f9black2 {
+	COLOR: black; FONT-SIZE: 9pt
+}
+.f9black2 A {
+	COLOR: black
+}
+.f9red {
+	COLOR: #cf0600; FONT-SIZE: 9pt; FONT-WEIGHT: bold
+}
+.f9red A {
+	COLOR: #cf0600
+}
+.f9red A:hover {
+	COLOR: blue; TEXT-DECORATION: none
+}
+.f9white {
+	COLOR: white; FONT-SIZE: 9pt; FONT-WEIGHT: bold
+}
+.f9white A {
+	COLOR: white
+}
+.f9w {
+	COLOR: white; FONT-SIZE: 9pt
+}
+.f9w A {
+	COLOR: white; TEXT-DECORATION: none
+}
+.f9w A:hover {
+	TEXT-DECORATION: underline
+}
+.f9dblue {
+	COLOR: #1611b4; FONT-SIZE: 9pt
+}
+.f9dblue A:link {
+	COLOR: #1611b4
+}
+.f9dblue A:hover {
+	COLOR: red; TEXT-DECORATION: none
+}
+.f9dblue2 {
+	COLOR: #002772; FONT-SIZE: 9pt
+}
+.f9dblue2 A {
+	COLOR: #002772
+}
+.f9dblue3 {
+	FONT-SIZE: 9pt
+}
+.f9dblue3 A {
+	COLOR: #1611b4
+}
+.f10dblue {
+	COLOR: #2f30cf; FONT-SIZE: 10pt; FONT-WEIGHT: bold
+}
+.f10dblue A:link {
+	COLOR: #2f30cf
+}
+.f12dblue {
+	COLOR: #2f30cf; FONT-SIZE: 10pt; FONT-WEIGHT: bold
+}
+.f12dblue A:link {
+	COLOR: #2f30cf
+}
+.f10red {
+	COLOR: #cf0600; FONT-SIZE: 10pt; FONT-WEIGHT: bold
+}
+.f10red A {
+	COLOR: #cf0600
+}
+.f10red A:hover {
+	COLOR: blue; TEXT-DECORATION: none
+}
+.f9gray {
+	COLOR: gray; FONT-SIZE: 9pt
+}
+.f9gray A {
+	COLOR: gray; TEXT-DECORATION: none
+}
+.f9gray A:hover {
+	COLOR: blue; TEXT-DECORATION: underline
+}
+.list {
+	COLOR: #1611b4; FONT-FAMILY: Arial; FONT-SIZE: 8pt
+}
+.list A {
+	COLOR: #1611b4
+}
+.f9dblue4 {
+	COLOR: #1611b4; FONT-SIZE: 9pt
+}
+.f9dblue4 A {
+	COLOR: #1611b4; TEXT-DECORATION: none
+}

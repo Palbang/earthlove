@@ -1,0 +1,92 @@
+<HTML><HEAD>
+<base target="main">
+
+<TITLE>KNT Main-Index</TITLE>
+<META content="text/html; charset=ks_c_5601-1987" http-equiv=Content-Type>
+
+<STYLE type=text/css>BODY {
+	
+}
+A:link {
+	COLOR: #33aaff; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #33aaff; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #33aaff; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #33aaff; BACKGROUND: #ffe000; TEXT-DECORATION: none
+}
+</STYLE>
+
+
+<SCRIPT>
+
+function move(form) {
+  if (form.golist.selectedIndex == 1) 
+    parent.main.location = "eco1.html" 
+  if (form.golist.selectedIndex == 2) 
+    parent.main.location = "texanomy2.html" 
+  if (form.golist.selectedIndex == 3) 
+    parent.main.location = "texanomy.html"
+  if (form.golist.selectedIndex == 4) 
+    parent.main.location = "bac_class.html"	
+  if (form.golist.selectedIndex == 5) 
+    parent.main.location = "kor_algaes/kor_algaes.html"
+  if (form.golist.selectedIndex == 6) 
+    parent.main.location = "fungi_class.html"
+  if (form.golist.selectedIndex == 7) 
+    parent.main.location = "km2001/em05.html"
+  if (form.golist.selectedIndex == 8) 
+    parent.main.location = "km2001/em06.html"
+  if (form.golist.selectedIndex == 9) 
+    parent.main.location = "km2001/em07.html"	
+  if (form.golist.selectedIndex == 10) 
+    parent.main.location = "km2001/em08.html"
+      if (form.golist.selectedIndex == 11) 
+    parent.main.location = "km2001/em09.html"			
+}
+
+</SCRIPT>
+
+</HEAD>
+
+
+
+<BODY target="main" bgcolor="#ccffcc">
+
+<center><img src="kmenmi_title.gif"></center>
+    
+<TABLE bgColor=#ccffcc align=center cellpadding=3 border=0>
+<tr valign=top><td> 
+    
+    <A href="../mainmn.html" target="_top"><font size=2>[MAIN]  </font></A></td><td>
+
+
+     <A href="../bbs/board.php3?code=kmenmi"><font size=2>[게시판]  </font></A></td><td>
+      
+  <FORM NAME=menu2>
+  <SELECT NAME=golist onChange="move(document.menu2)">
+          <option selected>강의 요약 </option>
+          <option>생 태 계 </option>
+          <option>미생물분류 </option>
+          <option>미생물분류2 </option>
+          <option>세균 분류</option>
+          <option>藻類(Algae) </option>
+          <option>균류 분류</option>
+          <option>미생물 측정</option>
+          <option>환경 영향</option>
+          <option>미생물상호작용</option>
+          <option>미생물-동·식물</option>
+          <option>미생물 서식지</option>
+        </SELECT>
+  </FORM>  </td><td>
+
+<a href="knenmi_link.html"><font size=2>[LINK]</font></a></td><td>  
+
+      <A href="mailto:knt@speed.co.kr"><font size=2>[E-MAIL]
+      </font></A>
+</td></tr></table>
+</HTML>

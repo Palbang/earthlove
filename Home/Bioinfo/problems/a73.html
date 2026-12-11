@@ -1,0 +1,166 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p><font color="#FF0000">6-2번 문제와 답에 대한 생각</font></p>
+<p><font size="2">6-2번 문제는 모두 잘못 생각한 듯합니다. 잘못될가 봐 한번 다시 생각해보기로 했습니다.</font></p>
+<table width="287" border="1">
+  <tr> 
+    <td width="89"><font size="2">A 서열</font></td>
+    <td width="24"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">F</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">H</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89">&nbsp;</td>
+    <td width="24"> 
+      <div align="center"></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">↓</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"><font size="2">B 서열</font></td>
+    <td width="24"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+  </tr>
+</table>
+<p><font size="2">1) G→T : GGN → ACN 으로 2번</font></p>
+<p><font size="2">2) I → L :</font></p>
+<blockquote> 
+  <p><font size="2">ATT → CTT --&gt; 1번<br>
+    ATT→ TTA, TTG, CTA, CTG, CTC --&gt; 2번<br>
+    ATC → CTC --&gt; 1번<br>
+    ATC→ TTA, TTG, CTA, CTT, CTG --&gt; 2번<br>
+    ATA → TTA, CTA --&gt; 1번<br>
+    ATA→ TTG, CTT, CTG, CTC --&gt; 2번 <br>
+    </font></p>
+  <p><font size="2">이므로 1번 또는 2번이라 했으나, 다시 생각해보면 ATT&lt;-&gt;ATC&lt;-&gt;ATA 는 
+    가능한 변이이고(같은 아미노산을 번역하므로 이러한 변이는 의미가 없다.) ATT, ATC, ATA 에서 한 번의 변이로 Leu으로 갈 
+    수 있으므로 한 과정으로 봐야한다. 즉 1번이다.</font></p>
+</blockquote>
+<p><font size="2">3) F → L : </font></p>
+<blockquote> 
+  <p><font size="2">TTT → TTA, TTG, CTT --&gt; 1번<br>
+    TTT→ CTA, CTG, CTC --&gt; 2번<br>
+    TTC → TTA, TTG, CTC --&gt; 1번<br>
+    TTC→ CTA, CTT, CTG --&gt; 2번<br>
+    </font></p>
+  <p><font size="2">이것도 1번의 과정으로 Phe-&gt;Leu 이 가능하다.</font></p>
+  <p><font size="2">TTT → TTA, TTG, CTT --&gt; 1번<br>
+    TTT→ CTA, CTG, CTC --&gt; 2번<br>
+    TTC→ CTA, CTT, CTG --&gt; 2번</font> <font size="2">이라도(즉 TTC 에서는 1번 과정이 없다하여도)</font> 
+    <font size="2">앞에서 생각해본대로 TTC-&gt;TTT 는 가능한 과정이도(즉 0번) 따라서 F-&gt;L 은 1번 과정이다. 
+    Leu 내의 변화도 쉽게 가능한 변이이다.</font></p>
+  <p><font size="2">따라서 가장 적은 수의 변화가 가능한 변화 단계이고 실제 적용 단계 수로 볼 수 있다.</font></p>
+</blockquote>
+<p><font size="2">4) H → Q : CAC, CAT → CAA, CAG --&gt; 1번</font></p>
+<p><font size="2">따라서 A 서열이 B서열로 바뀌는데는 모두 4번만 염기가 바뀌면 된다. 이 정도의 확율로 일어난다고 보는것이 
+  타당하다. 물론 여기에는 다른 것(피리미딘&lt;-&gt;피리미딘 등의다른 염기 치환 확률 정도)은 감안하지 않은 것이다.<br>
+  </font></p>
+<p><font color="#FF0000">7-3번 문제와 답</font></p>
+<p><font size="2" color="#666666">2003년 11월 20일 목요일, 23시 10분 받은 최한나님의 답에 조금 추가하기로 
+  한다. 이 문제인 7장 3번 문제는 단 한사람만 9점을 받았다.</font></p>
+<p><font color="#660000">3. 단백질 자료 탐색에서 BLASTP 알고리즘은 질의 서열에 나타나는 3 글자 목록을 먼저 만들고 
+  이 3 글자와 어느 점수 선에서 일치하는(유사한) 다른 3 글자 서열을 BLOSUM62 점수표를 이용하여 작성한다. 각 3 글자 마다 50 
+  개의 높은 점수를 갖는 3 글자 서열이 선정된다. 자료 서열은 이러한 높은 점수의 3 글자 단어와의 일치되는가 탐색되어 이러한 단어가 발견되면 
+  질의 서열과 지역정렬을 하게된다. </font></p>
+<p>A. 질의 서열의 3 글자 단어가 &quot;HFA&quot;라 하고 이 것과 곡 일치하는 단어의 대수 확률 값(log odd score)은?<br>
+  <font color="#0000FF">HFA vs. HFA에서 H-H = 8, F-F = 6, A-A = 4<br>
+  그러므로 8+6+4= 18 이다.</font><br>
+  <br>
+  B. &quot;H&quot;와 가장 높은 점수가 나오는 아미노산은?(이를 아미노산 X라 하며 이 X는 H 는 아니다). 질의 서열의 HFA와 
+  자료의 XFA 는 지역 정렬 점수는?<br>
+  <font color="#0000FF">H와 가장 높은 점수가 나오는 아미노산은 N 이다.<br>
+  그러므로 서열 HFA 와 NFA 의 지역 정렬 점수를 구해야 한다.<br>
+  H-N 값은 1 , F-F 값은 6, A-A 값은 4 이다.<br>
+  1+6+4 = 11<br>
+  지역정렬점수는 11이다.</font></p>
+<p>C. H와 가장 낮은 점수의 아미노산은?(이를 아미노산 Y로 한다) HFA와 YFA의 점수는? <br>
+  <font color="#0000FF">H와 가장 낮은 점수의 아미노산은 C이다.<br>
+  그러므로 서열 HFA 와 CFA 의 지역 정렬점수를 구해야 한다.<br>
+  H-C 값은 -3, F-F 값은 6, A-A 값은 4 이다.<br>
+  -3+6+4 = 7<br>
+  지역 정렬 점수는 7 이다.</font></p>
+<p>D. 3 글자단어 HFA 에서 두번째와 세번째 아미노산에 대해서도 앞의 과정을 뒤풀이 한다.<br>
+</p>
+<p><font color="#0000FF">ⓐ F 와 가장 높은 점수가 나오는 아미노산은 M , I , L 이다.<br>
+  그러므로 서열 HFA 와 HMA , HIA , HLA 의 지역 정렬 점수를 구해야 한다.<br>
+  8+0+4 = 12<br>
+  이 세가지 서열들 과의 지역 정렬 점수 는 12이다. (모두)<br>
+  </font></p>
+<p><font color="#0000FF">ⓑ F 와 가장 낮은 점수가 나오는 아미노산은 P , A 이다.<br>
+  그러므로 서열 HFA 와 HPA , HAA 의 지역 정렬 점수를 구해야 한다.<br>
+  8+(-4)+4= 8 <br>
+  이것들의 지역 정렬 점수는 8이다.</font></p>
+<p><font color="#0000FF"> ⓒ A 와 가장 높은 점수가 나오는 아미노산은 S 이다.<br>
+  그러므로 서열 HFA 와 HFS 의 지역 정렬 점수를 구해야 한다.<br>
+  8+6+1 = 15<br>
+  이것의 지역 정렬 점수는 15이다.<br>
+  <br>
+  ⓓ A 와 가장 낮은 점수가 나오는 아미노산은 P 이다.<br>
+  그러므로 서열 HFA 와 HFP 의 지역 정렬 점수를 구해야 한다.<br>
+  8+6+(-1)=13</font><br>
+</p>
+<p>E. HFA 단어에는 몇 개의 대응하는 3 글자 단어가 존재하는가? (BLASTP에서는 대체로 높은 점수 50개를 ...)</p>
+<p><font color="#003399">HFA 에 대응하는 3 글자 단어는 20종류 아미노산이 3번 겹치므로 20*20*20=8000 
+  종류(단어)가 존재하게 된다. BLAST에서는 일반적으로 이 8000 단어 중에서 높은 점수를 갖는 50개를 선택하다한다.</font></p>
+<p></p>
+<p><br>
+  F. 질의 서열이 300 아미노산 길이이면 탐색에 필요한 3 글자 단어는 모두 몇 개 정도인가?<br>
+  <font color="#0000FF">300 아미노산에서 2개가 잘리니까 298 * 3 이다.<br>
+  그러므로 894개 이다.</font><br>
+</p>
+<p><font color="#003399">이 아니라 298개의 단어(3자, 3아미노산)가 나타나며 이 하나 하나의 단어마다 8000(20*20*20) 
+  개의 단어(대응하는, 유사성 비교..)를 조사해야하나(그러면 298*8000 번 비교) BLAST에서는 유사성이 높은 50개 대응단어만 
+  조사하므로 298*50=14900 단어를 탐색해야 한다.</font></p>
+<p>&nbsp; </p>
+</body>
+</html>

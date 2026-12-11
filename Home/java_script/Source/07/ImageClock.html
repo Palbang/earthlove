@@ -1,0 +1,118 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			이미지를 이용한 시계
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			var AmPm;
+			num0Image = new Image();
+			num1Image = new Image();
+			num2Image = new Image();
+			num3Image = new Image();
+			num4Image = new Image();
+			num5Image = new Image();
+			num6Image = new Image();
+			num7Image = new Image();
+			num8Image = new Image();
+			num9Image = new Image();
+			blankImage = new Image();
+			colonImage = new Image();
+			amImage = new Image();
+			pmImage = new Image();
+			num0Image.src = "num_0.gif";
+			num1Image.src = "num_1.gif";
+			num2Image.src = "num_2.gif";
+			num3Image.src = "num_3.gif";
+			num4Image.src = "num_4.gif";
+			num5Image.src = "num_5.gif";
+			num6Image.src = "num_6.gif";
+			num7Image.src = "num_7.gif";
+			num8Image.src = "num_8.gif";
+			num9Image.src = "num_9.gif";
+			blankImage.src = "blank.gif";
+			colonImage.src = "colon.gif";
+			amImage.src = "am.gif";
+			pmImage.src = "pm.gif";
+			function Setting(hour, minute, second, type)
+			{
+				if (hour <= 9)
+				{
+					document.images.hour1.src = blankImage.src;
+					document.images.hour2.src=eval("num" + hour + "Image.src");
+				}
+				else
+				{
+					document.images.hour1.src=eval("num" + Math.floor(hour / 10) + "Image.src");
+					document.images.hour2.src=eval("num" + (hour % 10) + "Image.src");
+				}
+				if (minute <= 9)
+				{
+					document.images.minute1.src=num0Image.src;
+					document.images.minute2.src=eval("num" + minute + "Image.src");
+				}
+				else
+				{
+					document.images.minute1.src=eval("num" + Math.floor(minute / 10) + "Image.src");
+					document.images.minute2.src=eval("num" + (minute % 10) + "Image.src");
+				}
+				if (second <= 9)
+				{
+					document.images.second1.src=num0Image.src;
+					document.images.second2.src=eval("num" + second + "Image.src");
+				}
+				else
+				{
+					document.images.second1.src=eval("num" + Math.floor(second / 10) + "Image.src");
+					document.images.second2.src=eval("num" + (second % 10) + "Image.src");
+				}
+				if (type == "AM")
+				{
+					document.images.ampm.src=amImage.src;
+				}
+				else
+				{
+					document.images.ampm.src=pmImage.src;
+				}
+			}
+			function Show()
+			{
+				var nowTime = new Date();
+				var hours=nowTime.getHours();
+				var minutes=nowTime.getMinutes();
+				var seconds=nowTime.getSeconds();
+				AmPm = "AM";
+				if (hours >= 12)
+				{
+					AmPm = "PM";
+					hours = hours - 12;
+				}
+				if (hours==0)
+				{
+					hours=12;
+				}
+				Setting(hours, minutes, seconds, AmPm);
+				setTimeout("Show()",1000);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad="Show()">
+		<CENTER>
+		<H1> 이미지를 이용한 시계입니다.</H1>
+		<IMG SRC = "blank.gif" WIDTH = "20" HEIGHT = "30" BORDER = "0" NAME = "hour1">
+		<IMG SRC = "blank.gif" WIDTH = "20" HEIGHT = "30" BORDER = "0" NAME = "hour2">
+		<IMG SRC = "colon.gif" WIDTH = "10" HEIGHT = "30" BORDER = "0" NAME = "colon">
+		<IMG SRC = "blank.gif" WIDTH = "20" HEIGHT = "30" BORDER = "0" NAME = "minute1">
+		<IMG SRC = "blank.gif" WIDTH = "20" HEIGHT = "30" BORDER = "0" NAME = "minute2">
+		<IMG SRC = "colon.gif" WIDTH = "10" HEIGHT = "30" BORDER = "0" NAME = "colon">
+		<IMG SRC = "blank.gif" WIDTH = "20" HEIGHT = "30" BORDER = "0" NAME = "second1">
+		<IMG SRC = "blank.gif" WIDTH = "20" HEIGHT = "30" BORDER = "0" NAME = "second2">
+		<IMG SRC = "am.gif" WIDTH = "10" HEIGHT = "30" BORDER = "0" NAME = "ampm"><P>
+		<BR><BR>
+		<IMG SRC="Image_01.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR="blue" SIZE="2"><CODE>CopyRight@2000 Kim, Myoung Whan</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

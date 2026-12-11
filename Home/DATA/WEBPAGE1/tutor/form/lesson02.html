@@ -1,0 +1,462 @@
+<HTML>
+<HEAD>
+<TITLE>Form Tutor- Lesson 2</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#17" tppabs="http://ad.linkexchange.com/11/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="images/logoshowad-free2.gif" tppabs="http://ad.linkexchange.com/11/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+
+<FONT SIZE=6><STRONG>Form Tutor- Lesson 2</STRONG></FONT><P>
+
+자!, 좀더 명확히 하기 위해서 저는 <KBD>&lt;FORM&gt;</KBD> 태그 <EM>안에</EM> 무엇이 있는지 설명하고자 합니다. 
+지금부터는 head, body, title 그리고 form 태그는 생략하도록 하겠습니다. 물론 여러분의 문서엔 그것이 있어야 하겠죠. <P>
+
+<A NAME="text"> </A> </KBD>form <KBD>&lt;INPUT&gt;</KBD>의 가장 일반적인 <KBD>형식</KBD>은  <KBD>TEXT</KBD>입니다.<P>
+
+<KBD>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=TEXT&gt;</FONT><P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT>
+</FORM>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+모든 input에는 <KBD>NAME</KBD>이 필요합니다.<P>
+<KBD>
+&lt;INPUT TYPE=TEXT <FONT COLOR="#FF0000">NAME="ADDRESS"</FONT>&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT NAME="ADDRESS">
+</FORM><P>
+사용자가 주소에다 (예를들어 1313 Mockingbird Lane이라고)입력하면, 그것은 input <EM>value</EM>가 되고,  <KBD>ADDRESS</KBD>와 짝이되어서  Mailto Formatter를 통해 실행한 후의 최종결과는 <KBD>ADDRESS=1313 Mockingbird Lane</KBD>이 될 것입니다.
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+원한다면, <KBD>VALUE</KBD>에도 값을 줄 수 있습니다.<P>
+<KBD>
+&lt;INPUT TYPE=TEXT NAME="ADDRESS" <FONT COLOR="#FF0000">VALUE="44 Cherry St"</FONT>&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT NAME="ADDRESS" VALUE="44 Cherry St">
+</FORM><P>
+사용자가 변경만 하지 않으면, 이것은 자동적으로 <KBD>ADDRESS</KBD>이름이 <KBD>44 Cherry St</KBD>이라는 값과 짝을 이룰 겁니다. 주의 - 어디에 지정했는지 반드시 인용을 사용하시기 바랍니다.
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+text input 박스의 크기도 또한 지정할 수 있습니다. <P>
+
+<KBD>
+&lt;INPUT TYPE=TEXT NAME="ADDRESS" VALUE="44 Cherry St" <FONT COLOR="#FF0000">SIZE=10</FONT>&gt;<P>
+</KBD>
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT NAME="ADDRESS" VALUE="44 Cherry St" SIZE=10>
+</FORM><P>
+
+<KBD>
+&lt;INPUT TYPE=TEXT NAME="ADDRESS" VALUE="44 Cherry St" <FONT COLOR="#FF0000">SIZE=20</FONT>&gt;<P>
+</KBD>
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT NAME="ADDRESS" VALUE="44 Cherry St" SIZE=20>
+</FORM><P>
+
+<KBD>
+&lt;INPUT TYPE=TEXT NAME="ADDRESS" VALUE="44 Cherry St" <FONT COLOR="#FF0000">SIZE=30</FONT>&gt;<P>
+</KBD>
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT NAME="ADDRESS" VALUE="44 Cherry St" SIZE=30>
+</FORM><P>
+보시다시피, 기본값은 20입니다. 그건 그렇고 여러분은 아마도 <EM>기본값(default value)</EM>이라는 것이 여러분이 저정하지 않으면, 브라우저가 알아서 처리하는 값이라는 것을 아실 겁니다. <BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+계속해서 <KBD>VALUE="44 Cherry St"</KBD>라는 것을 제거해봅시다. <P>
+
+<KBD>
+&lt;INPUT TYPE=TEXT NAME="ADDRESS" SIZE=30&gt;<P>
+</KBD>
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT NAME="ADDRESS" SIZE=30>
+</FORM><P>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+원한다면 사용자가 입력하는 문자의 숫자도 지정할 수 있습니다. <BR>
+10문자 이상을 <EM>입력</EM>할 수 있도록 지정해봅시다!<P>
+
+<KBD>
+&lt;INPUT TYPE=TEXT NAME="ADDRESS" SIZE=30  <FONT COLOR="#FF0000">MAXLENGTH=10</FONT>&gt;<P>
+</KBD>
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=TEXT NAME="ADDRESS" SIZE=30  MAXLENGTH=10>
+</FORM><P>
+이 수치는 가끔씩 여러모로 편리하다고 생각됩니다. 그러나 누군가가 여러분에게 팔만대장경의 전문을 보낸다고 생각지 않는 이상 
+걱정할 필요는 없겠죠. 
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+<KBD>TYPE=TEXT</KBD>와 <A NAME="password"> 아주 </A> 비슷한 것이 <KBD>TYPE=PASSWORD</KBD>입니다. 
+실제 입력된 문자 대신에 ***을 보여준다는 것을 제외하고는 완전히 같습니다. 
+여러분에게는 브라우저가 입력된 그대로를 <EM>보내주지만</EM>, 브라우저에서는 입력부분을 <EM>안보여 준다</EM>는 것 뿐입니다. <p>
+
+<KBD>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=PASSWORD&gt;</FONT><P>
+</KBD>
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=PASSWORD>
+</FORM><P>
+
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+각각의 <KBD>&lt;INPUT&gt;</KBD>은 <KBD>NAME</KBD>을 가져야 한다는 것을 기억하세요.<P>
+
+<KBD>
+&lt;INPUT TYPE=PASSWORD <FONT COLOR="#FF0000">NAME="USER PASSWORD"</FONT>&gt;<P>
+</KBD>
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=PASSWORD NAME="USER PASSWORD">
+</FORM><P>
+<KBD>SIZE</KBD>, <KBD>VALUE</KBD>, 그리고 <KBD>MAXLENGTH</KBD> 속성은 여기서도 통합니다. 
+그건 그렇고 <KBD>&lt;TAG&gt;</KBD>라는 것은 브라우저에게 무엇을 하라고 알려줍니다. 
+<KBD>ATTRIBUTE</KBD>는 <KBD>&lt;TAG&gt;</KBD> 안에서 브라우저에게 <EM>어떻게</EM> 그것을 하라는지 알려줍니다. <BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+<A NAME="radio"> 다음</A>은 Radio 버튼과 Check 박스입니다. Radio 버튼은 사용자가 여러가지 선택사항 중에 하나를 선택하도록 해줍니다. 
+Check 박스는 사용자가 여러가지 선택사항 중에서 하나 또는 그 이상 또는 <EM>모두</EM>를 선택하게 끔 해줍니다. <BR>
+우선 Radio 버튼을 몇개 만들어 봅시다.<P>
+
+<KBD>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=RADIO NAME="BEST FRIEND"&gt;</FONT>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=RADIO NAME="BEST FRIEND">
+</FORM><P>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+
+자 2개를 더 추가해 볼까요.<P>
+
+<KBD>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND"&gt;<BR>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=RADIO NAME="BEST FRIEND"&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=RADIO NAME="BEST FRIEND"&gt;</FONT><P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=RADIO NAME="BEST FRIEND">
+<INPUT TYPE=RADIO NAME="BEST FRIEND">
+<INPUT TYPE=RADIO NAME="BEST FRIEND">
+</FORM><P>
+음..... 각각의 라디오 버튼에 줄넘김(line break)을 해줘야 겠군요.
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+<KBD>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND"&gt;<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND"&gt;<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND"&gt;<FONT COLOR="#FF0000">&lt;P&gt;</FONT><P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=RADIO NAME="BEST FRIEND"><BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND"><BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND"><P>
+</FORM><P>
+각각의 input은 똑같은 이름을 가진다는 것에 유의하세요. 이유는 곧 말씀드리겠습니다. 
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+각각의 Radio Button은 <KBD>VALUE</KBD>가 할당되어야 합니다.<P>
+<KBD>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" <FONT COLOR="#FF0000">VALUE="Ed"</FONT>&gt;&lt;BR&gt;<BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" <FONT COLOR="#FF0000">VALUE="Rick"</FONT>&gt;&lt;BR&gt;<BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" <FONT COLOR="#FF0000">VALUE="Tom"</FONT>&gt;&lt;P&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Ed"><BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Rick"><BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Tom"><P>
+</FORM><P>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+자! 이제는 각각의 버튼에 딱지를 붙입시다.<P>
+<KBD>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Ed"&gt; <FONT COLOR="#FF0000">Ed Holleran</FONT>&lt;BR&gt;<BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Rick"&gt; <FONT COLOR="#FF0000">Rick Weinberg</FONT>&lt;BR&gt;<BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Tom"&gt; <FONT COLOR="#FF0000">Tom Studd</FONT>&lt;P&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Ed"> Ed Holleran<BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Rick"> Rick Weinberg<BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Tom"> Tom Studd<P>
+</FORM><P>
+원한다면 html 태그로 이 라벨들을 수정할 수도 있습니다.<BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+기본적으로 Radio 버튼은 끝냈습니다. 위의 버튼에 원한는 말을 추가해서 기본선택사항을 선택해봅시다(optional). <P>
+<KBD>
+<FONT COLOR="#FF0000"> 가장 친한 친구는? &lt;BR&gt;</FONT><BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Ed" <FONT COLOR="#FF0000">CHECKED</FONT>&gt; Ed Holleran&lt;BR&gt;<BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Rick"&gt; Rick Weinberg&lt;BR&gt;<BR>
+&lt;INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Tom"&gt; Tom Studd&lt;P&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+가장 친한 친구는?<BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Ed" CHECKED> Ed Holleran<BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Rick"> Rick Weinberg<BR>
+<INPUT TYPE=RADIO NAME="BEST FRIEND" VALUE="Tom"> Tom Studd<P>
+</FORM><P>
+사용자는 하나의 선택사항만을 선택할 수 있습니다. 그들이 선택한 것은 (그들이 누구를 선택하든지) 여러분에게 <KBD>BEST FRIEND=Ed</KBD>라는 이름/값으로 보내집니다. <BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+<A NAME="check"> 체크박스 만들기</A>도 완전히 같습니다. 이것으로 시작을 해볼까요.<P>
+
+<KBD>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=CHECKBOX NAME="Ed"&gt;</FONT>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=CHECKBOX NAME="Ed">
+</FORM><P>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+3객를 더 추가해봅시다. 그러나 이번에는 각각에 서로 다른  <KBD>이름</KBD>을 줍시다. (줄넘김을 해줍시다.)<P>
+
+<KBD>
+&lt;INPUT TYPE=CHECKBOX NAME="ED"&gt;<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=CHECKBOX NAME="Rick"&gt;&lt;BR&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=CHECKBOX NAME="Tom"&gt;&lt;BR&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&lt;INPUT TYPE=CHECKBOX NAME="BM"&gt;&lt;P&gt;</FONT><P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=CHECKBOX NAME="Ed"><BR>
+<INPUT TYPE=CHECKBOX NAME="Tom"><BR>
+<INPUT TYPE=CHECKBOX NAME="Rick"><BR>
+<INPUT TYPE=CHECKBOX NAME="BM"><P>
+</FORM>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+각각의 Check 박스는 똑같은 <KBD>VALUE</KBD>를 가집니다.<P>
+
+<KBD>
+&lt;INPUT TYPE=CHECKBOX NAME="ED"<FONT COLOR="#FF0000"> VALUE="YES"</FONT>&gt;&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="Rick"<FONT COLOR="#FF0000"> VALUE="YES"</FONT>&gt;&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="Tom"<FONT COLOR="#FF0000"> VALUE="YES"</FONT>&gt;&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="BM"<FONT COLOR="#FF0000"> VALUE="YES"</FONT>&gt;&lt;P&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=CHECKBOX NAME="Ed" VALUE="YES"><BR>
+<INPUT TYPE=CHECKBOX NAME="Tom" VALUE="YES"><BR>
+<INPUT TYPE=CHECKBOX NAME="Rick" VALUE="YES"><BR>
+<INPUT TYPE=CHECKBOX NAME="BM" VALUE="YES"><P>
+</FORM>
+주의- Check 박스에서는 <KBD>NAME</KBD>이 변수이고, <KBD>VALUE</KBD>는 같고, 
+반면 Radio 버튼은 <KBD>VALUE</KBD>가 변수이고 <KBD>NAME</KBD>은 같습니다.
+상심하지 마세요. 나도 단순해서 잘 헷갈리니까.
+그래서 저도 html 참서서에 <STRONG>엄청</STRONG> 의지를 한답니다. 
+(내머리로 이것 모두를 생각했다고요?? 홍홍!)<P>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+네, 각 박스에 이름을 줍시다.<P>
+
+<KBD>
+&lt;INPUT TYPE=CHECKBOX NAME="ED" VALUE="YES"&gt;<FONT COLOR="#FF0000"> Ed Holleran</FONT>&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="Rick" VALUE="YES"&gt;<FONT COLOR="#FF0000"> Rick Weinberg</FONT>&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="Tom" VALUE="YES"&gt;<FONT COLOR="#FF0000"> Tom Studd</FONT>&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="BM" VALUE="YES"&gt;<FONT COLOR="#FF0000"> Burgermeister Meisterburger</FONT>&lt;P&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<INPUT TYPE=CHECKBOX NAME="Ed" VALUE="YES"> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Rick" VALUE="YES"> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Tom" VALUE="YES"> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="BM" VALUE="YES"> Burgermeister Meisterburger<P>
+</FORM>
+
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+마지막으로 위의 체크박스에 무언가를 추가해봅시다. 기본적으로 두어개를 선택하게 해봅시다. <P>
+
+<KBD>
+<FONT COLOR="#FF0000"> 친구는?&lt;BR&gt;</FONT><BR>
+&lt;INPUT TYPE=CHECKBOX NAME="ED" VALUE="YES"<FONT COLOR="#FF0000"> CHECKED</FONT>&gt; Ed Holleran&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="Rick" VALUE="YES"&gt; Rick Weinberg&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="Tom" VALUE="YES"<FONT COLOR="#FF0000"> CHECKED</FONT>&gt; Tom Studd&lt;BR&gt;<BR>
+&lt;INPUT TYPE=CHECKBOX NAME="BM" VALUE="YES"&gt; Burgermeister Meisterburger&lt;P&gt;<P>
+</KBD>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+친구는?<BR>
+<INPUT TYPE=CHECKBOX NAME="Ed" VALUE="YES" CHECKED> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Rick" VALUE="YES"> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Tom" VALUE="YES" CHECKED> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="BM" VALUE="YES"> Burgermeister Meisterburger<P>
+</FORM>
+
+사용자는 선택사항 중에서 1, 2, 또는 하나도 선태하지 않거나 모두를 선택할 수 있을 것입니다.
+그들이 선택한 것은 여러분에게 name/value로 보내집니다. <P> 
+<KBD>Ed=YES</KBD><BR>
+<KBD>Tom=YES</KBD><BR>
+(무엇을 선택하든지 ... 선택을 하지 않으면, 아무것도 보내지지 않겠죠)
+
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+똑같은 그룹의 사람들에게 3가지 다른 질문을 하려고 한다면 어떻게 될지 궁금해지네요.
+역시 난 천재란 말이야! <P>
+네, 이제 해결이 되었군요. 보여드리죠. <P>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<CENTER>
+<TABLE WIDTH=600 BORDER=1 CELLSPACING=1><TR>
+
+<TD WIDTH=199>
+친구는?<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..Ed" VALUE="YES"> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..Rick" VALUE="YES"> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..Tom" VALUE="YES"> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..BM" VALUE="YES"> Burgermeister<P>
+</TD>
+
+<TD WIDTH=200>
+누구에게 돈을 빌리겠습니까?<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...Ed" VALUE="YES"> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...Rick" VALUE="YES"> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...Tom" VALUE="YES"> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...BM" VALUE="YES"> Burgermeister<P>
+</TD>
+
+<TD WIDTH=199>
+여동생을 소개하고픈 사람은?<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...Ed" VALUE="YES"> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...Rick" VALUE="YES"> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...Tom" VALUE="YES"> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...BM" VALUE="YES"> Burgermeister<P>
+</TD>
+
+</TR></TABLE>
+</CENTER>
+</FORM>
+
+각각의 form에 중복되는 <KBD>NAME</KBD>이 있어서는 안된다는 것이 사실입니다. 
+그래서, 우리는 각각의 질문에 <EM>다른 이름</EM>을 사용할 수 있을 겁니다.
+제가 안된다고 말할 때는, 여러분의 컴퓨터가 고장난다는 것을 의미하는 것은 아닙니다... 
+고작해야, 브라우저가 혼동한다거나, 또는 parser (Mailto Formatter가 parser입니다.), 또는 cgi 스크립트가 혼동한다는 거죠.
+고작해야 제대로 이해해야할 form 데이터가 혼동을 일으키겠죠.<P> 
+다음은 이러한 세질문에 관한 html입니다.
+<KBD>&lt;TABLE&gt;</KBD> 태그는 <FONT COLOR="#008000"> 초록색</FONT>입니다. 
+구분을 명확하게 하기위해서지, form에는 영향을 미치지 않습니다.
+<KBD>&lt;TABLE&gt;</KBD> 태그에 대해 다시 한번 상기하고 싶으시다면, 
+<A HREF="../../../../tppmsgs/msgs0.htm#4" tppabs="http://junior.apk.net/~jbarta/tutor/tables/index.html">Table Tutor</A>로 들러주세요.<P>
+
+<KBD>
+<FONT COLOR="#008000">&lt;CENTER&gt;</FONT><BR>
+<FONT COLOR="#008000">&lt;TABLE WIDTH=600 BORDER=1 CELLSPACING=1&gt;&lt;TR&gt;</FONT><P>
+
+<FONT COLOR="#008000">&lt;TD WIDTH=199&gt;</FONT><BR>
+친구는?&lt;BR&gt;<BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Friend?..Ed" VALUE="YES"&gt; Ed Holleran&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Friend?..Rick" VALUE="YES"&gt; Rick Weinberg&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Friend?..Tom" VALUE="YES"&gt; Tom Studd&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Friend?..BM" VALUE="YES"&gt; Burgermeister&lt;P&gt;</NOBR><BR>
+<FONT COLOR="#008000">&lt;/TD&gt;</FONT><P>
+
+<FONT COLOR="#008000">&lt;TD WIDTH=200&gt;</FONT><BR>
+돈을 빌리고픈 사람은?&lt;BR&gt;<BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Lend money?...Ed" VALUE="YES"&gt; Ed Holleran&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Lend money?...Rick" VALUE="YES"&gt; Rick Weinberg&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Lend money?...Tom" VALUE="YES"&gt; Tom Studd&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Lend money?...BM" VALUE="YES"&gt; Burgermeister&lt;P&gt;</NOBR><BR>
+<FONT COLOR="#008000">&lt;/TD&gt;</FONT><P>
+
+<FONT COLOR="#008000">&lt;TD WIDTH=199&gt;</FONT><BR>
+여동생을 소개하고픈 사람은?&lt;BR&gt;<BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Date sister?...Ed" VALUE="YES"&gt; Ed Holleran&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Date sister?...Rick" VALUE="YES"&gt; Rick Weinberg&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Date sister?...Tom" VALUE="YES"&gt; Tom Studd&lt;BR&gt;</NOBR><BR>
+<NOBR>&lt;INPUT TYPE=CHECKBOX NAME="Date sister?...BM" VALUE="YES"&gt; Burgermeister&lt;P&gt;</NOBR><BR>
+<FONT COLOR="#008000">&lt;/TD&gt;</FONT><P>
+
+<FONT COLOR="#008000">&lt;/TR&gt;&lt;/TABLE&gt;</FONT><BR>
+<FONT COLOR="#008000">&lt;/CENTER&gt;</FONT><BR>
+</KBD>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+사용자가 다음의 박스를 체크했다고 가정해 봅시다....<P>
+
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<CENTER>
+<TABLE WIDTH=600 BORDER=1 CELLSPACING=1><TR>
+
+<TD WIDTH=199>
+친구는?<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..Ed" VALUE="YES" CHECKED> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..Rick" VALUE="YES" CHECKED> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..Tom" VALUE="YES" CHECKED> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="Friend?..BM" VALUE="YES"> Burgermeister<P>
+</TD>
+
+<TD WIDTH=200>
+돈을 빌리고픈 사람은?<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...Ed" VALUE="YES"> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...Rick" VALUE="YES"> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...Tom" VALUE="YES" CHECKED> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="Lend money?...BM" VALUE="YES" CHECKED> Burgermeister<P>
+</TD>
+
+<TD WIDTH=199>
+여동생을 소개하고픈 사람은?<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...Ed" VALUE="YES" CHECKED> Ed Holleran<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...Rick" VALUE="YES" CHECKED> Rick Weinberg<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...Tom" VALUE="YES"> Tom Studd<BR>
+<INPUT TYPE=CHECKBOX NAME="Date sister?...BM" VALUE="YES" CHECKED> Burgermeister<P>
+</TD>
+
+</TR></TABLE>
+</CENTER>
+</FORM>
+...그렇게 하시면 여러분에게 다음의 name/value pair를 전송합니다.<P>
+
+<KBD>
+Friend?..Ed=YES<BR>
+Friend?..Rick=YES<BR>
+Friend?..Tom=YES<BR>
+Lend money?...Tom=YES<BR>
+Lend money?...BM=YES<BR>
+Date sister?...Ed=YES<BR>
+Date sister?...Tom=YES<BR>
+Date sister?...BM=YES<P>
+</KBD>
+
+멋있죠!<P>
+
+<CENTER>
+<A HREF="lesson01.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson01.html"><FONT SIZE=5><STRONG><KBD>&lt;--BACK&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson03.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson03.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER><P>
+
+<CENTER><TABLE WIDTH=470 BORDER=1 CELLSPACING=0 CELLPADDING=8><TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson01.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson01.html">Lesson 1</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 2</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson03.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson03.html">Lesson 3</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html#index" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson05.html#index">Index</A></TD>
+</TR><TR><TD ALIGN=center VALIGN=bottom COLSPAN=7>
+<EM><STRONG><FONT SIZE=5><A HREF="../../../../tppmsgs/msgs0.htm#3" tppabs="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD></TR></TABLE></CENTER>
+
+</BODY>
+</HTML>
+

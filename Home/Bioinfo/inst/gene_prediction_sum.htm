@@ -1,0 +1,203 @@
+<p><font color="#000000" size="2">Gene Prediction(유전자 예측)</font></p>
+<p><font color="#000000" size="2">DNA 염기 서열 --&gt; 단백질 번역 부위, 전사 조절 부위(Promoter, 
+  etc)</font></p>
+<p><font color="#000000" size="2"><strong><u>개 요</u></strong></font></p>
+<p><font color="#000000" size="2">ORF : 6 possible ORF</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">Prokaryotev: Met --&gt; Stop codon, 가장 긴 길이(수천 
+    bp) &lt;그림 8.1&gt;</font></p>
+  <p><font color="#000000" size="2">Eukaryote : Intron --&gt; Stop condon 발생시켜 
+    예측 어려움</font></p>
+  <blockquote> 
+    <p><font color="#000000" size="2">DNA-&gt;mRNA-&gt;Protein<br>
+      1) Universal code differences &lt;표 8.2&gt;<br>
+      2) Differences of mRNA splicing according to the tissues<br>
+      3) Sequence changing of mRNA</font></p>
+  </blockquote>
+</blockquote>
+<p><font color="#000000" size="2"><strong>Testing the Reliability of an ORF Prediction</strong></font></p>
+<p><font color="#000000" size="2">단백질 번역 DNA 서열 != 무작위 서열 --&gt; 유전자 예측에 이용</font></p>
+<p><font color="#000000" size="2">생물 종에 따른 동일 아미노산 지정 코돈의 사용 빈도 차이(표 8.3) --&gt; 
+  종에 따른 ORF 구별</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">코돈 쌍의 빈도(음계 같을까?), 엑손, 인트론 영역의 차이, 정지 코돈 전의 
+    코돈 사용 빈도<br>
+    HIgh GC 경우 3번째 코돈에서 G, C 의 사용 빈도 차이 등.</font></p>
+</blockquote>
+<p><font color="#000000" size="2">1) 코돈의 3번째 염기는 같을 확율이 크다(생물 종과 ORF 종류에 무관).</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2"><a href="http://gcgserver.umdnj.edu/WP10.3_HTMLdocs/testcode.html">TESTCODE</a> 
+    &lt;그림 2&gt;</font></p>
+</blockquote>
+<p><font color="#000000" size="2">2) 같은 생물종의 다른 유전자와 코돈 사용 빈도가 일치하는가? (유전자 자료 
+  필요)</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2"><a href="http://www.umdnj.edu/gcg/codonfrequency.html">CODONFREQUENCY</a> 
+    &lt;그림 3&gt;</font></p>
+</blockquote>
+<p><font color="#000000" size="2">3) 번역 예측 단백질 서열이 밝혀진 단백질과 유사성을 갖는가?</font></p>
+<p><font color="#000000" size="2"><strong>Eukaryotic genes have repeated sequence 
+  elements that probably reflect Nucleosome structure</strong></font></p>
+<p><font color="#000000" size="2">Nucleosome 연관 염기서열 반복 서열 양상을 컴퓨터 모델링으로 풀어봤다(HMM, 
+  기타 pattern-Searcher)</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">10 bp 반복 - 1 turn / 10 bp, Not T, A, G, C 
+    pattern &lt;그림 8.4&gt;</font></p>
+  <p><font color="#000000" size="2">Promoter 서열 패턴 - Major groove, bend more easily, 
+    inside --&gt; TT/AA dinucleotides &lt;그림 8.5&gt;</font></p>
+  <p><font color="#000000" size="2">Chromtin loop : MARS(Matrix attachement regions), 
+    SARS(Scaffold-associated regions) --&gt; Indicator of the presence of expressed 
+    genes.</font></p>
+  <p><font color="#000000" size="2">Mars-FINDER( 현재 어디 있는지 알 수 없음 )</font></p>
+  <p><font color="#000000" size="2">&lt;그림 8.4&gt; Hidden Markov Model</font></p>
+</blockquote>
+<p><font color="#000000" size="2"><u>How? Method(방법론)</u></font></p>
+<p><font color="#000000" size="2"><strong>미생물 게놈에서 유전자 예측</strong></font></p>
+<p><font color="#000000" size="2">진핵생물에서 보다는 쉽다 : 인트론 없음, 프로모터 부위와 전사, 번역 시작부위에 
+  잘 보존된 서열</font></p>
+<p><font color="#000000" size="2">대장균 lexA 유전자 &lt;그림 8.6&gt;</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">Inverted Repeats</font></p>
+  <p><font color="#000000" size="2">1) -10 (Pribnow box) : RNA 중합효소 결합 부위<br>
+    2) -35 : RNA 중합효소 인식 부위<br>
+    3) Shine-Dalgano 서열 : 번역 개시 전 leader, 5'GGAGG3' rRNA 결합부위 ( Lac 5'AGGA3')</font></p>
+  <p><font color="#000000" size="2">4) Regulation site : repressor 결합 부위</font></p>
+  <p><font color="#000000" size="2">공통적인 조절 서열 &lt;-- 다중정렬, 신경망 모델</font></p>
+</blockquote>
+<p><font color="#000000" size="2">HMM codon model &lt;그림8.7&gt;</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">생물 종마다 적합하게 training 하여 유전자 예측 가능성을 높인다. 코돈쌍 
+    출현 빈도 높다.</font></p>
+  <p><font color="#000000" size="2"><a href="http://exon.gatech.edu/GeneMark/hmmchoice.html">GeneMark.HMM</a></font></p>
+</blockquote>
+<p><font color="#000000" size="2"><strong>진핵생물에서유전자 예측</strong></font></p>
+<p><font color="#000000" size="2">새로운 DNA, 단벡질 서열 : BLAST, FASTA 에서 기존 DNA, 단백질 
+  자료와 비교</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">1) 일치<br>
+    2) 부분 일치 - 구조 예측 등<br>
+    3) 불일치 - 잘 보존되지 않은 서열, 엑손 분위가 특이 --&gt;?</font></p>
+  <p><font color="#000000" size="2">cDNA ,EST</font></p>
+</blockquote>
+<p><font color="#000000" size="2">엑손, 엑손-인트론 경계, 프로모터 부위 --&gt; 특이 패턴 인식 S/W, 
+  신경망 서열 분석</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">6-mers alnalysis, neural and pattern discrimination 
+    methods</font></p>
+</blockquote>
+<p><font color="#000000" size="2"><strong>신경망(Neura lNetworks)</strong></font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">GRAIL II (Gene Recognition and Aalysis Internet 
+    Link) &lt;그림 8.8&gt;</font></p>
+  <blockquote> 
+    <p><font color="#000000" size="2">단백질 번역 영역, Poly-A 부위, 포로모터 --&gt; 유전자 모델 
+      구축 --&gt; 번역 유전자 예측, DB 탐색 기능</font></p>
+    <p><font color="#000000" size="2"><a href="http://compbio.ornl.gov/Grail-1.3/index.html">Grail 
+      1.3</a></font></p>
+    <p><font color="#000000" size="2"><a href="http://bioweb.pasteur.fr/seqanal/interfaces/grailclnt.html">GrailClient</a></font></p>
+  </blockquote>
+  <p><font color="#000000" size="2">GeneParser : 동적 프로그램밍 접근, 엔속과 인트론 예측, 일치, 
+    불일치, 공백 - 점수 계산</font></p>
+  <blockquote> 
+    <p><font color="#000000" size="2">1) 인트론, 엑손 - hexamer frequency table<br>
+      2) Traning 염기 서열 - Indicator matirics, compositional complexity, length 
+      distribution of exons, splicing signal on weight matirics<br>
+      3) 점수 계산<br>
+      4) 동적 프로그램밍<br>
+      5) 각 훈련 서열마다 2-4) 반복<br>
+      6) 예측 정확도 결정<br>
+      7) 판단이 모호하면 가중치 사용<br>
+      8) 판단 기준 도달 -&gt; 예측</font></p>
+  </blockquote>
+</blockquote>
+<p><font color="#000000" size="2">패턴 분별 방법(Pattern Discrimination Methods)</font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">6-mer exon preference csore(EPS)<br>
+    3'-flanking splice site(3'SS)</font></p>
+  <p><font color="#000000" size="2">Linear, Quadratic discriminant analysis(<a href="http://industry.ebi.ac.uk/%7Ethanaraj/MZEF-SPC.html">MZEF</a>) 
+    &lt;그림 8.9&gt;</font></p>
+</blockquote>
+<p><font color="#000000" size="2"><strong>유전자 예측 방법 평가</strong></font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">TP True positive, FP False positive, TN True 
+    negative, FN False negative</font></p>
+  <p><font color="#000000" size="2">1) No. of Actual positive, AP = TP + FN<br>
+    2) AN = TN + FP<br>
+    3) Predicted NO. of positive, PP = TP + FP<br>
+    4) PN = PN + FN</font></p>
+  <p><font color="#000000" size="2">Sensitivity, SN = TP / AP<br>
+    Specificith, SP = TP / PP<br>
+    Corelation coefficient, CC = [TP x TN - FP x FN]/SQRT[ANxPPxAPxPN]</font></p>
+  <table width="300" border="1" cellspacing="1" cellpadding="1">
+    <tr> 
+      <td>&nbsp;</td>
+      <td><div align="center"><font color="#000000" size="2">SN</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">SP</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">CC</font></div></td>
+    </tr>
+    <tr> 
+      <td><font color="#000000" size="2">Grail II</font></td>
+      <td><div align="center"><font color="#000000" size="2">0.79</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">0.93</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">0.95</font></div></td>
+    </tr>
+    <tr> 
+      <td><font color="#000000" size="2">FGENEH</font></td>
+      <td><div align="center"><font color="#000000" size="2">0.92</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">0.93</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">0.95</font></div></td>
+    </tr>
+    <tr> 
+      <td><font color="#000000" size="2">MZEF</font></td>
+      <td><div align="center"><font color="#000000" size="2">0.83</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">0.85</font></div></td>
+      <td><div align="center"><font color="#000000" size="2">0.89</font></div></td>
+    </tr>
+    <tr> 
+      <td colspan="4"><div align="right"><font color="#000000" size="2">By Zhang, 
+          1997</font></div></td>
+    </tr>
+  </table>
+</blockquote>
+<p><font color="#000000" size="2">&lt;표 8.4&gt;</font></p>
+<p><font color="#000000" size="2"><strong>대장균에서 프로모터 예측(Promoter prediction in 
+  E.coli)</strong></font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">1) -10, 6bp 길이 TATAAT, Pribnow box<br>
+    2) -35, 6 bp long TTGACA<br>
+    3) 위 두 서열 간격 = 17 bp +4-2<br>
+    4) +1 Weaker region</font></p>
+</blockquote>
+<p><font color="#000000" size="2">FINDERPATTERNS : 정규식 이용 ex) GAT(TG,T,G]{1,4}, 
+  Prosite, PHI_Blast 정규식과 비슷</font></p>
+<p><font color="#000000" size="2"><a href="http://www-unix.mcs.anl.gov/compbio/PatScan/HTML/patscan.html">PatSCan</a></font></p>
+<p><font color="#000000" size="2"><strong>정렬된 프로모터 서열을 이용한 점수표 방법</strong></font></p>
+<p><font color="#000000" size="2">&lt;표 8.5&gt;<br>
+  </font></p>
+<p><font color="#000000" size="2">&lt;그림 8.10&gt;</font></p>
+<p><font color="#000000" size="2"><strong>Reliability of the Matrix Method</strong></font></p>
+<p><font color="#000000" size="2">알려진 포로모터와 무작위 서열 간의 점수 비교</font></p>
+<p><font color="#000000" size="2">문제점 : </font></p>
+<blockquote> 
+  <p><font color="#000000" size="2">1) 점수표 가정처럼 점수 합이 부가적이지 않다.<br>
+    2) 프로모터가 같은 클라스로 가정, 다른 RNA 중합효소-다른 시그마 인자<br>
+    3) HMM 다른 염기 영향 없음, 다른 위치의 염기 영향은 짧은 훈련용 서열에서 발견되지 못함</font></p>
+</blockquote>
+<p><font color="#000000" size="2">(1) SCroing Matix</font></p>
+<p><font color="#000000" size="2">(2) Neural Netwoks</font></p>
+<p><font color="#000000" size="2">&lt;그림 8.11&gt;</font></p>
+<p><font color="#000000" size="2"><strong>진핵생물에서 프로모터 예측</strong></font></p>
+<p><font color="#000000" size="2">TATA box, TATAWDR (D is not C, R is G or A)<br>
+  INR, TFIID<br>
+  CCAAT box(half of the bertebrate)<br>
+  GC box<br>
+  Enhancer<br>
+  Remodeling - nucelosome structure</font></p>
+<p><font color="#000000" size="2">Weak interactions --&gt; Strong binding of the 
+  complex and the Promoter</font></p>
+<p><font color="#000000" size="2">&lt;그림 8.13&gt;<br>
+  </font></p>
+<blockquote> 
+  <p>&nbsp;</p>
+</blockquote>
+

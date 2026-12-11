@@ -1,0 +1,33 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Show()
+			{
+				str = "목록 상자의 형태 : " + document.myForm.list.type + "\n";
+				str += "목록 상자의 이름 : " + document.myForm.list.name + "\n";
+				str += "목록 상자에 있는 항목의 수 : " + document.myForm.list.length + "\n";
+				str += "현재 선택된 항목의 인덱스 번호 : " + document.myForm.list.selectedIndex;
+				alert(str);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Select 객체 예제 </H1>
+		다음 단추를 누르면 목록 상자에 대한 정보를 알 수 있습니다.<P>
+		<FORM NAME="myForm">
+			<SELECT NAME="list" SIZE="5">
+				<OPTION>야후
+				<OPTION>알타비스타
+				<OPTION>라이코스
+				<OPTION>네이버
+				<OPTION>심마니
+			</SELECT><P>
+			<INPUT TYPE="button" VALUE="보기" onClick="Show()">
+		</FORM>
+	</BODY>
+</HTML>

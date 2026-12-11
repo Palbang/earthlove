@@ -1,0 +1,40 @@
+<html>
+<body>
+<? 
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT div, final_eval FROM $code WHERE div = $div"; 
+$result = mysql_query($query);
+$t_no = mysql_num_rows($result);
+ 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+
+######### 비디오 선정 투표 개표 ##########
+for ($i=0; $i<$t_no; $i++)
+{
+     mysql_data_seek($result,$i);
+	 $row = mysql_fetch_array($result);
+	 $div = $row["div"];
+	 $video_count = $row["final_eval"];
+	 $videocount[$video_count] = $videocount[$video_count] + 1;
+} 
+
+include "video_title";
+
+echo "<table border=1>";
+echo ("<tr><td align='center' colspan='2' bgcolor='#ffdddd'><font size=3>".$div ." 교시 반</font></td>");
+for ($i=0; $i<=5; $i++)
+{
+	echo ("<tr><td bgcolor='#ffffdd'><font size=2>".$video_title[$j][$i]."</font></td><td width=100 align=center>".$videocount[$i+1]."</td></tr>");
+}
+
+echo "</table>";	
+?>      
+
+</body> 
+</html> 

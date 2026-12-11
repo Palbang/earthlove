@@ -1,0 +1,69 @@
+H1 {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 16pt; FONT-WEIGHT: bold; LINE-HEIGHT: 22pt; TEXT-ALIGN: left
+}
+H1.section {
+	COLOR: #990000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 16pt; FONT-WEIGHT: bold; LINE-HEIGHT: 22pt; TEXT-ALIGN: left
+}
+H2.subhead {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 11pt; FONT-WEIGHT: normal; LINE-HEIGHT: 15pt; TEXT-ALIGN: left
+}
+H2.rhead {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 11pt; FONT-WEIGHT: bold; LINE-HEIGHT: 15pt; MARGIN-BOTTOM: 5px; MARGIN-TOP: 25px; TEXT-ALIGN: left
+}
+P {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 9pt; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt; TEXT-ALIGN: left; TEXT-INDENT: 15px
+}
+A:link {
+	COLOR: #990000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; TEXT-DECORATION: underline
+}
+A:visited {
+	COLOR: #333333; FONT-FAMILY: "arial", "helvetica", "sans-serif"; TEXT-DECORATION: underline
+}
+A:active {
+	COLOR: #990000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; TEXT-DECORATION: underline
+}
+UL {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 9pt; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt; LIST-STYLE: disc outside; TEXT-ALIGN: left
+}
+OL {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 9pt; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt; LIST-STYLE: decimal outside; TEXT-ALIGN: left
+}
+SUP {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 7pt; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt
+}
+SUB {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 7pt; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt
+}
+DIV.authorinfo {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 8pt; FONT-STYLE: italic; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt; MARGIN-TOP: 5px; TEXT-ALIGN: right
+}
+DIV.caption {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 9pt; FONT-WEIGHT: bold; LINE-HEIGHT: 16pt; MARGIN-TOP: 10px; TEXT-ALIGN: left
+}
+DIV.company {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 10pt; FONT-STYLE: normal; FONT-WEIGHT: bold; TEXT-ALIGN: left
+}
+DIV.dateline {
+	COLOR: #990000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 9pt; FONT-WEIGHT: bold; LINE-HEIGHT: 14pt; TEXT-ALIGN: left
+}
+DIV.info {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 8pt; FONT-WEIGHT: normal; LINE-HEIGHT: 12pt; TEXT-ALIGN: center
+}
+DIV.intro {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 9pt; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt; TEXT-ALIGN: left
+}
+DIV.refs {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 8pt; FONT-WEIGHT: normal; LINE-HEIGHT: 12pt; MARGIN-BOTTOM: 20px; MARGIN-TOP: 20px; TEXT-ALIGN: left
+}
+SPAN.authorinfo2 {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 8pt; FONT-STYLE: normal; FONT-WEIGHT: normal; LINE-HEIGHT: 14pt
+}
+SPAN.byline {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 9pt; FONT-WEIGHT: bold; LINE-HEIGHT: 11pt; TEXT-ALIGN: left
+}
+SPAN.companyinfo {
+	COLOR: #000000; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 8pt; FONT-WEIGHT: normal; TEXT-ALIGN: left
+}
+SPAN.credit {
+	COLOR: #333333; FONT-FAMILY: "arial", "helvetica", "sans-serif"; FONT-SIZE: 8pt; FONT-WEIGHT: normal; LINE-HEIGHT: 9pt; TEXT-ALIGN: left
+}

@@ -1,0 +1,134 @@
+<HTML><HEAD><TITLE>KNT Main-Index</TITLE>
+<META content="text/html; charset=ks_c_5601-1987" http-equiv=Content-Type>
+<script>
+<!--
+function OnMenu(currentMenu)
+{
+ for(i=1;i<=5;i++)
+   {
+   menu=eval("document.all.menu"+i+".style");
+   menu.visibility="hidden";
+   }
+   menu=eval("document.all."+currentMenu+".style");
+   menu.visibility="visible";
+   menu.pixelLeft=55;
+   if(currentMenu=='menu1'){
+   menu.pixelTop =176; }
+   else {
+   menu.pixelTop =356; }   
+}
+function MouseLocationCheck(e)
+{
+   xLocation=window.event.x;
+   if(xLocation>150)
+ {
+   for(i=1;i<=5;i++)
+      {
+      menu=eval("document.all.menu"+i+".style");
+      menu.visibility="hidden";
+      }
+ }
+}
+document.onmousemove=MouseLocationCheck;
+//-->
+</script>
+
+<STYLE type=text/css>
+<!--
+A:link {
+        COLOR: #444444; TEXT-DECORATION: none
+}
+A:visited {
+        COLOR: #444444; TEXT-DECORATION: none
+}
+A:active {
+        COLOR: #aa4444; TEXT-DECORATION: none
+}
+A:hover {
+        COLOR: #444444; TEXT-DECORATION: underline
+}
+
+A.mainmenu
+{
+        color="#3399ff";
+        text-decoration:none;
+        font:13px;
+        font:Verdana,Arial,Helvetica,sans-serif;
+        font-weight:none;
+}
+A.submenu
+{
+        color="#0000ff";
+        text-decoration:none;
+        font:13px;
+        font:Verdana,Arial,Helvetica,sans-serif;
+        font-weight:none;
+}
+//-->
+</style>
+
+</HEAD>
+<BODY bgColor=#ddffdd link=#00e0 text=#444444 vLink=grey >
+
+<img src="isl_03.gif">
+<p>
+<font color=#995500 size=2>&nbsp;<b>[2001 봄]</b></font>
+<P><FONT color=#3399ff size=2>&nbsp;[어디로?] </FONT>
+<p>
+<TABLE bgColor=#ddffdd width=104>
+  <TBODY>
+  <TR>
+    <TD><font size=2>
+      <P><A href="#imsi" onMouseOver="OnMenu('menu1')">
+     <font color="#444444">&nbsp;생&nbsp; 각</font></A>
+   <DIV ID="menu1" Style="position:absolute; visibility:hidden; top:30">
+   <table border=0 bgcolor="#ccffcc" cellpadding=2 width=74>
+   <tr><td><a href="thout/daily_thout.html" target="windowrd">
+      <font size=2 color="#dd3333">한 생각</font></a></td></tr>
+   <tr><td><a href="mtblue/mtblumn.html" target=_blank>
+      <font size=2 color="#dd3333">청계산행</font></a></td></tr>
+   <tr><td><a href="comsto/comstomn.html" target="_blank">
+      <font size=2 color="#dd3333">컴 이야기</font></a></td></tr>
+   <tr><td><a href="enviro/envisto1.html" target="windowrd">
+      <font size=2 color="#dd3333">환경이야기</font></a></td></tr>
+   </table>
+</DIV>
+<A href="php_apl/php_apl.html" target="windowrd" onMouseOver="OnMenu('menu2')">
+<font color="#444444">&nbsp;PHP3</font></a>
+<DIV ID="menu2"></div>
+
+<A href="space/spacemn.html" target=_top title="조금 더 기다려주세요" onMouseOver="OnMenu('menu3')">
+<font color="#444444">&nbsp;우&nbsp; 주</font></a>
+<DIV ID="menu3"></div>
+
+<P><FONT color=#3399ff size=2>[(미)생물] </FONT>
+<p>
+      <A href="/life/w2000/frame_w0.html"
+      target=_top onMouseOver="OnMenu('menu4')">생명&nbsp;이해</A><font color="#3399ff" size=1>2001</font>
+<DIV ID="menu4">
+</div>
+      <A href="aquami/aquamimn.html" target="_top">수질미생물</A>
+      <BR><A href="soilmicro/sm_main.html"
+      target=_top>토양미생물</A>
+      <BR><A href="enviromicro/enviromicromn.html"
+      target=_top>환경미생물</A>
+
+
+
+<P><a href="#imsi"onMouseOver="OnMenu('menu5')"><FONT color=#3399ff size=2>[지나간 일] </FONT></a>
+<br>
+<span id = "menu5" Style="position:absolute; visibility:hidden; top:30">
+   <table border=1 bgcolor="#ccffcc" cellpadding=2 width=78>
+   <tr><td><a href="thout/daily_thout.html" target="windowrd">
+      <font size=2 color="#dd3333">한 생각</font></a></td></tr>
+   <tr><td><a href="mtblue/mtblumn.html" target=_blank>
+      <font size=2 color="#dd3333">청계산행</font></a></td></tr>
+   <tr><td><a href="comsto/comstomn.html" target="_blank">
+      <font size=2 color="#dd3333">컴 이야기</font></a></td></tr>
+   <tr><td><a href="enviro/envisto1.html" target="windowrd">
+      <font size=2 color="#dd3333">환경이야기</font></a></td></tr>
+   </table>
+</span>
+
+
+<BR></P></TD></font></TR></TBODY></TABLE></BODY></HTML>

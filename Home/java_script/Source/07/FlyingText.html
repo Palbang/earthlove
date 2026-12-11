@@ -1,0 +1,186 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			글자가 날라오는 홈페이지
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			var animationMethod = "animation_method";
+			animateElements = new Array();
+			currentElement = 0;
+			step = 0;
+			var showString;
+			function Init()
+			{
+				for (i = document.all.length - 1; i >= 0; i--)
+				{
+					element = document.all[i];
+					method = element.getAttribute(animationMethod, false);
+					if(null != method)
+					{
+						lineText = element.innerHTML;
+						showString = "";
+						startLocation = 0;
+						totalLength = lineText.length;
+						while(true)
+						{
+							endLocation = startWord(lineText, startLocation);
+							if(endLocation == -1)
+							{
+								endLocation = totalLength;
+							}
+							flyWord(lineText, startLocation, endLocation, false, "");
+							if(endLocation == totalLength)
+							{
+								break;
+							}
+							startLocation = endLocation;
+							endLocation = endWord(lineText, startLocation);
+							if(endLocation == -1)
+							{
+								endLocation = totalLength;
+							}
+							flyWord(lineText, startLocation, endLocation, true, method);
+							if(endLocation == totalLength)
+							{
+								break;
+							}
+							startLocation = endLocation;
+						}
+						document.all[i].innerHTML = showString;
+					}
+				}
+				index = 0;
+				for (i = 0; i < document.all.length; i++)
+				{
+					element = document.all[i]
+					method = element.getAttribute(animationMethod, false)
+					if (null != method)
+				      	{
+				        	if(method == "flyUP")
+					        {
+					        	element.style.posLeft = 0;
+					         	element.style.posTop = document.body.scrollTop-offsetTop(element)-element.offsetHeight;
+					        }
+					        if(method == "flyDOWN")
+					        {
+					        	element.style.posLeft = 0;
+				        		element.style.posTop = document.body.scrollTop-offsetTop(element)+document.body.offsetHeight;
+					        }
+					        if(method == "flyLEFT")
+					        {
+					        	element.style.posLeft = 10000-offsetLeft(element)-element.offsetWidth;
+					         	element.style.posTop = document.body.scrollTop-offsetTop(element)-element.offsetHeight;
+					        }
+					        if(method == "flyRIGHT")
+					        {
+					        	element.style.posLeft = 10000-offsetLeft(element)+document.body.offsetWidth;
+					         	element.style.posTop = document.body.scrollTop-offsetTop(element)-element.offsetHeight;
+					        }
+					        element.initLeft = element.style.posLeft;
+					        element.initTop = element.style.posTop;
+					        animateElements[index++] = element;
+					}
+				}
+				setTimeout("Animation()", 10)
+			}
+			function startWord(lineText, i)
+			{
+				tag = false;
+				for(; i < lineText.length; i++)
+				{
+					char = lineText.charAt(i)
+					if(char == '<')
+					{
+						tag = true;
+					}
+					if(!tag)
+					{
+						return i
+					}
+					if(char == '>')
+					{	
+						tag = false
+					}
+				}
+				return -1
+			}
+			function endWord(lineText, i)
+			{
+				space = false
+				for (; i < lineText.length; i++)
+				{
+					char = lineText.charAt(i)
+					if(char == ' ')
+						return i + 1;
+					if(char == '<')
+						return i
+				}
+				return -1
+			}
+			function offsetLeft(element)
+			{
+				xPosition = element.offsetLeft
+				e = element.offsetParent;
+				xPosition += e.offsetLeft;
+				return xPosition
+			}
+			function offsetTop(element)
+			{
+				yPosition = element.offsetTop
+				e = element.offsetParent;
+				yPosition += e.offsetTop;
+				return yPosition
+			}
+			function flyWord(lineText, startLocation, endLocation, dyn, method)
+			{
+				if(dyn)
+				{
+					showString += "<SPAN " + animationMethod + "=\"" + method + "\" style=\"position: relative; left: 10000;\">";
+				}
+				showString += lineText.substring(startLocation, endLocation);
+				if(dyn)
+				{
+					showString += "</SPAN>";
+				}
+			}
+			function Animation()
+			{
+				element = animateElements[currentElement];
+				step++;
+				moveLeft = element.initLeft / 10;
+				moveTop = element.initTop  / 10;
+				element.style.posLeft = element.style.posLeft - moveLeft;
+				element.style.posTop = element.style.posTop - moveTop;
+				if (step >= 10)
+				{
+					currentElement++
+					step = 0
+				}
+				if(currentElement < animateElements.length)
+				{
+					setTimeout("Animation()", 10)
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad = "Init()" BGCOLOR = "#000000">
+		<P align="center" animation_method = "flyDOWN">
+		<FONT SIZE = 6 COLOR = "orange">WelCome To My HomgPage</FONT>
+		</P>
+		<P align="center" animation_method = "flyRIGHT">
+		<FONT SIZE = 5 COLOR = "red">Have a Good Time and Nice Day</FONT>
+		</P>
+		<P align="center" animation_method = "flyLEFT">
+		<FONT SIZE = 4 COLOR = "lime">isundol @ hitel . net</FONT>
+		</P>
+		<CENTER>
+		<IMG SRC = "Image_13.gif">
+		</CENTER>
+		<P align="center" animation_method = "flyUP">
+		<FONT SIZE = 3 COLOR = "pink"><CODE>
+		Copyright@2000 Kim, Myoung Whan
+		</CODE></FONT>
+	</BODY>
+</HTML>

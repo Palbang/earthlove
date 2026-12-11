@@ -1,0 +1,46 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Change()
+			{
+				index = document.myForm.layer.selectedIndex;
+				if(index == 0)
+				{
+					return;
+				}
+				if(index == 1)
+				{
+					document.myLayer1.moveAbove(document.myLayer2)
+				}
+				if(index == 2)
+				{
+					document.myLayer1.moveBelow(document.myLayer2)
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		<LAYER ID="myLayer1" TOP = 150 LEFT = 290 WIDTH = 200 HEIGHT = 100 BGCOLOR="yellow">
+			1번 레이어
+		</LAYER>
+		<LAYER ID="myLayer2" TOP = 170 LEFT = 310 WIDTH = 200 HEIGHT = 100 BGCOLOR="pink">
+			2번 레이어
+		</LAYER>
+		<CENTER>
+		<FORM NAME="myForm">
+			위에올 레이어를 선택하세요<BR>
+			<SELECT NAME="layer" onChange="Change()">
+				<OPTION>선택하세요
+				<OPTION>1번 레이어
+				<OPTION>2번 레이어
+			</SELECT>
+		</FORM>
+		</CENTER>
+	</BODY>
+</HTML>

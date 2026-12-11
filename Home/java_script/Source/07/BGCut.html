@@ -1,0 +1,74 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			화면이 갈라져요.
+		</TITLE>
+		<STYLE>
+			<!--
+			.cutStyle
+			{
+				position:absolute;
+				left:0;
+				top:0;
+				background-color:red;
+				border:0;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY onLoad="Init()">
+		<DIV ID="Cut1" class="cutStyle"></DIV>
+		<DIV ID="Cut2" class="cutStyle"></DIV>
+		<DIV ID="Cut3" class="cutStyle"></DIV>
+		<DIV ID="Cut4" class="cutStyle"></DIV>
+		<DIV ID="Cut5" class="cutStyle"></DIV>
+		<DIV ID="Cut6" class="cutStyle"></DIV>
+		<DIV ID="Cut7" class="cutStyle"></DIV>
+		<DIV ID="Cut8" class="cutStyle"></DIV>
+		<DIV ID="Cut9" class="cutStyle"></DIV>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			var TimerID;
+			var cut = new Array()
+			var cutBottom = document.body.offsetHeight;
+			var cutTop=0;
+			function CutOpen()
+			{
+				cutBottom -= 10;
+				for (i = 1; i <= 9; i = i + 2)
+				{
+					cut[i].clip = "rect(0 auto " + cutBottom + " 0)";
+				}
+				cutTop += 10;
+				for (i = 2; i <= 9; i = i + 2)
+				{
+					cut[i].clip = "rect(" + cutTop + " auto auto auto)";
+				}
+				if (cutBottom <= 0)
+				{
+					clearInterval(TimerID)
+				}
+			}
+			function Init()
+			{
+				for (i = 1; i < 10; i++)
+				{	
+					cut[i] = eval("document.all.Cut" + i + ".style");
+					cut[i].width = document.body.clientWidth / 9;
+					cut[i].height = document.body.offsetHeight;
+					cut[i].left = (i - 1) * parseInt(cut[i].width);
+				}
+				TimerID = setInterval("CutOpen()",100);
+			}
+			//-->
+		</SCRIPT>
+		<CENTER>
+		<H1> 화면이 갈라지는 모습을 보시고 계십니다. </H1>
+		<IMG SRC = "Image_10.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

@@ -1,0 +1,19 @@
+<?
+include "user_function.inc";
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+
+
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "update $code set dept='', email='', passwd='' where sid = '$sid'";
+$result = mysql_query($query, $dbconn);
+
+if ($result) {
+   ########## 리스트 출력화면으로 이동한다. ##########
+  echo ("<meta http-equiv='Refresh' content='0; URL=klogin_del.html?code=$code'>");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+
+?>

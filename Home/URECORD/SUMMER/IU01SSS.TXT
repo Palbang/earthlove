@@ -1,0 +1,68 @@
+1	1997201032							0	0	93	0	0.00	
+2	1998488118							0	0	93	0	0.00	
+3	199403006		경일수	불어과	2580	KISSES_me_kr@hotmail.com		0	0	93	0	0.00	
+4	199436030		오준영	행정학과	1112	sechs11@hanmail.net		0	0	93	0	0.00	
+5	199438046							0	0	93	0	0.00	
+6	199462003							0	0	93	0	0.00	
+7	199462017		두용규	디지털정보공학과	5117	tsetse@hanmail.net		0	0	93	0	0.00	
+8	199462014		김정용	디지탈정보공학과	skanskan	jeo76@dreamwiz.com		0	0	93	0	0.00	
+9	199462038							0	0	93	0	0.00	
+10	199465107		정지훈	영어과	1231	cooljihoon@hotmail.com		0	0	93	0	0.00	
+11	199474008							0	0	93	0	0.00	
+12	199474031							0	0	93	0	0.00	
+13	199501040		김희준	영어과	hufs9540	hee7joon@hanmail.net		0	0	93	0	0.00	
+14	199501072		송인호	영어	7307	inho76@korea.com		0	0	93	0	0.00	
+15	199501132							0	0	93	0	0.00	
+16	199501136		조현주	영어학부	9455	issac95@hanmail.net		0	0	93	\N	\N	\N
+17	199501156		이시원	영어	8211	korcool@hotmail.com		0	0	93	\N	\N	\N
+18	199501138		최영수	영어과	0405	cys00@intizen.com		0	0	93	\N	\N	\N
+19	199503110							0	0	93	\N	\N	\N
+20	199507020		이완호	포르투갈어과	leee0530	manuel75@hanimail.com		0	0	93	\N	\N	\N
+21	199511006		김귀식	중국어과	9511	lookin4maself@yahoo.co.kr		0	0	93	\N	\N	\N
+22	199515031							0	0	93	\N	\N	\N
+23	199525034		김택년	법	25034			0	0	93	\N	\N	\N
+24	199525053		박지훈	법학과	1933	redtaky@hanmail.net		0	0	93	\N	\N	\N
+25	199528037		박형석	경제학	1212	parksuk@hotmail.com		0	0	93	\N	\N	\N
+26	199529042		안진호	경영학과	4728	jinho_ahn@hanmail.net		0	0	93	\N	\N	\N
+27	199529070		정경렬	경영학과	1055	fory23@hanmail.net		0	0	93	\N	\N	\N
+28	199532009		김주환	불어교육과	1111	noubliepas@hanmail.net		0	0	93	\N	\N	\N
+29	199532012		박상훈	불어교육	102987	incroyable@hanmail.net		0	0	93	\N	\N	\N
+30	199561013		권현태	영어과	1326	ht-gon@hanmail.net		0	0	93	\N	\N	\N
+31	199566012		김학재	포르투갈어	0301	goong74@hanmail.net		0	0	93	\N	\N	\N
+32	199583035		최영재	아랍어과	4624	akbar1005@hanmail.net		0	0	93	\N	\N	\N
+33	199601024		김승	영어과	1024			0	0	93	\N	\N	\N
+34	199601118		장현진	영어과	1105	jins7677@hanmail.net		0	0	93	\N	\N	\N
+35	199601139							0	0	93	\N	\N	\N
+36	199601159							0	0	93	\N	\N	\N
+37	199606007							0	0	93	\N	\N	\N
+38	199607030		허예리	포르투칼어학과	whattodo	spicylemon77@yahoo.co.kr		0	0	93	\N	\N	\N
+39	199616023		정민혁	v	443355	fadelife@hanmail.net		0	0	93	\N	\N	\N
+40	199616025		조성락	v	556677			0	0	93	\N	\N	\N
+41	199626145							0	0	93	\N	\N	\N
+42	199650084		이창훈	전자공학과	6775	iamhoon7@hanmail.net		0	0	93	\N	\N	\N
+43	199663009		김병범	독일어과	0825	uptownboy@hanmail.net		0	0	93	\N	\N	\N
+44	199663043		이승호	독일어	3043	sungho711@hanmail.net		0	0	93	\N	\N	\N
+45	199665007							0	0	93	\N	\N	\N
+46	199666010		김형주	포르투갈어과	9666010	anibal96@hanmail.net		0	0	93	\N	\N	\N
+47	199666023		용윤석	포르투갈어과	1234			0	0	93	\N	\N	\N
+48	199666030		이왕기	포르투갈어과	909090a	tomarin@hanmail.net		0	0	93	\N	\N	\N
+49	199683006		김재우	아랍어과	swat	allen77@hanmail.net		0	0	93	\N	\N	\N
+50	199700280		김도현	법학과	438250	kdh522@hanmail.net		0	0	93	\N	\N	\N
+51	199701721							0	0	93	\N	\N	\N
+52	199700739		김지혜	마인어과	wizard97	imwizard@hanmail.net		0	0	93	\N	\N	\N
+53	199701335							0	0	93	\N	\N	\N
+54	199701387		배철호	디지털정보공학과	b1387	bch0708@hanmail,net		0	0	93	\N	\N	\N
+55	199702979		조상태	법	1122310	jost1027@hanmail.net		0	0	93	\N	\N	\N
+56	199703287							0	0	93	\N	\N	\N
+57	199703338		한승만	영어과	1056823	seungmaan@hanmail.net		0	0	93	\N	\N	\N
+58	199703572							0	0	93	\N	\N	\N
+59	199800524		김연수	법학과	0201	soo79@lycos.co.kr		0	0	93	\N	\N	\N
+60	199802859							0	0	93	\N	\N	\N
+61	199803823							0	0	93	\N	\N	\N
+62	199803839		장현주	철학과	1468	hyunjoo1026@hanmauil.net		0	0	93	\N	\N	\N
+63	199900084							0	0	93	\N	\N	\N
+64	199903005		정혜진	독일어과	5220522	espace21c@hanmail.net		0	0	93	\N	\N	\N
+65	199903687		정지설	영어과	loveyou	cheekiez@hotmail.com		0	0	93	\N	\N	\N
+66	199903778		김경희	생명공학과	khkimqwer	63khkim@hanmail.net		0	0	93	\N	\N	\N
+67	200001800		신용우	노어과	9117a	kickboxershin@hanmail.net		0	0	93	\N	\N	\N
+68	199802126	\N	이보라	영어과	0705	beaugo@hanmail.net		\N	\N	93	\N	\N	\N

@@ -1,0 +1,148 @@
+<HTML>
+<HEAD>
+<TITLE>Table Tutor- Introduction</TITLE>
+<META name="description" content="Table Tutor is an easy to use guide for making HTML tables for your web documents. Presented in HTML format, it will take you step by step through all the major table tags.">
+<META name="keywords" content="table tutor,html,html tables,tables,web page design,table tag,table tags,table,tr,td,th,colspan,rowspan,cellspacing,cellpadding,attributes,html authoring,web authoring,html tutor,web tutor,html editor,html tutorial,web page tutorial,zatrabeojz,">
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="http://ad.linkexchange.com/3/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="dragon/logoshowad-free.gif" tppabs="http://ad.linkexchange.com/3/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+<CENTER>
+<FONT SIZE=7>Table Tutor</FONT><BR>
+<EM><A HREF="mailto:jbarta@apk.net">by Joe Barta</A></EM><BR>
+<A HREF="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A><BR>
+<FONT SIZE=2>참고 : <A HREF="../form/index.html">Form Tutor</A>, <A HREF="../frame/index.html">Frames Tutor</A> <BR>
+초보자는 - <A HREF="../makapage/index.html">So, you want to make a Web Page!</A></FONT><P>
+<FONT SIZE=2>이 tutorial은 zip 형식으로 <A HREF="http://interpia.net/~toohuman/tutor/table.zip">다운</A> 받을 수 있습니다. (268 K)<BR> 
+편하게 배우시고, 프라이버시도 보장을 받으세요. <BR> 세일즈맨이 방문하면 곤란하니까요.</FONT>
+</CENTER>
+
+&nbsp;<P>
+
+
+
+<!------------- start of cow stuff ----------------------------------
+<HR ALIGN=center WIDTH=95% SIZE=1 NOSHADE>
+<FONT SIZE=2 FACE="Comic Sans MS">before we start...</FONT><BR>
+<FONT SIZE=3 FACE="Comic Sans MS">Why is there a cow on this page? ...</FONT><P>
+<IMG SRC="../../cow.gif" WIDTH=238 HEIGHT=173 border="0" ALIGN=RIGHT>
+<FONT SIZE=2 FACE="Comic Sans MS">
+... Well, we've all heard of <A HREF="http://server4.cybertouch.com/tucows/index.html">TUCOWS</A> (you know, the shareware place) TUCOWS stands for <B>T</B>he <B>U</B>ltimate <B>C</B>ollection <B>O</B>f <B>W</B>insock <B>S</B>oftware. And as we all know they use a picture of a cow on their pages. Turns out some company (<STRONG>Gateway 2000</STRONG>) has come out of the woodwork saying they have a trademark on any picture of a cow with big black spots on it (or something like that) and they've threatened unspecified legal action if the pictures of the cows are not removed. Now normally I'm really a pretty easy going guy and I stay out of other people's business, but this one got my dander up. So this is my way of helping out a guy who's being bullied by some big company over a damn cow! There's <A HREF="http://server4.cybertouch.com/tucows/cow/index.html">a little more info at TUCOWS</A> and an opportunity to <A HREF="http://server4.cybertouch.com/tucows/cow/index.html">sound off</A> at the "friendly" folks at Gateway 2000.</FONT>
+<HR ALIGN=center WIDTH=95% SIZE=1 NOSHADE><P>
+--------------------end of cow stuff---------------->
+
+
+안녕하세요. 저는 Joe<IMG SRC="../makapage/pics/littlejoe.gif">입니다. 
+웹문서에 테이블(도표)을 어떻게 만드는지 간단한 레슨을 시작하려 합니다.
+도표라고 하면 단순히 <A HREF="samples/sample1.html">이러한 것들</A> 중의 하나라고 생각하실 겁니다.
+그러나 <A HREF="samples/quikpoll.html">화려한 웹페이지들</A>을 보신적이 있다면,  
+여러분은 <KBD>&lt;TABLE&gt;</KBD> 택이 아주 유용함을 알고서 흥미를 가지게 되실 겁니다. 
+이것을 증명하기 위해서, 여기에 회색배경에 테이블 태두리(border)가 있는 <A HREF="samples/quikpol2.html">같은 페이지</A> 있습니다.<P>
+
+전체적으로 단지 3개의 기본적인 택 밖에 없습니다...<P>
+
+<DL>
+<DT><KBD><STRONG>&lt;TABLE&gt;</STRONG></KBD> <DD>핵심택입니다. "이것이 도표이다"라고 브라우저에게 알려주는데 사용되며, 
+크기(size), 테두리 넓이(border width) 등과 같은 몇개의 속성을 가지고 있습니다.
+<DT><KBD><STRONG>&lt;TR&gt;</STRONG></KBD><DD> TableRow는 <KBD>&lt;TD&gt;</KBD> (TableData) <EM>cell</EM>의 수평열을 정의합니다.
+<DT><KBD><STRONG>&lt;TD&gt;</STRONG></KBD><DD> 개별적인 블록이나 도표열의 <EM>cell</EM>을 지정합니다.
+</DL>
+바꿔 말하면: <EM>Table</EM>은 <EM>cell</EM>들이 반복되는 <EM>가로열(row)</EM>로 구성되어 있습니다.
+
+
+<TABLE WIDTH=70% BORDER=3>
+
+<TR>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+</TR>
+
+<TR>
+<TD WIDTH=20% ALIGN=center><STRONG><--This---</STRONG></TD>
+<TD WIDTH=20% ALIGN=center><STRONG>----is----</STRONG></TD>
+<TD WIDTH=20% ALIGN=center><STRONG>-----a----</STRONG></TD>
+<TD WIDTH=20% ALIGN=center><STRONG>---Table--</STRONG></TD>
+<TD WIDTH=20% ALIGN=center><STRONG>----Row--></STRONG></TD>
+</TR>
+
+<TR>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>cell</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+</TR>
+
+<TR>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>cell</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>&nbsp;</TD>
+<TD WIDTH=20% ALIGN=center>cell</TD>
+</TR>
+
+</TABLE><P>
+
+
+
+
+네, 이것은 아주 간단한 도표입니다. 이제 여러분은 테이블을 만들 준비가 되었습니다!
+훌륭한 html 문서 제작법을 배우고자 하신다면 택을 익힐 충분한 시간을 확보하라고 강조를
+해야겠군요. 소위 식은죽 먹기 식의 "테이블 마법사"라는 것에만 의존한다면, 유연성이 결여되어
+원하시는 결과를 얻기 힘듭니다.
+제 의견으로는 사용하기에 가장 좋은 html 에디터는 text 기반의 에디터입니다.
+생각나는 것으로 <A HREF="http://www.iap.net.au/~cmathes/">CMed</A>, <A HREF="http://www.intermania.com/~imania/htmlpad.html">HTMLpad</A> 그리고 <A HREF="http://www.cranial.com/software/htmlnote/">HTML Notepad</A> 등이 있네요. 
+이러한 에디터들은 html 코딩을 더욱 쉽게 해줍니다. 눈감고 있는데 그저 먹여주는 것이 아니라는 거죠. <P>
+
+
+<CENTER>
+<A HREF="lesson01.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER>
+
+
+<PRE>
+</PRE>
+<CENTER>
+<TABLE WIDTH=550 BORDER=1 CELLSPACING=0 CELLPADDING=8>
+<TR>
+<TD ALIGN=center VALIGN=middle>Introduction</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson01.html">Lesson 1</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson02.html">Lesson 2</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson03.html">Lesson 3</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html">Lesson 6</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson07.html">Lesson 7</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson07.html#index">Index</A></TD>
+</TR>
+<TR>
+<TD ALIGN=center VALIGN=bottom COLSPAN=9>
+<EM><STRONG><FONT SIZE=4><A HREF="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+
+
+
+
+
+</BODY>
+</HTML>
+
+
+

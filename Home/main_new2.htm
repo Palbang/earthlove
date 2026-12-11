@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>KNT Main-Index</TITLE>
+<META content="text/html; charset=ks_c_5601-1987" http-equiv=Content-Type>
+<SCRIPT>
+<!--
+function OnMenu(currentMenu)
+{
+ for(i=1;i<=4;i++)
+   {
+   menu=eval("document.all.menu"+i+".style");
+   menu.visibility="hidden";
+   }
+   menu=eval("document.all."+currentMenu+".style");
+   menu.visibility="visible";
+   menu.pixelLeft=34;
+//   menu.pixelTop =30;
+   menu.pixelTop=event.clientY-20;
+}
+function MouseLocationCheck(e)
+{
+   xLocation=window.event.x;
+   if(xLocation>150)
+ {
+   for(i=1;i<=4;i++)
+      {
+      menu=eval("document.all.menu"+i+".style");
+      menu.visibility="hidden";
+      }
+ }
+}
+document.onmousemove=MouseLocationCheck;
+
+function showSubMenu(currMenu)
+{
+        thisMenu = eval("document.all." + currMenu + ".style")
+        if (thisMenu.display == "block")
+        {
+                thisMenu.display = "none";
+		parent.frames[2].history.go(-1);
+        }
+        else
+        {
+                thisMenu.display = "block";
+		parent.frames[2].location.href = "life/biologist/biologist.html";
+        }
+}
+
+//-->
+</SCRIPT>
+
+<STYLE type=text/css>A:link {
+	COLOR: #444444; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #444444; TEXT-DECORATION: none
+}
+A:active {
+	COLOR: #aa4444; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #444444; TEXT-DECORATION: underline
+}
+A:hover {
+	COLOR: #444444; TEXT-DECORATION: overline
+}
+A.mainmenu {
+	COLOR: #3399ff; FONT-SIZE: 13px; FONT-STYLE: normal; FONT-VARIANT: normal; LINE-HEIGHT: normal; TEXT-DECORATION: none
+}
+A.submenu {
+	COLOR: #0000ff; FONT-SIZE: 13px; FONT-STYLE: normal; FONT-VARIANT: normal; LINE-HEIGHT: normal; TEXT-DECORATION: none
+}
+#menu10 {
+	DISPLAY: none; MARGIN-LEFT: 0px
+}
+</STYLE>
+
+<META content="MSHTML 5.00.2920.0" name=GENERATOR></HEAD>
+<BODY bgColor=#ddffdd link=#00e0 text=#444444 vLink=#00e0><IMG 
+src="main_new2.files/isl_03.gif"> 
+<P><FONT color=#995500 size=2>&nbsp;<B>[2001 봄]</B></FONT> 
+<P><FONT color=#3399ff size=2>&nbsp;[어디로?] </FONT>
+<P>
+<TABLE bgColor=#ddffdd width=104>
+  <TBODY>
+  <TR>
+    <TD><FONT size=2>
+      <P><A href="file:///D:/Home/mainin_new.html#imsi" 
+      onmouseover="OnMenu('menu1')"><FONT color=#444444>&nbsp;생&nbsp; 
+      각</FONT></A> </P>
+      <DIV id=menu1 style="POSITION: absolute; TOP: 30px; VISIBILITY: hidden">
+      <TABLE bgColor=#ccffcc border=0 cellPadding=2 width=74>
+        <TBODY>
+        <TR>
+          <TD><A href="file:///D:/Home/thout/daily_thout.html" 
+            target=windowrd><FONT color=#dd3333 size=2>한 생각</FONT></A></TD></TR>
+        <TR>
+          <TD><A href="file:///D:/Home/mtblue/mtblumn.html" 
+            target=_blank><FONT color=#dd3333 size=2>청계산행</FONT></A></TD></TR>
+        <TR>
+          <TD><A href="file:///D:/Home/comsto/comstomn.html" 
+            target=_blank><FONT color=#dd3333 size=2>컴 이야기</FONT></A></TD></TR>
+        <TR>
+          <TD><A href="file:///D:/Home/enviro/envisto1.html" 
+            target=windowrd><FONT color=#dd3333 
+        size=2>환경이야기</FONT></A></TD></TR></TBODY></TABLE></DIV><A 
+      href="file:///D:/Home/php_apl/php_apl.html" onmouseover="OnMenu('menu2')" 
+      target=windowrd><FONT color=#444444>&nbsp;PHP3</FONT></A> 
+      <DIV id=menu2></DIV><A href="file:///D:/Home/space/spacemn.html" 
+      onmouseover="OnMenu('menu3')" target=_top title="조금 더 기다려주세요"><FONT 
+      color=#444444>&nbsp;우&nbsp; 주</FONT></A> 
+      <DIV id=menu3></DIV>
+      <P><FONT color=#3399ff size=2>[(미)생물] </FONT>
+      <P><A href="file:///D:/life/w2000/frame_w0.html" 
+      onmouseover="OnMenu('menu4')" target=_top>생명&nbsp;이해</A><FONT 
+      color=#3399ff size=1>2001</FONT> 
+      <DIV id=menu4></DIV><A href="file:///D:/Home/aquami/aquamimn.html" 
+      target=_top>수질미생물</A> <BR><A href="file:///D:/Home/soilmicro/sm_main.html" 
+      target=_top>토양미생물</A> <BR><A 
+      href="file:///D:/Home/enviromicro/enviromicromn.html" 
+      target=_top>환경미생물</A> 
+      <P><A class=mainmenu href="file:///D:/Home/mainin_new.html#imsi" 
+      onclick="showSubMenu('menu10')"><FONT color=#3399ff size=2>[생물학자] 
+      </FONT></A><BR><SPAN id=menu10><BR><A 
+      href="file:///D:/Home/life/biologist/Lamarck.html" target=_blank>라마르크</A> 
+      <BR><A href="file:///D:/Home/life/biologist/Mendel.html" 
+      target=_blank>멘델</A> <BR><A 
+      href="file:///D:/Home/life/biologist/insulin/dm22inh.html" 
+      target=_blank>벤팅과 베스트</A> <BR><A 
+      href="file:///D:/Home/life/biologist/DNA/do53dn.html" target=_blank>왓슨과 
+      크릭</A> <BR><A href="file:///D:/Home/life/biologist/aceton/cheim.html" 
+      target=_blank>바이츠만</A> <BR><A 
+      href="file:///D:/Home/life/biologist/Arrhenius.html" 
+      target=_blank>아레니우스</A> <BR><A 
+      href="file:///D:/Home/life/biologist/wegener/plate.html" 
+      target=_blank>베게너</A> 
+</SPAN><BR></P></FONT></TD></TR></TBODY></TABLE></P></BODY></HTML>

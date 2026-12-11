@@ -1,0 +1,41 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Link(myOption)
+			{
+				index = myOption.selectedIndex;
+				url = myOption.options[index].value;
+				parent.Right.location.replace(url);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Frame 객체 예제 </H1>
+		원하는 신문사를 선택해 보세요.<P>
+
+		<FORM NAME="myForm1">
+			<SELECT NAME="news" SIZE = "5" onChange="Link(this)">
+				<OPTION VALUE="http://www.speed.co.kr">한별전자
+				<OPTION VALUE="http://knt.speed.co.kr">곽노태 홈피
+				<OPTION VALUE="http://www.joongang.co.kr">중앙일보
+				<OPTION VALUE="http://www.korealink.co.kr">한국일보
+				<OPTION VALUE="http://www.khan.co.kr">경향신문
+			</SELECT>
+		</FORM>
+		<p>
+		<FORM NAME="myForm2">
+			<SELECT NAME="news" SIZE = "5" onChange="Link(this)">
+				<OPTION VALUE="http://www.donga.com">동아일보
+				<OPTION VALUE="http://www.chosun.com">조선일보
+				<OPTION VALUE="http://www.joongang.co.kr">중앙일보
+				<OPTION VALUE="http://www.korealink.co.kr">한국일보
+				<OPTION VALUE="http://www.khan.co.kr">경향신문
+			</SELECT>
+		</FORM>
+	</BODY>
+</HTML>

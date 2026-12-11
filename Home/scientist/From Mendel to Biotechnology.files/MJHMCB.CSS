@@ -1,0 +1,60 @@
+A {
+	
+}
+H1 {
+	COLOR: #996600; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+H2 {
+	COLOR: #996600; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+H3 {
+	COLOR: #996600; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+DT {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+TD {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+LI {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+UL {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+BODY {
+	BACKGROUND-COLOR: #fbffe8; COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+A:hover {
+	COLOR: #ff6666
+}
+A:link {
+	COLOR: #00a300
+}
+A:visited {
+	COLOR: #990000
+}
+TH {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+TABLE {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+BLOCKQUOTE {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+TR {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+DD {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+P {
+	COLOR: #5e5702; FONT-FAMILY: Georgia, "Times New Roman", Times, serif
+}
+H4 {
+	COLOR: #996600; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+.greek {
+	FONT-FAMILY: Symbol
+}

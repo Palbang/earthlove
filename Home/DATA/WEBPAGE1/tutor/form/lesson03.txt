@@ -1,0 +1,108 @@
+<FORM METHOD=POST ACTION="mailto:xxx@xxx.xxx" ENCTYPE="application/x-www-form-urlencoded">
+<CENTER>
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=5>
+<CAPTION ALIGN=top><FONT SIZE=5><EM>A Presidential Quiz</EM></FONT></CAPTION>
+
+<!---*****  Start of row 1  *****--->
+<TR>
+<TD ALIGN=center>
+<IMG SRC="images/clinton.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Clinton" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Clinton" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>&nbsp;<BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/bush.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Bush" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Bush" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>&nbsp;<BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/reagan.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Reagan" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Reagan" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>&nbsp;<BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/carter.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Carter" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Carter" TYPE=radio VALUE="민주">
+<FONT SIZE=2>민주</FONT><BR>&nbsp;<BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/ford.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Ford" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Ford" TYPE=radio VALUE="민주">
+<FONT SIZE=2>민주</FONT><BR>&nbsp;<BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/nixon.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Nixon" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Nixon" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>&nbsp;<BR>
+</TD>
+</TR>
+
+<!---*****  Start of row 2  *****--->
+<TR>
+<TD ALIGN=center>
+<IMG SRC="images/johnson.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Johnson" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Johnson" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/kennedy.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Kennedy" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Kennedy" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/eisenhow.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Eisenhower" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Eisenhower" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/truman.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Truman" TYPE=radio VALUE="공화">
+<FONT SIZE=2>공화</FONT>
+<INPUT NAME="Truman" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/fdr.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Roosevelt" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Roosevelt" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>
+</TD>
+
+<TD ALIGN=center>
+<IMG SRC="images/hoover.gif" WIDTH=86 HEIGHT=101><BR>
+<INPUT NAME="Hoover" TYPE=radio VALUE="공화">
+  <FONT SIZE=2>공화</FONT>
+<INPUT NAME="Hoover" TYPE=radio VALUE="민주">
+  <FONT SIZE=2>민주</FONT><BR>
+</TD></TR>
+</TABLE>
+</CENTER>
+</FORM>

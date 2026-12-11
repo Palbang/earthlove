@@ -1,0 +1,1829 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=ks_c_5601-1987">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 9">
+<meta name=Originator content="Microsoft Word 9">
+<link rel=File-List href="./manning_darcy.files/filelist.xml">
+<link rel=Edit-Time-Data href="./manning_darcy.files/editdata.mso">
+<link rel=OLE-Object-Data href="./manning_darcy.files/oledata.mso">
+<!--[if !mso]>
+
+<STYLE type=text/css>
+A:link {COLOR: blue; TEXT-DECORATION: none}
+A:visited {COLOR: blue; TEXT-DECORATION: none}
+A:active {COLOR: red; TEXT-DECORATION: none}
+A:hover {COLOR: black; TEXT-DECORATION: bold}
+</style>
+
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>Manning Equation and Darcy-Weis Equation</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>knt</o:Author>
+  <o:LastAuthor>knt</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>481</o:TotalTime>
+  <o:Created>2002-10-10T02:31:00Z</o:Created>
+  <o:LastSaved>2002-10-10T02:31:00Z</o:LastSaved>
+  <o:Pages>8</o:Pages>
+  <o:Words>704</o:Words>
+  <o:Characters>4014</o:Characters>
+  <o:Lines>33</o:Lines>
+  <o:Paragraphs>8</o:Paragraphs>
+  <o:CharactersWithSpaces>4929</o:CharactersWithSpaces>
+  <o:Version>9.3821</o:Version>
+ </o:DocumentProperties>
+ <o:CustomDocumentProperties>
+  <o:MTWinEqns dt:dt="boolean">1</o:MTWinEqns>
+ </o:CustomDocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:DisplayHorizontalDrawingGridEvery>0</w:DisplayHorizontalDrawingGridEvery>
+  <w:DisplayVerticalDrawingGridEvery>2</w:DisplayVerticalDrawingGridEvery>
+  <w:Compatibility>
+   <w:SpaceForUL/>
+   <w:BalanceSingleByteDoubleByteWidth/>
+   <w:DoNotLeaveBackslashAlone/>
+   <w:ULTrailSpace/>
+   <w:DoNotExpandShiftReturn/>
+   <w:AdjustLineHeightInTable/>
+   <w:UseFELayout/>
+  </w:Compatibility>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:2;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:0 268435456 0 0 -2147483648 0;}
+@font-face
+	{font-family:바탕;
+	panose-1:2 3 6 0 0 1 1 1 1 1;
+	mso-font-alt:Batang;
+	mso-font-charset:129;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:돋움;
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-alt:Dotum;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:굴림;
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-alt:Gulim;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"Arial Unicode MS";
+	mso-font-alt:"Microsoft Sans Serif";
+	mso-font-charset:128;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-1 -369098753 63 0 4129023 0;}
+@font-face
+	{font-family:"\@굴림";
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"\@돋움";
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"\@바탕";
+	panose-1:2 3 6 0 0 1 1 1 1 1;
+	mso-font-charset:129;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"\@Arial Unicode MS";
+	mso-font-charset:128;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-1 -369098753 63 0 4129023 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:10.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:바탕;
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-font-kerning:1.0pt;}
+h1
+	{mso-style-next:표준;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:14.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:굴림;
+	mso-bidi-font-family:"Times New Roman";
+	color:red;
+	mso-font-kerning:1.0pt;
+	font-weight:normal;}
+h2
+	{mso-style-next:표준;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:2;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:10.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:굴림;
+	mso-bidi-font-family:"Times New Roman";
+	color:blue;
+	mso-font-kerning:1.0pt;
+	font-weight:bold;}
+h3
+	{margin-right:0cm;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	mso-outline-level:3;
+	font-size:13.5pt;
+	font-family:"Arial Unicode MS";
+	color:black;
+	font-weight:bold;}
+h4
+	{mso-style-next:표준;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:4;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:12.0pt;
+	font-family:굴림;
+	mso-bidi-font-family:"Times New Roman";
+	mso-font-kerning:1.0pt;
+	font-weight:normal;}
+p
+	{margin-right:0cm;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Arial Unicode MS";}
+p.MTDisplayEquation, li.MTDisplayEquation, div.MTDisplayEquation
+	{mso-style-name:MTDisplayEquation;
+	mso-style-next:표준;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	tab-stops:center 212.0pt right 425.0pt;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:10.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:굴림;
+	mso-bidi-font-family:"Times New Roman";
+	mso-font-kerning:1.0pt;}
+ /* Page Definitions */
+@page
+	{mso-page-border-surround-header:no;
+	mso-page-border-surround-footer:no;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:99.25pt 3.0cm 3.0cm 3.0cm;
+	mso-header-margin:42.55pt;
+	mso-footer-margin:49.6pt;
+	mso-paper-source:0;
+	layout-grid:18.0pt;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+@list l0
+	{mso-list-id:753745562;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-738158678 -1028851214 1191727256 1068922670 -1209100482 -1316162306 1971480942 919771688 1888624324 -1972729844;}
+@list l0:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:36.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Symbol;}
+ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2050"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=KO style='tab-interval:40.0pt'>
+
+<table>
+  <td width=5>&nbsp;</td>
+  <td width=700> 
+<table><td bgcolor="#ffddff">  
+|
+<a href="../hydraulic_profile/hydraulic_p.html">수리단면도</a>
+|
+<a href="../hydraulics/manning_darcy.html">기본 수리식</a>
+|
+ </td></table>
+
+<div class=Section1 style='layout-grid:18.0pt'>
+
+<h2><span lang=EN-US>Manning Equation and Darcy-Weis Equation</span></h2>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<h1><span lang=EN-US>Manning Equation</span></h1>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>‘Manning’ 식은 상수, 지수가
+정수형태로 외우기 쉽고 사용이 간편하여 널리 사용된다. 시험 출제하기도 쉽다(외우기 쉬우니…) 레이놀드 값과 상대조도가 크고 규모가 큰 수로에
+적합하다 한다. <span style='color:red'>기본식은,<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><b><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shapetype
+ id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
+ path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:114pt;
+ height:51.75pt' o:ole="" o:bordertopcolor="this" o:borderleftcolor="this"
+ o:borderbottomcolor="this" o:borderrightcolor="this">
+ <v:imagedata src="./manning_darcy.files/image001.wmz" o:title=""/>
+ <w:bordertop type="single" width="4"/>
+ <w:borderleft type="single" width="4"/>
+ <w:borderbottom type="single" width="4"/>
+ <w:borderright type="single" width="4"/>
+</v:shape><![endif]--><![if !vml]><img width=152 height=69
+src="./manning_darcy.files/image002.gif" v:shapes="_x0000_i1025"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.3" ShapeID="_x0000_i1025"
+  DrawAspect="Content" ObjectID="_1095754696">
+ </o:OLEObject>
+</xml><![endif]--></span></b><span lang=EN-US style='font-family:굴림'><span
+style="mso-spacerun: yes">&nbsp;</span>[ n 은 조도계수, R은 동수반경(hydraulic radius), S는
+기울기]<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Darcy-Weisbach 식의 </span><b><i><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림;color:red'>f</span></i></b><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림'> </span><span
+style='font-family:굴림'>구하기가 어려우므로 이를 간단히 <span lang=EN-US><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1026" type="#_x0000_t75" style='width:65.25pt;height:33pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image003.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=87 height=44
+src="./manning_darcy.files/image004.gif" v:shapes="_x0000_i1026"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.3" ShapeID="_x0000_i1026"
+  DrawAspect="Content" ObjectID="_1095754697">
+ </o:OLEObject>
+</xml><![endif]-->으로 하여,<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1124" type="#_x0000_t75" style='width:150.75pt;height:35.25pt'
+ o:ole="">
+ <v:imagedata src="./manning_darcy.files/image005.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=201 height=47
+src="./manning_darcy.files/image006.gif" v:shapes="_x0000_i1124"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.3" ShapeID="_x0000_i1124"
+  DrawAspect="Content" ObjectID="_1095754698">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>이 되고, 속도 V 에 대해 풀면,<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1125" type="#_x0000_t75" style='width:309.75pt;height:36pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image007.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=413 height=48
+src="./manning_darcy.files/image008.gif" v:shapes="_x0000_i1125"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1125"
+  DrawAspect="Content" ObjectID="_1095754699">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>[R = D/4, S = h<sub>L</sub>/L]<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>여기서 상수<span lang=EN-US>
+11.156/11.162 = 0.9995 =&gt; 1.0 으로 간편히 보면 윗 식이 유도된다.</span></span><span
+lang=EN-US style='font-family:Symbol;mso-fareast-font-family:굴림'><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<table border=1 cellspacing=0 cellpadding=0 style='border-collapse:collapse;
+ border:none;mso-border-alt:solid windowtext .5pt;mso-padding-alt:0cm 4.95pt 0cm 4.95pt'>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  style='font-family:굴림;color:teal'>재 질<span lang=EN-US><o:p></o:p></span></span></b></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  lang=EN-US style='font-family:굴림;color:teal'>Manning 식의 </span></b><b><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;color:teal'>n</span></b><b><span
+  lang=EN-US style='font-family:굴림;color:teal'><o:p></o:p></span></b></p>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  lang=EN-US style='font-family:굴림;color:teal'>(자세한 것은 부록 참조)<o:p></o:p></span></b></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  style='font-family:굴림;color:teal'>재 질<span lang=EN-US><o:p></o:p></span></span></b></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  lang=EN-US style='font-family:굴림;color:teal'>Hazen-Willians 식의 C<o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>콘크리트<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.013<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>콘크리트<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>130<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>새 주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.013<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>새 주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>130<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>오래된 주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.016<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>20년된 주철관<o:p></o:p></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>100<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>강관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.010?(0.014?)<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>새 용접강관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>120<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>PVC<o:p></o:p></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.011<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>플라스틱관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>140~150<o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-size:14.0pt;mso-bidi-font-size:
+12.0pt;font-family:굴림;color:red'>Hazen-Williams 식<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1126" type="#_x0000_t75" style='width:180pt;height:25.5pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image009.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=240 height=34
+src="./manning_darcy.files/image010.gif" v:shapes="_x0000_i1126"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1126"
+  DrawAspect="Content" ObjectID="_1095754700">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'>[ C는 H-W 조도계수, R은 동수반경(hydraulic radius), S는 기울기]<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>관경<span lang=EN-US> 0.05m 이상, 유속
+3m/s 이하인 경우에 맞게 개발되어 미국 내 상수도 설계에 많이 이용되고 있다.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-size:14.0pt;mso-bidi-font-size:
+12.0pt;font-family:굴림;color:red'>Darcy-Weisbach 식</span><span lang=EN-US
+style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape id="_x0000_i1102"
+ type="#_x0000_t75" style='width:9pt;height:14.25pt' o:ole="" o:bullet="t">
+ <v:imagedata src="./manning_darcy.files/image011.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=12 height=19
+src="./manning_darcy.files/image012.gif" alt="*" v:shapes="_x0000_i1102"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1102"
+  DrawAspect="Content" ObjectID="_1095754701">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1103" type="#_x0000_t75" style='width:99pt;height:54pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image013.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=132 height=72
+src="./manning_darcy.files/image014.gif" v:shapes="_x0000_i1103"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1103"
+  DrawAspect="Content" ObjectID="_1095754702">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:18.0pt;tab-stops:list 36.0pt'><span
+lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape id="_x0000_i1101"
+ type="#_x0000_t75" style='width:9pt;height:11.25pt' o:ole="" o:bullet="t">
+ <v:imagedata src="./manning_darcy.files/image011.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=12 height=15
+src="./manning_darcy.files/image015.gif" alt="*" v:shapes="_x0000_i1101"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1101"
+  DrawAspect="Content" ObjectID="_1095754703">
+ </o:OLEObject>
+</xml><![endif]--><span style='mso-tab-count:1'>&nbsp;&nbsp; </span>[h<sub>L</sub>
+Head Loss, </span><i><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+color:red'>f</span></i><span lang=EN-US style='font-family:굴림;color:red'> </span><span
+style='font-family:굴림'>마찰계수<span lang=EN-US>, D-W friction factor, L 관 길이,
+D<span style="mso-spacerun: yes">&nbsp; </span>관경, V 유속]<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>가장 이상적이고 잘 들어맞는 식이라지만 <span
+lang=EN-US>“</span></span><i><span lang=EN-US style='font-size:12.0pt;
+font-family:굴림;color:red'>f</span></i><span lang=EN-US style='font-family:굴림'>”를
+구하기가 만만치 않다. 하여튼 이 식을 보면 속도 제곱에 비례하여 수두손실이 일어난다. 유량을 조금 더 흘려 보내려면 손실수두는 유량 증가 제곱에
+비례하여 커지니 주의할 수 밖에… <o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>압손실<span lang=EN-US>(수두손실, 수위 저하)는
+관경에 반비례한다. 관경이 크면 좋은데, 유속이 관경의 제곱에 반비례하니 관경이 커지면 커진 정도의 무려 5제곱에 비례하여 Head Loss가
+줄어들게 된다. 암만 봐도 그런데 너무하지 않나 싶다. 잘못 봤나…<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>아무튼 관경도 중요하지만 이에 맞춰 수위차도 꼭 확보해야
+한다<span lang=EN-US>.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>D-W 식이 소규모 (폐)수처리 설계에서
+쓰이는 것은 Valves, Fittings 류에 따른 수두손실을 같이 고려할 수 있기 때문이다. <o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Darcy-Weisbach 마찰계수 </span><b><i><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림;color:red'>f</span></i></b><span
+lang=EN-US style='font-family:굴림'> 는 Colebrook 식에서 구할 수 있다. 이 마찰계수는 Reynold’s
+No.와 Relative Roughness(상대</span><span style='font-size:12.0pt;font-family:
+굴림'>粗度<span lang=EN-US>)</span></span><span style='font-family:굴림'>에 따른 값이다<span
+lang=EN-US>.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1096" type="#_x0000_t75" style='width:273.75pt;height:114pt'
+ o:ole="">
+ <v:imagedata src="./manning_darcy.files/image016.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=365 height=152
+src="./manning_darcy.files/image017.gif" v:shapes="_x0000_i1096"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1096"
+  DrawAspect="Content" ObjectID="_1095754704">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>여기서 </span><span lang=EN-US
+style='font-size:12.0pt;font-family:Symbol;mso-fareast-font-family:굴림'>e</span><span
+lang=EN-US style='font-family:굴림'>/D 를 </span><span lang=EN-US
+style='font-size:12.0pt;font-family:굴림'>k(상대조도)</span><span lang=EN-US
+style='font-family:굴림'> 로 하기도 한다. 난류역의 f 값은 Try &amp; error 방법을 여러 번 시행하여 구할 수 밖에
+없어 실제 사용이 어렵다. 따라서 보다 손 쉬운 다음의 수정 계산법이 조로 이용된다. 오차 범위가 1% 내외로 비교적 정확하다 한다.<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1048" type="#_x0000_t75" style='width:249pt;height:57pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image018.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=332 height=76
+src="./manning_darcy.files/image019.gif" v:shapes="_x0000_i1048"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1048"
+  DrawAspect="Content" ObjectID="_1095754705">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>이 식은 <span lang=EN-US>Re &gt;
+50000 인 난류역에서는 <sub><!--[if gte vml 1]><v:shape id="_x0000_i1097" type="#_x0000_t75"
+ style='width:27pt;height:33.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image020.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=36 height=45
+src="./manning_darcy.files/image021.gif" v:shapes="_x0000_i1097"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1097"
+  DrawAspect="Content" ObjectID="_1095754706">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>값이 상대적으로 작아 이를 무시하면
+Colebrook 식의 <span style="mso-spacerun: yes">&nbsp;</span><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1098" type="#_x0000_t75" style='width:111.75pt;height:36pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image022.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=149 height=48
+src="./manning_darcy.files/image023.gif" v:shapes="_x0000_i1098"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1098"
+  DrawAspect="Content" ObjectID="_1095754707">
+ </o:OLEObject>
+</xml><![endif]-->와 같다.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='mso-bidi-font-size:10.0pt;
+font-family:굴림'>Moody diagram</span><span lang=EN-US style='font-family:굴림'> 은 층류와
+난류에서의 </span><i><span lang=EN-US style='font-size:12.0pt;font-family:굴림'>f</span></i><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림'> </span><span
+style='font-family:굴림'>값을 상대조도와 레이놀드 수에서 쉽게 찾아볼 수 있도록 만든 그래프이다<span lang=EN-US>.
+층류역에서는 <sub><!--[if gte vml 1]><v:shape id="_x0000_i1049" type="#_x0000_t75"
+ style='width:38.25pt;height:33.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image024.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=51 height=45
+src="./manning_darcy.files/image025.gif" v:shapes="_x0000_i1049"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1049"
+  DrawAspect="Content" ObjectID="_1095754708">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>를 적용하고 난류역에서는 f 값을
+구하기 어려우므로 오른쪽 계산식의 마찰계수 f 대신에 Moody가 만든 fa 값을 대신 넣어 구하여 그린 그래프이다. <o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1066" type="#_x0000_t75" style='width:9pt;height:14.25pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image026.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=12 height=19
+src="./manning_darcy.files/image027.gif" v:shapes="_x0000_i1066"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1066"
+  DrawAspect="Content" ObjectID="_1095754709">
+ </o:OLEObject>
+</xml><![endif]--><sub><!--[if gte vml 1]><v:shape id="_x0000_i1100" type="#_x0000_t75"
+ style='width:158.25pt;height:39.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image028.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=211 height=53
+src="./manning_darcy.files/image029.gif" v:shapes="_x0000_i1100"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1100"
+  DrawAspect="Content" ObjectID="_1095754710">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span style='font-family:굴림'>여기서 <span
+lang=EN-US><sub><!--[if gte vml 1]><v:shape id="_x0000_i1077" type="#_x0000_t75"
+ style='width:204.75pt;height:45.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image030.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=273 height=61
+src="./manning_darcy.files/image031.gif" v:shapes="_x0000_i1077"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1077"
+  DrawAspect="Content" ObjectID="_1095754711">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>(by Moody)<o:p></o:p></span></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-size:12.0pt;font-family:굴림'>D-W 의 조도(Roughness)<o:p></o:p></span></p>
+
+<table border=1 cellspacing=0 cellpadding=0 style='border-collapse:collapse;
+ border:none;mso-border-alt:solid windowtext .5pt;mso-padding-alt:0cm 4.95pt 0cm 4.95pt'>
+ <tr>
+  <td width=145 valign=top style='width:108.75pt;border:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MTDisplayEquation style='tab-stops:40.0pt'>재 질</p>
+  </td>
+  <td width=126 valign=top style='width:94.2pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;font-family:Symbol;
+  mso-fareast-font-family:굴림'>e</span><span lang=EN-US style='font-family:Symbol;
+  mso-fareast-font-family:굴림'> </span><span lang=EN-US style='font-family:굴림'>(cm)<o:p></o:p></span></p>
+  </td>
+  <td width=164 valign=top style='width:123.35pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span style='font-family:굴림'>재 질<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=112 valign=top style='width:83.65pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;font-family:Symbol;
+  mso-fareast-font-family:굴림'>e</span><span lang=EN-US style='font-family:Symbol;
+  mso-fareast-font-family:굴림'> </span><span lang=EN-US style='font-family:굴림'>(cm)<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=145 valign=top style='width:108.75pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span style='font-family:굴림'>콘크리트관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=126 valign=top style='width:94.2pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>0.02~0.2<o:p></o:p></span></p>
+  </td>
+  <td width=164 valign=top style='width:123.35pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span style='font-family:굴림'>아스팔트 코팅 주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=112 valign=top style='width:83.65pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>0.012<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=145 valign=top style='width:108.75pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span style='font-family:굴림'>목 관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=126 valign=top style='width:94.2pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>0.02~0.09<o:p></o:p></span></p>
+  </td>
+  <td width=164 valign=top style='width:123.35pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span style='font-family:굴림'>상업용 강관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=112 valign=top style='width:83.65pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>0.045<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=145 valign=top style='width:108.75pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span style='font-family:굴림'>주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=126 valign=top style='width:94.2pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>0.026<o:p></o:p></span></p>
+  </td>
+  <td width=164 valign=top style='width:123.35pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>PVC<o:p></o:p></span></p>
+  </td>
+  <td width=112 valign=top style='width:83.65pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>0.00021<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=145 valign=top style='width:108.75pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span style='font-family:굴림'>아연도금 강관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=126 valign=top style='width:94.2pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+              <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>0.015<o:p></o:p></span></p>
+  </td>
+  <td width=164 valign=top style='width:123.35pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><span
+  lang=EN-US style='font-family:굴림'><o:p></o:p></span></p>
+  </td>
+  <td width=112 valign=top style='width:83.65pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><span
+  lang=EN-US style='font-family:굴림'><o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<h3><span lang=EN-US style='font-size:14.0pt;mso-bidi-font-size:13.5pt;
+font-family:굴림;color:red;font-weight:normal'>MINOR HEAD LOSS</span><span
+lang=EN-US style='font-size:14.0pt;mso-bidi-font-size:13.5pt;color:red;
+font-weight:normal'>(국부 수두손실)<o:p></o:p></span></h3>
+
+<p class=MsoNormal><span style='font-family:굴림'>배관 단면의 변화나 곡관<span lang=EN-US>,
+밸브, 여러 배관 부속품에 의해 물 흐름이 방해 받으며 따라서 수두손실이 나타난다. 일반적으로 먼 거리의 송수, 배수 시스템에서 이러한 단위 부속품은
+가끔 나타나므로 긴 파이프에 의한 마찰손실에 비해 무시될 수 있다. 보통 300m 이상의 긴 파이프 배관에서는 무시될 수 있다.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>그러나 펌프실이나<span lang=EN-US> (폐)수처리장에서는<span
+style="mso-spacerun: yes">&nbsp; </span>배관 길이에 비해 밸브, 티(T), 엘보(L) 등의 부속품이 많이 사용되어
+전체 수두손실의 상당 부분을 차지한다.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>이러한 국부손실<span lang=EN-US>(Unit
+Minor Loss) 1)같은 수두손실을 가져오는 배관 길이로 표시하는 등가 길이와 또는 2)동수두(Kinetic Energy Head)에 비례하는
+손실계수, <i>k</i> 로 나타내어 다음 식에서 산출되어진다.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1075" type="#_x0000_t75" style='width:50.25pt;height:35.25pt'
+ o:ole="">
+ <v:imagedata src="./manning_darcy.files/image032.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=67 height=47
+src="./manning_darcy.files/image033.gif" v:shapes="_x0000_i1075"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1075"
+  DrawAspect="Content" ObjectID="_1095754712">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>[ </span><i><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림'>k</span></i><span
+lang=EN-US style='font-family:굴림'> Loss coefficient, 국부손실계수 ] 여러 개의 부속품과 배관에 의한
+손실은<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1076" type="#_x0000_t75" style='width:162pt;height:35.25pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image034.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=216 height=47
+src="./manning_darcy.files/image035.gif" v:shapes="_x0000_i1076"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1076"
+  DrawAspect="Content" ObjectID="_1095754713">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>로 나타낼 수 있어 한번에 계산하기
+편하다.<o:p></o:p></span></p>
+
+<p class=MTDisplayEquation style='tab-stops:40.0pt'><span lang=EN-US><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<table border=1 cellspacing=0 cellpadding=0 style='border-collapse:collapse;
+ border:none;mso-border-alt:solid windowtext .5pt;mso-padding-alt:0cm 4.95pt 0cm 4.95pt'>
+ <tr>
+  <td width=511 colspan=3 valign=top style='width:382.95pt;border:none;
+  border-bottom:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <h4><span lang=EN-US>Table &lt;Approximate Minor Head Losses in Fittings and
+  Valves&gt;</span></h4>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border-top:none;border-left:
+  solid windowtext .5pt;border-bottom:solid windowtext .5pt;border-right:none;
+  mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><b><span lang=EN-US style='font-family:굴림;color:blue'>Fittings
+  or Valves<o:p></o:p></span></b></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border:none;border-bottom:
+  solid windowtext .5pt;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><b><span lang=EN-US style='font-family:굴림;color:blue'>Loss
+  Coefficient( </span></b><b><i><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;color:blue'>k </span></i></b><b><span lang=EN-US
+  style='font-family:굴림;color:blue'>)<o:p></o:p></span></b></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><b><span lang=EN-US style='font-family:굴림;color:blue'>Equivalent
+  Length<o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Tee(run)<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.6<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>20<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Tee(branch)<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>1.8<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>60<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>90<sup>o</sup>
+  bend<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>-<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>-<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MTDisplayEquation style='tab-stops:40.0pt'><span lang=EN-US><span
+  style="mso-spacerun: yes">&nbsp;&nbsp; </span>Shot radius</span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.9<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>32<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'><span
+  style="mso-spacerun: yes">&nbsp;&nbsp; </span>Medium radius<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.75<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>27<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'><span
+  style="mso-spacerun: yes">&nbsp;&nbsp; </span>Long radius<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.6<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>20<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>45<sup>o</sup>
+  bend<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.42<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>15<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Gate valve(open)<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.48<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>17<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Swing check
+  valve(open)<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>3.7<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>135<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=193 valign=top style='width:145.0pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Butterfly
+  valve(open)<o:p></o:p></span></p>
+  </td>
+  <td width=161 valign=top style='width:120.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>1.2<o:p></o:p></span></p>
+  </td>
+  <td width=156 valign=top style='width:117.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>40<o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-size:14.0pt;mso-bidi-font-size:
+12.0pt;font-family:굴림;color:red'>Moody’s Diagram<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><!--[if gte vml 1]><v:shape id="_x0000_i1072" type="#_x0000_t75"
+ style='width:424.5pt;height:293.25pt'>
+ <v:imagedata src="./manning_darcy.files/image036.png" o:title="Moody_d"/>
+</v:shape><![endif]--><![if !vml]><img width=566 height=391
+src="./manning_darcy.files/image037.jpg" v:shapes="_x0000_i1072"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-size:12.0pt;font-family:굴림;color:red'>Nomograph for Darcy-Weisbach
+Friction factor</span><span lang=EN-US style='font-family:굴림'> 는 다음장 참조<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p><span lang=EN-US style='font-family:굴림'><!--[if gte vml 1]><v:shape id="_x0000_i1052"
+ type="#_x0000_t75" style='width:424.5pt;height:654.75pt'>
+ <v:imagedata src="./manning_darcy.files/image038.png" o:title="DW_f"/>
+</v:shape><![endif]--><![if !vml]><img width=566 height=873
+src="./manning_darcy.files/image039.jpg" v:shapes="_x0000_i1052"><![endif]><br
+clear=all style='page-break-before:always'>
+</span><span lang=EN-US>Coefficient </span><i><span lang=EN-US
+style='font-size:14.0pt;mso-bidi-font-size:12.0pt'>n</span></i><span
+lang=EN-US> value in Manning Equation </span></p>
+
+<table border=1 cellpadding=0 width="100%" style='width:100.0%;mso-cellspacing:
+ 1.5pt;mso-padding-alt:0cm 0cm 0cm 0cm'>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=center style='text-align:center;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><strong><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Material</span></strong><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=center style='text-align:center;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><strong><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Manning n</span></strong><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=center style='text-align:center;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><strong><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Material</span></strong><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=center style='text-align:center;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><strong><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Manning n</span></strong><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="50%" colspan=2 style='width:50.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><em><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Natural Streams</span></em><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" colspan=2 style='width:50.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><em><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Excavated Earth Channels</span></em><span lang=EN-US style='font-size:
+  12.0pt;font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Clean and Straight</span><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.030</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Clean</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.022</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Major Rivers</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.035</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Gravelly</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.025</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Sluggish with Deep Pools</span><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.040</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Weedy</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.030</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'>&nbsp;<o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'>&nbsp;<o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Stony, Cobbles</span><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.035</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="100%" colspan=4 style='width:100.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'>&nbsp;<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="50%" colspan=2 style='width:50.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><em><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Metals</span></em><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" colspan=2 style='width:50.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><em><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Floodplains</span></em><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Brass</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.011</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Pasture, Farmland</span><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.035</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Cast Iron</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.013</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Light Brush</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.050</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Smooth Steel</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.012</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Heavy Brush</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.075</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Corrugated Metal</span><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.022</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Trees</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.15</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="100%" colspan=4 style='width:100.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'>&nbsp;<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="100%" colspan=4 style='width:100.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><em><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Non-Metals</span></em><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Glass</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.010</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Finished Concrete</span><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.012</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Clay Tile</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.014</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Unfinished Concrete</span><span lang=EN-US style='font-size:12.0pt;
+  font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.014</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Brickwork</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.015</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Gravel</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.029</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Asphalt</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.016</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Earth</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.025</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Masonry</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.025</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Planed Wood</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.012</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'>&nbsp;<o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'>&nbsp;<o:p></o:p></span></p>
+  </td>
+  <td width="30%" style='width:30.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Unplaned Wood</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.013</span><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+  mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="80%" colspan=3 style='width:80.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Corrugated Polyethylene (PE) with smooth inner walls<sup> a,b</sup></span><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.009-0.015</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="80%" colspan=3 style='width:80.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Corrugated Polyethylene (PE) with corrugated inner walls<sup> c</sup></span><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.018-0.025</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="80%" colspan=3 style='width:80.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>Polyvinyl Chloride (PVC) with smooth inner walls<sup> d,e</sup></span><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="20%" style='width:20.0%;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal align=left style='text-align:left;mso-pagination:widow-orphan;
+  text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><span
+  lang=EN-US style='mso-bidi-font-size:10.0pt;font-family:굴림;mso-font-kerning:
+  0pt'>0.009-0.011</span><span lang=EN-US style='font-size:12.0pt;font-family:
+  굴림;mso-font-kerning:0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+        <p class=MsoNormal><span lang=EN-US style='font-family:굴림'><font size="4" color="#FF0000">[예제] 
+          1. Darcy-Weisbach 식을 이용한 예제.<o:p></o:p><o:p></o:p></font><font size="4"><o:p></o:p></font><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>펌프 배출구에 관경<span lang=EN-US> 250의
+새 주철관이 60m 이어져 있으며 여기에 90o 엘보(mediun radius) 3개, 게이트 밸브가 2개, 스윙 체크밸브가 하나 달려있다. 유속은
+1.5 m/s 로 가정할 때 전체 수두손실은?<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>&lt;풀이 1&gt; 앞의 국부손실표에서
+밸브와 배관부속품에 대한 배관 상당길이를 구하여 밸브길이에 더한다. 전체 수두손실 배관길이 = 60 + 3x27x0.3 + 2x17x0.3 +
+135x0.3 = 135 m<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>앞 그래프에서<span lang=EN-US> 10인치(250mm)
+관경에 주철관(Cast Iron)을 보면 상대조도(e/D)는 0.001이며 마찰계수 f 는 0.019 가 나온다.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>D-W 식에 넣으면 <span
+style="mso-spacerun: yes">&nbsp;</span><sub><!--[if gte vml 1]><v:shape id="_x0000_i1088"
+ type="#_x0000_t75" style='width:150.75pt;height:33pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image040.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=201 height=44
+src="./manning_darcy.files/image041.gif" v:shapes="_x0000_i1088"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1088"
+  DrawAspect="Content" ObjectID="_1095754715">
+ </o:OLEObject>
+</xml><![endif]-->가 나온다.<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>&lt;풀이 2&gt;Loss Coefficient,
+k를 구해 배관 60m 길이에 대한 값과 더하면 전체 수두손실은<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:list 36.0pt'><span lang=EN-US
+style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape id="_x0000_i1086"
+ type="#_x0000_t75" style='width:222pt;height:35.25pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image042.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=296 height=47
+src="./manning_darcy.files/image043.gif" v:shapes="_x0000_i1086"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1086"
+  DrawAspect="Content" ObjectID="_1095754716">
+ </o:OLEObject>
+</xml><![endif]-->가 된다. 단위는 m 이다.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:list 36.0pt'><span lang=EN-US
+style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape id="_x0000_i1090"
+ type="#_x0000_t75" style='width:174.75pt;height:30.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image044.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=233 height=41
+src="./manning_darcy.files/image045.gif" v:shapes="_x0000_i1090"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1090"
+  DrawAspect="Content" ObjectID="_1095754717">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>[</span><span
+lang=EN-US style='font-size:12.0pt;font-family:Symbol;mso-fareast-font-family:
+굴림'>n </span><span style='font-family:굴림'>는 동점성계수로 <span lang=EN-US>1.003 m2/s
+x 10<sup>-6 </sup>]</span></span><span lang=EN-US style='font-size:12.0pt;
+font-family:돋움;mso-fareast-font-family:굴림'><o:p></o:p></span></p>
+
+        <p class=MsoNormal style='tab-stops:list 36.0pt'><span lang=EN-US
+style='font-family:굴림'><sub>
+          <!--[if gte vml 1]><v:shape id="_x0000_i1092"
+ type="#_x0000_t75" style='width:381pt;height:57pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image046.wmz" o:title=""/>
+</v:shape><![endif]-->
+          <![if !vml]>
+          <img width=502 height=72
+src="manning_darcy.files/image047.gif" v:shapes="_x0000_i1092">
+          <![endif]>
+          </sub>
+          <!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1092"
+  DrawAspect="Content" ObjectID="_1095754718">
+ </o:OLEObject>
+</xml><![endif]-->
+          <o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:list 36.0pt'><span lang=EN-US
+style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape id="_x0000_i1094"
+ type="#_x0000_t75" style='width:237pt;height:33pt' o:ole="">
+ <v:imagedata src="./manning_darcy.files/image048.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=316 height=44
+src="./manning_darcy.files/image049.gif" v:shapes="_x0000_i1094"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1094"
+  DrawAspect="Content" ObjectID="_1095754719">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>이다. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:list 36.0pt'><span style='font-family:굴림'>등가
+길이로 하는 것이 다소 적게 나온다<span lang=EN-US>. 마찰계수 f 는 노모그래프에서는 0.019, 무디 그래프에서는 0.02 정도로
+또 위 식에서는 0.0207 로 비슷하게 나타났다. <span style="mso-spacerun: yes">&nbsp;</span>Swamee와
+Jany의 수정 Colebrook 식에서 Re 값이 크므로 Re 가 들어가는 항을 무시하고(없애고) 계산하면 f=0.0198 이 나온다.</span></span><span
+lang=EN-US style='font-family:돋움;mso-fareast-font-family:굴림'><o:p></o:p></span></p>
+
+</div>
+
+</td></table>
+
+</body>
+
+</html>

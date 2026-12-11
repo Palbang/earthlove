@@ -1,0 +1,4021 @@
+<table>
+<td bgcolor="#ffffff">
+<p><font color="#FF0000">1. 서열 정렬(Sequence Aligment)</font></p>  
+<blockquote> 
+  <p> <font size="2">상동성(Homology), 유사성(Similarity)이 높게 나오도록 비교하는 단백질의 아미노산 서열을   
+    서로 맞추는 방법. <br>  
+    같은 아미노산이면 높은 점수를, 비슷한 아미노산이면 다음 점수를, 서로 불일치하면 영점(또는 마이너스 점수)을 주며 공백(gap)을   
+    삽입한 경우는 벌점(penalty)을 주는(마이너스점수) 방식으로 서로 정렬하여 가장 높은 정렬점수를  
+  나태 내는 정렬을 찾는 알고리즘이나   
+    프로그램을 채택하여 단백질 간의 아미노산 서열의 상동성/유사성 조사에 사용한다.</font></p>  
+</blockquote>
+<p> (1)전역정렬(Global Alignment) : <font size="2">전체 단백질의 아미노산 서열을 비교하여 서열의 상동성/유사성이   
+  가장 높게 나오도록 정렬. 단백질 간의 상동성 검사로 생물 종 또는 단백질의 진화 경로나 계통수 추정에 이용</font></p>  
+<p> (2)지역정렬(Local Alignment :<font size="2"> 한 단백질 내의 보존된(conserved) 부위를 찾아내는   
+  데 유력. 서열 앞과 뒤의 일치되지 않는 부위(유사성이 낮은)는 무시하고 서열 유사성, 일치도가 높은 일 부분 서열을 찾아낸다. 단백질   
+  내의 활성부위나 DNA 서열 중 전사 조절부위 등을 발견하는 데 이용된다.</font><br>  
+</p>
+      <p><img src="img/fig_3.1.gif" width="320" height="135"> </p>
+<p><font color="#FF0000">2. 정렬 알고리즘 설명</font></p>  
+<p>(1) 간단한 예</p>  
+<table width="661" border="0">
+  <tr> 
+    <td width="101"><b><font size="2" color="#0000FF">Sequence</font></b></td>
+    <td colspan="6"> 
+      <div align="center"><font size="2" color="#0000FF"><b>amino acids</b></font></div>
+    </td>
+    <td width="299"> 
+      <div align="center"><font size="2" color="#0000FF"><b>비 고</b></font></div>  
+    </td>
+  </tr>
+  <tr> 
+    <td width="101"><font size="2">Sequence 1</font></td>  
+    <td width="33"> 
+      <div align="center"><b><font size="2">V</font></b></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><b><font size="2">D</font></b></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><b><font size="2">S</font></b></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><b><font size="2">-</font></b></div>
+    </td>
+    <td width="37"> 
+      <div align="center"><b><font size="2">C</font></b></div>
+    </td>
+    <td width="36"> 
+      <div align="center"><b><font size="2">Y</font></b></div>
+    </td>
+    <td width="299"><font size="2"></font></td>
+  </tr>
+  <tr> 
+    <td width="101"><font size="2">Sequence 2</font></td>
+    <td width="33"> 
+      <div align="center"><b><font size="2">V</font></b></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><b><font size="2">E</font></b></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><b><font size="2">S</font></b></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><b><font size="2">L</font></b></div>
+    </td>
+    <td width="37"> 
+      <div align="center"><b><font size="2">C</font></b></div>
+    </td>
+    <td width="36"> 
+      <div align="center"><b><font size="2">Y</font></b></div>
+    </td>
+    <td width="299"><font size="2"></font></td>
+  </tr>
+  <tr> 
+    <td width="101"><font size="2">match scores</font></td>
+    <td width="33"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">-11</font></div>
+    </td>
+    <td width="37"> 
+      <div align="center"><font size="2">9</font></div>
+    </td>
+    <td width="36"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="299"><font size="2">(BLOSUM62 점수표 사용)</font></td>  
+  </tr>
+  <tr> 
+    <td width="101"><font size="2">accumuation</font></td>
+    <td width="33"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">6</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">10</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="37"> 
+      <div align="center"><font size="2">8</font></div>
+    </td>
+    <td width="36"> 
+      <div align="center"><font size="2"><b><font color="#FF0000">15</font></b></font></div>
+    </td>
+    <td width="299"><font size="2">총점은 개별 아미노산 점수 합 - 공백 벌점</font></td>  
+  </tr>
+</table>
+<p> <font size="2" color="#000099">1)단백질-DNA 서열 비교 할 경우는 단백질 서열로 번역 후 비교한다. <br>  
+  2)Pairwise alignment 에서 상동성/유사성이 유효하게 나타나지 않을 경우는 파라미터나 점수표, 공백벌점 등을 재조장한 후   
+  다시 정렬한다. <br>  
+  3) 서열 중에 반복서열이나 낮은 복잡성 서열이 있는지 확인한다.</font><font size="2" color="#0000FF"> </font></p>  
+<p>(2) 동적 최적정렬 프로그램의 정형적인 알고리즘</p>  
+<p><font size="2">전역정렬</font> : Sij = max { S<font size="2">i-1,j-1</font> + <i>s</i>(a<font size="2">i</font>,b<font size="2">j</font>),   
+  max(S<font size="2">i-x,j</font><font size="1"> </font>- w<font size="2">x</font>),   
+  max(S<font size="2">i,j-y</font> - w<font size="2">y</font>) } <font size="2">x&gt;=1,   
+  y&gt;=1</font></p>
+<p><font size="2">지역정렬</font> : Sij = max { S<font size="2">i-1,j-1</font> + <i>s</i>(a<font size="2">i</font>,b<font size="2">j</font>),   
+  max(S<font size="2">i-x,j</font><font size="1"> </font>- w<font size="2">x</font>),   
+  max(S<font size="2">i,j-y</font> - w<font size="2">y</font>), 0 } <font size="2">x&gt;=1,   
+  y&gt;=1</font></p>
+      <p><font size="2"><b><a href="inst/bioinfo_3r_dynamic.html" target="_blank">[동적정렬   
+        알고리즘의 예제 설명</a><a href="http://www.earthlove.co.kr/bioinfo/inst/dya_diagram_exam.html" target="_blank">]</a></b></font></p>  
+  <p><font size="2"><b><a href="http://www.earthlove.co.kr/bioinfo/inst/dya_diagram_exam.html" target="_blank">[동적정렬   
+    알고리즘의 예제 설명 2</a><a href="http://www.earthlove.co.kr/bioinfo/inst/dya_diagram_exam.html" target="_blank">]</a></b></font></p>  
+<p><font color="#FF0000">3. 점수표(Scoring matrices)</font></p>  
+<p>(1) PAM(accepted point mutation)</p>
+<p><font size="2">M. Dayhoff 가 여러 생물 종의 같은 기능을 하는 단백질 familly(유사성 85% 이상)에서 조사된   
+  아미노산 치환(돌연변이로 인해) 비율을 정리하여 PAM1 표를 만들었다. 여기서 이러한 아미노산 변이가 일어나는 (단위)진화시간을 다시   
+  진행시킨 가상의(미래의) 아미노산 치환 비율을 계산하여 PAM2를 만들 수 있으며 이러한 반복 작업으로 PAM80, 120, 250, 350   
+  을 만들었다.</font></p>  
+<p><font size="2">Phe-&gt;Ala 은 0.0002 이나 이를 한번 더 반복하면 Phe-&gt;Phe-&gt;Ala, Phe-&gt;Ala-&gt;Ala,   
+  Phe-&gt;Arg-Ala, Phe-&gt;Arg-&gt;Ala,Phe-&gt;Asn-&gt;Ala 등등의 모든 확율(probability)을   
+  계산하여야 한다. <font color="#0000FF">다음에는 한 아미노산  
+치환 확률을 그 아미노산의 배경 출현 빈도(20개 아미노산이  
+균등히 출현하면 1/20=0.05)로 나눈 상대적인 변이도(relative  
+mutability)인 &quot;Odd ratio&quot;로 바꾼다. 이 아미노산 상대치환빈도를</font> 계산하기 쉽게(실제 사용하기 편하게) 대수화한 후(Log<font size="1">10</font>)   
+  다시 10을 곱하여 정수화 하였다. <font color="#0000FF">Phe-&gt;Ala. 
+과 Ala-&gt;Phe. 값이 다르므로 이들의 평균하여 Phe&lt;-&gt;Ala 
+점수로 한다.</font> 이러한 점수표를 &quot;Log  
+Odd Form Scoring Matrix&quot;라 한다. 따라서 확률의 곱은  
+대수환산값(Log Odd Score)의 덧셈으로 되었다.</font></p>  
+<p><font size="2">가까운 서열의 비교는 PAM 수가 낮은 것(PAM 80, 120 등)을 이용하고 좀 더 먼 거리에 있는 종의  
+  서열끼리 비교할 경우는 높은 수의 PAM(250, 350 등)이 더 분별력을 갖게 된다.</font></p> 
+<table width="300" border="0">
+  <tr> 
+    <td colspan="3"><font size="2">Table 3.2 Normalized probability scores for 
+      changing Phe to any other amino acid</font></td>
+  </tr>
+  <tr bgcolor="#FFCCFF"> 
+    <td width="143"><b><font size="2" color="#0000FF">amino acid change</font></b></td>
+    <td width="68"> 
+      <div align="center"><b><font size="2" color="#0000FF">PAM1</font></b></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><b><font size="2" color="#0000FF">PAM250</font></b></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Ala</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0002</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.04</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Arg</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.01</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Asn</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.02</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Asp</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0000</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.01</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Cys</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0000</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.01</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Gln</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0000</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.01</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Glu</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0000</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.01</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Gly</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.03</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to His</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0002</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.01</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Ile</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0007</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.05</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Leu</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0013</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.13</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Lys</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0000</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.02</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Met</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.02</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Phe</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.9946</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.32</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Pro</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.02</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Ser</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0003</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.03</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Thr</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.03</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Trp</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.01</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Tyr</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0021</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.15</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="143"><font size="2">Phe to Val</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.0001</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">0.05</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FF99FF"> 
+    <td width="143"><font size="2">SUM</font></td>
+    <td width="68"> 
+      <div align="center"><font size="2">1.0000</font></div>
+    </td>
+    <td width="75"> 
+      <div align="center"><font size="2">1.00</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="143">&nbsp;</td>
+    <td colspan="2"> 
+      <div align="left"><font size="2">소수점 몇 자리 아래는 반올림했으며 따라서 합은 정확히 1.0이 아님</font></div> 
+    </td>
+  </tr>
+</table>
+<p><b><font size="2">Fig. 3.14 Log odds form of the PAM250</font></b></p> 
+<table width="605" border="0">
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">S</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">T</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">P</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">A</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">G</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">N</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">D</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">E</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">Q</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">H</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">R</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">K</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2" color="#FF0000">F</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF0000">Y</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#FF0000">W</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">12</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">S</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">2</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"><font size="2" color="#000000"></font></td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">S</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">3</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">P</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">0</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">6</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">P</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">2</font></b></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">0</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">-1</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">5</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">N</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-4</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">1</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">2</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">N</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">D</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">1</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">2</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">4</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">D</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">E</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">1</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">3</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">4</font></b></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">E</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">1</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">2</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">2</font></b></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><b><font size="2" color="#000000">4</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="31"> 
+      <div align="center"><font size="2">H</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">2</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">3</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">6</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"><b></b></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">H</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="31"> 
+      <div align="center"><font size="2">R</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-4</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-3</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-1</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">2</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">6</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">R</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="31"> 
+      <div align="center"><font size="2">K</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">0</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">3</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">5</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">K</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-3</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">-2</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-3</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-2</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">-1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">0</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">0</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">6</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">0</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">2</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><b><font size="2">5</font></b></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-4</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">4</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><b><font size="2">2</font></b></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><b><font size="2">6</font></b></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">0</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">0</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">2</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><b><font size="2">4</font></b></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><b><font size="2">2</font></b></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><b><font size="2">4</font></b></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFCCFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">F</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-4</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-5</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-4</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-5</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-6</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-5</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-5</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-4</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-5</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">1</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><b><font size="2" color="#FF0000">9</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"><b></b></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">F</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFCCFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">Y</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-5</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-5</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">0</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-4</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-4</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><b><font size="2" color="#FF0000">7</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF0000">10</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"><b></b></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">Y</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFCCFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">W</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-8</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-5</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-6</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-6</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-7</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-7</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-7</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-5</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-4</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><b><font size="2" color="#FF0000">0</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF0000">0</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#FF0000">17</font></b></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">W</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">S</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">T</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">P</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">A</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">G</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">N</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2">D</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2">E</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">H</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">R</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">K</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2" color="#FF0000">F</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF0000">Y</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#FF0000">W</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+</table>
+<p><font size="2"><b>PAM 점수표 비판</b> : DNA 염기 두개가 바뀌어야 되는 아미노산의 치환율이 더 높게 나타났다.</font></p> 
+<p>(2) BLOSUM(Blocks Amino Acid Substitution Maticses)</p>
+<p>Heinokoff<font size="2">와 Heinokoff에 의해 1992년에 만들어진 이 점수표는 단백질 정렬에 있어 PAM 보다도  
+  더 많이 이용되고 있다. 블록(block)으로 불리는 보존된 작은 아미노산 서열 간의 치환 확율에 근거하여 BLOSUM 점수표를 만들었다.  
+  </font></p>
+<p><font size="2"> Dayhoff의 PAM과는 다르게 근연 관계가 없는 완전히 다른 많은 단백질(500 패밀리 이상)의 블록(2000  
+  개 정도)에 근거한 것으로 관찰된 아미노산 치환 정도에서 수학적 계산법을 적용하여 무작위적인 배열 확율에 대한 실제 아미노산 치환 비율을  
+  게산한 후 대수화(Log2) 한 후 2를 곱하였다. </font></p> 
+<p><font size="2">62% 이상의 유사성을 갖는 블록 간의 아미노산 치환점수표인 BLOSUM62로 불리며 이에 따라서 BLOSUM80,  
+  BLOSUM40 도 만들어졌다. 높은 상동성/유사성을 갖는 단백질 간에는 높은 수의 BLOSUM이 좋으나 낮은 연관성을 갖는 단백질 사이에는  
+  낮은 수의 BLOSUM이 더 변별력을 갖는다. BLOSUM30은 가장 낮은 점수표이다.</font></p> 
+<p><font size="2"><b><font color="#0000FF">계산 예</font></b></font></p> 
+<p><font size="2">...A..., ...A..., ...A..., ...S..., ...A..., ...A..., ...A...,  
+  ...A..., ...A..., </font></p> 
+<p><font size="2">위와 같이 모두 9개의 블록에서 한 블록에서만 S로 치환되었음이 밝혀졌다. <br> 
+  1. fAA(가능한 AA pair 수) = 8+7+6... +1 = 36, fAS = 9<br> 
+  2. 가능한 모든 아미노산 pair 수는 20+19+18+... +1 = 210<br> 
+  3. AA pair로 나타날 빈도(frequency, 확율), PA = fAA/(fAA + fAS) = 36/(36+9) = 0.8, Ps  
+  = fAS/(fAA + fAS) = 0.2<br> 
+  4. 한 쌍(pair) 중에 A일 기대값, PA = (qAA + qAS/2) = 0.9, PS = qAS/2 = 0.1<br> 
+  5. AA 쌍일 기대값 eAA = PA x PA = 0.9 x 0.9 = 0.81, eAS = 2 x PS x PA = 2 x 0.9 x  
+  .1 = 0.18<br> 
+  6. 아미노산 치환 점수표에서 AA 는 기대값에 대한 발생 빈도로 AA 치환율 = qAA/eAA = 0.8/0.81 = 0.99, AS  
+  비율 = 0.2/0.18 = 1.11<br> 
+  7. 이 비율은 대수화(log2)되고 2를 곱한다. AA 값, SAA = log2(qAA/eAA) = -0.04, SAS = log2(1.11)  
+  = 0.30</font></p> 
+<p><b><font size="2">Figure 3.16 BLOSUM62 amino acid substitution matirx</font></b></p>
+<table width="605" border="0">
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">S</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">T</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">P</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">A</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">G</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">N</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">D</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">E</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">Q</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">H</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">R</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">K</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2" color="#FF0000">F</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF0000">Y</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#FF0000">W</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">9</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">S</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">4</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"><font size="2" color="#000000"></font></td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">S</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">5</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">P</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">-1</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">-1</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">7</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">P</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">1</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">0</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">-1</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">4</font></b></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#00FFFF" bordercolor="#FFFFFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">0</font></b></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">-2</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">-2</font></b></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">0</font></b></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><b><font size="2" color="#0000FF">6</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">N</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">1</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">6</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">N</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">D</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">1</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">6</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">D</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">E</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-4</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">0</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">2</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">5</font></b></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000"><b></b></font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">E</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#99FF99"> 
+    <td width="31"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#000000">0</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">0</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#000000">2</font></b></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><b><font size="2" color="#000000">5</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="31"> 
+      <div align="center"><font size="2">H</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">8</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"><b></b></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">H</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="31"> 
+      <div align="center"><font size="2">R</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-2</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">0</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">5</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">R</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td width="31"> 
+      <div align="center"><font size="2">K</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">0</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">1</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">-1</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">2</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF00FF">5</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">K</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-1</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">-3</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#000000">-2</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-3</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#000000">-2</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#000000">0</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-1</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-1</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">5</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-4</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">1</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><b><font size="2">4</font></b></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-1</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-4</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">2</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><b><font size="2">2</font></b></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><b><font size="2">4</font></b></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2"><b></b></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">0</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">0</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2">1</font></b></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><b><font size="2">3</font></b></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><b><font size="2">1</font></b></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><b><font size="2">4</font></b></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFCCFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">F</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-4</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-4</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-1</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><b><font size="2" color="#FF0000">6</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF0000"><b></b></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"><b></b></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">F</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFCCFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">Y</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-1</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><b><font size="2" color="#FF0000">3</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF0000">7</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#FF0000"><b></b></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">Y</font></div>
+    </td>
+  </tr>
+  <tr bgcolor="#FFCCFF"> 
+    <td width="31"> 
+      <div align="center"><font size="2">W</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-4</font></font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-6</font></font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2"><font color="#0000FF">-2</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-4</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-3</font></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font color="#0000CC"><font color="#000066"><font color="#000000">-2</font></font></font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-2</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2"><font color="#FF00FF">-3</font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">-2</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">-3</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><b><font size="2" color="#FF0000">1</font></b></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><b><font size="2" color="#FF0000">2</font></b></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><b><font size="2" color="#FF0000">11</font></b></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">W</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="31"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">S</font></div>
+    </td>
+    <td width="21" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">T</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">P</font></div>
+    </td>
+    <td width="23" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">A</font></div>
+    </td>
+    <td width="25" bordercolor="#FFFFFF"> 
+      <div align="center"><font size="2" color="#0000FF">G</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">N</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2">D</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2">E</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">Q</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">H</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">R</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF00FF">K</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">M</font></div>
+    </td>
+    <td width="22"> 
+      <div align="center"><font size="2">I</font></div>
+    </td>
+    <td width="17"> 
+      <div align="center"><font size="2">L</font></div>
+    </td>
+    <td width="18"> 
+      <div align="center"><font size="2">V</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2" color="#FF0000">F</font></div>
+    </td>
+    <td width="23"> 
+      <div align="center"><font size="2" color="#FF0000">Y</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#FF0000">W</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+</table>
+<p>핵산 팜 점수표( Nucleic Acid PAM Scoring Matices)</p> 
+<table width="429" border="0">
+  <tr> 
+    <td colspan="5"><font size="2"><b>Table 3.4 nucleotide mutation matrix for 
+      an evolutionary distance of 1 PAM</b>, which corresponds to a probability 
+      of a change at each nucleotide position of 1%</font></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <div align="center"><font size="2"><b>A. Model of uniform mutation rates 
+        among nucleotides</b></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.00333</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.00333</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.00333</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.00333</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.00333</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">0.00333</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <div align="center"><font size="2"><b>B. Model of 3-fold higher transitions 
+        than transversions </b></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center">T</div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.006</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.002</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.002</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">0.002</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.002</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">0.006</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">0.99</font></div>
+    </td>
+  </tr>
+</table>
+<p>s<font size="2">ij</font> = log<font size="1">2</font>(p<font size="2">i</font> 
+  M<font size="2">ij</font> /P<font size="2">i</font>P<font size="2">j</font>)<br>
+</p>
+<table width="429" border="0">
+  <tr> 
+    <td colspan="5"><font size="2"><b>Table 3.5 Nucleotide substitution matrix 
+      at 1 PAM of evolutionary distance</b></font></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <div align="center"><font size="2"><b>A. Model of uniform mutation rates 
+        among nucleotides</b></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <div align="center"><font size="2"><b>B. Model of 3-fold higher transitions 
+        than transversions </b></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center">T</div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">T</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">-7</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">-7</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="48"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="83"> 
+      <div align="center"><font size="2">-7</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">-7</font></div>
+    </td>
+    <td width="102"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+    <td width="87"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+  </tr>
+</table>
+<br>
+<table width="500" border="0">
+  <tr> 
+    <td colspan="5"><b><font size="2">Table 3.6</font></b><font size="2"> Properties 
+      of nuclleic acid substitution matices assuminga uniform rate of mutation 
+      among nucleotides</font><b><font size="2"> </font></b></td>
+  </tr>
+  <tr> 
+    <td width="70"> 
+      <div align="center"><b><font size="2">PAM distance</font></b></div>
+    </td>
+    <td width="93"> 
+      <div align="center"><b><font size="2">Percentage <br>
+        difference</font></b></div>
+    </td>
+    <td width="68"> 
+      <div align="center"><b><font size="2">Matche score<br>
+        (bits) </font></b></div>
+    </td>
+    <td width="84"> 
+      <div align="center"><b><font size="2">Mismatch score(bits)</font></b></div>
+    </td>
+    <td width="163"> 
+      <div align="center"><b><font size="2">Average information per position (bits)</font></b></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="70"> 
+      <div align="center"><font size="2">10</font></div>
+    </td>
+    <td width="93"> 
+      <div align="center"><font size="2">9.4</font></div>
+    </td>
+    <td width="68"> 
+      <div align="center"><font size="2">1.86</font></div>
+    </td>
+    <td width="84"> 
+      <div align="center"><font size="2">-3.00</font></div>
+    </td>
+    <td width="163"> 
+      <div align="center"><font size="2">1.40</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="70"> 
+      <div align="center"><font size="2">25</font></div>
+    </td>
+    <td width="93"> 
+      <div align="center"><font size="2">21.3</font></div>
+    </td>
+    <td width="68"> 
+      <div align="center"><font size="2">1.66</font></div>
+    </td>
+    <td width="84"> 
+      <div align="center"><font size="2">-1.82</font></div>
+    </td>
+    <td width="163"> 
+      <div align="center"><font size="2">0.92</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="70"> 
+      <div align="center"><font size="2">50</font></div>
+    </td>
+    <td width="93"> 
+      <div align="center"><font size="2">36.5</font></div>
+    </td>
+    <td width="68"> 
+      <div align="center"><font size="2">1.34</font></div>
+    </td>
+    <td width="84"> 
+      <div align="center"><font size="2">-1.04</font></div>
+    </td>
+    <td width="163"> 
+      <div align="center"><font size="2">0.47</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="70"> 
+      <div align="center"><font size="2">100</font></div>
+    </td>
+    <td width="93"> 
+      <div align="center"><font size="2">55.2</font></div>
+    </td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.84</font></div>
+    </td>
+    <td width="84"> 
+      <div align="center"><font size="2">-0.44</font></div>
+    </td>
+    <td width="163"> 
+      <div align="center"><font size="2">0.13</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="70"> 
+      <div align="center"><font size="2">125</font></div>
+    </td>
+    <td width="93"> 
+      <div align="center"><font size="2">60.8</font></div>
+    </td>
+    <td width="68"> 
+      <div align="center"><font size="2">0.65</font></div>
+    </td>
+    <td width="84"> 
+      <div align="center"><font size="2">-0.30</font></div>
+    </td>
+    <td width="163"> 
+      <div align="center"><font size="2">0.07</font></div>
+    </td>
+  </tr>
+</table>
+<br>
+  <table width="500" border="0">
+    <tr> 
+      <td colspan="6"><b><font size="2">Table 3.6 </font></b><font size="2">Properties 
+        of nuclleic acid substitution matices assuming transitions are 3-fold 
+        more frequent than transversions</font></td>
+    </tr>
+    <tr> 
+      <td width="63"> 
+        <div align="center"><b><font size="2">PAM distance</font></b></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><b><font size="2">Percentage <br>
+          difference</font></b></div>
+      </td>
+      <td width="58"> 
+        <div align="center"><b><font size="2">Matche score<br>
+          (bits) </font></b></div>
+      </td>
+      <td width="83"> 
+        <div align="center"><b><font size="2">Transition score (bits)</font></b></div>
+      </td>
+      <td width="91"> 
+        <div align="center"><b><font size="2">Tranversion score (bits)</font></b></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><b><font size="2">Average information per position 
+          (bits)</font></b></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="63"> 
+        <div align="center"><font size="2">10</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">9.3</font></div>
+      </td>
+      <td width="58"> 
+        <div align="center"><font size="2">1.86</font></div>
+      </td>
+      <td width="83"> 
+        <div align="center"><font size="2">-2.19</font></div>
+      </td>
+      <td width="91"> 
+        <div align="center"><font size="2">-3.70</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">1.42</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="63"> 
+        <div align="center"><font size="2">25</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">21.0</font></div>
+      </td>
+      <td width="58"> 
+        <div align="center"><font size="2">1.66</font></div>
+      </td>
+      <td width="83"> 
+        <div align="center"><font size="2">-1.06</font></div>
+      </td>
+      <td width="91"> 
+        <div align="center"><font size="2">-2.46</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">0.96</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="63"> 
+        <div align="center"><font size="2">50</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">35.8</font></div>
+      </td>
+      <td width="58"> 
+        <div align="center"><font size="2">1.36</font></div>
+      </td>
+      <td width="83"> 
+        <div align="center"><font size="2">-0.37</font></div>
+      </td>
+      <td width="91"> 
+        <div align="center"><font size="2">-1.60</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">0.54</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="63"> 
+        <div align="center"><font size="2">100</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">53.7</font></div>
+      </td>
+      <td width="58"> 
+        <div align="center"><font size="2">0.89</font></div>
+      </td>
+      <td width="83"> 
+        <div align="center"><font size="2">0.06</font></div>
+      </td>
+      <td width="91"> 
+        <div align="center"><font size="2">-0.86</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">0.19</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="63"> 
+        <div align="center"><font size="2">125</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">62.9</font></div>
+      </td>
+      <td width="58"> 
+        <div align="center"><font size="2">0.57</font></div>
+      </td>
+      <td width="83"> 
+        <div align="center"><font size="2">0.16</font></div>
+      </td>
+      <td width="91"> 
+        <div align="center"><font size="2">-0.52</font></div>
+      </td>
+      <td width="90"> 
+        <div align="center"><font size="2">0.08</font></div>
+      </td>
+    </tr>
+  </table>  
+      <p><b><font color="#FF0000">[참고 읽기]</font></b><br> 
+    <br>
+        <font size="2" color="#000099"><a href="http://cny.new21.net/index.html" target="_blank"><u>(최)내윤의 
+        생명과학 이야기</u></a> 중에서 KAIST 박기정 교수의<a href="ref/alignment_ref.html"  
+  target="_blank"> <u>"<font color="#FF0000">Sequence alignment Algolithms</font>"</u></a> 
+        강의 요약</font></p> 
+ 
+<p><font size="2" color="#000099">2004.3.27 PAM250 점수표의 파란색 설명 
+추가.</font></p>
+ 
+ </td>
+ </table> 

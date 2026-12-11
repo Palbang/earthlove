@@ -1,0 +1,126 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			토양 미생물학
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			function showSubMenu(currMenu)
+			{		   
+			   for (i=1;i<=5;i++)
+			   {
+				menu = eval("document.all.menu" + i + ".style") 
+				if ("menu"+i == currMenu) 
+				{
+					if (menu.display == "block")
+					{
+					menu.display = "none";
+					}
+					else
+					{
+					menu.display = "block";
+					}
+				}
+			   	else 
+				{	 
+					menu.display = "none";
+			        }
+			   }
+			}   				
+			//-->
+		</SCRIPT>
+		<STYLE TYPE="TEXT/CSS">
+			<!--
+			A.mainmenu
+			{	color:"#000000";
+				text-decoration:none;
+				font:15px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.submenu
+			{	color : "#0000dd";
+				text-decoration:none;
+				font:13px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			#menu1
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu2
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu3
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu4
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu5
+			{	display:none;
+				margin-left:8px;
+			}
+			A:Hover
+			{	color:"#FF0000";
+				text-decoration:underline;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY bgcolor="#dddddd">
+	<table border="1" bordercolor="black" bordercolordark="white" bordercolorlight="black" bgcolor="#d0d0d0" cellpadding="3">
+	<tr><td><a href="../mainmn.html" target="_top" class="mainmenu">Home Again !</a>
+	</td</tr><tr><td valign="top" width="90" align="center">
+		<img src="img/rhiz02a2.jpg" width="90">
+	</td></tr><tr><td valign="top">
+		<A HREF ="sm_schedule.html" target="main" CLASS = "mainmenu" onClick = "showSubMenu('menu1')">
+			강의 일정</A><br>
+		<SPAN ID="menu1">
+		</SPAN>
+	</td></tr><tr><td valign="top">
+		<A HREF ="../bbs/board.php3?code=eutro" target="main" CLASS = "mainmenu" onClick = "showSubMenu('menu2')">
+			알림 + 문답</A><br>
+		<SPAN ID="menu2">
+		</SPAN>
+	</td></tr><tr><td valign="top" height="40">
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu3')">
+			강의 요약-1</A><br>
+		<SPAN ID="menu3">
+			<A HREF = "sm0.html" target="main" CLASS = "submenu">시작에 앞서</A><BR>
+			<A HREF = "sm1.html" target="main" CLASS = "submenu">土微 개요</A><BR>
+			<A HREF = "sm2.html" target="main" CLASS = "submenu">토양 환경</A><BR>
+			<A HREF = "sm3.html" target="main" CLASS = "submenu">연구 방법</A><BR>
+			<A HREF = "sm4.html" target="main" CLASS = "submenu">(미)생물상</A><BR>
+			<A HREF = "sm5.html" target="main" CLASS = "submenu">미생물 분포</A><BR>
+			<A HREF = "sm6.html" target="main" CLASS = "submenu">탄소 순환</A><BR>
+			<A HREF = "sm7.html" target="main" CLASS = "submenu">유기물 분해</A><BR>
+		</SPAN>
+	</td></tr><tr><td valign="top" height="50"> 
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu4')">
+			강의 요약-2</A><br>
+		<SPAN ID="menu4">
+			<A HREF = "sm8.html" target="main" CLASS = "submenu">질화작용</A><BR>
+			<A HREF = "sm9.html" target="main" CLASS = "submenu">질산염 변화</A><BR>
+			<A HREF = "sm10.html" target="main" CLASS = "submenu">질소 고정</A><BR>
+			<A HREF = "sm11.html" target="main" CLASS = "submenu">根菌類 작용</A><BR>
+			<A HREF = "sm12.html" target="main" CLASS = "submenu">土微 상업화</A><BR>
+			<A HREF = "sm13.html" target="main" CLASS = "submenu">인의 순환</A><BR>
+			<A HREF = "sm14.html" target="main" CLASS = "submenu">황의 순환</A><BR>
+			<A HREF = "sm15.html" target="main" CLASS = "submenu">금속 순환</A><BR>
+		</SPAN>
+	</td></tr><tr><td valign="top" height="50">
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu5')">
+			관련 자료</A><br>
+		<SPAN ID="menu5">
+			<A HREF = "http://knt.speed.co.kr/biorem/biorem2.html" target="main" CLASS = "submenu">환경농업 관련
+				</A><BR>
+
+		</SPAN>
+	</td></tr><table>
+	</BODY>
+</HTML>

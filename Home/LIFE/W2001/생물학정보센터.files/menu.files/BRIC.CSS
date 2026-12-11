@@ -1,0 +1,45 @@
+A:link {
+	COLOR: #33339d; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #33339d; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #005151; TEXT-DECORATION: underline
+}
+BIG {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; FONT-FAMILY: verdana
+}
+.location {
+	FONT-SIZE: 9pt; COLOR: #23409c; FONT-FAMILY: verdana
+}
+.menu {
+	FONT-SIZE: 9pt; FONT-FAMILY: tahoma, ±¼¸²
+}
+.main {
+	FONT-SIZE: 9pt; COLOR: #444444; LINE-HEIGHT: 15px; FONT-FAMILY: verdana
+}
+.bottom {
+	FONT-SIZE: 8pt; LINE-HEIGHT: 15px; FONT-FAMILY: verdana
+}
+.right {
+	FONT-SIZE: 9pt; LINE-HEIGHT: 18px; FONT-FAMILY: verdana
+}
+.right2 {
+	FONT-SIZE: 8pt; LINE-HEIGHT: 15px; FONT-FAMILY: verdana
+}
+.top {
+	FONT-SIZE: 8pt; FONT-FAMILY: verdana
+}
+.mod {
+	FONT-SIZE: 8pt; COLOR: #ffffff; LINE-HEIGHT: 13px; FONT-FAMILY: verdana
+}
+.righttitle {
+	FONT-SIZE: 8pt; COLOR: #23409c; FONT-FAMILY: verdana
+}
+.ctitle {
+	FONT-WEIGHT: bold; FONT-SIZE: 9pt; COLOR: #9b4364; LINE-HEIGHT: 15px; FONT-FAMILY: verdana
+}
+.ctext {
+	FONT-SIZE: 9pt; LINE-HEIGHT: 18px; FONT-FAMILY: ±¼¸², verdana
+}

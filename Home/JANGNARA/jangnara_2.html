@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+<title>Love Song - 조장혁</title>
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+
+<!-- 
+  오디오 태그 설정: 
+  - 기본 컨트롤러(재생바)를 표시합니다.
+  - 브라우저 제한으로 인해 우선 autoplay는 넣어두되, 아래 스크립트로 자동 재생을 보완합니다.
+-->
+<audio id="bgm" src="love-song.mp3" autoplay controls></audio>
+
+<br><br>
+
+<table border="1">
+  <tr>
+    <td><img src="jangnara_1.jpg" border="0"></td>
+    <td bgcolor="#ffeecc">
+      <table cellpadding="8" cellspacing="8">
+        <tr>
+          <td bgcolor="#ffffcc" width="240">
+            <p><b><font color="#CC00CC" size="4">Love Song</font></b> <font color="#666666" size="2">by 조장혁</font></p>
+            <p>조금씩 하나씩 내마음을 가져가 어느새 내전부 다 흔들어 버린너 한번도 없 던 이런 일 내가 왜 이럴까</p>
+            <p>피하려 해봐도 내마음이 먼저가 어느새 네모습 난 지켜주고 마는걸 웃음뒤에 숨은 너의 슬픔이 나와 닮아설까</p>
+            <p>떠올려 약해질 때마다 너를 잡아줄 그사람이 나일지 몰라 내게와 나를 변하 게 해준 너를 위해</p>
+            <p>love song love song love song 예</p>
+            <p>모든걸 다 가능하게 하는 그사람이 내겐 너니까 기다려 줄래 내 사랑이 니 앞에 서는 날까지</p>
+            <p>날 멈출 사람은 없었어 세상엔 나혼자 였었어 믿지 않았어 듣지 않았어 사랑이란건 널 알기 전에 워우 워어워</p>
+            <p>모든걸 다 가능하게 하는 그사람이 내겐 너니까 기다려 줄래 내 사랑이 니 앞에 서는 날까지</p>
+            <p>원하는 전불 갖고 싶어 내 욕심이 널 갈라놔도 기다려줄래 내마음이 니앞에 가는 날 까지</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<!-- 음악 제어를 위한 자바스크립트 -->
+<script>
+  var audio = document.getElementById('bgm');
+  var playCount = 0;       // 현재 재생 횟수 체크
+  var maxLoop = 3;         // 첫 자동 재생 시 목표 반복 횟수 (3회)
+  var isFirstSession = true; // 처음 자동 재생 모드인지 확인하는 플래그
+
+  // [핵심] 브라우저 자동재생 차단 우회: 사용자가 화면을 클릭하면 즉시 음악 시작
+  document.addEventListener('click', function() {
+    if (playCount === 0 && isFirstSession) {
+      audio.play().catch(function(error) {
+        console.log("자동 재생이 차단되었습니다. 플레이 버튼을 눌러주세요.");
+      });
+    }
+  }, { once: true }); // 이 이벤트는 딱 한 번만 실행됨
+
+  // 음악이 한 곡 끝날 때마다 실행되는 이벤트
+  audio.addEventListener('ended', function() {
+    playCount++; // 재생 횟수 1 증가
+
+    if (isFirstSession) {
+      // 3번째 끝났을 때 (즉, 3회 완곡 완료)
+      if (playCount >= maxLoop) {
+        isFirstSession = false; // 3회 반복 모드 종료
+        audio.loop = false;     // 이제부터는 반복 안 함 (1회용으로 변경)
+        console.log("3회 반복이 끝나 종료되었습니다. 다음 플레이는 1회만 재생됩니다.");
+      } else {
+        // 아직 3회가 안 끝났다면 다음 회차 재생
+        audio.play();
+      }
+    } else {
+      // 사용자가 나중에 플레이 버튼을 직접 눌러서 끝난 경우: 그대로 종료 (1회 재생)
+      console.log("사용자 수동 플레이 종료 (1회 재생 완료)");
+    }
+  });
+</script>
+
+</body>
+</html>

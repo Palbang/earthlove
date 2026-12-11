@@ -1,0 +1,146 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			글자의 색상이 변화되는 스크립트
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			var msg = new Array();
+			msg[0] = "Welcome To My HomePage";
+			msg[1] = "Have A Nice Day and Good Time";
+			msg[2] = "This Page Make by Java-Script";
+			msg[3] = "Program by Kim Myoung Whan";
+			msg[4] = "See you later and Good Bye";
+			var timerID;
+			var redRatio, greenRatio, blueRatio
+			var showRed, showGreen, showBlue;
+			var colorHexa = new Array();
+			function ColorHexaSetting()
+			{
+				var cnt = 0;
+				var hexa = new Array("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F");
+				for (first = 0; first < 16; first++)
+				{
+					for (second = 0; second < 16; second++)
+					{
+						colorHexa[cnt] = hexa[first] + hexa[second];
+						cnt++;
+					}
+				}
+			}
+			function hexToDec(hexa)
+			{
+				var value=0;
+				while (true)
+				{
+					if (colorHexa[value] == hexa)
+						return value;
+					value++;
+				}
+
+			}
+			function changeColor(str, showColor, counter)
+			{
+				if (counter < 255)
+				{
+					fade.innerHTML = "<font color=" + showColor + ">" + str + "</font>";
+					showRed += redRatio;
+					showGreen += greenRatio;
+					showBlue += blueRatio;
+					tempRed = Math.round(showRed);
+					tempGreen = Math.round(showGreen);
+					tempBlue = Math.round(showBlue);
+					if (tempRed <= 0)
+						tempRed = 0;
+					if (tempGreen <= 0)
+						tempGreen = 0;
+					if (tempBlue <= 0)
+						tempBlue = 0;
+					if (tempRed >= 255)
+						tempRed = 255;
+					if (tempGreen >= 255)
+						tempGreen = 255;
+					if (tempBlue >= 255)
+						tempBlue = 255;
+					showColor = colorHexa[tempRed] + colorHexa[tempGreen] + colorHexa[tempBlue];
+					counter++;
+					timerID = setTimeout('changeColor("' + str + '" , "' + showColor + '" , "' + counter + '")', 10);
+				}
+			}
+			function changeRatio(str, startColor, stopColor)
+			{
+				startRed = hexToDec(startColor.slice(0, 2));
+				stopRed = hexToDec(stopColor.slice(0, 2));
+				startGreen = hexToDec(startColor.slice(2, 4));
+				stopGreen = hexToDec(stopColor.slice(2, 4));
+				startBlue = hexToDec(startColor.slice(4, 6));
+				stopBlue = hexToDec(stopColor.slice(4, 6));
+				showRed = startRed;
+				showGreen = startGreen;
+				showBlue = startBlue;
+				redRatio = stopRed - startRed;
+				greenRatio = stopGreen - startGreen;
+				blueRatio = stopBlue - startBlue;
+				if (redRatio != 0)
+				{
+					redRatio = redRatio / 125;
+				}
+				if (greenRatio != 0)
+				{
+					greenRatio = greenRatio / 125;
+				}
+				if (blueRatio != 0)
+				{
+					blueRatio = blueRatio / 125;
+				}
+				changeColor(str, startColor, 0);
+			}
+			function Start()
+			{
+				changeRatio("<SPAN CLASS = content><B>" + msg[0] + "</B></SPAN>", "000000", "FF0000");
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[0] + "</B></SPAN>", "FF0000", "000000")',10000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[1] + "</B></SPAN>", "000000", "00FF00")',16000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[1] + "</B></SPAN>", "00FF00", "000000")',26000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[2] + "</B></SPAN>", "000000", "0000FF")',32000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[2] + "</B></SPAN>", "0000FF", "000000")',42000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[3] + "</B></SPAN>", "000000", "FF00FF")',48000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[3] + "</B></SPAN>", "FF00FF", "000000")',58000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[4] + "</B></SPAN>", "000000", "00FFFF")',64000);
+				setTimeout('changeRatio("<SPAN CLASS = content><B>" + msg[4] + "</B></SPAN>", "00FFFF", "000000")',74000);
+			}
+			function Init()
+			{
+				ColorHexaSetting();
+				Start();
+			}
+			// -->
+		</SCRIPT>
+		<STYLE TYPE = "text/css">
+			<!--
+			#fade
+			{
+				position : absolute;
+				visibility : visible;
+			}
+			.content
+			{
+				font : 16pt Verdana, Arial, Helvetica;
+				text-align : center;
+			}
+			// -->
+		</STYLE>
+	</HEAD>
+	<BODY BGCOLOR = "#000000" TEXT = "#FFFFFF" onLoad="Init()">
+		<CENTER>
+		<H1> 글자의 색상이 변합니다. </H1>
+		<DIV ID = "fade" style="left:230; top:150">
+		</DIV>
+		<BR><BR><BR><BR><BR><BR><BR>
+		<IMG SRC = "Image_14.gif">
+		<BR><BR>
+		<FONT SIZE = 3 COLOR = "yellow"><CODE>
+		Copyright@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

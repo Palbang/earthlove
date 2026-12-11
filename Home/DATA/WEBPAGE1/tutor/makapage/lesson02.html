@@ -1,0 +1,473 @@
+<HTML>
+<HEAD>
+<TITLE>So, you want to make a Web Page!- Lesson 2</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#80" tppabs="http://ad.linkexchange.com/28/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="pics/logoshowad-free2.gif" tppabs="http://ad.linkexchange.com/28/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+<CENTER>
+<TABLE WIDTH=100% BORDER=0>
+<TR>
+<TD WIDTH=50></TD>
+<TD WIDTH=187>
+<IMG SRC="pics/teacher2.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/teacher2.gif" WIDTH=187 HEIGHT=246>
+</TD>
+
+<TD ALIGN=left VALIGN=middle>
+<FONT SIZE=4 FACE="MS SANS SERIF">So, you want to make a Web Page!</FONT><BR>
+<FONT SIZE=6 FACE="MS SANS SERIF">Lesson 2</FONT>
+</TD>
+
+</TR>
+</TABLE>
+</CENTER>
+<HR ALIGN=center WIDTH=90% SIZE=2 NOSHADE><P>
+
+<BLOCKQUOTE>
+
+좀 더 명확히 하기위해, <KBD>&lt;BODY&gt;</KBD> 택이 무엇인지 설명을 드리겠습니다.
+<KBD>&lt;HTML&gt;</KBD>, <KBD>&lt;HEAD&gt;</KBD> <KBD>&lt;TITLE&gt;</KBD> 택은 생략하도록 하겠습니다. 
+당연히, 여러분의 문서에는 있어야 겠죠.<P>
+
+<KBD>
+&lt;BODY&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+우째 이런 일이...라고 치세요.<P>
+
+<KBD>
+&lt;BODY&gt;<BR>
+<FONT COLOR="#FF0000">우째 이런 일이...</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP BGCOLOR="CCCCCC"><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 이런 일이...
+</TD></TR></TABLE><BR>
+문서를 변경할 때마다, 저장을 꼭 하세요. 그런다음 브라우저의 Reload 버튼을 눌러 주세요.
+어떤 경우에는 reload 버튼을 눌러도 안되는 경우가 있는데... 
+그럴땐 SHIFT- Reload를 하세요.
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="bgcolor">우선</A> 배경색을 변경하는 것부터 배워야 겠네요.
+회색이 꽤나 조잡하다는 것에 대해서는 여러분도 동의하실 거라 생각합니다. 
+꽤나 조잡하죠... 정확히 표현할 수 있을까요? <P>
+
+<KBD>
+&lt;BODY <FONT COLOR="#FF0000">BGCOLOR="#FFFFFF"</FONT>&gt;<BR>
+우째 이런 일이...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 이런 일이...
+</TD></TR></TABLE>
+<KBD>FFFFFF</KBD>는 흰색에 해당하는 컴퓨터 용어입니다. 
+<A HREF="bgcolors.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/bgcolors.html">좀 더</A> 알아보세요.<BR>
+256색 모드에서, 넷스케잎은 모든 그림을 이 색깔로 디더링합니다. 
+게다가 배경색이 이들 중의 하나로 지정되지 않으면, 넷스케잎은 유사한 것들 중에 하나를 골라서 사용합니다.
+이 시점에서 브라우저와 색깔이 어떻게 작용하는지 이해하는 것이 그다지 중요하지 않다고 해도
+진도가 나가면서 <A HREF="net216/net216.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/net216/net216.html">Netscape 216 색상</A>에 다시 되돌아 오고 싶을 것입니다.
+
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="backimage">대신</A> 배경그림을 지정할 수도 있습니다. <P>
+
+<KBD>
+&lt;BODY <FONT COLOR="#FF0000">BACKGROUND="swirlies.gif"</FONT>&gt;<BR>
+Something really cool...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60><BR>
+<IMG SRC="pics/back.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/back.gif" WIDTH=530 HEIGHT=80>
+</TD></TR></TABLE><P>
+<CENTER><A NAME="saveimage">이것이</A> 배경그림입니다<BR><IMG SRC="pics/swirlies.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/swirlies.gif" WIDTH=80 HEIGHT=160></CENTER>
+(<KBD>swirlies.gif</KBD>)라는 그림은 pics 폴더 안에 있습니다. 
+이것을 넷스케잎을 통해 온라인으로 보고 있다면,
+그림 위에서 오른쪽 버튼을 눌러서 <FONT SIZE=2 FACE="MS SANS SERIF"><U>Save Image As...</U></FONT>를 선택해 주세요.
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+그림이 유용하다는 것은 부정할 수 없습니다. 길고, 얇은 그림을 사용해, 다음과 같은 효과도 얻을 수 있습니다...<P>
+
+<KBD>
+&lt;BODY <FONT COLOR="#FF0000">BACKGROUND="bluebar.gif"</FONT>&gt;<BR>
+Something really cool...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60><BR>
+<IMG SRC="pics/back2.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/back2.gif" WIDTH=530 HEIGHT=80>
+</TD></TR></TABLE><P>
+<CENTER>이것이 배경그림입니다<BR><IMG SRC="pics/bluebar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/bluebar.gif" WIDTH=530 HEIGHT=2><BR>
+<FONT SIZE=2>(실제로는 800x2였는데, 압축을 해서 530x2로 만들어서 모든 사람의 스크린에 맞췄습니다)</FONT></CENTER>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+다시 단순하고 오래된 흰 스크린으로 돌아갑시다. <P>
+
+<KBD>
+&lt;BODY <FONT COLOR="#FF0000">BGCOLOR="#FFFFFF"</FONT>&gt;<BR>
+우째 이런 일이...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 이런 일이...
+</TD></TR></TABLE>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="bold">글자를</A> <STRONG>진하게(bold)</STRONG>할 수도 있습니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우째 이런 <FONT COLOR="#FF0000">&lt;B&gt;</FONT>일이<FONT COLOR="#FF0000">&lt;/B&gt;</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<B>우째</B> 이런 일이...
+</TD></TR></TABLE>
+브라우저에게 알려주는 것은: <KBD>&lt;B&gt;</KBD>에서 볼드시작, <KBD>&lt;/B&gt;</KBD>에서 볼드 끝입니다. 
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="italics">같은</A> 원리가 <EM>이탤릭</EM>에도 적용이 됩니다...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우째 <FONT COLOR="#FF0000">&lt;I&gt;</FONT>이런<FONT COLOR="#FF0000">&lt;/I&gt;</FONT> &lt;B&gt;일이...&lt;/B&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 <I>이런</I> <B>일이...</B>
+</TD></TR></TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+
+<A NAME="underline">그리고</A> <U>밑줄</U>도 마찬가지죠.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+<FONT COLOR="#FF0000">&lt;U&gt;</FONT>우째<FONT COLOR="#FF0000">&lt;/U&gt;</FONT> &lt;I&gt;이런&lt;/I&gt; &lt;B&gt;일이...&lt;/B&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<U>우째</U> <I>이런</I> <B>일이...</B>
+</TD></TR></TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+
+다시 돌아가서...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우째 이런 일이...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 이런 일이...
+</TD></TR></TABLE>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="tagsincombo">필요하면</A> 이것들을 조합해서 사용할 수도 있습니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우째 이런<FONT COLOR="#FF0000">&lt;I&gt;&lt;B&gt;</FONT>일이...<FONT COLOR="#FF0000">&lt;/B&gt;&lt;/I&gt;</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 이런 <I><B>일이...</B></I>
+</TD></TR></TABLE>
+이것이 <EM>잘못된(nested tag)</EM> 사용의 예 입니다. 
+택을 조합해서 사용하시려면(종종 그럴 일이 있으실 겁니다),
+브라우저의 혼란을 방지하기 위해, 겹쳐쓰지 마세요. (헝클어지니까)
+설명을 들어 보세요...<P>
+
+<KBD>
+<FONT COLOR="#008000">&nbsp;&nbsp;&nbsp;&lt;THIS&gt;</FONT><FONT COLOR="#FF0000">&lt;THAT&gt;</FONT><FONT COLOR="#008000">&lt;/THIS&gt;</FONT><FONT COLOR="#FF0000">&lt;/THAT&gt;</FONT></KBD>&nbsp;&nbsp;&nbsp;&nbsp;Overlapping 택.... 나쁨<BR>
+<KBD>
+<FONT COLOR="#008000">&nbsp;&nbsp;&nbsp;&lt;THIS&gt;</FONT><FONT COLOR="#FF0000">&lt;THAT&gt;&lt;/THAT&gt;</FONT><FONT COLOR="#008000">&lt;/THIS&gt;</FONT></KBD>&nbsp;&nbsp;&nbsp;&nbsp;Nested 택.... 좋음<BR>
+
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="monospace">매우</A> 유용한 글자효과 중의 하나는 고정폭 글꼴(mono-spaced font), 또는 텔리타잎(TeleType)입니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+<FONT COLOR="#FF0000">&lt;TT&gt;</FONT>우째 이런 일이...<FONT COLOR="#FF0000">&lt;/TT&gt;</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<TT>우째 이런 일이...</TT>
+</TD></TR></TABLE><P>
+각 문자는 같은 공간의 가로 여백을 사용합니다.<P>
+
+<CENTER><TABLE WIDTH=460 BORDER=0 CELLSPACING=0 CELLPADDING=10>
+<TR><TD WIDTH=55%><KBD>가변폭 형식입니다 -&gt;</KBD></TD>
+<TD WIDTH=45%>
+iiiiiiiiii<BR>
+oooooooooo<BR>
+mmmmmmmmmm</TD></TR>
+
+<TR><TD WIDTH=55%><KBD>고정폭 형식입니다 -&gt;</KBD></TD>
+<TD WIDTH=45%>
+<KBD>iiiiiiiiii<BR>
+oooooooooo<BR>
+mmmmmmmmmm</KBD></TD></TR>
+</TABLE></CENTER>
+
+
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+
+<A NAME="fontsize">또한</A> <FONT SIZE=3>f</FONT><FONT SIZE=4>o</FONT><FONT SIZE=5>n</FONT><FONT SIZE=6>t</FONT> <FONT SIZE=7>s</FONT><FONT SIZE=6>i</FONT><FONT SIZE=5>z</FONT><FONT SIZE=4>e</FONT>도 <FONT SIZE=3>마찬</FONT><FONT SIZE=2>가</FONT><FONT SIZE=1>지</FONT>로 변경할 수 있습니다... 아주 쉽죠!<P>
+
+우선 <KBD>&lt;FONT&gt;</KBD> 택을 추가해 주세요...<P>
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+Something really <FONT COLOR="#FF0000">&lt;FONT&gt;</FONT>cool<FONT COLOR="#FF0000">&lt;/FONT&gt;</FONT><BR>
+&lt;/BODY&gt;<P>
+</KBD>
+
+그런 다음 <KBD>SIZE</KBD> 속성을 지정합니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+Something really &lt;FONT <FONT COLOR="#FF0000">SIZE=6</FONT>&gt;cool&lt;/FONT&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+Something really <FONT SIZE=6>cool</FONT>
+</TD></TR></TABLE>
+
+Fonts come in 7 sizes:<BR>
+</BLOCKQUOTE>
+
+<CENTER><TABLE BORDER=0><TR>
+<TD><FONT SIZE=1>teeny tiny</FONT></TD>
+<TD><FONT SIZE=2>small</FONT></TD>
+<TD><FONT SIZE=3>regular</FONT></TD>
+<TD><FONT SIZE=4>extra medium</FONT></TD>
+<TD><FONT SIZE=5>large</FONT></TD>
+<TD><FONT SIZE=6>real big & </FONT></TD>
+<TD><FONT SIZE=7>yelling!</FONT></TD>
+</TR><TR>
+<TD ALIGN=center>1</TD>
+<TD ALIGN=center>2</TD>
+<TD ALIGN=center>3</TD>
+<TD ALIGN=center>4</TD>
+<TD ALIGN=center>5</TD>
+<TD ALIGN=center>6</TD>
+<TD ALIGN=center>7</TD>
+</TR></TABLE></CENTER><P>
+
+<BLOCKQUOTE>
+두가지를 말씀 드리고저 합니다. 
+우선, <KBD>&lt;TAG&gt;</KBD>은 브라우저가 무엇을 할 것인지 알려줍니다. 
+<KBD>ATTRIBUTE</KBD>는 <KBD>&lt;TAG&gt;</KBD> 안에서 브라우저에게 
+<EM>어떻게</EM> 택을 처리할 것인가를 알려줍니다.<BR>
+두번째는 기본값에 관해서 입니다.
+아시겠지만, <EM>기본값</EM>은 달리 지정하지 않으면 브라우저가 임의로 처리하는 값입니다.
+글자크기는 좋은 예가 되겠네요. 글꼴의 기본 크기는 3입니다.
+아무런 지정을 해두지 않으면 3이됩니다. 뚫어지게 봐도 여전히 3일 뿐이죠.<P>
+
+<A NAME="fontface">모든</A> 브라우저는 기본 글꼴 세팅을 가지고 있습니다. 글꼴, 크기, 색깔  등등의 ...
+잊어먹지 않았다면, 기본값은 Times New Roman 12pt(우리의 목적상 3으로 바꿔서 말하겠습니다), 그리고 검은색입니다.
+이제는 Netscape 3.0에서 글꼴과 다른 기본값을 지정할 수 있습니다.
+<FONT FACE="ARIAL">ARIAL</FONT>과 <FONT FACE="COMIC SANS MS">COMIC SANS</FONT>처럼 말입니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+Something really &lt;FONT <FONT COLOR="#FF0000">FACE="ARIAL"</FONT>&gt;cool&lt;/FONT&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+Something really <FONT FACE="ARIAL">cool</FONT>
+</TD></TR></TABLE>
+
+브라우저는 여러분의 컴퓨터에 설치된 폰트 만을 출력합니다.
+<STRONG>반복합니다...</STRONG> 
+여러 분이 어떤 글꼴을 지정해도 설치가 되어 있지 않으면 브라우저는 기본값 만을 보여줍니다.
+그러므로 글꼴의 사용은 매우 신중해야 합니다.
+Arial과 Comic Sans MS는 윈도우즈에 꽤나 널리 보급된 글꼴입니다.
+<FONT SIZE=6 FACE="IMPACT">Impact!</FONT>도 마찬가지죠. 
+하나 이상의 폰트를 지정하여, 양다리를 걸치는 겁니다. 
+(네! 그렇게 할 수 있습니다!). 
+하지만 이것들 중에 하나를 하세요... 
+<KBD>&lt;FONT FACE="ARIAL, HELVETICA, LUCIDA SANS"&gt;Hidee Ho&lt;/FONT&gt;</KBD>.<BR>
+저처럼 바로 이해가 되지 않는 둔한 사람들을 위해서, 보충설명을 하자면
+- 브라우저가 <KBD>ARIAL</KBD>을 찾는 다고 하면, 
+그것을 찾으면 바로 출력하고, 찾지 못하면 <KBD>HELVETICA</KBD>로 가죠. 
+그것도 찾지못하면, <KBD>LUCIDA SANS</KBD>로 갑니다. 
+심지어 <EM>그것도</EM> 못찾으면 기본글꼴로 출력을 한다는 뜻입니다.<P>
+
+여러분이 가지고 계시는 브라우저를 통해 글꼴이 얼마나 다양하게 보이는지 
+<A HREF="dafonts/index.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/dafonts/index.html"><FONT FACE="Comic Sans MS">Handy Dandy Font Viewer</FONT></A>를 통해서 확인해 보세요.<P>
+
+이제는 syntax에 관해서 얘기를 해볼까요. 여러분은 여기저기에 제가 따옴표(quotation mark)를 
+해둔 것을 보셨을 겁니다. 이것들은 정말 중요하죠. 
+여러분은 제가 얼마나 많이 페이지를 만들고, 몽땅 실패를 했는지 모르실 겁니다.
+... 흑흑 <EM>몽땅</EM> 실패한 이유는 하나 빼먹었거나 잘못놓은 따옴표 때문에, 
+여백을 한칸 띄우지 않아서, <KBD>&gt;</KBD> 표를 하나 빼먹어서 였습니다. 
+언젠가는 도사가 되시겠지만, 하여튼 지금은 무척이나 조심을 하셔야 합니다.
+또 하나는 제가 표기를 할 때 대부분 <KBD>대문자</KBD>로 한다는 데 있습니다.
+이것은 개인적인 취향일 뿐입니다. 모든 것을 대문자로 표기하면 더욱 두드러지죠.
+여러분은 <KBD>&lt;font&gt;</KBD> 대신 <KBD>&lt;FONT&gt;</KBD>로 표기할 수도 있습니다. 
+심지어는 <KBD>&lt;fOnT&gt;</KBD>라고 표기할 수도 있습니다.<P>
+아시겠쪄?! 다시 돌아가서.<BR>
+<A NAME="fontcolor">여러분이</A> 원하신다면 글꼴색도 바꿀 수 있습니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+Something really &lt;FONT <FONT COLOR="#FF0000">COLOR="#FF0000"</FONT>&gt;cool&lt;/FONT&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+Something really <FONT COLOR="#FF0000">cool</FONT>
+</TD></TR></TABLE>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+물론 <KBD>&lt;TAG&gt;</KBD>에 하나 이상의 <KBD>속성(ATTRIBUTE)</KBD>을 사용할 수도 있습니다...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+Something really &lt;FONT <FONT COLOR="#FF0000">COLOR="#FF0000" FACE="ARIAL" SIZE="7"</FONT>&gt;cool&lt;/FONT&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+Something really <FONT COLOR="#FF0000" FACE="ARIAL" SIZE=7>cool</FONT>
+</TD></TR></TABLE>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+좀 더 기교를 부려서....!<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+Something really <FONT COLOR="#FF0000">&lt;U&gt;&lt;I&gt;&lt;B&gt;</FONT>&lt;FONT COLOR="#FF0000" FACE="ARIAL" SIZE="7"&gt;cool&lt;/FONT&gt;<FONT COLOR="#FF0000">&lt;/B&gt;&lt;/I&gt;&lt;/U&gt;</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+Something really <U><I><B><FONT COLOR="#FF0000" FACE="ARIAL" SIZE=7>cool</FONT></B></I></U>
+</TD></TR></TABLE>
+<A NAME="morenesting">다시</A> 강조합니다. 다중 택은 <EM>원통형(nested)</EM>이 되어야 합니다.<P> 
+
+<CENTER><KBD><FONT COLOR="#0000FF">&lt;TAG3&gt;</FONT><FONT COLOR="#008000">&lt;TAG2&gt;</FONT><FONT COLOR="#FF0000">&lt;TAG1&gt;</FONT>Hooha!<FONT COLOR="#FF0000">&lt;/TAG1&gt;</FONT><FONT COLOR="#008000">&lt;/TAG2&gt;</FONT><FONT COLOR="#0000FF">&lt;/TAG3&gt;</FONT></KBD></CENTER><P>
+
+어떤 택이 먼저 오건 상관이 없죠. 
+<FONT COLOR="#FF0000"><STRONG>빨갛고 진하게</STRONG></FONT> 무언가를 만들고 싶다면, 아무 것이나 먼저하죠.
+여러분은 원하는 순서대로 할 수 있습니다. 다음과 같이 말입니다..<P>
+
+<CENTER><KBD><FONT COLOR="#008000">&lt;TAG2&gt;</FONT><FONT COLOR="#FF0000">&lt;TAG1&gt;</FONT><FONT COLOR="#0000FF">&lt;TAG3&gt;</FONT>Hooha!<FONT COLOR="#0000FF">&lt;/TAG3&gt;</FONT><FONT COLOR="#FF0000">&lt;/TAG1&gt;</FONT><FONT COLOR="#008000">&lt;/TAG2&gt;</FONT></KBD></CENTER><P>
+
+브라우저가 혼란을 일으키게 하려면, 말할것도 없이 택을 overlap 시킵니다...<P>
+
+<CENTER><KBD><FONT COLOR="#0000FF">&lt;TAG3&gt;</FONT><FONT COLOR="#008000">&lt;TAG2&gt;</FONT><FONT COLOR="#FF0000">&lt;TAG1&gt;</FONT>Hooha!<FONT COLOR="#0000FF">&lt;/TAG3&gt;</FONT><FONT COLOR="#FF0000">&lt;/TAG1&gt;</FONT><FONT COLOR="#008000">&lt;/TAG2&gt;</FONT></KBD></CENTER><P>
+
+(위의 방법을 가르키는 것이 아니라 이렇게 하면 안된다는 것을 보여드리는 겁니다.)<BR>
+
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+<A NAME="textnlinkcolor">하나만</A> 더 하고, 이 과는 끝내겠습니다.
+브라우저에는 글자색(text color), 링크색(link color), active link 색 그리고 방문한 링크(visited link)색이
+기본적으로 세팅이 되어 있습니다.
+기본값은 다음과 같습니다...<P>
+
+
+<CENTER><TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR><TD>Text는 검정색<BR>
+<FONT COLOR="#0000FF"><U>Link는 파란색</U></FONT><BR>
+<FONT COLOR="#FF0000"><U>Active link는 빨간색</U></FONT><BR>
+<FONT COLOR="#663399"><U>Visited link는 보라색</U></FONT><P></TD></TR></TABLE></CENTER>
+
+
+원하신다면 변경할 수도 있습니다(<EM>원하신다면</EM>). 
+전세계에서 링크색으로는 파란색을 사용합니다. 일을 복잡하게 할 필요가 있을까요?<BR>
+
+<KBD>&lt;BODY&gt;</KBD> 택에서 문서 전체의 기본값을 변경할 수도 있습니다.<p>
+
+<KBD>
+&lt;BODY <FONT COLOR="#FF0000">BGCOLOR="#00000" TEXT="#FFFF00" LINK="#FF0000" VLINK="#800000" ALINK="#008000"</FONT>&gt;<BR>
+Something really cool<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP BGCOLOR="#000000"><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<FONT COLOR="#FFFF00">Something really cool</FONT><BR>
+<HR ALIGN=left WIDTH=100% SIZE=1 NOSHADE>
+
+<FONT COLOR="#FFFF00">물론 여러분들에게 <EM>어떻게</EM> 링크를 만드는지는 안가르쳐 드렸습니다.
+그러므로 위에서 링크된 정보가 안보이는 것이죠. (성질도 급하셔라!) 
+이것은 단지 여러분이 나중에 링크를 만들 때, 여떻게 링크색을 바꿀 수 있는 지 가르쳐 드리는 것 뿐입니다.
+아직은 숭늉을 찾지 마세요.<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;여러분은 배경색이 검정이고, 노란 글자색을 볼 수 있습니다.</FONT><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<FONT COLOR="#FF0000"><U>Link는 빨간색</U></FONT><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<FONT COLOR="#800000"><U>Visited link는 진한 빨강</U></FONT><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<FONT COLOR="#008000"><U>And active link는 초록색</U></FONT><P>
+
+</TD></TR></TABLE><P>
+이제 문서에서 텍스트를 어떻게 다루는지에 대해서 모든 것을 알았을 겁니다.
+이제는 <FONT SIZE=5 COLOR="#FF0000">크고 발간 글자</FONT>나 <FONT SIZE=2><STRONG>작고 진한 글자
+</STRONG></FONT>를 만들 수 있으며, <FONT FACE="굴림체, ARIAL">다른 글꼴</FONT>, 또는 <KBD>고정폭 글꼴</KBD>을 사용할 수도 있습니다. 
+<BR><A NAME="roller">또한</A> 이것도 할 수 있죠. r<FONT SIZE=4>o</FONT><FONT SIZE=4>l</FONT><FONT SIZE=5>l</FONT><FONT SIZE=6>e</FONT><FONT SIZE=7>r</FONT><FONT SIZE=7>c</FONT><FONT SIZE=6>o</FONT><FONT SIZE=5>a</FONT><FONT SIZE=4>s</FONT><FONT SIZE=3>t</FONT><FONT SIZE=2>e</FONT><FONT SIZE=1>r!</FONT><P>
+<FONT SIZE=2>이 roller coaster의 소스는 <A HREF="pics/roller.txt" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/roller.txt">여기</A>를 참조하세요.</FONT><P>
+
+<CENTER>
+<A HREF="lesson01.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson01.html"><FONT SIZE=5><STRONG><KBD>&lt;--BACK&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson03.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson03.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER>
+
+</BLOCKQUOTE>
+
+<P><CENTER>
+<TABLE WIDTH=500 BORDER=1 CELLSPACING=0 CELLPADDING=8>
+<TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson01.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson01.html">Lesson 1</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 2</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson03.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson03.html">Lesson 3</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson06.html">Lesson 6</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html#index" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson06.html#index">Index</A></TD>
+</TR><TR>
+<TD ALIGN=center VALIGN=bottom COLSPAN=8>
+<EM><STRONG><FONT SIZE=4><A HREF="../../index.htm" tppabs="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD></TR></TABLE></CENTER>
+
+
+
+</BODY>
+</HTML>

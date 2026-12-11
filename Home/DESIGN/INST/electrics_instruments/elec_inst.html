@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>무제 문서</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body>
+<font color="#0000FF" size="5">전기, 계장(Electrics and Instruments) </font> 
+<p>1) 수전</p>
+<p>2) 변전</p>
+<p><img src="elec_connect.gif" width="493" height="321"></p>
+<p>3) 전동기 제어(MCC)</p>
+<p>4) 계장계기 및 연동(Interlock)</p>
+<p>5) Cabling and Wiring</p>
+<p>6) 기타</p>
+<blockquote>
+  <p> - 건축전기 : lighting, heating, airconditioning, ventilation<br>
+    <br>
+    - 피뢰, 접지 : lightening, earth<br>
+    <br>
+    - communication</p>
+</blockquote>
+<p>Flowsheet, P+ID : 수동, 자동 운전 개념의 정립<br>
+  <br>
+  Layout + 기기 배치도 : 평면상의 수전부, 변전부, MCC, 전동기와 관련 계장기기 위치<br>
+  <br>
+  Motor List : 전압, 전원, 동력, 가동시간 등 표기<br>
+  <br>
+  계장기기 운전 방안 : 접점, HH, H, M, L, LL etc. 연동 전동기나 자동밸브 표시.<br>
+  ON-OFF, Proportional(비례제어), Differential(미분), Integral(적분제어)</p>
+<p>=&gt; Control Logic DWG, Sequence DWG, Blcok Diagram DWG, Cabling &amp; wiring 
+  DWR,<br>
+  Panel DWG(외형도, 내부 결선도) etc.</p>
+<p>유접점 제어(릴레이 사용), 무접점 제어(PLC 사용)</p>
+<p>(설계) 공사 때에는 나중에 투입되므로 기계, 배관 공사 지연에 따른 문제점 발생(선 공사 필요, 케이블 먼저 설치(ex)), 여러 복합적인 
+  문제점이 이때 누적 발생, 공사 마무리와 시운전이 겹쳐 충분히 검토, 판단할 시간과 여유가 없다. </p>
+<p><font color="#FF0000" size="4">운전 방안 :</font><br>
+  <br>
+  1) 현장 운전 중심 : Local S/W box, local panel에서 수동(원격) 운전, 수동 운전은 중앙 제어실에서 보다는 현장에서 
+  하는 것이 좋다. 운전 책임자가 현장에 나가 확인 후 운전, 또는 중앙 제어실에 있는 책임자와 유, 무선 접속 하에 현장 운전자가 작동.<br>
+  <br>
+  현장 확인이 필요한 경우(중앙실에서 상태를 파악하기 어렵다), 자동화 운전 시 문제점이 많은 곳. 초기 시운전 시.<br>
+  <br>
+  Remote-Auto(central control room) 선택 S/W는 현장에서 조작. 중앙 제어실에서는 현장-수동-자동 선택보다는 
+  현장-자동 선택이 중요. 제어실에서 수동으로 원격 운전할 때는 현장에서 운전 확인 용원 필요.<br>
+  <br>
+  수동 운전(중앙 제어실은 당연)이라도 최소한의 안전 운전을 위한 자동 연동 시스템 필요(저수위 운전 불가, 펌프 2 대 동시 가동 금지 
+  등). </p>
+<p>2) 중앙 집중 제어 : 복잡한 자동 폐수 처리나 순순처리 등 자동화 개념이 큰 시스템은 중앙 관리. 중앙 패널에 현장(수동), 중앙 
+  수동(반자동), 중앙 자동의 3 선택 스위치로 현장에서 자유로이 조작이 제한되어 있다.</p>
+<p>전기, 계장 오동작이나 운전자 오동작에 의한 문제 발생과 대책<br>
+  <br>
+  계장기기는 (폐)수처리에서 센서 오염 문제가 중요, 자동 세정이 좋으나 가장 좋은 것은 수동 세정. 고압선(강한 자장, 전장 영역을 피해 
+  설치), 주기적 점검.<br>
+  <br>
+  Control logic의 기본은 안전한 처리에 있으며 일반적으로 생각되지 않는(발생되지 않을 것으로생각되어지는) (사소한) 경우에 대비하여 
+  설계되어야 한다. -&gt; 이 분야 경험자(전문가)와 비경험자와의 차이.<br>
+  <br>
+  운전자 오작동 방지 : 안전 연동 시스템, 기계적 잠금(Mechanical Lock), PB 보호 장치, 위험한 작업은 계획/일정을 세워 
+  확인하며 운전.</p>
+<p><font color="#FF0000" size="4">시운전의 중요성</font><br>
+  <br>
+  시운전 계획을 잘 세워 실제 시운전 팀(인수 팀)과 (폐)수처리 공급사 시운전 팀이 공동 운전하여 Take-over 한다. 중요한 운전 
+  개념 뿐 아니라 사소한 운전 요령도 익히게 된다. 시스템 운전상의 피할 수 없는 문제점도 인식되어야 한다(좋은 제품이라 하고 나중에 사용 
+  시 제품의 단점을 알지 못하여 일을 크게 그르칠 수도 있다).<br>
+  <br>
+  작은 기기나 부품의 보수, 유지 ,관리에 도움이 된다(시운전 시 작은 부분이 마무리되지 않아 이를 해결하는 과정에서).</p>
+<p></p>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<?
+include "header.inc"; 
+echo ("  
+<body bgColor=$BG_COLOR>
+     ");
+     
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT id, div, name, attend , report, midexam, finalexam, total, final_eval FROM $code 
+where div=$div order by id"; 
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+
+########## 전체 열 수를 계산한다. ##########
+$tno = mysql_num_rows($result);
+
+########## 원칙상 제목에는 HTML 태그를 허용하지 않는다. ########## 
+$my_subject = htmlspecialchars($my_subject);
+?>
+<p> <center> <font size=5>$coll_name</font> </center> <p>  
+<form name='mod_af' method='POST' action='mod_r_act.html?code=<? echo $code; ?>&div=<? echo $div;?>'>
+<table border=0 align='center'>
+<tr>
+
+<td width='70' align='center'><font color=$VW_BODY_TITLE size='2'>i </font></td>
+<td width='70' align='center'><font color=$VW_BODY_TITLE size='2'>반 </font></td>
+<td width='30' align='center'><font color=$VW_BODY_TITLE size='2'>학 번</font></td>
+<td width='60' align='center'><font color=$VW_BODY_TITLE size='2'>출석</font></td>
+<td width='40' align='center'><font color=$VW_BODY_TITLE size='2'>과제물</font></td>
+<td width='80' align='center'><font color=$VW_BODY_TITLE size='2'>중간</font></td>
+<td width='80' align='center'><font color=$VW_BODY_TITLE size='2'>기말</font></td>
+<td width='40' align='center'><font color=$VW_BODY_TITLE size='2'>종합</font></td>
+</tr>
+<?
+$counter = 0;
+while($counter < $tno):
+
+$my_id = $mysql_result($result,$counter,"id"); 
+$my_div = $mysql_result($result,$counter,"div"); 
+$my_attend = $mysql_result($result,$counter,"attend");
+$my_passwd = $mysql_result($result,$counter,"passwd"); 
+$my_report = $mysql_result($result,$counter,"report"); 
+$my_midexam = $mysql_result($result,$counter,"midexam"); 
+$my_finalexam = $mysql_result($result,$counter,"finalexam"); 
+$my_total = $mysql_result($result,$counter,"total");
+$my_eval = $mysql_result($result,$counter,"final_eval"); 
+$id = 'id'.$i;
+$attend = 'attend'.$counter;
+$report = 'report'.$counter; 
+$midexam = 'midexam'.$counter;
+$finalexam = 'finalexam'.$counter;
+
+echo("
+<tr>
+    <td align='center'><font size='2'>$counter</font></td>
+    <td align='center'><font size='2'>$my_div</font></td>
+ 
+    <td align='center'><font size='2'><input type='text' name=$id size='9' value=$my_id></font></td>
+    <td align='center'><input type='text' name=$attend size='3' value=$my_attend></td>
+    <td align='center'><font size='2'><input type='text' name=$report size='2' value=$my_report></font></td>
+    <td align='center'><font size='2'><input type='text' name=$midexam size='4' value=$my_midexam></font></td>
+    <td align='center'><font size='2'><input type='text' name=$finalexam size='4' value=$my_finalexam></font></td>
+    <td align='center'><font size='2'>$my_total</font></td>
+</tr>
+");
+
+$counter = $counter + 1;
+endwhile;
+
+echo ("	
+</table>
+      <input type='submit' value='자료 등록'>
+      <input type='reset' value='취   소'>
+</form>
+</body> 
+</html> 
+     ");
+?>

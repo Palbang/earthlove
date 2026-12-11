@@ -1,0 +1,29 @@
+BODY,TD,input,DIV,form,TEXTAREA,center,pre,blockquote {font-size:9pt;font-family:Gulim;color:#999999;}
+select,option {font-size:9pt;font-family:tahoma;color:#999999;background-color:transparent}
+
+IMG {border: none;} 
+TD {line-height:160%}
+
+A:link    {color:#999999;text-decoration:none;}
+A:visited {color:#999999;text-decoration:none;}
+A:active  {color:#999999;text-decoration:none;}
+A:hover  {color:#cccccc;text-decoration:none;}
+
+.textarea {border:solid 1;border-color:#e5e5e5;font-size:9pt;color:#999999;background-color:white;}
+.submit {border:solid 1;border-color:#e5e5e5;font-size:9pt;color:#999999;background-color:white;height:17px;}
+.submit2 {border:solid 1;border-color:#e5e5e5;font-size:7pt;color:#999999;background-color:white;height:17px;font-family:tahoma;}
+.button {border:solid 1;border-color:#e5e5e5;font-size:9pt;color:#999999;background-color:white;height:17px}
+.thm7{font-size:7pt;font-family:tahoma;}
+.thm8{font-size:8pt;font-family:tahoma;}
+.thm9{font-size:9pt;font-family:Gulim;}
+
+
+.input {border:solid 1;background-color:white;border-color:e5e5e5}
+
+.comment_submit {font-family:tahoma; font-size:7pt; color:rgb(153,153,153); background-color:rgb(247,247,247); border-width:1px; border-color:e5e5e5; border-style:solid;}
+
+
+.setup {font-family:Tahoma;font-size:6pt;font-weight:bold;color:#1C424A;}
+.list_header {font-family:Matchworks,Tahoma;font-size:8pt;color:#1C424A}
+.listnum {font-family:Tahoma;font-size:8pt}
+.commentnum {font-family:Tahoma;font-size:6pt;}

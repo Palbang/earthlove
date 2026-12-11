@@ -1,0 +1,450 @@
+<HTML>
+<HEAD>
+<TITLE>So, you want to make a Web Page!- Lesson 3</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#81" tppabs="http://ad.linkexchange.com/29/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="pics/logoshowad-free3.gif" tppabs="http://ad.linkexchange.com/29/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+<CENTER>
+<TABLE WIDTH=100% BORDER=0>
+<TR>
+<TD WIDTH=25></TD>
+
+<TD ALIGN=left VALIGN=bottom>
+<FONT SIZE=4 FACE="MS SANS SERIF">So, you want to make a Web Page!</FONT><BR>
+<FONT SIZE=6 FACE="MS SANS SERIF">Lesson 3</FONT>
+</TD>
+
+<TD WIDTH=201>
+<IMG SRC="pics/barker.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/barker.gif" WIDTH=201 HEIGHT=155>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+<HR ALIGN=center WIDTH=90% SIZE=2 NOSHADE><P>
+
+<BLOCKQUOTE>
+
+우선 브라우저가 어떻게 동작하는 지는 약간 배워야 할 것 같네요.<BR>
+예제입니다...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+<FONT COLOR="#FF0000">넓은 들 동쪽 끝으로<BR>
+옛 이야기 지줄되는!</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+넓은 들 동쪽 끝으로
+옛 이야기 지줄되는!
+</TD></TR></TABLE><P>
+
+
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+<FONT COLOR="#FF0000">우리!<BR>
+약속을<BR>
+해요<BR>
+함께<BR>
+하기를...</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우리!
+약속을 
+해요 
+함께 
+하기를...
+
+</TD></TR></TABLE><P>
+
+<A NAME="linebreak">브라우저</A>는 포맷을 인식하지 못합니다.
+달리 알려주지 않으면, 브라우저는 단지 연속되는 문자로만 출력을 하죠.
+새로운 행을 시작하실려면, 라인 브레이크(BR)를 사용하셔야 합니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우리!<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+약속을<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+해요<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+함께<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+하기를...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우리!<BR>
+약속을<BR>
+해요<BR>
+함께<BR>
+하기를...
+</TD></TR></TABLE><BR>
+<KBD>&lt;BR&gt;</KBD>은 단순히 새로운 줄의 시작을 말해줍니다.
+
+<A NAME="parabreak">이</A> <KBD>&lt;BR&gt;</KBD>과 유사한 것으로 <KBD>&lt;P&gt;</KBD>가 있습니다. 
+브레이크와 동일하지만, 한칸을 건너 뛰며, 보통 문단을 구별할 때 사용합니다.<P>
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우리!<FONT COLOR="#FF0000">&lt;P&gt;</FONT><BR>
+약속을<FONT COLOR="#FF0000">&lt;P&gt;</FONT><BR>
+해요<FONT COLOR="#FF0000">&lt;P&gt;</FONT><BR>
+함께<FONT COLOR="#FF0000">&lt;P&gt;</FONT><BR>
+하기를...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우리!<P>
+약속을<P>
+해요<P>
+함께<P>
+하기를...
+</TD></TR></TABLE><BR>
+이것들은 독립된 택으로 종료택이 필요없습니다.
+이 라인 브레이크들의 또 다른 특징은 한번이상 사용할 수 없다는 겁니다. 
+즉, <KBD>&lt;P&gt;&lt;P&gt;&lt;P&gt;</KBD>로 지정을 해도 3칸을 건너뛰지 않는다는 거죠.
+그럼, 어떻게 여러개의 빈줄을 추가할 수 있을까요? 당장 가르쳐 드리죠.<P>
+
+우선 이걸 보세요...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+<FONT COLOR="#FF0000">우째&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;이런&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일이...</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 이런 일이...
+</TD></TR></TABLE><P>
+브라우저는 한칸 이상의 여백을 인식하지 못합니다. 
+나도 처음엔 이것이 못마땅 했는데, 이젠 이것이 더 나은 것 같습니다. 
+문서의 외양을 절대적으로 통제해 주니까요...<P>
+
+<A NAME="spacecode">브라우저에</A> "여백"을 의미하는 유용한 코드가 있습니다.<KBD>-> <FONT COLOR="#FF0000">&amp;nbsp;</FONT></KBD><P>
+
+다음과 같이 해보세요...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우째<FONT COLOR="#FF0000">&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</FONT><BR>이런<FONT COLOR="#FF0000">&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</FONT><BR>일이<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;이런&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일이...
+</TD></TR></TABLE><P>
+
+<A NAME="sixchars">앞의</A> <KBD>&</KBD>는 특수문자를 시작을 의미하고,
+뒤의 <KBD>;</KBD>는 특수문자의 종료를 말하며, 그 사이의 문자는 그것을 의미하는 약자입니다
+이러한 특수문자에는 6개가 있습니다. (주의- 이것들은 항상 소문자여야 합니다)<P>
+
+<ul>
+<li><tt>&amp;nbsp;</tt> ( non-breaking space)
+<li><tt>&amp;lt;</tt> (&lt; less-than symbol)
+<li><tt>&amp;gt;</tt> (&gt; greater-than symbol)
+<li><tt>&amp;amp;</tt> (&amp; ampersand)
+<li><tt>&amp;quot;</tt> (&quot; quotation mark)
+<li><tt>&amp;shy;</tt> (&shy; soft hyphen)
+</ul><P>
+특수문자들을 <EM>항상</EM> 사용할 필요는 없습니다. 
+진짜 문자가 브라우저와 혼동될 때 사용하세요.
+어떨 때가 그런지 어떻게 아시나요? 제 생각으로는 어렵지도, 빠르지도 않습니다.
+약간의 실수와 연습만이 알 뿐이죠.<P>
+
+그건 그렇고, 어떤 분들은 실수와 실패에 대해 생각을 합니다. 
+실수가 나쁘다고 생각하시는 분들이 있습니다.
+실패할까봐 새로운 시도를 두려워하시는 분들이 있습니다.
+특히, 무언가를 배울 때 같은 실수를 계속하는 것은 좀 모자라는 행동이지만, 
+실패할까봐 두려워는 마세요.
+실수는 우리의 친구입니다 :)<BR>
+
+실패를 해보지 않으면 무언가를 배울 수 없고, 아무것도 할 수 없을 것입니다.
+기억하세요. 실패는 배움에 있어 용납할 수 있는 부산물임을!<P>
+
+네, 잔소리는 그만 하죠. 
+<A HREF="special.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/special.html">다른 특수문자</A>도 있습니다. 
+쓸 기회는 많이 없겠지만, 어떤 것이 있다는 정도는 알아두시길 바랍니다.<P>
+
+여러분이 저 같으시다면 마지막 두 핵심을 복습합시다. 약간 헷갈리시죠?
+라인 브레이크 등으로 다르게 지정해 주지 않는다면, 브라우저는 텍스트를 연속되게 출력할 것입니다.
+
+브라우저는 여백이 많아도 하나의 여백으로 줄여버립니다.
+여백을 더 원하신다면, 여백 코드 (<tt>&amp;nbsp;</tt>)를 사용하셔야 됩니다. 
+여기 우리가 밝히지 않은 재미있는 얘기거리가 있습니다.
+... 여러분이 타이핑을 하다가 엔터를 치면 브라우저는 그것을 하나의 여백으로 해석합니다.
+... 만약 거기에 여백 하나가 이미 있지 않으면요.<P>
+
+예를 하나 더 들어 볼까요.<P>  
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우째<FONT COLOR="#FF0000">&lt;BR&gt;</FONT>이런<FONT COLOR="#FF0000">&lt;BR&gt;</FONT>일이<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+우리<FONT COLOR="#FF0000">&lt;BR&gt;</FONT>나라에<FONT COLOR="#FF0000">&lt;BR&gt;</FONT>생겼노!<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째<BR>이런<BR>일이<BR>
+우리<BR>나라에<BR>생겼노!
+</TD></TR></TABLE><P>
+
+아주 명확하죠?? 그러길 바랍니다. 저는 최선을 다했으니깐요!<BR>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="centering">다음은</A> 매우 유용한 작은 택입니다. 척봐도 알겠죠?<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+<FONT COLOR="#FF0000">&lt;CENTER&gt;</FONT>우째 이런 일이...<FONT COLOR="#FF0000">&lt;/CENTER&gt;</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<CENTER>우째 이런 일이...</CENTER>
+</TD></TR></TABLE><P>
+한단어나 페이지 전체를 중앙에 위치시킵니다. 
+<KBD>&lt;CENTER&gt;</KBD> 택 사이의 모든 것은 중앙에 위치하게 됩니다.<BR>
+
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="blanklines">하마터면</A> 잊어버릴 뻔 했군요. 
+저는 여러분에게 여러 개의 빈줄을 만드는 것을 보여 드리려 합니다.
+정말 간단하죠.
+원하시는 각 빈줄에 라인 브레이크로 빈 여백을 만드세요.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+우째 이런<FONT COLOR="#FF0000">&lt;BR&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&amp;nbsp;&lt;BR&gt;<BR>
+&amp;nbsp;&lt;BR&gt;<BR>
+&amp;nbsp;&lt;BR&gt;<BR>
+&amp;nbsp;&lt;BR&gt;<BR>
+&amp;nbsp;&lt;BR&gt;</FONT><BR>
+일이...<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+우째 이런<BR>
+&nbsp;<BR>
+&nbsp;<BR>
+&nbsp;<BR>
+&nbsp;<BR>
+&nbsp;<BR>
+일이...
+</TD></TR></TABLE><P>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+<A NAME="insertimage">이제는</A> 웹페이지에 그림을 넣어 봅시다.
+아래의 그림을 사용하도록 하겠습니다. 
+또, 오른쪽 버튼을 눌러서 이 페이지 밖에서 저장을 하거나, 그림폴더에서 복사를 하세요.<P>
+<CENTER><IMG SRC="pics/copper.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/copper.gif" ALT="copper" WIDTH=82 HEIGHT=68></CENTER><P>
+
+<KBD>&lt;IMG&gt;</KBD> (image) 택으로 그림을 지정합니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+<FONT COLOR="#FF0000">&lt;IMG&gt;</FONT><BR>
+&lt;/BODY&gt;<P>
+</KBD>
+<HR ALIGN=left WIDTH=80% SIZE=1 NOSHADE><P>
+
+또한 자료와 크기도 지정해야 합니다.<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+&lt;IMG <FONT COLOR="#FF0000">SRC="copper.gif" WIDTH=82 HEIGHT=68</FONT>&gt;<BR>
+&lt;/BODY&gt;<P>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<IMG SRC="pics/copper.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/copper.gif" WIDTH=82 HEIGHT=68>
+</TD></TR></TABLE><P>
+
+<A NAME="sourcesindetail">소스는</A> <EM>무슨</EM> 그림인지 뿐만 아니라 <EM>어디에</EM> 있는지를 지정한다는 것을 강조합니다.
+위의 소스에서, 브라우저는 작업 중인 page1.html 문서와 같은 폴더에 있는 <KBD>copper.gif</KBD>라는 이름을 가진 그림을 찾습니다.
+아래에 작업경로를 알려주는 다이어그램 몇개가 있습니다.<P>
+
+</BLOCKQUOTE>
+<CENTER><TABLE WIDTH=520 BORDER=0 CELLSPACING=0 CELLPADDING=5>
+<TR><TD WIDTH=254><CENTER><IMG SRC="pics/illust01.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/illust01.gif" WIDTH=254 HEIGHT=74></CENTER></TD>
+
+<TD><KBD>SRC="copper.gif"</KBD> 그림이 page1.html 문서와 같은 폴더에 있다. </TD></TR></TABLE></CENTER><P>
+
+
+<CENTER><TABLE WIDTH=520 BORDER=0 CELLSPACING=0 CELLPADDING=5>
+<TR><TD WIDTH=254><CENTER><IMG SRC="pics/illust02.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/illust02.gif" WIDTH=254 HEIGHT=102></CENTER></TD>
+
+<TD><KBD>SRC="images/copper.gif"</KBD> 
+그림이 page1.html 문서가 있는 곳에서 한 폴더 아래의 images라는 폴더에 있다.
+필요하면 아래로 계속 확장할 수 있다. </TD></TR></TABLE></CENTER><P>
+
+
+<CENTER><TABLE WIDTH=520 BORDER=0 CELLSPACING=0 CELLPADDING=5>
+<TR><TD WIDTH=254><CENTER><IMG SRC="pics/illust03.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/illust03.gif" WIDTH=254 HEIGHT=102></CENTER></TD>
+
+<TD><KBD>SRC="../copper.gif"</KBD> 
+그림이 page1.html 문서보다 한 폴더 위에 있다. </TD></TR></TABLE></CENTER><P>
+
+
+<CENTER><TABLE WIDTH=520 BORDER=0 CELLSPACING=0 CELLPADDING=5>
+<TR><TD WIDTH=254><CENTER><IMG SRC="pics/illust04.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/illust04.gif" WIDTH=254 HEIGHT=116></CENTER></TD>
+
+<TD><KBD>SRC="../../copper.gif"</KBD> 그림이 page1.html 문서보다 두 폴더 위에 있다.  </TD></TR></TABLE></CENTER><P>
+
+
+<CENTER><TABLE WIDTH=520 BORDER=0 CELLSPACING=0 CELLPADDING=5>
+<TR><TD WIDTH=254><CENTER><IMG SRC="pics/illust05.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/illust05.gif" WIDTH=254 HEIGHT=117></CENTER></TD>
+
+<TD><KBD>SRC="../images/copper.gif"</KBD>
+문서와 그림은 동일한 한 상위 폴더를 가지며 images라는 폴더에 그림이 있다. 
+</TD></TR></TABLE></CENTER><P>
+
+
+
+<CENTER><TABLE WIDTH=520 BORDER=0 CELLSPACING=0 CELLPADDING=5>
+<TR><TD WIDTH=254><CENTER><IMG SRC="pics/illust06.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/illust06.gif" WIDTH=254 HEIGHT=175></CENTER></TD>
+
+<TD><KBD>SRC="../../../other/images/copper.gif"</KBD> 이것은 언급조차 하기 싫군요. 아예 지워버리세요. </TD></TR></TABLE></CENTER><P>
+
+<BLOCKQUOTE>
+
+위의 예제는 "상대 URL"로 연결해 준 것입니다. 물론 또 다른 방법도 있습니다.
+그림이 참조하는 정보로서 "완전 URL"을 소스로 가질 수 있습니다.
+예를 들어: <KBD>http://www.hair.net/~squiggie/LottzaStuff/other/images/copper.gif</KBD><P> 
+
+<A NAME="absvrel">여러분은</A> 왜 <EM>절대</EM> (완전) URL보다 <EM>상대</EM> (부분) URL에 더 의미를 
+두는지 궁금하실 겁니다.
+여기저기에 홈페이지를 만들어도 모든 링크가 작동할 수 있기 때문이죠. 
+여러분의 페이지가 완성되면, 전체를 서버에 업로드해도 모든 것이 무리없이 작동이 되죠.
+게다가, 브라우저가 그림을 불러들이기 쉽죠. 그러면 그림이 더 빨리 뜰 수 있습니다.
+그러면 절대 URL은 주소를 입력할 때 외에는 필요가 없겠군요. 그렇지는 않습니다. 연결하고자 하는 소스가 완전히 다른 서버에 있을 때는 필수적입니다.
+(URL에 대해 더 아시고 싶은 분은 <A HREF="url.html">심화학습</A>을 하세요.<P>
+<hr width=80%>
+그림크기도 반드시 알아두어야 합니다. <P>
+
+아래를 보세요...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+&lt;IMG <FONT COLOR="#FF0000">SRC="copper.gif"</FONT>&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<IMG SRC="pics/copper.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/copper.gif">
+</TD></TR></TABLE><P>
+보시다시피, 브라우저는 그림크기를 스스로 계산해버립니다.
+지정해 주지 않으면, 브라우저가 계산할 필요가 없으니 페이지를 빨리 뜨게 합니다. 
+그렇다면 왜 치수를 가지고 왜 끙끙대야 할까요?
+<P>
+
+이걸 봐주세요...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+&lt;IMG SRC="copper.gif" <FONT COLOR="#FF0000">WIDTH=200 HEIGHT=68</FONT>&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<IMG SRC="pics/copper.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/copper.gif" WIDTH=200 HEIGHT=68>
+</TD></TR></TABLE><P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+&lt;IMG SRC="copper.gif" <FONT COLOR="#FF0000">WIDTH=20 HEIGHT=100</FONT>&gt;<BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<IMG SRC="pics/copper.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/copper.gif" WIDTH=20 HEIGHT=100>
+</TD></TR></TABLE><P>
+
+<A NAME="dotline">여러분은</A> 원하시는 치수를 지정할 수 있고, 치수를 번복할 수도 있습니다.
+어떤 부분은 여전히 모르겠다구요? 
+자, 이 작은 빨간점<KBD>-></KBD> <IMG SRC="pics/red_dot.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/red_dot.gif" WIDTH=2 HEIGHT=2> <KBD><-</KBD>을 봐주세요. 
+2x2 입니다. 내가 무슨 짓(?)을 할지 봐주세요...<P>
+
+<KBD>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+&lt;IMG <FONT COLOR="#FF0000">SRC="red_dot.gif" WIDTH=510 HEIGHT=1</FONT>&gt;&lt;P&gt;<BR>
+&lt;IMG <FONT COLOR="#FF0000">SRC="red_dot.gif" WIDTH=510 HEIGHT=2</FONT>&gt;&lt;P&gt;<BR>
+&lt;IMG <FONT COLOR="#FF0000">SRC="red_dot.gif" WIDTH=510 HEIGHT=5</FONT>&gt;&lt;P&gt;<BR>
+<FONT COLOR="#FF0000">&lt;CENTER&gt;</FONT>&lt;IMG <FONT COLOR="#FF0000">SRC="red_dot.gif" WIDTH=2 HEIGHT=200</FONT>&gt;<FONT COLOR="#FF0000">&lt;/CENTER&gt;</FONT><BR>
+&lt;/BODY&gt;<BR>
+</KBD>
+
+<TABLE BORDER=1 WIDTH=530 HEIGHT=140 CELLSPACING=1 CELLPADDING=0>
+<TR><TD VALIGN=TOP><IMG SRC="pics/netbar.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/netbar.gif" WIDTH=530 HEIGHT=60>
+<IMG SRC="pics/red_dot.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/red_dot.gif" WIDTH=520 HEIGHT=1><P>
+<IMG SRC="pics/red_dot.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/red_dot.gif" WIDTH=520 HEIGHT=2><P>
+<IMG SRC="pics/red_dot.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/red_dot.gif" WIDTH=520 HEIGHT=5><P>
+<CENTER><IMG SRC="pics/red_dot.gif" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/pics/red_dot.gif" WIDTH=2 HEIGHT=200></CENTER>
+</TD></TR></TABLE><P>
+아주 멋있죠?<P>
+
+<CENTER>
+<A HREF="lesson02.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson02.html"><FONT SIZE=5><STRONG><KBD>&lt;--BACK&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson04.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson04.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER>
+
+</BLOCKQUOTE>
+
+<P><CENTER>
+<TABLE WIDTH=500 BORDER=1 CELLSPACING=0 CELLPADDING=8>
+<TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson01.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson01.html">Lesson 1</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson02.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson02.html">Lesson 2</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 3</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson06.html">Lesson 6</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html#index" tppabs="http://junior.apk.net/~jbarta/tutor/makapage/lesson06.html#index">Index</A></TD>
+</TR><TR>
+<TD ALIGN=center VALIGN=bottom COLSPAN=8>
+<EM><STRONG><FONT SIZE=4><A HREF="../../index.htm" tppabs="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD></TR></TABLE></CENTER>
+
+
+
+
+</BODY>
+</HTML>

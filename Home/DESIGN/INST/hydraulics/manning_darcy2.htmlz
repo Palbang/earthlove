@@ -1,0 +1,1713 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=ks_c_5601-1987">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 9">
+<meta name=Originator content="Microsoft Word 9">
+<link rel=File-List href="./manning_darcy2.files/filelist.xml">
+<link rel=Edit-Time-Data href="./manning_darcy2.files/editdata.mso">
+<link rel=OLE-Object-Data href="./manning_darcy2.files/oledata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>Manning Equation and Darcy-Weis Equation</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>knt</o:Author>
+  <o:LastAuthor>knt</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>296</o:TotalTime>
+  <o:Created>2002-10-09T07:06:00Z</o:Created>
+  <o:LastSaved>2002-10-09T07:06:00Z</o:LastSaved>
+  <o:Pages>11</o:Pages>
+  <o:Words>1273</o:Words>
+  <o:Characters>7260</o:Characters>
+  <o:Lines>60</o:Lines>
+  <o:Paragraphs>14</o:Paragraphs>
+  <o:CharactersWithSpaces>8915</o:CharactersWithSpaces>
+  <o:Version>9.3821</o:Version>
+ </o:DocumentProperties>
+ <o:CustomDocumentProperties>
+  <o:MTWinEqns dt:dt="boolean">1</o:MTWinEqns>
+ </o:CustomDocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:DisplayHorizontalDrawingGridEvery>0</w:DisplayHorizontalDrawingGridEvery>
+  <w:DisplayVerticalDrawingGridEvery>2</w:DisplayVerticalDrawingGridEvery>
+  <w:Compatibility>
+   <w:SpaceForUL/>
+   <w:BalanceSingleByteDoubleByteWidth/>
+   <w:DoNotLeaveBackslashAlone/>
+   <w:ULTrailSpace/>
+   <w:DoNotExpandShiftReturn/>
+   <w:AdjustLineHeightInTable/>
+   <w:UseFELayout/>
+  </w:Compatibility>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:바탕;
+	panose-1:2 3 6 0 0 1 1 1 1 1;
+	mso-font-alt:Batang;
+	mso-font-charset:129;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:굴림;
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-alt:Gulim;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"Arial Unicode MS";
+	mso-font-alt:"Microsoft Sans Serif";
+	mso-font-charset:128;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-1 -369098753 63 0 4129023 0;}
+@font-face
+	{font-family:"\@굴림";
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"\@바탕";
+	panose-1:2 3 6 0 0 1 1 1 1 1;
+	mso-font-charset:129;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"\@Arial Unicode MS";
+	mso-font-charset:128;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-1 -369098753 63 0 4129023 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:10.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:바탕;
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-font-kerning:1.0pt;}
+h1
+	{mso-style-next:표준;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:14.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:굴림;
+	mso-bidi-font-family:"Times New Roman";
+	color:red;
+	mso-font-kerning:1.0pt;
+	font-weight:normal;}
+h2
+	{mso-style-next:표준;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:2;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:10.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:굴림;
+	mso-bidi-font-family:"Times New Roman";
+	color:blue;
+	mso-font-kerning:1.0pt;
+	font-weight:bold;}
+p
+	{margin-right:0cm;
+	mso-margin-top-alt:auto;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Arial Unicode MS";}
+ /* Page Definitions */
+@page
+	{mso-page-border-surround-header:no;
+	mso-page-border-surround-footer:no;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:99.25pt 3.0cm 3.0cm 3.0cm;
+	mso-header-margin:42.55pt;
+	mso-footer-margin:49.6pt;
+	mso-paper-source:0;
+	layout-grid:18.0pt;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2050"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=KO style='tab-interval:40.0pt'>
+
+<div class=Section1 style='layout-grid:18.0pt'>
+
+<h2><span lang=EN-US>Manning Equation and Darcy-Weis Equation</span></h2>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<h1><span lang=EN-US>Manning Equation</span></h1>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>‘Manning’ 식은 상수, 지수가
+정수형태로 외우기 쉽고 사용이 간편하여 널리 사용된다. 시험 출제하기도 쉽다(외우기 쉬우니…) 레이놀드 값과 상대조도가 크고 규모가 큰 수로에
+적합하다 한다. <span style='color:red'>기본식은,<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><b><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shapetype
+ id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
+ path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:114pt;
+ height:51.75pt' o:ole="" o:bordertopcolor="this" o:borderleftcolor="this"
+ o:borderbottomcolor="this" o:borderrightcolor="this">
+ <v:imagedata src="./manning_darcy2.files/image001.wmz" o:title=""/>
+ <w:bordertop type="single" width="4"/>
+ <w:borderleft type="single" width="4"/>
+ <w:borderbottom type="single" width="4"/>
+ <w:borderright type="single" width="4"/>
+</v:shape><![endif]--><![if !vml]><img width=152 height=69
+src="./manning_darcy2.files/image002.gif" v:shapes="_x0000_i1025"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.3" ShapeID="_x0000_i1025"
+  DrawAspect="Content" ObjectID="_1095684723">
+ </o:OLEObject>
+</xml><![endif]--></span></b><span lang=EN-US style='font-family:굴림'><span
+style="mso-spacerun: yes">&nbsp;</span>[ n 은 조도계수, R은 동수반경(hydraulic radius), S는
+기울기]<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Darcy-Weisbach 식의 </span><b><i><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림;color:red'>f</span></i></b><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림'> </span><span
+style='font-family:굴림'>구하기가 어려우므로 이를 간단히 <span lang=EN-US><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1026" type="#_x0000_t75" style='width:65.25pt;height:33pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image003.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=87 height=44
+src="./manning_darcy2.files/image004.gif" v:shapes="_x0000_i1026"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.3" ShapeID="_x0000_i1026"
+  DrawAspect="Content" ObjectID="_1095684724">
+ </o:OLEObject>
+</xml><![endif]-->으로 하여,<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1027" type="#_x0000_t75" style='width:150.75pt;height:35.25pt'
+ o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image005.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=201 height=47
+src="./manning_darcy2.files/image006.gif" v:shapes="_x0000_i1027"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.3" ShapeID="_x0000_i1027"
+  DrawAspect="Content" ObjectID="_1095684725">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>이 되고, 속도 V 에 대해 풀면,<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1028" type="#_x0000_t75" style='width:309.75pt;height:36pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image007.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=413 height=48
+src="./manning_darcy2.files/image008.gif" v:shapes="_x0000_i1028"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1028"
+  DrawAspect="Content" ObjectID="_1095684726">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>[R = D/4, S = h<sub>L</sub>/L]<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>여기서 상수<span lang=EN-US>
+11.156/11.162 = 0.9995 =&gt; 1.0 으로 간편히 보면 윗 식이 유도된다.</span></span><span
+lang=EN-US style='font-family:Symbol;mso-fareast-font-family:굴림'><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<table border=1 cellspacing=0 cellpadding=0 style='border-collapse:collapse;
+ border:none;mso-border-alt:solid windowtext .5pt;mso-padding-alt:0cm 4.95pt 0cm 4.95pt'>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  style='font-family:굴림;color:teal'>재 질<span lang=EN-US><o:p></o:p></span></span></b></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  lang=EN-US style='font-family:굴림;color:teal'>Manning 식의 </span></b><b><span
+  lang=EN-US style='font-size:12.0pt;font-family:굴림;color:teal'>n</span></b><b><span
+  lang=EN-US style='font-family:굴림;color:teal'><o:p></o:p></span></b></p>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  lang=EN-US style='font-family:굴림;color:teal'>(자세한 것은 부록 참조)<o:p></o:p></span></b></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  style='font-family:굴림;color:teal'>재 질<span lang=EN-US><o:p></o:p></span></span></b></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border:solid windowtext .5pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><b><span
+  lang=EN-US style='font-family:굴림;color:teal'>Hazen-Willians 식의 C<o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>콘크리트<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.013<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>콘크리트<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>130<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>새 주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.013<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>새 주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>130<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>오래된 주철관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.016<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>20년된 주철관<o:p></o:p></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>100<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>강관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.010?(0.014?)<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>새 용접강관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>120<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=103 valign=top style='width:76.95pt;border:solid windowtext .5pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>PVC<o:p></o:p></span></p>
+  </td>
+  <td width=180 valign=top style='width:135.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>0.011<o:p></o:p></span></p>
+  </td>
+  <td width=108 valign=top style='width:81.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:굴림'>플라스틱관<span lang=EN-US><o:p></o:p></span></span></p>
+  </td>
+  <td width=168 valign=top style='width:126.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  padding:0cm 4.95pt 0cm 4.95pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='font-family:굴림'>140~150<o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-size:14.0pt;mso-bidi-font-size:
+12.0pt;font-family:굴림;color:red'>Hazen-Williams 식<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1029" type="#_x0000_t75" style='width:180pt;height:25.5pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image009.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=240 height=34
+src="./manning_darcy2.files/image010.gif" v:shapes="_x0000_i1029"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1029"
+  DrawAspect="Content" ObjectID="_1095684727">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'>[ C는 H-W 조도계수, R은 동수반경(hydraulic radius), S는 기울기]<o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>관경<span lang=EN-US> 0.05m 이상, 유속
+3m/s 이하인 경우에 맞게 개발되어 미국내 상수도 설계에 많이 이용되고 있다.<br clear=all style='page-break-before:
+always'>
+Darcy-Weisbach 식<sub><!--[if gte vml 1]><v:shape id="_x0000_i1030" type="#_x0000_t75"
+ style='width:9pt;height:14.25pt' o:ole="" o:bullet="t">
+ <v:imagedata src="./manning_darcy2.files/image011.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=12 height=19
+src="./manning_darcy2.files/image012.gif" alt="*" v:shapes="_x0000_i1030"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1030"
+  DrawAspect="Content" ObjectID="_1095684728">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1031" type="#_x0000_t75" style='width:99pt;height:54pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image013.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=132 height=72
+src="./manning_darcy2.files/image014.gif" v:shapes="_x0000_i1031"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1031"
+  DrawAspect="Content" ObjectID="_1095684729">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:18.0pt;tab-stops:list 36.0pt'><span
+lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape id="_x0000_i1032"
+ type="#_x0000_t75" style='width:9pt;height:11.25pt' o:ole="" o:bullet="t">
+ <v:imagedata src="./manning_darcy2.files/image011.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=12 height=15
+src="./manning_darcy2.files/image015.gif" alt="*" v:shapes="_x0000_i1032"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1032"
+  DrawAspect="Content" ObjectID="_1095684730">
+ </o:OLEObject>
+</xml><![endif]--><span style='mso-tab-count:1'>&nbsp;&nbsp; </span>[h<sub>L</sub>
+Head Loss, </span><i><span lang=EN-US style='font-size:12.0pt;font-family:굴림;
+color:red'>f</span></i><span lang=EN-US style='font-family:굴림;color:red'> </span><span
+style='font-family:굴림'>마찰계수<span lang=EN-US>, D-W friction factor, L 관 길이,
+D<span style="mso-spacerun: yes">&nbsp; </span>관경, V 유속]<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>가장 이상적이고 잘 들어맞는 식이라지만 <span
+lang=EN-US>“f”를 구하기가 만만치 않다. 하여튼 이 식을 보면 속도 제곱에 비례하여 수두손실이 일어난다. 유량을 조금 더 흘려 보내려면
+손실수도는 유량 증가 제곱에 비례하여 커지니 주의할 수 밖에… <o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>압손실<span lang=EN-US>(수두손실, 수위 저하)는
+관경에 반비례한다. 관경이 크면 좋은데, 유속이 관경의 제곱에 반비례하니 관경이 커지면 커진 정도의 무려 5제곱에 비례하여 Head Loss가
+줄어들게 된다. 암만 봐도 그런데 너무하지 않나 싶다. 잘못 봤나…<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>아무튼 관경도 중요하지만 이에 맞춰 수위차도 꼭 확보해야
+한다<span lang=EN-US>.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'>Darcy-Weisbach 마찰계수 </span><b><i><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림;color:red'>f</span></i></b><span
+lang=EN-US style='font-family:굴림'> 는 Colebrook 식에서 구할 수 있다. 이 마찰계수는 Reynold’s
+No.와 Relative Roughness(상대</span><span style='font-size:12.0pt;font-family:
+굴림'>粗度<span lang=EN-US>)</span></span><span style='font-family:굴림'>에 따른 값이다<span
+lang=EN-US>.<o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1033" type="#_x0000_t75" style='width:264.75pt;height:111.75pt'
+ o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image016.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=353 height=149
+src="./manning_darcy2.files/image017.gif" v:shapes="_x0000_i1033"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1033"
+  DrawAspect="Content" ObjectID="_1095684731">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal><span style='font-family:굴림'>여기서 </span><span lang=EN-US
+style='font-size:12.0pt;font-family:Symbol;mso-fareast-font-family:굴림'>e</span><span
+lang=EN-US style='font-family:굴림'>/D 를 </span><span lang=EN-US
+style='font-size:12.0pt;font-family:굴림'>k(상대조도)</span><span lang=EN-US
+style='font-family:굴림'> 로 하기도 한다. 난류역의 f 값은 Try &amp; error 방법을 여러 번 시행하여 구할 수 밖에
+없어 실제 사용이 어렵다. 따라서 보다 손 쉬운 다음의 수정 계산법이 조로 이용된다. 오차 범위가 1% 내외로 비교적 정확하다 한다.<o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1034" type="#_x0000_t75" style='width:249pt;height:57pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image018.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=332 height=76
+src="./manning_darcy2.files/image019.gif" v:shapes="_x0000_i1034"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1034"
+  DrawAspect="Content" ObjectID="_1095684732">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='mso-bidi-font-size:10.0pt;
+font-family:굴림'>Moody diagram</span><span lang=EN-US style='font-family:굴림'> 은 층류와
+난류에서의 </span><i><span lang=EN-US style='font-size:12.0pt;font-family:굴림'>f</span></i><span
+lang=EN-US style='font-size:12.0pt;font-family:굴림'> </span><span
+style='font-family:굴림'>값을 상대조도와 레이놀드 수에서 쉽게 찾아볼 수 있도록 만든 그래프이다<span lang=EN-US>.
+층류역에서는 <sub><!--[if gte vml 1]><v:shape id="_x0000_i1035" type="#_x0000_t75"
+ style='width:38.25pt;height:33.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image020.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=51 height=45
+src="./manning_darcy2.files/image021.gif" v:shapes="_x0000_i1035"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1035"
+  DrawAspect="Content" ObjectID="_1095684733">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>를 적용하고 난류역에서는 f 값을
+구하기 어려우므로 오른쪽 계산식의 마찰계수 f 대신에 Moody가 만든 fa 값을 대신 넣어 구하여 그린 그래프이다. <o:p></o:p></span></span></p>
+
+<p class=MsoNormal><span lang=EN-US style='font-family:굴림'><sub><!--[if gte vml 1]><v:shape
+ id="_x0000_i1036" type="#_x0000_t75" style='width:9pt;height:14.25pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image022.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=12 height=19
+src="./manning_darcy2.files/image023.gif" v:shapes="_x0000_i1036"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1036"
+  DrawAspect="Content" ObjectID="_1095684734">
+ </o:OLEObject>
+</xml><![endif]--><sub><!--[if gte vml 1]><v:shape id="_x0000_i1037" type="#_x0000_t75"
+ style='width:149.25pt;height:39.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image024.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=199 height=53
+src="./manning_darcy2.files/image025.gif" v:shapes="_x0000_i1037"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1037"
+  DrawAspect="Content" ObjectID="_1095684735">
+ </o:OLEObject>
+</xml><![endif]--><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span style='font-family:굴림'>여기서 <span
+lang=EN-US><sub><!--[if gte vml 1]><v:shape id="_x0000_i1038" type="#_x0000_t75"
+ style='width:204.75pt;height:45.75pt' o:ole="">
+ <v:imagedata src="./manning_darcy2.files/image026.wmz" o:title=""/>
+</v:shape><![endif]--><![if !vml]><img width=273 height=61
+src="./manning_darcy2.files/image027.gif" v:shapes="_x0000_i1038"><![endif]></sub><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1038"
+  DrawAspect="Content" ObjectID="_1095684736">
+ </o:OLEObject>
+</xml><![endif]--><span style="mso-spacerun: yes">&nbsp;</span>(by Moody)<o:p></o:p></span></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><!--[if gte vml 1]><v:shape id="_x0000_i1039" type="#_x0000_t75"
+ style='width:424.5pt;height:293.25pt'>
+ <v:imagedata src="./manning_darcy2.files/image028.png" o:title="Moody_d"/>
+</v:shape><![endif]--><![if !vml]><img width=566 height=391
+src="./manning_darcy2.files/image029.jpg" v:shapes="_x0000_i1039"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'>Nomograph for Darcy-Weisbach Friction factor 는 다음장 참조<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:40.0pt'><span lang=EN-US
+style='font-family:굴림'><!--[if gte vml 1]><v:shape id="_x0000_i1040" type="#_x0000_t75"
+ style='width:424.5pt;height:654.75pt'>
+ <v:imagedata src="./manning_darcy2.files/image030.png" o:title="DW_f"/>
+</v:shape><![endif]--><![if !vml]><img width=566 height=873
+src="./manning_darcy2.files/image031.jpg" v:shapes="_x0000_i1040"><![endif]><br
+clear=all style='mso-special-character:line-break;page-break-before:always'>
+<o:p></o:p></span></p>
+
+<div style='border-top:solid windowtext .25pt;border-left:none;border-bottom:
+solid windowtext .25pt;border-right:none;padding:1.0pt 0cm 1.0pt 0cm'>
+
+<p align=center style='text-align:center;tab-stops:18.0pt 36.0pt;border:none;
+mso-border-top-alt:solid windowtext .25pt;mso-border-bottom-alt:solid windowtext .25pt;
+padding:0cm;mso-padding-alt:1.0pt 0cm 1.0pt 0cm'><b><span lang=EN-US>Table
+A-1:&nbsp; Manning Equation Coefficients of Roughness<o:p></o:p></span></b></p>
+
+</div>
+
+<div style='border:none;border-bottom:solid windowtext .5pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<p style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt;border:none;mso-border-bottom-alt:
+solid windowtext .5pt;padding:0cm;mso-padding-alt:0cm 0cm 1.0pt 0cm'><span
+lang=EN-US>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>&nbsp;
+Manning's n range</span></p>
+
+</div>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'>I.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Closed Conduits:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>A.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete Pipe<span
+style='mso-tab-count:1 dotted'>................................................................. </span>0.011
+- 0.013<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>B.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Corrugated-metal pipe or pipe arch:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>2-2/3 by 1/2 in corrugation
+(riveted pipe):<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Plain or fully coated<span
+style='mso-tab-count:1 dotted'>........................................................ </span>0.024<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Paved invert (ranged values are for
+25% and 50% of circumference paved):<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:4'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>(1)<span
+style='mso-tab-count:1'>&nbsp; </span>Flow full depth<span style='mso-tab-count:
+1 dotted'>............................................... </span>0.021 - 0.018<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:4'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>(2)<span
+style='mso-tab-count:1'>&nbsp; </span>Flow 08 depth<span style='mso-tab-count:
+1 dotted'>................................................ </span>0.021 - 0.016<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:4'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>(3)<span
+style='mso-tab-count:1'>&nbsp; </span>Flow 06 depth<span style='mso-tab-count:
+1 dotted'>................................................ </span>0.019 - 0.013<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>6 by 2-in corrugation (field
+bolted)<span style='mso-tab-count:1 dotted'>........................................ </span>0.030<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>C.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Cast-iron pipe, uncoated<span
+style='mso-tab-count:1 dotted'>............................................................ </span>0.013<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>D.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Steel pipe<span style='mso-tab-count:
+1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+style='mso-tab-count:1 dotted'>..................................................................... </span>0.009
+- 0.011<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>E.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Monolithic concrete:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Wood forms, rough<span
+style='mso-tab-count:1 dotted'>................................................... </span>0.015
+- 0.017<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.&nbsp;&nbsp;&nbsp;
+Wood forms, smooth<span style='mso-tab-count:1 dotted'>.............................................. </span>0.012
+- 0.014<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Steel forms<span style='mso-tab-count:
+1 dotted'>................................................................ </span>0.012
+- 0.025<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>F.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Cemented rubble masonry walls:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete floor and top<span
+style='mso-tab-count:1 dotted'>............................................... </span>0.017
+- 0.022<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Natural floor<span
+style='mso-tab-count:1 dotted'>............................................................... </span>0.019
+- 0.025<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'>II.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Open Channels, Lined
+(straight alignment):<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>A.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete with surfaces as
+indicated:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Formed, no finish<span
+style='mso-tab-count:1 dotted'>...................................................... </span>0.013
+- 0.017<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Trowel finish<span
+style='mso-tab-count:1 dotted'>.............................................................. </span>0.012
+- 0.014<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Float finish<span style='mso-tab-count:
+1 dotted'>................................................................. </span>0.013
+- 0.015<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Float finish, some gravel on bottom<span
+style='mso-tab-count:1 dotted'>........................... </span>0.015 - 0.017<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>5.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Gunite, good section<span
+style='mso-tab-count:1 dotted'>................................................. </span>0.016
+- 0.019<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>6.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Gunite, wavy section<span
+style='mso-tab-count:1 dotted'>................................................. </span>0.018
+- 0.022<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>B.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete, bottom float finished,
+sides as indicated:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dressed stone in mortar<span
+style='mso-tab-count:1 dotted'>........................................... </span>0.015
+- 0.017<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>Random stone in mortar<span
+style='mso-tab-count:1 dotted'>............................................ </span>0.017
+- 0.020<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Cement rubble masonry<span
+style='mso-tab-count:1 dotted'>............................................ </span>0.020
+- 0.025<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Cement rubble masonry, plastered<span
+style='mso-tab-count:1 dotted'>........................... </span>0.016 - 0.020<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>5.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dry rubble (riprab)<span
+style='mso-tab-count:1 dotted'>.................................................... </span>0.020
+- 0.030<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>C.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Gravel bottom, sides as indicated:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Formed concrete<span
+style='mso-tab-count:1 dotted'>....................................................... </span>0.017
+- 0.020<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Random stone in mortar<span
+style='mso-tab-count:1 dotted'>............................................ </span>0.020
+- 0.023<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dry rubble (riprap)<span
+style='mso-tab-count:1 dotted'>.................................................... </span>0.023
+- 0.033<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>D.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Asphalt<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Smooth<span style='mso-tab-count:
+2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>0.013<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Rough<span style='mso-tab-count:
+1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+style='mso-tab-count:1 dotted'>................................................................................. </span>0.016<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>E.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete-lined excavated rock:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Good section<span style='mso-tab-count:
+1 dotted'>............................................................ </span>0.017
+- 0.020<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Irregular section<span
+style='mso-tab-count:1 dotted'>........................................................ </span>0.022
+- 0.027<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'>III.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Open Channels, Excavated (straight
+alignment, natural lining):<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>A.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Earth, uniform section:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Clean, recently completed<span
+style='mso-tab-count:1 dotted'>......................................... </span>0.016
+- 0.018<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Clean, after weathering<span
+style='mso-tab-count:1 dotted'>............................................. </span>0.018
+- 0.020<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>With short grass, few weeds<span
+style='mso-tab-count:1 dotted'>..................................... </span>0.022
+- 0.027<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>In gravelly soil, uniform section,
+clean<span style='mso-tab-count:1 dotted'>...................... </span>0.022 -
+0.025<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>B.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Earth, fairly uniform section:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>No vegetation<span
+style='mso-tab-count:1 dotted'>............................................................ </span>0.022
+- 0.025<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Grass, some weeds<span
+style='mso-tab-count:1 dotted'>................................................. </span>0.025
+- 0.030<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dense weeds or aquatic plants in
+deep channels<span style='mso-tab-count:1 dotted'>.... </span>0.030 - 0.035<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Sides clean, gravel bottom<span
+style='mso-tab-count:1 dotted'>........................................ </span>0.025
+- 0.030<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>5.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Sides clean, cobble bottom<span
+style='mso-tab-count:1 dotted'>....................................... </span>0.030
+- 0.040<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>C.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dragline excavated or dredged:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>No vegetation<span
+style='mso-tab-count:1 dotted'>............................................................ </span>0.028
+- 0.033<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Light brush on banks<span
+style='mso-tab-count:1 dotted'>................................................ </span>0.035
+- 0.050<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>D.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Rock:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Based on design section<span
+style='mso-tab-count:1 dotted'>...................................................... </span>0.035<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Based on actual mean section:<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Smooth and uniform<span
+style='mso-tab-count:1 dotted'>............................................ </span>0.035
+- 0.040<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Jagged and irregular<span
+style='mso-tab-count:1 dotted'>........................................... </span>0.040
+- 0.045<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>E.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Channels not maintained, weeds and
+brush uncut: <o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dense weeks, high as flow depth<span
+style='mso-tab-count:1 dotted'>.............................. </span>0.080 -
+0.120<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Clean bottom, brush on sides<span
+style='mso-tab-count:1 dotted'>................................... </span>0.050
+- 0.080<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Clean bottom, brush on sides,
+highest stage of flow<span style='mso-tab-count:1 dotted'>. </span>0.070 -
+0.110<o:p></o:p></span></p>
+
+<p style='margin:0cm;margin-bottom:.0001pt;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt'><span
+lang=EN-US style='font-size:10.0pt;mso-bidi-font-size:12.0pt;font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dense crush, high stage<span
+style='mso-tab-count:1 dotted'>.......................................... </span>0.100
+- 0.140<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>IV.<span
+style='mso-tab-count:1'>&nbsp; </span>Channels &amp; Swales w/Maintained
+Vegetation (Values shown are for velocities of 2 &amp; 6 f.p.s.):<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>A.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Depth of flow up to 0.7 foot:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Bermudagrass, Kentucky bluegrass,
+buffalograss<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Mowed to 2 inches<span
+style='mso-tab-count:1 dotted'>.............................................. </span>0.045
+- 0.070<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length 4-6 inches<span
+style='mso-tab-count:1 dotted'>............................................... </span>0.050
+- 0.090<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Good stand, any grass:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 12 inches<span
+style='mso-tab-count:1 dotted'>....................................... </span>0.090
+- 0.180<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 24 inches<span
+style='mso-tab-count:1 dotted'>....................................... </span>0.150
+- 0.300<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Fair stand, any grass:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 12 inches<span
+style='mso-tab-count:1 dotted'>..................................... </span>0.0800
+- 0.140<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 24 inches<span
+style='mso-tab-count:1 dotted'>..................................... </span>0.1300
+- 0.250<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>B.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Depth of flow 0.7 - 1.5 feet:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Bermudagrass, Kentucky bluegrass,
+buffalograss<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Mowed to 2 inches<span
+style='mso-tab-count:1 dotted'>.............................................. </span>0.030
+- 0.050<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length 4-6 inches<span
+style='mso-tab-count:1 dotted'>............................................... </span>0.040
+- 0.060<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Good stand, any grass:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 12 inches<span
+style='mso-tab-count:1 dotted'>....................................... </span>0.070
+- 0.120<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 24 inches<span
+style='mso-tab-count:1 dotted'>....................................... </span>0.100
+- 0.200<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Fair stand, any grass:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 12 inches<span
+style='mso-tab-count:1 dotted'>....................................... </span>0.060
+- 0.100<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Length about 24 inches<span
+style='mso-tab-count:1 dotted'>....................................... </span>0.090
+- 0.170<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>V.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Street and Expressway Gutters:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>A.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete gutter, troweled finish<span
+style='mso-tab-count:1 dotted'>................................................... </span>0.012<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>B.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Asphalt pavement:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Smooth texture<span
+style='mso-tab-count:1 dotted'>...................................................................... </span>0.013<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Rough texture<span
+style='mso-tab-count:1 dotted'>....................................................................... </span>0.016<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>C.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete gutter with asphalt
+pavement<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Smooth<span style='mso-tab-count:
+2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>0.013<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Rough<span style='mso-tab-count:
+1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+style='mso-tab-count:1 dotted'>................................................................................. </span>0.015<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>D.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Concrete pavement:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Float finish<span style='mso-tab-count:
+1 dotted'>............................................................................. </span>0.014<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Broom finish<span style='mso-tab-count:
+1 dotted'>.......................................................................... </span>0.016<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>E.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>For gutters with small slope, where
+sediment may accumulate, <o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>increase
+above values of x by<span style='mso-tab-count:1 dotted'>.................................................... </span>0.002<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>VI.<span
+style='mso-tab-count:1'>&nbsp; </span>Natural Stream Channels:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>A.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Minor streams (surface width at
+flood stage less than 100 feet):<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Fairly regular section:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Some grass &amp; weeds, little or
+no brush<span style='mso-tab-count:1 dotted'>.............. </span>0.030 -
+0.035<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dense growth of weeks, depth of
+flow materially<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:4'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>greater
+than weed height<span style='mso-tab-count:1 dotted'>.................................... </span>0.035
+- 0.050<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>c.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Some weeks, light brush on banks<span
+style='mso-tab-count:1 dotted'>..................... </span>0.035 - 0.050<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>d.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Some weeks, heavy brush on banks<span
+style='mso-tab-count:1 dotted'>.................. </span>0.050 - 0.070<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>e.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Some weeks, dense willows on banks<span
+style='mso-tab-count:1 dotted'>................ </span>0.060 - 0.080<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>f.<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>For trees within channel with
+branches submerged at<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:4'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>high
+stage, increase all above values by <span style='mso-tab-count:1 dotted'>.......... </span>0.010
+- 0.020<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Irregular sections, with pools,
+slight channel meander; increase<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>values
+given in 1 a-e about<span style='mso-tab-count:1 dotted'>....................................... </span>0.010
+- 0.020<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Mountain streams, no vegetation in
+channel, banks usually steep,<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>trees
+and brush along banks submerged at high stage:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Bottom of gravel, cobbles and few
+boulders<span style='mso-tab-count:1 dotted'>........ </span>0.040 - 0.050<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Bottom of cobbles, with large
+boulders<span style='mso-tab-count:1 dotted'>............... </span>0.050 -
+0.070<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>B.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Flood plains (adjacent to natural
+streams):<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>1.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Pasture, no brush:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Short grass<span style='mso-tab-count:
+1 dotted'>......................................................... </span>0.030
+- 0.035<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>High grass<span style='mso-tab-count:
+1 dotted'>.......................................................... </span>0.035
+- 0.050<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>2.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Cultivated areas:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>No crop<span style='mso-tab-count:
+1 dotted'>............................................................... </span>0.030
+- 0.040<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Mature row crops<span
+style='mso-tab-count:1 dotted'>................................................ </span>0.035
+- 0.045<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>c.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Mature field crops<span
+style='mso-tab-count:1 dotted'>............................................... </span>0.040
+- 0.050<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>3.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Heavy weeds, scattered brush<span
+style='mso-tab-count:1 dotted'>................................. </span>0.050 -
+0.070<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>4.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Light brush and trees:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Winter<span style='mso-tab-count:
+1 dotted'>.................................................................. </span>0.050
+- 0.060<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Summer<span style='mso-tab-count:
+1 dotted'>.............................................................. </span>0.060
+- 0.080<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>5.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Medium to dense brush:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Winter<span style='mso-tab-count:
+1 dotted'>.................................................................. </span>0.070
+- 0.110<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Summer<span style='mso-tab-count:
+1 dotted'>.............................................................. </span>0.100
+- 0.160<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>6.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Dense willows, summer, not bent
+over by current<span style='mso-tab-count:1 dotted'>..... </span>0.150 - 0.200<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>7.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Cleared land w/ tree stumps,
+100-150 per acre:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>No sprouts<span style='mso-tab-count:
+1 dotted'>.......................................................... </span>0.040
+- 0.050<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>With heavy growth of sprouts<span
+style='mso-tab-count:1 dotted'>.............................. </span>0.060 -
+0.080<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>8.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Heavy stand of timber, a few down
+trees, little undergrowth:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>a.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Flood depth below branches<span
+style='mso-tab-count:1 dotted'>............................... </span>0.100 -
+0.120<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>b.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Flood depth reaches branches<span
+style='mso-tab-count:1 dotted'>........................... </span>0.120 - 0.160<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>C.<span
+style='mso-tab-count:1'>&nbsp;&nbsp; </span>Major streams (surface width at
+flood stage more than 100 ft.):<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Roughness
+coefficient is usually less than for minor streams of similar description <o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>on
+account of less effective resistance offered by irregular banks or vegetation
+on banks.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Values
+of n may be somewhat reduced.<span style="mso-spacerun: yes">&nbsp;
+</span>Follow recommendation in publication cited if<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>possible.<span
+style="mso-spacerun: yes">&nbsp; </span>The value of n for larger streams of
+most regular section, with no boulders or<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>brush,
+may be in the range of<span style='mso-tab-count:1 dotted'>......................................... </span>0.028
+- 0.033<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>&nbsp;<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>&nbsp;<o:p></o:p></span></p>
+
+<div style='border-top:solid windowtext .25pt;border-left:none;border-bottom:
+solid windowtext .25pt;border-right:none;padding:1.0pt 0cm 1.0pt 0cm'>
+
+<p class=MsoNormal align=center style='text-align:center;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all;border:none;mso-border-top-alt:solid windowtext .25pt;
+mso-border-bottom-alt:solid windowtext .25pt;padding:0cm;mso-padding-alt:1.0pt 0cm 1.0pt 0cm'><span
+lang=EN-US style='font-family:굴림'>&nbsp;<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all;border:none;mso-border-top-alt:solid windowtext .25pt;
+mso-border-bottom-alt:solid windowtext .25pt;padding:0cm;mso-padding-alt:1.0pt 0cm 1.0pt 0cm'><span
+lang=EN-US style='font-family:굴림'>MANNING'S ROUGHNESS COEFFICIENTS FOR SHEET
+FLOW<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all;border:none;mso-border-top-alt:solid windowtext .25pt;
+mso-border-bottom-alt:solid windowtext .25pt;padding:0cm;mso-padding-alt:1.0pt 0cm 1.0pt 0cm'><span
+lang=EN-US style='font-family:굴림'>&nbsp;<o:p></o:p></span></p>
+
+</div>
+
+<div style='border:none;border-bottom:solid windowtext .25pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<p class=MsoNormal align=left style='text-align:left;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all;border:none;mso-border-bottom-alt:solid windowtext .25pt;
+padding:0cm;mso-padding-alt:0cm 0cm 1.0pt 0cm'><span lang=EN-US
+style='font-family:굴림'>SURFACE DESCRIPTION<span style='mso-tab-count:1 dotted'>............................................................................... </span>n<sup>1</sup><o:p></o:p></span></p>
+
+</div>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>Smooth Surfaces
+(concrete, asphalt, gravel, or bare soil)<span style='mso-tab-count:1 dotted'>...................... </span>0.011<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>Fallow (no
+residue)<span style='mso-tab-count:1 dotted'>..................................................................................................... </span><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>0.05<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>Cultivated Soils:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Residue cover 20%<span
+style='mso-tab-count:1 dotted'>............................................................................. </span>0.06<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Residue cover 20%<span
+style='mso-tab-count:1 dotted'>............................................................................. </span>0.17<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>Grass:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Short grass
+prairie<span style='mso-tab-count:1 dotted'>............................................................................. </span>0.15<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Dense grasses<span
+style='mso-tab-count:1 dotted'>..................................................................................................... </span><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>0.24<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Bermudagrass<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+style='mso-tab-count:1 dotted'>................................................................................... </span>0.41<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>Range (natural)<span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+style='mso-tab-count:1 dotted'>................................................................................... </span>0.13<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>Woods:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Light underbrush<span
+style='mso-tab-count:1 dotted'>................................................................................ </span>0.40<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'><span
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Dense underbrush<span
+style='mso-tab-count:1 dotted'>............................................................................. </span>0.80<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>&nbsp;<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>&nbsp;<o:p></o:p></span></p>
+
+<div style='border:none;border-top:solid windowtext .25pt;padding:1.0pt 0cm 0cm 0cm'>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all;border:none;mso-border-top-alt:solid windowtext .25pt;
+padding:0cm;mso-padding-alt:1.0pt 0cm 0cm 0cm'><span lang=EN-US
+style='font-family:굴림'>Source: Chow, V.T., 1959, <u>Open Channel Hydraulics</u>,
+McGraw-Hill, New York, NY<o:p></o:p></span></p>
+
+</div>
+
+<div style='border:none;border-bottom:solid windowtext 1.5pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<p class=MsoNormal style='tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all;border:none;mso-border-bottom-alt:solid windowtext 1.5pt;
+padding:0cm;mso-padding-alt:0cm 0cm 1.0pt 0cm'><span lang=EN-US
+style='font-family:굴림'>&nbsp;<o:p></o:p></span></p>
+
+</div>
+
+<p class=MsoNormal align=center style='text-align:center;tab-stops:18.0pt 36.0pt 54.0pt 72.0pt 90.0pt right dotted 360.0pt;
+word-break:keep-all'><span lang=EN-US style='font-family:굴림'>A.5<o:p></o:p></span></p>
+
+</div>
+
+</body>
+
+</html>

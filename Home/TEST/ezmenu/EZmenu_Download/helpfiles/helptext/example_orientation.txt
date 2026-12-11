@@ -1,0 +1,47 @@
+<html>
+<head><title>EZmenu Example</title></head>
+
+<body topmargin="20" leftmargin="20" >
+
+<script language="JavaScript" src="menus_data/example_orientation.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+<script>menusGo()</script>
+
+<script>showPermPanel('Bar', 20, 80) </script>
+<script>showPermPanel('P1', 120, 180) </script>
+
+
+<table width=550 style='font-size:10pt; font-family:arial; color:#000000'>
+<tr><td>
+
+<img src='images/dot.gif' width=0 height=300><br>
+<b><u>Submenu Orientation</u></b>
+<p>Submenus by default open on the right and downwards.
+You can specify a submenu to open right up, left down or left up
+in the following manner:
+
+<p><b>Panel Item^^ChildPanel,ru</b>
+
+<p>The above will cause the submenu to open on the right and upwards. Other values are <b>lu</b> and <b>ld</b>
+for left-up and left-down respectively. 
+
+<p><b><u>Display Limits</u></b>
+<p>You can also specify the extreme x-coordinate and y-coordinate where the panel is allowed
+to be displayed in the browser. The panel will be automatically positioned such that it is 
+entirely within the limits.
+
+<p><b>Panel Item^^ChildPanel,ru,x-coordinate,y-coordinate</b>
+
+<p>For example,
+<br>Panel Item^^ChildPanel,ru,300,200 &nbsp;<i>(child panel opens right up, x-limit: 300, y-limit: 200)</i>
+<br>Panel Item^^ChildPanel,,300 &nbsp;<i>(child panel opens right down, x-limit: 300, y-limit: none)</i>
+<br>Panel Item^^ChildPanel,,,200 &nbsp;<i>(child panel opens right down, x-limit: none, y-limit: 200)</i>
+
+<p><a href='helptext/example_orientation_js.txt'>See Menu Maker input for this menu</a>
+<p><a href='helptext/example_orientation.txt'>See HTML for this page</a>
+</td></tr></table>
+
+</body>
+</html>

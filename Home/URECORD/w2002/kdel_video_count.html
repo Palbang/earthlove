@@ -1,0 +1,14 @@
+<?
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "update $code set final_eval=0 where div = $div";
+$result = mysql_query($query, $sock);
+if ($result) {
+########## 리스트 출력화면으로 이동한다. ##########
+  echo ("삭제 완료!");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+?>

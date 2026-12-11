@@ -1,0 +1,394 @@
+<html>
+<head>
+<title>야후! 코리아</title>
+<base href=http://www.yahoo.co.kr/>
+
+<SCRIPT LANGUAGE="JavaScript">
+function setYearCookie() {
+  ck = document.cookie;
+  if(ck.indexOf("YKRYEAR=BEST")<0) {
+    exp = new Date();
+    exp.setHours(23,59,59,00);
+	exp.setYear(1999);
+	exp.setMonth(12);
+	exp.setDate(31);
+    document.cookie = "YKRYEAR=BEST; path=/; domain=yahoo.co.kr; expires=" 
+                      + exp.toGMTString();
+    if (navigator.appVersion.indexOf("MSIE 3") < 0) {
+      ykrImage = new Image();
+      ykrImage.src = "http://nfs.yahoo.co.kr:8888/";
+    } 
+  }
+}
+function setDayCookie() {
+  ck = document.cookie;
+  if(ck.indexOf("YKRDAY=BEST")<0) {
+    exp = new Date();
+    exp.setHours(23,59,59,00);
+    document.cookie = "YKRDAY=BEST; path=/; domain=yahoo.co.kr; expires=" 
+                      + exp.toGMTString();
+    if (navigator.appVersion.indexOf("MSIE 3") < 0) {
+      ykrImage = new Image();
+      ykrImage.src = "http://nfs.yahoo.co.kr:8080/";
+    }
+  }
+}
+setYearCookie();
+setDayCookie();
+</SCRIPT>
+</head>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+function MoveFocus() {
+  document.search.p.focus();
+  return;
+}
+//-->
+</SCRIPT>
+
+<body onload="MoveFocus()">
+
+<center>
+<form name="search" action="http://search.yahoo.co.kr/bin/search">
+
+<a href="/bin/top3"><img width=600 height=60 border=0 usemap="#top3" ismap src="http://www.yahoo.co.kr/images/main4.gif" alt="야후! 코리아"></a>
+
+
+<table border=0 cellspacing=2 cellpadding=4>
+<tr>
+
+<!-- Marquee Left -->
+<td align=center nowrap width=170>
+<a href="http://promo.yahoo.co.kr/unicef/"><b>유니세프<br>사랑의 캠페인</b></a><br>
+</td>
+<!-- /Marquee Left -->
+
+<!---------- Pilot AD ---------->
+<td align=center nowrap width=230>
+<a href="http://www.yahoo.co.kr/M=30046.YK3.1.1/D=yahoo-korea/S=2060000001:N/A=1797/?http://www.intel.com/kr/hangul/quiz/quiz_main.htm"><img width=230 height=33 src="http://www.yahoo.co.kr/adv/intel/intel_pilot6.gif" alt="[인텔 코리아]" border=0></a>
+</td>
+
+<!-- Marquee Right -->
+<td align=center nowrap width=160>
+<a href="http://www.yahoo.co.kr/info/screensaver/"><b>야후! 화면보호기</b></a><br>
+</td>
+<!-- /Marquee Right -->
+
+</tr>
+
+<!---------- Search Box ---------->
+<tr><td colspan=3 align=center>
+<input name=p size=30>
+<input type=submit value=" 검색 ">
+<small><a href="http://search.yahoo.co.kr/bin/sopt">옵션</a></small>
+</td></tr>
+
+<!---------- Promotion Link ---------->
+<tr>
+<td colspan=3 align=center>
+<small>
+<b><a href="/home-finance/?http://quote.yahoo.co.kr/?u">금융정보</a></b> :
+<b>주식시세(KSE,KOSDAQ)</b>,
+<b>지수</b>,
+<b><a href="/home-finance-stocknews/?http://quote.yahoo.co.kr/?u">증권뉴스</a></b>,
+<b><a href="/home-finance-exchange/?http://dailynews.yahoo.co.kr/exrate/">환율</a></b>,
+<b><a href="/home-finance-companyprofile/?http://biz.yahoo.co.kr/i/">기업정보</a></b>...
+</small>
+</td>
+</tr>
+
+<!---------- Property Link ---------->
+<tr>
+<td colspan=3 align=center>
+<small>
+<a href="/home-news/?http://dailynews.yahoo.co.kr/headlines/">오늘의 뉴스</a> -
+<a href="/home-weather/?http://weather.yahoo.co.kr/">날씨</a> -
+<a href="/home-sports/?http://sports.yahoo.co.kr/">스포츠</a> -
+<b><a href="/home-finance/?http://quote.yahoo.co.kr/?u">금융정보</a></b> -
+<b><a href="/home-shopguide/?http://shopguide.yahoo.co.kr/">쇼핑가이드</a></b> -
+<a href="/home-dic/?http://dic.yahoo.co.kr/">영어사전</a> -
+<a href="/home-maps/?http://maps.yahoo.co.kr/"><b>지도</b></a> -
+<a href="/home-jinhak/?http://edu.yahoo.co.kr/jinhak/">대입정보</a> -
+<a href="/home-fcoverage/?http://headlines.yahoo.co.kr/Full_Coverage/">화제의 뉴스</a>
+</small>
+</td></tr>
+
+<tr><td colspan=3></td></tr>
+</table>
+
+
+<table border=0 cellspacing=0 width=600><tr><td bgcolor=6699cc><table border=0 cellspacing=0 cellpadding=0><tr><td height=2></td></tr></table></td></tr></table>
+
+<table border=0 cellspacing=7 cellpadding=2>
+<tr>
+<td valign=top align=center>
+<table border=0 cellspacing=0 cellpadding=4>
+<tr>
+<td valign=top nowrap>
+<a href="/Arts/"><b>예술과 인문</b></a><br>
+<small>
+<a href="/Arts/Visual_Arts/Photography/">사진</a>,
+<a href="/Arts/Korean_Art/">전통예술</a>,
+<a href="/Arts/Design_Arts/">디자인</a>,
+<a href="/Arts/Humanities/History/">역사</a>,
+<a href="/Arts/Humanities/Literature/">문학</a>...</small>
+<br>
+<br>
+<a href="/Business_and_Economy/"><b>비지니스와 경제</b></a><br>
+<small>
+<a href="/Business_and_Economy/Companies/">회사</a>,
+<a href="/Business_and_Economy/Employment/">취업</a>,
+<a href="/Business_and_Economy/Finance_and_Investment/">금융/투자</a>,
+<a href="/Business_and_Economy/Classifieds/">항목별 광고</a>...</small>
+<br>
+<br>
+<a href="/Computers_and_Internet/"><b>컴퓨터와 인터넷</b></a><br>
+<small>
+<a href="/Computers_and_Internet/Internet/">인터넷</a>,
+<a href="/Computers_and_Internet/Internet/World_Wide_Web/">WWW</a>,
+<a href="/Computers_and_Internet/Communications_and_Networking/">네트워크</a>,
+<a href="/Computers_and_Internet/Hardware/">하드웨어</a>...</small>
+<br>
+<br>
+<a href="/Education/"><b>교육</b></a><br>
+<small>
+<a href="/Education/Higher_Education/Colleges_and_Universities/">대학교</a>,
+<a href="/Education/Higher_Education/Colleges_and_Universities/korea__south/Colleges/">전문대학</a>,
+<a href="/Education/K_12/">초중고</a>,
+<a href="/Education/Higher_Education/College_Entrance/">대입</a>...</small>
+<br>
+<br>
+<a href="/Entertainment/"><b>엔터테인먼트</b></a><br>
+<small>
+<a href="/Entertainment/Cool_Links/">쿨사이트</a>,
+<a href="/Entertainment/Movies_and_Film/">영화</a>,
+<a href="/Entertainment/Music/">음악</a>,
+<a href="/Entertainment/Humor__Jokes__and_Fun/">유머</a>,
+<a href="/Entertainment/Comics_and_Animation/">만화</a>...</small>
+<br>
+<br>
+<a href="/Government/"><b>정부</b></a><br>
+<small>
+<a href="/Government/korea__south_government/Executive_Branch/">행정부</a>,
+<a href="/Government/Politics/">정치</a>,
+<a href="/Government/Law/">법</a>,
+<a href="/Government/Military/">군사</a>...</small>
+<br>
+<br>
+<a href="/Health/"><b>건강과 의학</b></a><br>
+<small>
+<a href="/Health/Medicine/">의학</a>,
+<a href="/Health/Diseases_and_Conditions/">질병</a>,
+<a href="/Health/Traditional_Medicine/">전통의학</a>,
+<a href="/Health/Reference/Ask_an_Expert/">건강상담</a>...</small></td>
+<td valign=top nowrap>
+<a href="/News_and_Media/"><b>뉴스와 미디어</b></a><br>
+<small>
+<a href="http://headlines.yahoo.co.kr/Full_Coverage/">화제의 뉴스</a>,
+<a href="/News_and_Media/Magazines/">잡지</a>,
+<a href="/News_and_Media/Television/">TV</a>,
+<a href="/News_and_Media/Newspapers/">신문</a>...</small>
+<br>
+<br>
+<a href="/Recreation/"><b>레크리에이션과 스포츠</b></a><br>
+<small>
+<a href="/Recreation/Sports/">스포츠</a>,
+<a href="/Recreation/Games/">게임</a>,
+<a href="/Recreation/Travel/">여행</a>,
+<a href="/Recreation/Automotive/">자동차</a>...</small>
+<br>
+<br>
+<a href="/Reference/"><b>참고자료</b></a><br>
+<small>
+<a href="/Reference/Libraries/">도서관</a>,
+<a href="/Reference/Dictionaries/">사전</a>,
+<a href="/Reference/Phone_Numbers_and_Addresses/">전화번호</a>,
+<a href="/Reference/Statistics/">통계</a>...</small>
+<br>
+<br>
+<a href="/Regional/"><b>지역정보</b></a><br>
+<small>
+<a href="/Regional/South_Korea/">한국</a>,
+<a href="/Regional/Countries/">국가별</a>,
+<a href="/Regional/Regions/">세계지역별</a>...</small>
+<br>
+<br>
+<a href="/Science/"><b>자연과학</b></a><br>
+<small>
+<a href="/Science/Computer_Science/">컴퓨터공학</a>,
+<a href="/Science/Biology/">생물학</a>,
+<a href="/Science/Astronomy/">천문학</a>,
+<a href="/Science/Engineering/">공학</a>...</small>
+<br>
+<br>
+<a href="/Social_Science/"><b>사회과학</b></a><br>
+<small>
+<a href="/Social_Science/Psychology/">심리학</a>,
+<a href="/Social_Science/Sociology/">사회학</a>,
+<a href="/Social_Science/Linguistics_and_Human_Languages/">언어학</a>,
+<a href="/Social_Science/Economics/">경제학</a>...</small>
+<br>
+<br>
+<a href="/Society_and_Culture/"><b>사회와 문화</b></a><br>
+<small>
+<a href="/Society_and_Culture/People/">사람들</a>,
+<a href="/Society_and_Culture/Cultures_and_Groups/Children/">어린이</a>,
+<a href="/Society_and_Culture/Religion_and_Spirituality/">종교</a>...</small>
+</td>
+</tr>
+</table>
+</td>
+<td align=right valign=top bgcolor=dcdcdc width=155>
+<table border=0 cellspacing=1 cellpadding=2 width="100%">
+<tr>
+<td align=center bgcolor=ffffcc nowrap colspan=2>
+<table border=0 cellspacing=0 cellpadding=0 width=120>
+<tr>
+<td align=center><small><b>화제의 뉴스</b></small>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- Full Coverage -->
+<tr><td valign=top><b>&#183;</b></td><td>
+<small><a href="/home-fcoverage-topic/?http://headlines.yahoo.co.kr/Full_Coverage/Community/Law_News/">세입자권리 강화된 '주택임대차보호법'</a></small>
+</td></tr>
+<!-- FC Separator -->
+<tr><td valign=top><b>&#183;</b></td><td>
+<small><a href="/home-fcoverage-topic/?http://headlines.yahoo.co.kr/Full_Coverage/World/Kurdish_Protests/">터키 검찰, 오잘란에 사형 구형</a></small>
+</td></tr>
+<!-- FC Separator -->
+<tr><td valign=top><b>&#183;</b></td><td>
+<small><a href="/home-fcoverage-topic/?http://headlines.yahoo.co.kr/Full_Coverage/Entertainment/Debating_about_Reducing_Screenquata/">스크린쿼터 비대위, 공연법 재개정 요구</a></small>
+</td></tr>
+<!-- FC Separator -->
+<tr><td valign=top><b>&#183;</b></td><td>
+<small><a href="/home-fcoverage-topic/?http://headlines.yahoo.co.kr/Full_Coverage/Community/National_Pension/">'국민연금 확대 연기' 확산</a></small>
+</td></tr>
+<!-- /Full Coverage -->
+
+<tr>
+<td align=right colspan=2><a href="/home-fcoverage/?http://headlines.yahoo.co.kr/Full_Coverage/"><small>more...</small></a>
+<br>
+<br>
+</td>
+</tr>
+<tr>
+<td align=center bgcolor=ffffcc colspan=2><small><b>인사이드 야후!</b></small>
+</td>
+</tr>
+
+<!-- Inside Yahoo -->
+<tr><td valign=top><b>&#183;</b></td><td>
+<small><a href="/home-insideyahoo/?http://shopguide.yahoo.co.kr/">야후! 쇼핑가이드</a> - 원하는 건 뭐든지! 온라인 쇼핑에 대한 완벽 가이드</small>
+</td></tr>
+<!-- IY Separator -->
+<tr><td valign=top><b>&#183;</b></td><td>
+<small><a href="/home-insideyahoo/?http://maps.yahoo.co.kr/">야후! 지도</a> - 6대 광역시 지도 서비스 확대!</small>
+</td></tr>
+<!-- IY Separator -->
+<tr><td valign=top><b>&#183;</b></td><td>
+<small><a href="/home-insideyahoo/?http://search.yahoo.co.kr/bin/sopt">야후! 유즈넷 검색</a> - 검색 기능에 유즈넷 뉴스그룹 검색이 추가되었습니다.</small>
+</td></tr>
+<!-- /Inside Yahoo -->
+
+<!--
+<tr>
+<td align=right colspan=2><a href=r/xi><small>more...</small></a>
+</td>
+</tr>-->
+
+</table>
+</td>
+</tr>
+</table>
+<table border=0 cellspacing=0 width=600>
+<tr>
+<td bgcolor=6699cc>
+<table border=0 cellspacing=0 cellpadding=0>
+<tr>
+<td height=2>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+
+<table border=0 cellspacing=4 cellpadding=2>
+<tr>
+<td align=right valign=top nowrap><small><b>야후! 가족</b></small></td>
+<td valign=top><small>
+<a href="http://www.yahoo.com/">미국</a> -
+<a href="http://www.yahoo.ca/">캐나다</a> -
+<a href="http://www.yahoo.co.uk/">영국/아일랜드</a> -
+<a href="http://www.yahoo.fr/">프랑스</a> -
+<a href="http://www.yahoo.de/">독일</a> -
+<a href="http://www.yahoo.it/">이탈리아</a> -
+<a href="http://www.yahoo.es/">스페인</a> -
+<a href="http://www.yahoo.com.au/">호주/뉴질랜드</a><br>
+<a href="/docs/info/jbridge.html">일본</a> -
+<a href="http://asia.yahoo.com/">아시아</a> -
+<a href="http://www.yahoo.com.sg/">싱가포르</a> -
+<a href="http://www.english.yahoo.com.hk/">홍콩</a> -
+<a href="http://www.yahoo.com.tw/">타이완</a> -
+<a href="http://chinese.yahoo.com/docs/info/bridge.html">중국어</a> -
+<a href="http://espanol.yahoo.com/">스페인어</a> -
+<a href="http://www.yahoo.no/">노르웨이</a> -
+<a href="http://www.yahoo.se/">스웨덴</a> -
+<a href="http://www.yahoo.dk/">덴마크</a>
+</small>
+</td>
+</tr>
+
+<tr><td align=right valign=middle nowrap><small><b>편리한 기능</b></small></td>
+<td valign=middle nowrap>
+<small>
+<a href="/remote/?http://www.yahoo.co.kr/docs/remote/launch.html">야후! Remote</a> - 
+<a href="/new/">최신정보</a> - 
+<a href="/Entertainment/Cool_Links/">쿨사이트</a> - 
+<a href="/picks/"> 금주의 추천사이트</a> - 
+<a href="/random/?http://random.yahoo.co.kr/bin/ryl">랜덤링크</a> - 
+<a href="/random/?http://random.yahoo.co.kr/bin/ryc">랜덤카테고리</a>
+</small>
+</td>
+</tr>
+</table>
+<br>
+<table border=0 cellspacing=0 width=600>
+<tr>
+<td bgcolor=6699cc>
+<table border=0 cellspacing=0 cellpadding=0>
+<tr>
+<td height=2>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<p>
+<small>
+<a href="/info/suggest/">홈페이지 등록에 대하여</a> -
+<a href="/info/">야후! 안내</a> -
+<a href="/info/advertising/">광고게재문의</a> -
+<a href="/info/misc/contributors.html">협력사</a> - 
+<a href="http://howto.yahoo.co.kr/">야후! 코리아 도우미</a></small>
+
+<map name="top3">
+<area shape="rect" coords="72,1,125,60" href="/new/">
+<area shape="rect" coords="130,1,181,60" href="http://quote.yahoo.co.kr/">
+<!area shape="rect" coords="191,0,408,60" href="/">
+<area shape="rect" coords="418,1,477,60" href="http://dailynews.yahoo.co.kr/headlines/">
+<area shape="rect" coords="481,0,535,60" href="http://howto.yahoo.co.kr/">
+</map>
+</center>
+
+</body>
+</html>
+
+

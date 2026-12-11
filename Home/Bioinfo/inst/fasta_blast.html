@@ -1,0 +1,121 @@
+
+<p><font size="2" color="#CC33CC">다시 7장으로, 다음에는 5장(Pylogenic Anlysis)으로, 담에는 4장(MSA)으로 
+  거꾸로 가기</font></p>
+<p><font size="4" color="#660000">여기서 FASTA/BLAST 이해하기, 서버 프로그램 돌려보기</font></p>
+<p><font size="2">크고 복잡한 S/W를 돌려보면 재미나고 흥미진진합니다. 마치 초성능 전투기를 타고 나는 듯합니다. 아니면 항공모함이나 
+  우주선을 타고 다니는 기분이 납니다. 잘 운전하고 잘 다루지 못하지만 그 점이 더 흥분하게 됩니다. 초보가 그 큰 우주선을 타고 우주로 
+  갑니다.</font></p>
+<p><font size="2">Boland C++ Builder, Kyrix(Linux용 볼란드 C++ 빌더), Studio(MS Visual 
+  BASIC/C++ Tool)을 돌려보면 그런 기분이 듭니다. 여러분도 그 기분을 느껴보세요. 멀리 떨어진 미국에 있는 서버 프로그램을 돌려 
+  뭔지도 모르는 많은 자료를 탐색합니다. 자 운전석에 앉아 탐색할 자료 선택 스위치를 누르고 점수표 선정 스위치를 켭니다. 자 출발하기 위해 
+  드디어 엔진이 돌아가고 이륙합니다. 결과가 나오고 뭐, 통계인지 확률분포인지 하는 말도 짜르르 나옵니다.</font></p>
+<p><font size="3" color="#0000FF">예제 1. FASTA 서버 프로그램 돌려보기.</font></p>
+<p><font size="3" color="#0000FF">질의 서열은 Human XP-F DNA repair protein 입니다. 탐색 
+  대상 자료는 SwissProt protein DB.</font></p>
+<p><font size="2">(1) <a href="http://www.ccbb.re.kr/" target="_blank">KISTI CCBB</a>의 
+  단백질 DB에서 SWISS-PROT으로 들어갑니다. 여기 로그인해야 됩니다. 그거 귀찮아 NCBI는 미국 사이트로만 가는데... 키워드를 
+  &quot;Human XPF repair protein&quot;했는데 나오지 않습니다. Search 항목을 &quot;All&quot;로 
+  하니 뜹니다.</font></p>
+<p><img src="img/fasta_ex0.gif" width="600" height="396"></p>
+<p><font size="2">(2) XPF_HUMAN 단백질입니다. 이 서열을 클릭하여 들어가니 복잡합니다. <a href="http://fasta.bioch.virginia.edu/fasta/" target="_blank">FASTA</a>에 
+  질의 서열을 입력하려면 FASTA 형식으로 서열을 넣거나나 Accession/GI number 을 선택하고 ID(Accession 또는 
+  gi)를 넣으면 더 간단합니다. 무식하게 긴 아미노산 서열을 마우스로 긁어 복사하고 FASTA 질의 창에 붙여 넣었습니다. 그리고 맨 위에 
+  한 칸 띄우고 &quot;&lt; Human XPF protein&quot;이라 넣습니다. &quot;&lt;&quot;는 FASTA의 
+  기본 형식입니다. 그 위에 이름이라도 하나 넣었습니다. </font></p>
+<p><font size="2">DB 선택은 &quot;NCBI/Blast Swiss-Prot&quot;로 하였습니다. 앗, 그 밑에 NCBI/Blast 
+  Swiss-Pro(seg)가 있군요. SEG는 low-complecity sequence filtering 프로그램인데 그러면 ...</font></p>
+<p><img src="img/fasta_ex1.gif" width="592" height="501" border="1"></p>
+<p><font size="2">(3) Sumbit query 를 누르면 결과가 다음과 같이 나옵니다.</font></p>
+<p><img src="img/fasta_ex2.gif" width="593" height="973" border="1"></p>
+<p><img src="img/fasta_ex3.gif" width="600" height="385" border="1"></p>
+<p><font size="2">E(136034), 즉 136034 서열과 탐색하여 기대되는 값(p * 136034)이 10 이상인 서열을 
+  찾았습니다. Expected value(기대값)은 보통 0.02, 0.05 정도를 유의성 있는 것으로 보며 유사성 서열이 적은 경우는 0.1까지도 
+  생각합니다. 그러나 이 값보다 낮은 값의 유사서열이 탐색되지 못하는 경우는 SSERCH 와 같은 S-W 동적프로그램을 사용해 재조사합니다.</font></p>
+<p><font size="2">맨 위 것은 질의 서열 자신과 유사성 검사를 한 것으로 의미가 없고 다음 단백질 gi|3914026 이 가장 
+  유사성이 큰 서열입니다. 처음 나오는 것은 gi(GenBank Index)이고 다음은 sp 즉 SwissProt란 말이고 Swiss-Prot 
+  accession 이 Q24087입니다. 다음이 이름과 설명인데 설명부분이 길어 조금 잘라 붙였습니다.</font></p>
+<p><font size="2">(4) 다음에 나오는 ( ) 안의 숫자는 탐색된 자료 서열 길이입니다. 가장 높은 점수를 얻은 Mei-9 protein은 
+  926 아미노산 잔기를 갖고 있는 단백질입니다. 다음은 최적화 점수, 다음이 BLOSUM 점수표에 의한 bits 점수, 마지막은 기대값입니다.</font></p>
+<p><img src="img/fasta_ex4.gif" width="596" height="346"></p>
+<p><font size="2">컴퓨터를 껐다 다시 켠 후 FASTA 서버 프로그램을 돌렸더니 좀 다르게 나왔습니다. 위는 옆과 아래를 짤랐습니다. 
+  QUERY 라고나오는 것은 입력창에 서열만 넣어서 그렇습니다. RAD1 효모 DNA 수리 단백질인데 질의 서열과 같은 아미노산은 &quot;:&quot;로 
+  유사 서열은 &quot;.&quot;로 표기됩니다.</font></p>
+<p><font size="2">위에 (1100 은 오른족 괄호가 잘린 것으로 아미노산 수가 1100이라는 것이고 다음 줄에 initn, initl은 
+  넘어가고 opt는 최적화 점수, 다음이 Z-값입니다. bits 값(정보)는 139.3 입니다. 기대값은 1.6 x 10<sup>-31</sup>로 
+  물론 유의성(신뢰도, 중요도, significance)가 있습니다.</font></p>
+<p><font size="2">Z-score=690.5, 즉 평균 50에 표준편차 10인 정규화된 값으로는 690.5란 말입니다. Z=50 
+  +10z 로 z=(Z - 50)/10 입니다. z = (690.5 - 50)/10 = 64.05 입니다. 즉 이 서열과의 유사성 점수는 
+  탐색 대상인 여러 서열의 평균보다 표준편차 곱하기 z(64.05) 정도 높게 나타났다는 뜻입니다. 정규분포에서 평균보다 표준편차 만큼 떨어져 
+  있으면 약 95%에 들고(반대로 5% 바깥이고) 표준편차의 2배 떨어져 있으면 99%(1%, 0.01) 선에 있는 것입니다. 하여튼 정규분포가 
+  아니고 Extreme value 분포지만 표준편차의 64 배 멀리 떨어졌으니 얼마나 있음직하지 않은 확율입니까?</font></p>
+<p><font size="2">그 값(z=64.05)보다 클 활률은 P(Z&gt;z) - 1 - exp(1-e<sup>-1.2825z-0.5772</sup>) 
+  = e<sup>-1.2825z-0.5772</sup> 으로 나타냅니다. 오른쪽 식은 간이식으로 P 값이 적으면(P&lt;0.1) 거의 같습니다(p=0.1이면 
+  오차는 2% 미만, p 값이 작아질수록 오차는 더욱 줄어들어 거의 같다). 간이식으로 P=1.2e-36 입니다. 좋은 계산기로 원식을 계산해 
+  보세요.</font></p>
+<p><font size="2">E(136034) = PD = 1.6e-31[이식도 간이 계산식이나 잘 맞음, D는 탐색 대상 서열 수]으로 
+  위에 나온 E 값과 같습니다. 즉 136034의 조사 대상 서열과 유사성 검사를 했을 때 대상 서렬이 무작위 서열이라면 이 점수(만큰 유사성이 
+  있는)보다 더 높은 점수가 나오는 서열 수는 1.6e-31, 즉 거의 없다는 뜻입니다. 따라서 유의성, 유사성이 있다 봅니다.</font></p>
+<p><font size="2" color="#0000FF">* PRSS 프로그램을 이용하여 유사성 검사의 유의성(significance) 
+  확인하기.</font></p>
+<p><font size="2" color="#000000">FASTA에서 제공하는 PRSS 는 질의서열과 선택된 자료 서열을 무작위로 1000 
+  번 섞은(shuffle) 서열과의 유사성을 통계학적으로 조사합니다. 선택사항에 질의 서열과 대상 서열을 입력하게 하고 여기서는 FASTA 
+  형식과 Accession/gi 를 사용 가능합니다. 섞는 회수는 Default는 500으로 되어 있습니다. 보통 1000 번으로 합니다.</font></p>
+<p><font size="2" color="#000000">FASTA 는 자료(DB)에 있는 많은 서열과 비교하여 통계처리하므로 비교 서열 
+  수가 적거나 비교 서열이 무작위적이 아니면(즉, 특별히 연관성이 크거나 또는 없거나 한 서열이 많아지면) 유의성이 잘못될 수도있습니다. 
+  비교 대상 서열을 무작위로 잘라 무작위로 섞어 만든 많은 서열들과 비교하여 통계처리함으로써 유의성을 확인 할 수 있습니다.</font></p>
+<p><img src="img/prss_ex1.gif" width="594" height="556"></p>
+<p><font size="2">점수표는 전에 선택한 것과 같은 것을 써야합니다. 물론 FASTA를 썼다면 디폴트가 같은 점수표에 같은 공백벌점이니 
+  디폴트를 사용해도 문제는 없지요.</font></p>
+<p><img src="img/prss_ex2.gif" width="604" height="1000" border="1"><br>
+  <br>
+  <font size="2">FASTA 출력 형식과 비슷합니다. 람다 값과 K 도 구했습니다. 섞지않은 원 서열과의 유사성 점수는 1366 
+  이고 무작위적인 RAD_1 단백질 서열과의 유사성 점수가 이 값에 도달할 확율은 2.10217 x 10<sup>-74</sup>보다 작습니다( 
+  p(1366) &lt; 2.10217e-74 ). 10000 번 섞어 비교하면 기대값은 10000 배가되어 기대값은 2.102 x 10<sup>-70</sup> 
+  이 됩니다.</font></p>
+<p><font size="2" color="#0000FF">예제 2. BLAST 서버 프로그램 돌려보기.</font></p>
+<p><font size="2" color="#0000FF">질의 서열은 Human XP-F DNA repair protein 입니다. 탐색 
+  대상 자료는 Non-redundant SwissProt protein DB.</font></p>
+<p><font size="2">(1) NCBI Entrez 에서 이 단백질을 찾아봅니다.</font></p>
+<p><img src="img/blast_ex1.gif" width="584" height="475"></p>
+<p><font size="2">찾았습니다. Entrez 는 많은 정보를 제공하여 편리합니다. 로그인도 없고요. Accession Q92889 
+  입니다.</font></p>
+<p><font size="2">이제 NCBI BLAST 에서 BlastP를 돌립니다(문어체로는 웹 상에서 실행시킵니다). 덩그러니 q92889만 
+  입력했습니다. 조사 자료는 Swissprot 로 했고 나머지는 디폴트로 했습니다. 밑에 low complexity filter 가 자동 
+  선택됩니다.</font></p>
+<p><img src="img/blast_ex2.gif" width="613" height="800"></p>
+<p><font size="2">Blast 버튼을 누르면 다음으로 넘어갑니다.</font></p>
+<p><img src="img/blast_ex3.gif" width="600" height="401"></p>
+<p><font size="2">Format 단추(순수 우리말?)를 눌러 결과를 봅니다.</font></p>
+<p><img src="img/blast_ex4.gif" width="586" height="688"></p>
+<p><font size="2">E 값이 10.0 이상인 8개 서열을 보여줍니다. 마찬가지로 맨 위의 것은 자신과 비교한 것이군요.</font></p>
+<p><font size="2">가장 높은 점수를 보인 rad16 단백질과의 정렬입니다. 아래에도 정렬이 계속되나 생략했습니다. 정렬 점수가 
+  bits로 나옵니다만 이는 정규화(normalized)된 값입니다. ( ) 안이 원 bit 점수입니다. 기대값이 나오고요, 아래 줄은 일치가 
+  32%, 유사도(유사 아미노산으로 치환)가 53%, 공백이 9%로 929 길이 중 84개 공백이 들어갑니다. 음 Gapped BLAST 
+  이고요 전역정렬이네요. 참 low complexity filter 된 서열은 &quot;X&quot;로 표시됩니다. 이 서열은 점수 계산되지 
+  않습니다.</font></p>
+<p><img src="img/blast_ex5.gif" width="567" height="428"></p>
+<p><font size="2">정규화된 비트 값 = (&lambda; x 원 비트 점수 - ln <i>K</i>) / ln 2 입니다. &lambda;값은 
+  아래에 나옵니다.<br>
+  원 비트 점수(BLOSUM62와 GOP-11, GEP-1 에 기반한 서열 정렬 점수)가1237 이니 여기에 0.267 을 곱하고 ln 0.041 
+  을 뺀 후 ln 2(0.69315)로 나누면 (1237 x 0.267 - ln 0.041)/ln 2 = 481.1 로 잘 맞습니다. 이렇게 
+  정규화한 것은 다른 점수표와 공백 벌점에도 같은 점수 분포를 보이기 위함입니다.</font></p>
+<p><font size="2"><i>P</i>(S&gt;=<i>x</i>) = 1 - exp[-<i>K</i>mn e<sup>-&lambda;<i>x</i>] 
+  = </sup><i>K</i>mn e<sup>-&lambda;<i>x</i></sup> (오른쪽 식은 간이식으로 위에서 설명했습니다)<br>
+  따라서 원 비트 점수(진짜 서열 정렬 점수)가 1237 이상이 될 확율은 P(S&gt;=1237) = 0.041 x 905 x 50431180 
+  x e<sup>-0.267 x 1237</sup> = 6.82 x 10<sup>-135</sup>. 윽 계산기가 e 의 -330.279 
+  승을 해야 하는데 이 값이 &quot;1&quot;으로 나오니 P=0 이 나옵니다. 아주 작은 값이라 &quot;0&quot;으로 보는 
+  것인데 할 수 없이 &quot;EXEL&quot;에서 계산했습니다. 여기서도 간이식에서는 값이 나오고 정식에서는 &quot;0&quot;으로 
+  나옵니다. 10의 -135승이니 얼마나 작은 값입니까? 여러분은 좋은 계산기로 해보세요</font></p>
+<p><font size="2">위 식에서 n = 50431180 으로 했으며 이 값은 전체 비교 서열의 글자 수입니다. 비교 대상 서열의 
+  길이에 전체 서열 수를 곱한 값과는 차이가 큽니다. 아마 자료의 서열 길이가 차이가 많이 나는 듯합니다. 하여튼 전체 서열의 길이(아미노산 
+  잔기 수) 합이 나오니 이를 사용하는 것이 오차가 없습니다. 즉, 여기서 말하는 P 값은 전체 길이 합을 곱한 것으로 E value(기대값)입니다.</font></p>
+<p><font size="2">결과 마지막에 나오는 전체 통계 자료입니다. DB에 있는 서열 수와 전체글자 수가 나오고 중요한 람다 값과 
+  K 값이 나옵니다. H 값도 보입니다. Ungapped 와 Gapped의 두 가지가 있으니 주의하세요. 서열 정렬에서 Gap이 나오니 gapped 
+  BLAST 입니다.</font></p>
+<p><img src="img/blast_ex6.gif" width="565" height="509"></p>
+<p><font size="2" color="#000000">원래는 문제 1, 2, 3, 4 에 대한 도움 말도 주려 했는데 여기서 그만둡니다. 
+  그 문제는 여러분이 풀어보세요. 수업 시간에 한번 설명도 했고. 질문있으면 언제나 환영합니다.</font></p>
+<p><font size="2" color="#000000">Extreme value distribution 과 우리가 관심있는 정렬 유의성과의 
+  관계는 간단히 말고고 넘어갔는데 사실 이 부분이 상당히 시간을 투자해야 할 부분입니다. 기회가 오면 한번 정리하려 합니다.</font></p>
+<p>&nbsp;</p>
+

@@ -1,0 +1,38 @@
+	<html>
+	<head>
+	<title>
+	Send Mail Form
+	</title>
+	</head>
+	<body bgcolor=white>
+	<center>
+	<br><br>
+	<h1> write letter </h1>
+	<table border=0 width=590>
+	
+	<form method=post action=sendmail.php3>
+	<tr>
+	<td align=right> <b> receiver : </b></td>
+	<td><input name=receiver type=text size=30 maxlength=30></td>
+	</tr>
+	<tr>
+	<td align=right><b> title : </b></td>
+	<td> <input name=topic type=text size=40 maxlength=128></td>
+	</tr>
+        <tr>
+        <td aling=right valign=top><b> content : </b><br></td>
+        <td><textarea name=conten rows=15 cols=60 wrap=physical></textarea></td>
+</tr>
+        <tr>
+	<td colspan=2>&nbsp;<p></td></tr>
+	<tr>
+	<td align=cneter colspan=2>
+	<input name=sendbutton type=submit value=send>
+	<input name=clearbutton type=reset value=reset>
+	</td>
+	</tr>
+	</form>
+	</table>
+	</center>
+	</body>
+	</html>

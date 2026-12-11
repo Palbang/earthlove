@@ -1,0 +1,115 @@
+<? // login.php3 ?>
+<html><head></head>
+<body  background=images/bg-chalk.jpg>
+<br><br>
+<center>
+<font color=blue size=4><b>학생 성적 입력</b></font>
+<p>
+<table width="300" border="0">
+<? // transfer id, passwd to kpost.html ?>
+<form metdod="post" action="kinsert_php.html?code=<? echo"$code"; ?>">
+<tr>
+<td align="center" bgcolor="#eeeeee" width="40"><p>
+<font face="Arial" size="2" color="#000099">학 번</font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="40"><p>
+<font face="Arial" size="2" color="#000099">이 름 </font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="30"><p>
+<font face="Arial" size="2" color="#000099">간이<br>시험</font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="30"><p>
+<font face="Arial" size="2" color="#000099">Flowsheet</font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="30"><p>
+<font face="Arial" size="2" color="#000099">Layout</font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="30"><p>
+<font face="Arial" size="2" color="#000099">출 석</font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="30"><p>
+<font face="Arial" size="2" color="#000099">과제물</font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="30"><p>
+<font face="Arial" size="2" color="#000099">기 말</font>
+</td>
+<td align="center" bgcolor="#eeeeee" width="30"><p>
+<font face="Arial" size="2" color="#000099">학 점</font>
+</td>
+</tr>
+
+<?
+for ($j=1; $j<=120; $j++)
+{
+echo "<tr>";
+
+{ 
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=id></font>
+	</td> ");
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=name></font>
+	</td> ");
+
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=midexam></font>
+	</td> ");
+
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=rmidexam></font>
+	</td> ");
+
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=finalexam></font>
+	</td> ");
+	
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=absent></font>
+	</td> ");
+	
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=report></font>
+	</td> ");
+	
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=rfinalexam></font>
+	</td> ");
+	
+
+	echo ("
+	<td bgcolor='eeeeee'><p><font size='2'>
+	<input type='text' name=final_eval></font>
+	</td> ");								
+}
+echo "</tr>";
+}
+?>
+
+<tr>
+<td colspan=2 align=center>
+<input type="submit" value="접 속">
+</td>
+</tr>
+</form>
+</table>
+<p>
+<p>
+</center>
+</body>
+</html>

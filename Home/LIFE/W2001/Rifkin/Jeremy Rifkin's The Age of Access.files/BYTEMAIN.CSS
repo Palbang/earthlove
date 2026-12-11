@@ -1,0 +1,81 @@
+A:link {
+	COLOR: #dc143c
+}
+A:visited {
+	COLOR: #666666
+}
+A:hover {
+	COLOR: #666666
+}
+A.nav {
+	COLOR: #ffffff; FONT-FAMILY: geneva, ms sans serif, helvetica
+}
+A.nav:visited {
+	COLOR: #ffffff
+}
+A.nav:hover {
+	COLOR: #ffcc00
+}
+A.white:visited {
+	COLOR: #ffffff
+}
+A.white:hover {
+	COLOR: #ffcc00
+}
+A.white {
+	COLOR: #ffffff
+}
+SMALL {
+	FONT-SIZE: 9pt; LINE-HEIGHT: 12pt; FONT-FAMILY: geneva, ms sans serif, helvetica; LETTER-SPACING: 0.5pt; TEXT-DECORATION: none
+}
+SMALL.scnd {
+	FONT-SIZE: 7pt; FONT-FAMILY: geneva, ms sans serif, helvetica
+}
+DIV {
+	FONT-SIZE: 11pt; FONT-FAMILY: geneva, ms sans serif, helvetica
+}
+.simplenav {
+	FONT-SIZE: 7pt; COLOR: #666666; FONT-FAMILY: geneva, ms sans serif, helvetica
+}
+.articletitle {
+	FONT-SIZE: 18pt; COLOR: #dc143c; TEXT-DECORATION: none
+}
+.articleauthor {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; COLOR: #000000; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-DECORATION: none
+}
+.articledate {
+	FONT-SIZE: 10pt; COLOR: #000000; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-DECORATION: none
+}
+.articlenav {
+	FONT-SIZE: 8pt; COLOR: #0000dd; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-ALIGN: center; TEXT-DECORATION: none
+}
+.articlemainsub {
+	FONT-SIZE: 8pt; COLOR: #666666; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-DECORATION: none
+}
+.articleprevnext {
+	FONT-SIZE: 8pt; COLOR: #0000dd; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-DECORATION: none
+}
+.section_head {
+	FONT-SIZE: 14pt; COLOR: #dc143c; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-DECORATION: none
+}
+H2.section_section_title {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; COLOR: #000000; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-DECORATION: none
+}
+H3.section_document_title {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; COLOR: #000000; FONT-FAMILY: geneva, ms sans serif, helvetica; TEXT-DECORATION: none
+}
+A.indexmonth {
+	TEXT-TRANSFORM: uppercase; COLOR: #0000dd
+}
+A.indexmonth:visited {
+	COLOR: #0000dd
+}
+A.indexmonth:hover {
+	COLOR: #666666
+}
+.indexmonth {
+	FONT-WEIGHT: bold; COLOR: #000000
+}
+P.servername {
+	FONT-WEIGHT: bold; FONT-SIZE: 7pt; COLOR: #f9f9f9; FONT-FAMILY: verdana, arial, helvetica
+}

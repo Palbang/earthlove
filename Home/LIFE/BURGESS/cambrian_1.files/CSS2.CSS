@@ -1,0 +1,33 @@
+BODY {
+	COLOR: #000000; FONT-SIZE: 10pt
+}
+TD {
+	COLOR: #000000; FONT-SIZE: 10pt
+}
+A:link {
+	COLOR: #6666aa; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #6666aa; TEXT-DECORATION: none
+}
+A:unknown {
+	COLOR: #aa6666; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #aa6666; TEXT-DECORATION: none
+}
+P {
+	COLOR: #000000; FONT-SIZE: 10pt; LINE-HEIGHT: 11pt; MARGIN: 1px 0px 1px 20px; TEXT-INDENT: 0px
+}
+.p2 {
+	COLOR: #000000; FONT-SIZE: 5pt; LINE-HEIGHT: 0pt; MARGIN: 0px; TEXT-INDENT: 0px
+}
+.p3 {
+	COLOR: #000000; FONT-SIZE: 10pt; LINE-HEIGHT: 11pt; MARGIN: 1px 0px; TEXT-INDENT: 0px
+}
+.blue {
+	COLOR: #2b3057
+}
+.red {
+	COLOR: #572b2b
+}

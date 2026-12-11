@@ -1,0 +1,42 @@
+<html><head></head>
+<body  background=images/bg-chalk.jpg>
+<br><br>
+<center>
+<font color=blue size=4><b>학생 자료실에 연결</b></font>
+<p>
+<table border="0">
+<form method="post" action="login3.php3?code=<? echo"$code"; ?>">
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">User Name:</font>
+</th>
+<td bgcolor="eeeeee"><p><font size="4">
+<input type="text" name=name width="40"></font>
+</td>
+</tr>
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">Password:</font>
+</th>
+<td bgcolor="#eeeeee"><p><font size="4">
+<input type="password" name=passwd width="40"></font>
+</td>
+</tr>
+<tr>
+<td colspan=2 align=center>
+<input type="submit" value="접 속">
+</td>
+</tr>
+</form>
+</table>
+<p>
+<font color=blue size='2'>전체 총점과 평점(ave. 74.8점)을 올렸습니다.
+    <br> 
+    문제 있으면 연락  주세요!</font><p> <font color=blue size='2'>먼저 등록해야하며 한글 이름을 ID로 씁니다.
+    </font><p>
+
+<font color=blue size='2'><a href="postform.html?code=iu00wlf">Registration</a>
+    </font></center>
+
+</body>
+</html>

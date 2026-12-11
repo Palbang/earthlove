@@ -1,0 +1,89 @@
+<?php		//	DayCounter.class
+
+class DayCounter
+{
+	var $DataFile;
+	var $DayDataFile;
+	var $WtDataFile;
+	var $Count;
+	var $DayCount;
+	var $Wtday;
+	
+	function DayCounter()
+	{
+		$this->DataFile="counter.data";
+		$this->DayDataFile="daycounter.data";
+		$this->WtDataFile="day.data";
+		$this->Count=0;
+		$this->DayCounter=0;
+		$this->Wtday=0;
+	}
+	
+	function ReadDataFile()
+	{
+		if (file_exists ($this->DataFile))
+		{
+			$fp=fopen($this->DataFile, 'r');
+			$buffer = fread($fp, filesize($this->DataFile));
+			fclose($fp);
+			$this->Count = intval($buffer);
+		}
+		if (file_exists ($this->DayDataFile))
+		{
+			$fp=fopen($this->DayDataFile, 'r');
+			$buffer = fread($fp, filesize($this->DayDataFile));
+			fclose($fp);
+			$this->DayCount=intval($buffer);
+		}
+		if (file_exists ($this->WtDataFile))
+		{
+			$fp=fopen($this->WtDataFile, 'r');
+			$buffer = fread($fp, filesize($this->WtDataFile));
+			fclose($fp);
+			$this->Wtday = intval($buffer);
+		}
+	}
+
+	function Increment()
+	{
+		$this->Count = $this->Count + 1;
+			if ($this->Wtday==date("z"))
+		{
+			$this->DayCount = $this->DayCount + 1;
+		}
+		else
+		{
+			$this->DayCount = 1;
+			$this->Wtday = date("z");
+		}
+	}
+
+	function WriteDataFile()
+	{
+		$fp=fopen($this->DataFile, 'w');
+		fwrite ($fp, $this->Count);
+		fclose($fp);
+		$fp=fopen($this->DayDataFile, 'w');
+		fwrite ($fp, $this->DayCount);
+		fclose($fp);
+		$fp=fopen($this->WtDataFile, 'w');
+		fwrite ($fp, $this->Wtday);
+		fclose($fp);
+	}
+
+	function GetCount()
+	{
+		return $this->Count;
+	}
+	function GetDayCount()
+	{
+		return $this->DayCount;
+	}
+	function GetWtday()
+	{
+		return $this->Wtday;
+	}
+
+}
+
+?>

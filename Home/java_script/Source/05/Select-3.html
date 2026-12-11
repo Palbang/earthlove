@@ -1,0 +1,45 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Append()
+			{
+				loc = document.myForm.list.length;
+				if (loc >= 10)
+				{
+					alert("더이상 추가할 수 없습니다.");
+					return;
+				}
+				str = prompt("선택할 항목의 내용을 입력하세요.");
+				myOption = new Option(str);
+				document.myForm.list.options[loc] = myOption;
+			}
+			function Delete()
+			{
+				loc = document.myForm.list.length;
+				if (loc <= 0)
+				{
+					alert("더이상 삭제할 자료가 없습니다.");
+					return;
+				}
+				document.myForm.list.options[loc-1] = null;
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Select 객체 예제 </H1>
+		다음 단추를 누르면 항목이 추가 혹은 삭제됩니다.<P>
+		추가 가능한 항목은 10개로 한정하였습니다.<P>
+		<FORM NAME="myForm">
+			<SELECT NAME="list" SIZE="10">
+				<OPTION> 여기에 추가되요.
+			</SELECT><P>
+			<INPUT TYPE="button" VALUE="항목 추가" onClick="Append()">
+			<INPUT TYPE="button" VALUE="항목 제거" onClick="Delete()">
+		</FORM>
+	</BODY>
+</HTML>

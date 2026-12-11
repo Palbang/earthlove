@@ -1,0 +1,99 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			팁이 보이는 메뉴
+		</TITLE>
+		<SCRIPT>
+			<!--
+			function OnMenu(menu, index)
+			{
+				parent.frames[1].menu = eval("document.all.Tip" + index + ".style");
+				parent.frames[1].menu.display = "";
+				parent.frames[1].menu.pixelTop = event.clientY + 20;
+
+			}
+			function OverMenu(menu, index)
+			{
+				parent.frames[1].menu = eval("document.all.Tip" + index + ".style");
+				parent.frames[1].menu.display = "none";
+			}
+			//-->
+		</SCRIPT>
+		<STYLE>
+			<!--
+			A
+			{
+				color:"#FFFFFF";
+				text-decoration:none;
+				font:x-small verdana,arial,sans-serif;
+				font-weight:bold;
+			}
+			P
+			{
+				font-size:11px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				color:"#FF0000";
+			}
+			-->
+		</STYLE>
+	</HEAD>
+	<BODY BGCOLOR  = "#000000" >
+		<DIV ID = "Tip1" parent.frmaes[1].STYLE = "position:absolute; left:30px; width:110px; 
+		height:14px; display:none; background-color:#FFFFff">
+		<P>신비로에 접속합니다.</P>
+		</DIV>
+		<DIV ID = "Tip2" STYLE = "position:absolute; left:30px; width:110px; 
+		height:14px; display:none; background-color:#FFFFFF">
+		<P>레츠고에 접속합니다.</P>
+		</DIV>
+		<DIV ID = "Tip3" STYLE = "position:absolute; left:30px; width:120px; 
+		height:14px; display:none; background-color:#FFFFFF">
+		<P>채널아이에 접속합니다.</P>
+		</DIV>
+		<DIV ID = "Tip4" STYLE = "position:absolute; left:30px; width:110px; 
+		height:14px; display:none; background-color:#FFFFFF">
+		<P>유니텔에 접속합니다.</P>
+		</DIV>
+		<DIV ID = "Tip5" STYLE = "position:absolute; left:30px; width:110px; 
+		height:14px; display:none; background-color:#FFFFFF">
+		<P>천리안에 접속합니다.</P>
+		</DIV>
+		<CENTER>
+		<IMG SRC = "Image_27.gif">
+		<TABLE BORDER = "0" WIDTH = "100" BGCOLOR = "#000000" CELLPADDING = "5">
+			<TR>
+			<TD ALIGN = "center" onMouseOver = "OnMenu(this, 1)" 
+			onMouseOut = "OverMenu(this, 1);">
+			<A HREF = "http://channel.shinbiro.com" TARGET = "_top">신비로</A>
+			</TD>
+			</TR>
+			<TR>
+			<TD ALIGN = "center" onMouseOver = "OnMenu(this, 2)" 
+			onMouseOut = "OverMenu(this, 2);">
+			<A HREF = "http://www.netsgo.com" TARGET = "_top">
+			레츠고</A>
+			</TD>
+			</TR>
+			<TD ALIGN = "center" onMouseOver = "parent.frames[1].OnMenu(this, 3, event.clientY)" 
+			onMouseOut = "parent.frames[1].OverMenu(this, 3);">
+			<A HREF = "http://www.channeli.net" TARGET = "_top">
+			채널아이</A>
+			</TD>
+			<TR>
+			<TD ALIGN = "center" onMouseOver="parent.frames[1].OnMenu(this, 4, event.clientY)"
+			onMouseOut = "parent.frames[1].OverMenu(this, 4);">
+			<A HREF = "http://www.unitel.co.kr" TARGET = "_top">
+			유니텔</A>
+			</TD>
+			</TR>
+			<TR>
+			<TD ALIGN = "center" onMouseOver = "parent.frames[1].OnMenu(this, 5, event.clientY)" 
+			onMouseOut = "parent.frames[1].OverMenu(this, 5, event.clientY);">
+			<A HREF = "http://www.chollian.net" TARGET = "_top">
+			천리안</A>
+			</TD>
+			</TR>
+		</TABLE>
+		</CENTER>
+	</BODY>
+</HTML>

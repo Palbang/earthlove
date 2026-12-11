@@ -1,0 +1,42 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Submit()
+			{
+				irum = document.myForm.elements[0].value;
+				if(irum == "")
+				{
+					alert("이름이 입력되지 않았습니다.");
+				}
+				else
+				{
+					str = "이름은 " + irum + " 입니다.\n";
+					str += "전송할까요?";
+					result = confirm(str);
+					if(result == true)
+					{
+						document.myForm.submit();
+					}
+					else
+					{
+						document.myForm.reset();
+					}
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Form 객체 예제 </H1>
+		먼저 입력 상자에 내용을 입력한 후 단추를 누르면 입력 상자의 내용이 나타납니다.<P>
+		<FORM NAME="myForm" ACTION="imsicgi" METHOD=get>
+			이름을 입력하세요
+			<INPUT TYPE="text"><P>
+			<INPUT TYPE="button" VALUE="확인" onClick="Submit()">
+		</FORM>
+	</BODY>
+</HTML>

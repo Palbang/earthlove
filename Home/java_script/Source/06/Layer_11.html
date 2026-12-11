@@ -1,0 +1,51 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Left()
+			{
+				document.myLayer.moveBy(-10, 0);
+			}
+			function Right()
+			{
+				document.myLayer.moveBy(10, 0);
+			}
+			function Up()
+			{
+				document.myLayer.moveBy(0, -10);
+			}
+			function Down()
+			{
+				document.myLayer.moveBy(0, 10);
+			}
+			function Center()
+			{
+				width = innerWidth;
+				height = innerHeight;
+				x = (width - 200) / 2;
+				y = (height - 100) / 2;
+				document.myLayer.moveToAbsolute(x, y);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 단추를 선택하면 레이어가 이동됩니다.<P>
+		<LAYER ID="myLayer" TOP = 150 LEFT = 10 WIDTH = 200 HEIGHT = 100 BGCOLOR="yellow">
+			이동될 레이어걸랑요.
+		</LAYER>
+		<CENTER>
+		<FORM>
+			<INPUT TYPE="button" VALUE="왼  쪽" onClick="Left()">
+			<INPUT TYPE="button" VALUE="오른쪽" onClick="Right()">
+			<INPUT TYPE="button" VALUE="위  쪽" onClick="Up()">
+			<INPUT TYPE="button" VALUE="아래쪽" onClick="Down()"><BR>
+			<INPUT TYPE="button" VALUE="가운데" onClick="Center()">
+		</FORM>
+		</CENTER>
+	</BODY>
+</HTML>

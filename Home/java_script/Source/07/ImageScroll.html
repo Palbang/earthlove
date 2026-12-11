@@ -1,0 +1,111 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			그림이 따라다녀요.
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Init()
+			{
+				Div = new dynamicDiv("image");
+				setInterval("Show()",100);
+			}
+			function dynamicDiv(id)
+			{
+				this.rect = document.all[id].style;
+				this.moveTo = DivMove;
+			}
+			function DivMove(x, y)
+			{
+				this.rect.left = x;
+				this.rect.top = y;
+			}
+			function Show()
+			{
+				imageWidth = 150;
+				windowWidth = document.body.clientWidth;
+				windowHeight = document.body.clientHeight;
+				scrollY = document.body.scrollTop;
+				image.style.display = "";
+				Div.moveTo(windowWidth - imageWidth, windowHeight + scrollY - 200);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY ONLOAD="Init()">
+		<DIV ID="image" STYLE="position:absolute; display:none; clip:rect(0, 150, 50, 0);">
+			<IMG SRC="ScrollImage.gif" WIDTH = 150 HEIGHT = 50 BORDER = 0>
+		</DIV>
+		<CENTER>
+		<H1> 그림이 계속 따라 다녀요. </H1>
+		<IMG SRC = "Image_07.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+		<PRE>
+		여기는 본문입니다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		여기도 본문입니다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		이정도에서 끝낼까요.
+		</PRE>
+	</BODY>
+</HTML>

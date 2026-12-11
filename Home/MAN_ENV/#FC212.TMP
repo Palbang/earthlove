@@ -1,0 +1,11 @@
+<html>
+<head>
+<title>인간과 환경</title>
+
+</head><frameset rows="30, *" border="0">
+<frame src="me_submenu.html" scrolling="no" marginwidth="0" marginheight="0">
+<frame src="http://open-klmc.gomusin.net/bbs/board_c.php3?code=man_env" name="main1" scrolling="auto" marginwidth="8" marginheight="8">
+</frameset><noframes></noframes>
+
+
+</html>

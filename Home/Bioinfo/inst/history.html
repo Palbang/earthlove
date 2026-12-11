@@ -1,0 +1,95 @@
+
+<p><font size="5" color="#000099"><u>Historical Intro. &amp; Overview</u></font></p>
+<p>1) 디지털 자료 처리에 대한 간단한 History (주요 인물과 기관, 사이트, 개요 소개) </p>
+<p>2) 이 책의 전체적인 내용 소개</p>
+<p><font size="4" color="#990000"><b><font size="3" color="#FF0000">1. The 1st 
+  Seq. collected were Protein</font></b></font></p>
+<p>0) 단백질 서열 분석방법 : Sanger, 1951 </p>
+<p>1) M. Dayhoff(NBRF) : DB 구축(1960 년대) </p>
+<blockquote> 
+  <p>--&gt; PIR(Protein Info. Resource, 1984~88)<br>
+    --&gt; <a href="http://www-nbrf.gergetown.edu/pir" target="_blank">PIR-International 
+    Protein DB</a></p>
+  </blockquote>
+<p>2)MIPS(Munich Center for Protein Sequences) </p>
+<p>3)JIPID(Japan International Protein DB)</p>
+<p><b><font color="#FF0000">2. DNA Databases</font></b></p>
+<p>1) W. Goad(LANL, Los Alamos National Lab) </p>
+<p>2)GenBank prototype in 1979 </p>
+<blockquote> 
+  <p>--&gt; 자료수집 1982~1992<br>
+    --&gt; <a href="www.ncbi.nlm.nih.gov" target="_blank">NCBI(National Center 
+    for Biotechnlgy Inf.</a></p>
+  </blockquote>
+<p>3) EMBR(European Molecular Bio Lab, www.ebi.edu.uk) 1980 </p>
+<p>4) DDBJ(DNA DataBank of Japan) 1984</p>
+<p><b><font color="#FF0000">3. SQNC Retrieval from Pub</font></b> </p>
+<p>DBlGEN-INFO by D. Benson, D. Lipman </p>
+<p>1) <a href="www.ncbi.nlm.nih.gob/Entrez" target="_blank">ENTREZ</a> simple 
+  window-based interface, neighbors search, similar, related, complex search </p>
+<p>2) Protein, DNA, Medline. NLM(National Lib of Medicine) </p>
+<p>3) 추가정보 : accession, index no, name, 조절 </p>
+<p>4) 서열, source organism, Ref. 알려진 변이</p>
+<p><font color="#FF0000"><b>4. SQNC Analysis Programs</b></font></p>
+<p>1) 1982 nucleic Acid Research 분석 프로그램 발표(main frame, microcom) </p>
+<p>2) J. Devereux Winsconsin 대학 </p>
+<blockquote> 
+  <p>--&gt; 상용 프로그램 GCG (Genetic Com Grp) <br>
+    --&gt; Accelrys(www.accelrys.com), 2001년 </p>
+  </blockquote>
+<p>4) Uiv --&gt; CodonCode Corp.(www.codoncode.com) </p>
+<p>5)1970대 말: 많은 DNA SQNC 분석 --&gt; 분석 도구 개발</p>
+<p><b><font color="#FF0000">5. Dot Matrix Method(서열비교)</font></b></p>
+<p>1)A. Gibbs &amp; G. McIntyre(1970) : Dot Matrix or diagram method </p>
+<p>2)Similarity(유사성) --&gt; Diagonal(대각선) </p>
+<p>3) Deletion or Insertion --&gt; 수평수직 이동 </p>
+<p>4) Direct or reverse Repeat --&gt; 동일 서열 비교 </p>
+<blockquote>
+  <p> Chromosomes, Tandem genes, 반복서열 단백질, complementary seqences in RNA</p>
+</blockquote>
+<p>6) Maizel &amp; Lenk(1981) : Filtering &amp; color display --&gt; 유용도 증가</p>
+<p><img src="img/fig1.2.gif" width="200" height="201"></p>
+<p><b><font color="#FF0000">6. 동적 프로그램(Dynamic Program)에 의한 SQNC Alignment</font></b></p>
+<p>1) 최적 정렬(Optimal Alignment)을 찾기 위한 동적 프로그램이 필요</p>
+<blockquote> 
+  <p>일치(match), 불일치(mismatch), 공백(gap)<br>
+    300 a.a 잔기로 된 단백질의 경우 최대 10<sup>88</sup> 가지 수가 필요</p>
+</blockquote>
+<p>2) Needleman &amp; Wunsch(1970) </p>
+<blockquote>
+  <p> 아미노산 잔기를 움직여가며 2 단백질 서열을 동시에 비교할 수 있는 S/W 개발</p>
+</blockquote>
+<p>3) 모든 가능한 정렬 중에서 최적 정렬을 찾는 것 = 최고 높은 점수의 정렬</p>
+<blockquote> 
+  <p>일치(match, 1점), 불일치(mis-match, 0점), 공백(gap. 벌점penalty) </p>
+  <p>&nbsp;</p>
+</blockquote>
+<p><b><font color="#FF0000">7. 지역정렬(Local Alignment)</font></b></p>
+<p><font color="#000000">1) 전역정렬(Global alignment) : 최적정렬을 찾기 위해 전체 점수 계산</font> 
+</p>
+<p>2) 지역정렬 : 가장 중요한 서열부분을 찾는 방법으로 Smith &amp; Waterman(1981) 이 수정</p>
+<p>2) Similarity score(유사성 점수) : 6/7 = 0.86 </p>
+<p>3) Distance score(진화 상의 거리) : 1/7 = 0.14(수학자 P. Sellers )</p>
+<p><b><font color="#FF0000">8. Multiple Sequence Alignment</font></b></p>
+<p>1) <a href="http://www.infobiogen.fr/doc/GCGdoc/Program_Manual/Multiple_Sequence_Analysis/pileup.html" target="_blank">PILEUP</a> 
+  : GCG 개발</p>
+<p>2) <a href="http://www.medwiki.net/wiki/moin.cgi/Software_20for_20Bioinformatics?action=edit" target="_blank">CLUSTALW</a>(Thompson 
+  <i>et al.</i> 1994) </p>
+<p>3) Highly conserved regions, same family, 계통발생학적 연관(phylogenic relationship)</p>
+<p>4) Search pattern without 1st alignment --&gt; Structural or functional domain 
+</p>
+<blockquote>
+  <p> Binding site for regulatory protein nor processing signal </p>
+</blockquote>
+<p><b><font color="#FF0000">9. Others</font></b></p>
+<p>1) RNA 2차구조 예측 </p>
+<p>2) 진화 관계 </p>
+<p>3) 유사 서열 탐색의 중요성 </p>
+<p>4) <a href="www.ncbi.nlm.gov/BLAST" target="_blank">FASTA &amp; BLASTA DB Search 
+  Tools</a> </p>
+<p>5) DNA 서열에서 단백질 서열 예측 </p>
+<p>6) 단백질 2차구조 예측 </p>
+<p>7) 최초의 완전한 Genome Sequence </p>
+<p>8) ACEDB :최초의 Genome DB, 1993 (<i>Caenorhabditis elegans</i> <i>예쁜꼬마선충</i>) 
+</p>
+

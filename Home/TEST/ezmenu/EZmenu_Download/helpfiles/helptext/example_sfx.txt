@@ -1,0 +1,49 @@
+<html>
+<head><title>EZmenu Example</title></head>
+
+<body topmargin="20" leftmargin="20" >
+
+<script language="JavaScript" src="menus_data/example_sfx.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+<script>menusGo()</script>
+
+<script>showPermPanel('Special', 20, 25) </script>
+
+<table width=750 style='font-size:10pt; font-family:arial; color:#000000'>
+<tr><td>
+
+<img src='images/dot.gif' width=0 height=250>
+<p><b>Special and Animation Effects</b><br>
+<i>(only activated for IE5.5 and later browsers)</i>
+<p>You can apply special effects and animation effects to the menu panels by
+selecting from a set of pre-defined effects. You can even write your own effects
+using the Microsoft <b>filter</b> definition. For example,
+
+<p><u>Special Effects</u>
+<p>
+progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)<br>
+progid:DXImageTransform.Microsoft.Alpha(style=1,opacity=25,finishOpacity=100,startX=0,finishX=100,startY=100,finishY=0)<br>
+progid:DXImageTransform.Microsoft.Wave(freq=1,LightStrength=10,Phase=10,Strength=5)<br>
+<p>You can also combine special effects, e.g.
+<p>progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5) 
+progid:DXImageTransform.Microsoft.Alpha(style=1,opacity=25,finishOpacity=100,startX=0,finishX=100,startY=100,finishY=0)<br>
+
+<p><u>Animation Effects</u>
+<p>
+progid:DXImageTransform.Microsoft.Fade(Overlap=1.00,duration=0.5)<br>
+progid:DXImageTransform.Microsoft.RandomDissolve(duration=0.5)<br>
+progid:DXImageTransform.Microsoft.GradientWipe(GradientSize=0.25,wipestyle=0,motion=forward,duration=0.5)<br>
+progid:DXImageTransform.Microsoft.Inset(duration=0.5)<br>
+progid:DXImageTransform.Microsoft.Slide(slidestyle=HIDE,Bands=3,duration=0.5)<br>
+
+<p>You can learn more about Microsoft filters at 
+<a href="http://msdn.microsoft.com/workshop/author/filter/filters.asp">http://msdn.microsoft.com/workshop/author/filter/filters.asp</a>
+
+<p><a href='helptext/example_sfx_js.txt'>See Menu Maker input for this menu</a>
+<p><a href='helptext/example_sfx.txt'>See HTML for this page</a>
+</td></tr></table>
+
+</body>
+</html>

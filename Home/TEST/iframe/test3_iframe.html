@@ -1,0 +1,31 @@
+<html>
+<head>
+<script>
+// by 행복한고니(e-mail : gonom9 at empal.com, MSN : gonom9 at hotmail.com)
+
+function resizeFrame(name){
+        var oBody = document.body;
+        var oFrame = parent.document.all(name);
+        var min_height = 320; //iframe의 최소높이(너무 작아지는 걸 막기위함, 픽셀단위, 편집가능)
+        var min_width = 465; //iframe의 최소너비
+        var i_height = oBody.scrollHeight + (oBody.offsetHeight-oBody.clientHeight);
+        var i_width = oBody.scrollWidth + (oBody.offsetWidth-oBody.clientWidth);
+
+        if(i_height < min_height) i_height = min_height;
+        if(i_width < min_width) i_width = min_width;
+        oFrame.style.height = i_height;
+        oFrame.style.width = i_width;
+
+        parent.scrollTo(1,1); //부모문서의 스크롤 위치를 1, 1로 옮긴다.
+}
+
+window.onload = resizeFrame('innerFrame');
+</script>
+</head>
+
+<body>
+
+<iframe id=innerFrame src="innerFRame.html" name=innerFrame onload = resizeFrame('innerFrame')></iframe>
+
+
+</body>

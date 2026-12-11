@@ -1,0 +1,331 @@
+
+
+<html>
+<head>
+<title>메뉴</title>
+
+<script> 
+function if_Resize() 
+{ 
+if_td.height = innerframe.document.body.scrollHeight; 
+if_td.width = innerframe.document.body.scrollWidth; 
+} 
+</script> 
+
+<style type='text/css'>
+<!--
+	.main:link
+	{
+	background: 7CA4CF;
+	color: ffc066; 
+	font-size: 12;
+	text-decoration: none; 
+	padding: 3px;
+	}
+	.main:visited
+	{
+	background: 7CA4CF; 
+	color: ffc066; 
+	font-size: 12;
+	text-decoration: none;
+	padding: 3px;
+	}
+	.main:hover
+	{
+	background: 7CA4CF; 
+	color: FFff00; 
+	font-size: 13;
+	text-decoration: none; 
+	padding: 3px;
+	position:relative; top:0; left:1
+	}
+
+	.linkmenu:link
+	{
+	background: dddddd;
+	color: 999999; 
+	font-size: 12;
+	text-decoration: none; 
+	padding: 3px;
+	}
+	.linkmenu:visited
+	{
+	background: dddddd; 
+	color: 999999; 
+	font-size: 12;
+	text-decoration: none;
+	padding: 3px;
+	}
+	.linkmenu:hover
+	{
+	background: dddddd; 
+	color: 333333; 
+	font-size: 12; 
+	text-decoration: none; 
+	padding: 3px;
+	position:relative; top:-2; left:-2
+	}
+
+	.main
+	{
+	width:90 px;
+	background: 7CA4CF; 
+	color: FFFF00; 
+	font-size: 12;
+	font-weight:bold;
+	padding: 3px;
+	}
+
+	-->
+</style>
+
+</head>
+<body bgcolor=FFFFFF marginwidth=0 marginheight=0 topmargin=0 leftmargin=0>
+
+<script language="Javascript">
+<!--
+
+var num = 8;
+
+if (document.all)
+{
+	document.body.onclick=showhide;
+	document.body.onscroll=showhide;
+}
+if (document.layers)
+{
+	document.onmousedown=showhide;
+	window.captureEvents(Event.MOUSEMOVE);
+}
+
+function showhide(j) { 
+  var i, visStr;
+
+  for (i=0; i<num; i++) { 
+    if (navigator.appName == 'Netscape') {
+      if (j == i+1) visStr = 'show'; 
+      else visStr = 'hide';
+      if (document.layers != null) eval("document.layers['m"+ (i+1) +"']"+".visibility = '"+visStr+"'");
+    }
+      else { 
+      if (j == i+1) visStr = 'visible'; 
+      else visStr = 'hidden';
+      if (document.all != null) eval("document.all['m"+ (i+1) +"']"+".style.visibility = '"+visStr+"'");
+      }
+  }
+}
+
+//-->
+</script>
+
+<!-- 스타일시트는 head 사이에 자바스크립은 body 태그 아래(그래야 다른 곳을 클릭하면 서브메뉴가 사라집니다.)에 위치해야 합니다. -->
+
+<!-- 여기서부터 메뉴 시작입니다. 메뉴 위쪽에 추가 하고 싶으신 내용은 위에 추가하시면 됩니다. -->
+
+<table width=780 align=center border=0 cellpadding=0 cellspacing=1>
+<tr>
+<td bgcolor=7CA4CF height=50 align=center colspan=11><img src="title_c.gif"></td>
+</tr>
+<!-- 메인 메뉴 -->
+	<tr align=center>
+		<td bgcolor=7CA4CF height=30 width=2 rowspan=3></td>
+		<td bgcolor=7CA4CF height=30 width=50></td>	
+
+		<td class=main><a href='../../index.html' class=main Onfocus="blur()" onmouseover="showhide(1)">다시 집으로</a></td>
+	
+		<td class=main><a href='schedule.html' class=main Onfocus="blur()" onmouseover="showhide(2)">이야기 흐름</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(3)">여러 이야기</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(4)">다큐 비디오</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(5)">참고 이야기</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(6)">알림과 물음</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(7)">잘 살펴보기</a></td>
+	
+		<td bgcolor=7CA4CF width=50></td>
+		<td bgcolor=7CA4CF width=2 rowspan=3></td>
+	</tr>
+<!-- 메인 메뉴 -->
+
+	<tr bgcolor=FFFFFF>
+
+<!-- 서브 메뉴 -->
+
+		<td width=50></td>
+		
+		<td>&nbsp;
+			<div id="m1" style="position:absolute; visibility:hidden;" onmouseover="showhide(1)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m2" style="position:absolute; visibility:hidden;" onmouseover="showhide(2)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m3" style="position:absolute; visibility:hidden;" onmouseover="showhide(3)" onmouseout="showhide()">
+			<table border=1 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='../inst/inst0.html' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">삶이란?</a></td><td>&nbsp;</td>
+				</tr>
+		
+				<tr>
+					<td><a href='../inst/cell_stru.html' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">세포 구조</a></td><td>&nbsp;</td>
+				</tr>
+		
+				<tr>
+					<td><a href='#' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()" onmouseover="showhide(8)">생물 분류</a></td><td>&nbsp;
+
+					</td>
+				</tr>
+
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">동물 분류</a></td><td>&nbsp;</td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">&nbsp;</a></td><td>&nbsp;</td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">공룡 시대</a></td><td>&nbsp;</td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+		
+    <td>&nbsp;<div id="m4" style="position:absolute; visibility:hidden;" onMouseOver="showhide(4)" onMouseOut="showhide()"> 
+        <table border=0 cellpadding=0 cellspacing=0>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">시간의 흐름</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">진화 #3 대변환</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()"> 
+              미생물과인류 #2</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">고생대 동물군</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">물고기->양서류</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">초기 공룡</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">공룡->새?</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">공룡 멸종</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">외계 생명체</a></td>
+          </tr>
+          <tr> 
+            <td><a href='http://' class=linkmenu style='width:100;padding-left:7px' onFocus="blur()">외계 생명체(2)</a></td>
+          </tr>
+        </table>
+      </div></td>
+		
+		<td>&nbsp;
+			<div id="m5" style="position:absolute; visibility:hidden;" onmouseover="showhide(5)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">DNA structure</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m6" style="position:absolute; visibility:hidden;" onmouseover="showhide(6)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()>">알림(일방통신)</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">물음(쌍방통신)</a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m7" style="position:absolute; visibility:hidden;" onmouseover="showhide(7)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">성적확인</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">비디오 투표</a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		<td></td>
+	</tr>		
+<!-- 서브 메뉴 -->
+<tr>
+
+<td id="if_td" colspan=9>
+<iframe src="../video/evolution_6.html" name="innerframe" scrolling=no width="100%" height="100%" marginwidth="0" marginheight="0" frameborder="no" onload="if_Resize()"></iframe>
+</td> 
+
+</td>
+</tr> 
+
+<tr><td bgcolor=7CA4CF colspan=11 height=2></td>
+</tr> 
+</table>
+<!-- 여기까지가 메뉴입니다. 메뉴 아래로 덧 붙이고픈 내용은 아래에 붙이세요. -->
+
+</body>
+</html>
+
+
+

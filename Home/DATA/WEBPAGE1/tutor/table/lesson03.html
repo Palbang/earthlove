@@ -1,0 +1,461 @@
+<HTML>
+<HEAD>
+<TITLE>Table Tutor- Lesson 3</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#70" tppabs="http://ad.linkexchange.com/10/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="samples/logoshowad-free03.gif" tppabs="http://ad.linkexchange.com/10/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+<FONT SIZE=6><STRONG>Table Tutor - Lesson 3</STRONG></FONT><P>
+
+
+앞에 만들었던 쉬운 <KBD>몽실예제</KBD>로 돌아갑시다.<P>
+
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=100 HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD ALIGN=LEFT VALIGN=MIDDLE&gt;<FONT COLOR="#FF0000">몽실</FONT>&lt;/TD&gt;<BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=100 HEIGHT=75 >
+<TR>
+<TD ALIGN=LEFT VALIGN=MIDDLE>몽실</TD>
+</TR>
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+좀더 확실히 하기위해 정렬속성을 제거합시다. 기본값이 무엇인지 알기 때문에 어떻게 될지 아시겠죠?
+(<KBD>TAG</KBD>는 브라우저가 무엇을 하라고 지시하는 것이고, <KBD>ATTRIBUTE</KBD>는 <KBD>TAG</KBD>에서 브라우저가 <EM>어떻게</EM> 그것을 하라는지 지시해 줍니다.)<P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=100 HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD&gt;몽실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=100 HEIGHT=75 >
+<TR>
+<TD>몽실</TD>
+</TR>
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+
+이젠 도표를 무지 크게(fuzz) 만들어 봅시다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 <FONT COLOR="#FF0000">WIDTH=300</FONT> HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD&gt;몽실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+<TR>
+<TD>몽실</TD>
+</TR>
+</TABLE>
+
+<EM>fuzz</EM>라는 말은 전문용어입니다. 그 완전한 정의는 광범위하고 복잡해서 고급 HTML을 공부하는 사람에게나 필요할 것입니다.
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+몽실의 친구인 방실이는 뒤에 있습니다. 이번에는 그녀의 방을 만들어 줍시다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=300 HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD&gt;몽실&lt;/TD&gt;<BR>
+<FONT COLOR="#FF0000">&lt;TD&gt;방실&lt;/TD&gt;</FONT><BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+<TR>
+<TD>몽실</TD>
+<TD>방실</TD>
+</TR>
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+브라우저에서 아무 지시가 없으면, 각 방은 크기가 다를 것입니다.
+(항상 그렇지는 않지만) 각 방의 크기를 항상 지정하는 것이 좋겠죠. 
+수학적 계산이 맞아도 사람들이 기대했던 것과 아주 달리 보일때가 있습니다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=300 HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=150</FONT>&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=150</FONT>&gt;방실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+<TR>
+<TD WIDTH=150>몽실</TD>
+<TD WIDTH=150>방실</TD>
+</TR>
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+
+이 <KBD>WIDTH</KBD> 속성은 %로도 표시할 수 있습니다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=300 HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=50%</FONT>&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=50%</FONT>&gt;방실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+<TR>
+<TD WIDTH=50%>몽실</TD>
+<TD WIDTH=50%>방실</TD>
+</TR>
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+처음부터 몽실이가 주인이므로 그녀의 방을 더 크게 해줍시다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=300 HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=80%</FONT>&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=20%</FONT>&gt;방실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+<TR>
+<TD WIDTH=80%>몽실</TD>
+<TD WIDTH=20%>방실</TD>
+</TR>
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+방실이 뒤에 복실이가 와서 같이 자취를 하자는 군요.
+얼마만큼의 방을 그녀에게 떼줄 것인지를 결정합시다. 
+20% 정도가 적당하다고 하시다. 몽실의 방도 조절해주어야 겠죠.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=300 HEIGHT=75&gt;<BR>
+&lt;TR&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=60%</FONT>&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=20%</FONT>&gt;방실&lt;/TD&gt;<BR>
+&lt;TD <FONT COLOR="#FF0000">WIDTH=20%</FONT>&gt;복실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<BR>
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+<TR>
+<TD WIDTH=60%>몽실</TD>
+<TD WIDTH=20%>방실</TD>
+<TD WIDTH=20%>복실</TD>
+</TR>
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+허허~ 이런 ... 술마시다 집에 가지못한 친구들 3명이 또 몽실이의 방에 들어왔군요. 
+(자취집이란.....?)
+그들에게도 공간을 줍시다. 그런데 더기가 제일 선배군요. <P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=300 HEIGHT=75&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD WIDTH=60%&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD WIDTH=20%&gt;방실&lt;/TD&gt;<BR>
+&lt;TD WIDTH=20%&gt;복실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+<FONT COLOR="#FF0000">
+&lt;TR&gt;<BR>
+&lt;TD&gt;더기&lt;/TD&gt;<BR>
+&lt;TD&gt;파리&lt;/TD&gt;<BR>
+&lt;TD&gt;모기&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+</FONT>
+
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+
+<TR>
+<TD WIDTH=60%>몽실</TD>
+<TD WIDTH=20%>방실</TD>
+<TD WIDTH=20%>복실</TD>
+</TR>
+
+<TR>
+<TD>더기</TD>
+<TD>파리</TD>
+<TD>모기</TD>
+</TR>
+
+</TABLE>
+첫줄의 <KBD>WIDTH</KBD> 속성은 둘째줄에도 적용됩니다.
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+
+모기가 다른 방에 가버려도, 그 도표는 그 공간만 빈 채로 완전하게 살아있습니다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 WIDTH=300 HEIGHT=75&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD WIDTH=60%&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD WIDTH=20%&gt;방실&lt;/TD&gt;<BR>
+&lt;TD WIDTH=20%&gt;복실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+<FONT COLOR="#FF0000">
+&lt;TR&gt;<BR>
+&lt;TD&gt;더기&lt;/TD&gt;<BR>
+&lt;TD&gt;파리&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+</FONT>
+
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 WIDTH=300 HEIGHT=75 >
+
+<TR>
+<TD WIDTH=60%>몽실</TD>
+<TD WIDTH=20%>방실</TD>
+<TD WIDTH=20%>복실</TD>
+</TR>
+
+<TR>
+<TD>더기</TD>
+<TD>파리</TD>
+</TR>
+
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+
+모기를 다시 집어넣고 <KBD>BORDER</KBD>를 제외한 모든 속성을 제거합시다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD&gt;방실&lt;/TD&gt;<BR>
+&lt;TD&gt;복실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;더기&lt;/TD&gt;<BR>
+&lt;TD&gt;파리&lt;/TD&gt;<BR>
+&lt;TD&gt;모기&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3>
+
+<TR>
+<TD>몽실</TD>
+<TD>방실</TD>
+<TD>복실</TD>
+</TR>
+
+<TR>
+<TD>더기</TD>
+<TD>파리</TD>
+<TD>모기</TD>
+</TR>
+
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+다음은 <a name=cellpadding><KBD>CELLPADDING</KBD>과 <a name=cellspacing><KBD>CELLSPACING</KBD>라는 속성입니다. 
+둘다 <KBD>&lt;TABLE&gt;</KBD> 택 안에 적용됩니다. 
+<KBD>CELLPADDING</KBD>은 셀 테두리와 셀 내용 사이의 공간이죠.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 <FONT COLOR="#FF0000">CELLPADDING=12</FONT>&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD&gt;파리&lt;/TD&gt;<BR>
+&lt;TD&gt;모기&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;더기&lt;/TD&gt;<BR>
+&lt;TD&gt;파리&lt;/TD&gt;<BR>
+&lt;TD&gt;모기&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 CELLPADDING=12>
+
+<TR>
+<TD>몽실</TD>
+<TD>방실</TD>
+<TD>복실</TD>
+</TR>
+
+<TR>
+<TD>더기</TD>
+<TD>파리</TD>
+<TD>모기</TD>
+</TR>
+
+</TABLE>
+
+이 속성의 기본값은 1입니다. 0이 아니라 1인 이유는 셀 안의 글자가 가장자리와 충돌되는 것을 막기 위해서죠. 
+(원하면 0을 지정할수는 있다 ----> 말 안들으면 엉덩이에 뿔난다.)
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+<KBD>CELLPADDING</KBD>을 <KBD>CELLSPACING</KBD>으로 바꾸면, 
+약간 다른 효과를 얻을 수 있습니다. <P>
+
+<KBD>
+&lt;TABLE BORDER=3 <FONT COLOR="#FF0000">CELLSPACING=12</FONT>&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD&gt;방실&lt;/TD&gt;<BR>
+&lt;TD&gt;복실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;더기&lt;/TD&gt;<BR>
+&lt;TD&gt;파리&lt;/TD&gt;<BR>
+&lt;TD&gt;모기&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 CELLSPACING=12>
+
+<TR>
+<TD>몽실</TD>
+<TD>방실</TD>
+<TD>복실</TD>
+</TR>
+
+<TR>
+<TD>더기</TD>
+<TD>파리</TD>
+<TD>복실</TD>
+</TR>
+
+</TABLE>
+
+<KBD>CELLSPACING</KBD> 속성의 기본값은 2입니다.
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+이 속성을 조합해서도 쓸 수도 있습니다.<P>
+
+<KBD>
+&lt;TABLE BORDER=3 <FONT COLOR="#FF0000">CELLSPACING=12 CELLPADDING=12</FONT>&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;몽실&lt;/TD&gt;<BR>
+&lt;TD&gt;방실&lt;/TD&gt;<BR>
+&lt;TD&gt;복실&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;TR&gt;<BR>
+&lt;TD&gt;더기&lt;/TD&gt;<BR>
+&lt;TD&gt;파리&lt;/TD&gt;<BR>
+&lt;TD&gt;모기&lt;/TD&gt;<BR>
+&lt;/TR&gt;<P>
+
+&lt;/TABLE&gt;<P>
+</KBD><P>
+
+<TABLE BORDER=3 CELLSPACING=12 CELLPADDING=12>
+
+<TR>
+<TD>몽실</TD>
+<TD>방실</TD>
+<TD>복실</TD>
+</TR>
+
+<TR>
+<TD>더기</TD>
+<TD>파리</TD>
+<TD>모기</TD>
+</TR>
+
+</TABLE>
+
+<HR ALIGN=left WIDTH=80% SIZE=2 NOSHADE>
+
+<CENTER>
+<A HREF="lesson02.html"><FONT SIZE=5><STRONG><KBD>&lt;--뒤로&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson04.html"><FONT SIZE=5><STRONG><KBD>&nbsp;다음--&gt;</KBD></STRONG></FONT></A>
+</CENTER>
+
+
+<PRE>
+</PRE>
+<CENTER>
+<TABLE WIDTH=500 BORDER=1 CELLSPACING=0 CELLPADDING=8>
+<TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson01.html">Lesson 1</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson02.html">Lesson 2</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 3</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html">Lesson 6</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson07.html">Lesson 7</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson07.html#index">Index</A></TD>
+</TR>
+<TR>
+<TD ALIGN=center VALIGN=bottom COLSPAN=8>
+<EM><STRONG><FONT SIZE=4><A HREF="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD>
+</TR>
+</TABLE>
+</CENTER>
+</BODY>
+</HTML>

@@ -1,0 +1,55 @@
+<?
+include "header.inc"; 
+     
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT sid, id, div, name, dept, email,homepage, attend, report, midexam, finalexam, total, final_eval, passwd FROM $code where div = '$div'"; 
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+$tno = mysql_num_rows($result);
+for ($i = 1; $i <= $tno*2; $i++) 
+{
+$i = Round($j/2);
+if ($i*2 != $j)
+{
+$id = 'id'.$i;
+$attend = 'attend'.$i;
+$report = 'report'.$i;
+$midexam = 'midexam'.$i;
+$finalexam = 'finalexam'.$i;
+$s_id = $$id;
+$s_attend = $$attend;
+$s_report = $$report;
+$s_midexam = $$midexam;
+$s_finalexam = $$finalexam;
+switch ($div)
+{
+case 'w56e' : $real_mid = $s_midexam; 
+	$real_fin = $s_finalexam;
+	break;
+case 'w56o' : $real_mid = round($s_midexam*3000/26)/100; 
+	$real_fin = round($s_finalexam*4000/37)/100;
+	break;
+case 'w78' : $real_mid = round($s_midexam*3000/28)/100;
+	$real_fin = round($s_finalexam*4000/37)/100;
+	break;		
+}
+$s_total = $s_attend + $s_report + $real_mid + $real_fin;
+if ($$attend or $$finalexam)
+{
+$query = "update $code set attend='$s_attend', finalexam='$s_finalexam', total='$s_total' where id='$s_id'";
+$result = mysql_query($query, $sock);
+if (!$result) {
+   error("QUERY_ERROR");
+   exit;
+   }
+}
+}
+}
+echo "OK! Correction Succeeded!";
+?>

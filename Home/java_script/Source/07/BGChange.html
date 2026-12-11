@@ -1,0 +1,61 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			초기에 화면색이 변합니다.
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			hexa = new Array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F');
+			function Hex(color)
+			{
+				if (color < 0)
+					return "00";
+				else if (color > 255)
+					return "FF";
+				else
+				{
+					first = Math.floor(color / 16);
+					second = color % 16;
+					hexaColor = "" + hexa[first] + hexa[second];
+					return hexaColor;
+				}
+			}
+			function setbgColor(red, green, blue)
+			{
+				hexaRed = Hex(red);
+				hexaGreen = Hex(green);
+				hexaBlue = Hex(blue);
+				document.bgColor = "#"+hexaRed + hexaGreen + hexaBlue;
+			}
+			function fade(startRed, startGreen, startBlue, endRed, endGreen, endBlue, step)
+			{
+				for(i = 0; i <= step; i++)
+				{
+					red = Math.floor(startRed * ((step-i)/step) + endRed * (i/step));
+					green = Math.floor(startGreen * ((step-(2 * i))/step) + endGreen * ((2 * i)/step));
+					blue = Math.floor(startBlue * ((step-(3 * i))/step) + endBlue * ((3 * i)/step));
+					setbgColor(red, green, blue);
+				}
+			}
+			function fadein()
+			{
+				fade(0, 0, 0, 255, 255, 255, 1000);
+			}
+			function fadeout()
+			{
+				fade(255, 255, 255, 0, 0, 0, 1000);
+			}
+			-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad="fadein(); fadeout()" BGCOLOR="#000000" TEXT="#FFFFFF">
+		<CENTER>
+		<H1> 색상이 멋있게 변했습니까? </H1>
+		<IMG SRC="Image_09.gif">
+		<BR><BR><BR><BR>
+		<FONT COLOR="yellow" SIZE="3"><CODE>
+		Copyright@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

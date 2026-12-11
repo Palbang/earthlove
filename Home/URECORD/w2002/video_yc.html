@@ -1,0 +1,42 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+
+<?
+include "video_title.inc";
+?>
+
+<table>
+<tr><td width=20></td>
+
+<td>
+<font color="#FF0000">생명의 이해( <? echo $subject[$j]; ?> 일 볼 다큐?" <br>
+</font> 
+<form name="form1" method="post" action="video_yc.php?code=<? echo"$code"; ?>&div=<? echo"$div"; ?>">
+  <p>
+
+<?
+for ($i=1; $i<=6; $i++)
+{
+	echo ("<input type='radio' name='radiobutton' value=$i><font size='2'>".$video_title[$j][$i-1]."<br>");
+}
+?>   
+  <p> 학번 
+    <input type="text" name="id">
+    <br>
+    비번 
+    <input type="password" name="pw">
+  </p>
+  <p> 
+    <input type="submit" name="Submit" value="Submit">
+    <input type="reset" name="Reset" value="Reset">
+  </p>
+</form>
+
+</td></tr></table>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<html>
+<head>
+<script language="JavaScript">
+<!--
+function calcHeight()
+{
+var the_height=document.getElementById('the_iframe').contentWindow.document.body.scrollHeight;
+document.getElementById('the_iframe').style.height=the_height;
+}
+//-->
+</script>
+
+</head>
+
+<body>
+
+<iframe width="800" id="the_iframe" onLoad="calcHeight();" src="innerFRame.html" scrolling="no" frameborder="0">
+</iframe>
+
+
+</body>

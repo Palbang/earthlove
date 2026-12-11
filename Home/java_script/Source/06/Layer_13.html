@@ -1,0 +1,37 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Big()
+			{
+				document.myLayer.resizeBy(10, 10);
+			}
+			function Small()
+			{
+				document.myLayer.resizeBy(-10, -10);
+			}
+			function Default()
+			{
+				document.myLayer.resizeTo(200, 100);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		<CENTER>
+		다음 단추를 선택하면 레이어의 크기가 변화됩니다.<P>
+		<LAYER ID="myLayer" TOP = 150 LEFT = 300 WIDTH = 200 HEIGHT = 100 BGCOLOR="yellow">
+			크기가 변경될 레이어걸랑요.
+		</LAYER>
+		<FORM>
+			<INPUT TYPE="button" VALUE="확대" onClick="Big()">
+			<INPUT TYPE="button" VALUE="축소" onClick="Small()"><BR>
+			<INPUT TYPE="button" VALUE="원래 크기로" onClick="Default()">
+		</FORM>
+		</CENTER>
+	</BODY>
+</HTML>

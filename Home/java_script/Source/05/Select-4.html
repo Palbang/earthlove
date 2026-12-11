@@ -1,0 +1,33 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Show(form)
+			{
+				num = form.combo.selectedIndex;
+				str = "선택된 항목의 인덱스 : " + form.combo.options[num].index +"\n";
+				str += "선택된 항목의 VALUE : " + form.combo.options[num].value +"\n";
+				str += "선택된 항목의 내용 : " + form.combo.options[num].text;
+				alert(str);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Select 객체 예제 </H1>
+		다음 단추를 누르면 선택된 항목에 대한 정보를 알 수 있습니다.<P>
+		<FORM NAME="myForm">
+			<SELECT NAME="combo">
+				<OPTION VALUE = "Computer">전자계산기 구조
+				<OPTION VALUE = "OS">운영체제
+				<OPTION VALUE = "System">시스템 분석
+				<OPTION VALUE = "Data">데이터 통신 개론
+				<OPTION VALUE = "DB">데이터 베이스
+			</SELECT><P>
+			<INPUT TYPE="button" VALUE="보기" onClick="Show(this.form)">
+		</FORM>
+	</BODY>
+</HTML>

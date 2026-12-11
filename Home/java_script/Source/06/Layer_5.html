@@ -1,0 +1,33 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Show(Select)
+			{
+				Index = Select.selectedIndex;
+				url = Select.options[Index].value;
+				document.myLayer.src = url;
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 단추를 누르면 레이어의 해당 학습 내용이 나타납니다.<P>
+		<LAYER ID="myLayer" TOP = 200 LEFT = 50 WIDTH = 300 HEIGHT = 200 BGCOLOR="yellow">
+		</LAYER>
+		<FORM>
+			<SELECT NAME="java" onChange="Show(this)">
+				<OPTION SELECTED>선택하세요.
+				<OPTION VALUE="Layer_5-1.html">제 1 장
+				<OPTION VALUE="Layer_5-2.html">제 2 장
+				<OPTION VALUE="Layer_5-3.html">제 3 장
+				<OPTION VALUE="Layer_5-4.html">제 4 장
+				<OPTION VALUE="Layer_5-5.html">제 5 장
+			</SELECT>
+		</FORM>
+	</BODY>
+</HTML>

@@ -1,0 +1,96 @@
+<HTML>
+<HEAD>
+<TITLE>곽노태 홈페이지 메인</TITLE>
+
+<script>
+
+function OnMenu(currentMenu)
+	{
+		for (i=1; i<=8; i++)
+  			{
+   				menu = eval("document.all.menu" + i + ".style");
+   				menu.visibility = "hidden";
+  			}
+   		menu = eval("document.all." + currentMenu + ".style");
+   		menu.visibility = "Visible";
+  		menu.pixelTop = event.clientY - 15;
+	}
+function MouseLocationCheck(e)
+	{
+   		xLocation=window.event.x;
+   			if(xLocation >150)
+   				{
+   					for (i=1; i<=8; i++)
+    					{
+     						menu=eval("document.all.menu" + i + ".style");
+    						menu.visibility = "hidden";
+    					}
+   				}
+	}
+document.onmousemove=MouseLocationCheck;
+
+</script>
+
+<STYLE type=text/css>BODY {}
+A:link {COLOR: #cccccc; TEXT-DECORATION: none}
+A:visited {COLOR: #cccccc; TEXT-DECORATION: none}
+A:active {COLOR: #ddffdd; TEXT-DECORATION: none}
+A:hover {COLOR: #444444; TEXT-DECORATION: underline}
+A:hover {COLOR: #444444; TEXT-DECORATION: overline}
+</STYLE>
+
+</HEAD>
+<BODY  bgColor=#ddffdd>
+
+<P><font size=2>&nbsp;
+<a href="../mainmn.html" target="_top"><FONT color=#33aaff >[Main] </FONT></a>
+</font><P>
+
+<font size=2>      <A href="life_schedule.html" target="main"><font color=#444444 size=2>
+    강의 일정</FONT></A> </font><P>
+<font size=2>    강의 요약<BR>
+      <A href="inst/taxanomy.html" target="main">세포, 생물분류</A><BR>     
+      &nbsp;</font><A href="inst/taxanomy.html" target="main"><font size="2">유전자</font></A><font size=2><BR>
+      &nbsp;<A href="inst/blood_immune.html" target="main">노 화 이 론;</A><br>
+      <A href="inst/genom_newton.html" target="main">유전공학 응용</A><br>
+      </font><A href="../bionind/genrecom.html" target="main"><font size="1">유전자</font><font size=2>변형작물</A><br>
+      &nbsp;<A href="../space/et/et_life.html" target="main">복제 동물</A><br></font><P>
+ 
+<font size=2>    비 디 오 <BR>
+      <A href="video/video0.html" title="OUN특집 #1,2,4">미생물과 인류</A><br>
+      <A href="video/video0.html" title="OUN특집 #1,2,4">수정란의 비밀</A><br>
+      <A href="video/video0.html" title="OUN특집 #1,2,4">게놈</A> 프로젝트<br>
+      <A href="video/video0.html" title="OUN특집 #1,2,4">수정란의 비밀</A><br>
+      <A href="video/video0.html" title="OUN특집 #1,2,4">미생물과 인류</A><br>
+      <A href="video/video0.html" title="OUN특집 #1,2,4">수정란의 비밀</A><br>       
+<br>
+
+</font><DIV ID="menu6" Style="width:200px; height:200px; position:absolute; left:40px; top:50px; z-index:1; visibility:hidden;">
+    <p>&nbsp;</p>
+</div><font size=2><font size=2>
+      <A href="#imsi" onMouseOver="OnMenu('menu7')"><font color=black>과 학 자</font></A><br>
+</font></font><DIV ID="menu7" Style="width:200px; height:200px; position:absolute; left:35px; top:50px; z-index:1; visibility:hidden;">
+   <table border=0 bordercolor=red bgcolor="#ccffcc" cellpadding=2>
+   <tr><td>
+      <a href="biologist/Lamarck.html" target="main"><font size=2 color=blue>라마르크</font></a></td></tr>
+   <tr><td>
+      <a href="biologist/Arrhenius.html" target="main"><font size=2 color=blue>아레니..</font></a></td></tr>
+   <tr><td>
+      <a href="../bionind/Dna/do53dn.html" target="main"><font size=2 color=blue>왓슨과..</font></a></td></tr>
+   <tr><td>
+      <a href="biologist/wegener/plate.html" target="main"><font size=2 color=blue>베 게 너</font></a></td></tr>
+   </table>
+</DIV><font size=2><font size=2>  
+</font></font><P>  
+
+<font size=2><font size=2>      <A href="http://knt.speed.co.kr/bbs/board.php3?code=ntlife" 
+      target="main" onMouseOver="OnMenu('menu8')"><font color="#444444">
+    게 시 판</font></A> <BR>
+</font></font><DIV ID="menu8" Style="width:200px; height:200px; position:absolute; left:60px; top:50px; z-index:1; visibility:hidden;">
+    <p>&nbsp;</p>
+</div><font size=2><font size=2>
+      </font></font><P><font size=2><font size=2><font color="#444444">
+    평&nbsp;&nbsp;&nbsp;&nbsp; 가&nbsp; </font>
+       <BR></font></font></P>
+
+</BODY></HTML>

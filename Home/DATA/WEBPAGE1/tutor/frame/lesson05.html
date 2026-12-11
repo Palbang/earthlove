@@ -1,0 +1,299 @@
+<HTML>
+<HEAD>
+<TITLE>Frames Tutor- Lesson 5</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#10" tppabs="http://ad.linkexchange.com/18/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="logoshowad5-free.gif" tppabs="http://ad.linkexchange.com/18/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+<FONT SIZE=6><STRONG>Frames Tutor- Lesson 5</STRONG></FONT><P>
+
+이제 우리가 해야할 일은 처음부터 프레임으로 된 페이지를 만드는 일입니다. <BR>
+화려할 것도 없고, 그저 <A HREF="practice/index.html"> 이렇습니다</A>.<P>
+
+시작하기 전에, 다시 한번 강조합니다... 단순하게 하세요! 프레임이 덕지덕지한 페이지, 연결 포인터가 도처에 
+깔린 싸이트는 만들기도 복작하고 돌아다니기는 더 복잡하죠. <P>
+
+우선 우리는 결과가 어떠할지 생각해 봐야 합니다. 좋고, 단순한 디자인은 맨위로는 깃발이 가로지르고, 왼쪽은 목차가, 오른쪽은 메인 창이있는 것이라고 생각합니다. 그러면 마스터 페이지를 만들어 봅시다. <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;A Practice Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+
+&lt;FRAMESET&gt;<BR>
+&lt;/FRAMESET&gt;<P>
+
+&lt;/HTML&gt;<P>
+</KBD>
+
+또 다른 폴더를 만들고, <KBD>index.html</KBD>로 저장하세요. 또한 우리가 이 깃발에 사용할 그림은 
+"MY FRAMZ PAGE" 그림입니다. <KBD>framz1.gif</KBD>라고 불리며, 
+framz 폴더 안에 있습니다. 지금 만든 작업 폴더로 복사하세요.
+
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+
+화면을 수평으로 나누어 주세요. <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;A Practice Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+
+&lt;FRAMESET <FONT COLOR="#FF0000">ROWS="83,*"</FONT>&gt;<BR>
+&lt;/FRAMESET&gt;<P>
+
+&lt;/HTML&gt;<P>
+</KBD>
+그림 높이에 8을 더해 83을 얻었다는 것에 주의하세요(75+8=83). 또한 여러분이 절대값을 사용하기 때문에 우리가 탄력적인 프레임을 포함한다는 것도 알아두세요. <BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+다음은 <KBD>banner.html</KBD>를 맨위 프레임으로 가도록 지정합니다. 
+(그 문서를 조금있다 만들 겠습니다.). 또한 바닥의 비율을 좀더 분할해야 하기 때문에, 
+<KBD>&lt;FRAMESET&gt;</KBD> 태그를 던져 버립시다. <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;A Practice Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+
+&lt;FRAMESET ROWS="83,*"&gt;<BR>
+<FONT COLOR="#FF0000">&nbsp;&nbsp;&lt;FRAME SRC="banner.html"&gt;<BR></FONT>
+<FONT COLOR="#FF0000">&nbsp;&nbsp;&lt;FRAMESET&gt;<BR></FONT>
+<FONT COLOR="#FF0000">&nbsp;&nbsp;&lt;/FRAMESET&gt;<BR></FONT>
+&lt;/FRAMESET&gt;<P>
+
+&lt;/HTML&gt;<P>
+</KBD>
+<A HREF="practice2/practice01.html"><STRONG>확인</STRONG></A><BR>
+지금 실행 시킬 수도 있지만, 불완전하기 때문에 에러 메시지가 떨것입니다.
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+우리는 아래의 창을 2개로 나눌 겁니다. 여러분은 또한 왼쪽 창에 
+<KBD>directory.html</KBD>을 포함하고, 오른쪽 창에 <KBD>home.html</KBD>을 포함하도록 지정할 수 있습니다.
+또 다시, 이 문서들을 만들지 않았기 때문에 여전히 에러 메시지가 하나 뜰겁니다.(아니면 2~3개) <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;A Practice Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+
+&lt;FRAMESET ROWS="83,*"&gt;<BR>
+&nbsp;&nbsp;&lt;FRAME SRC="banner.html"&gt;<BR>
+&nbsp;&nbsp;&lt;FRAMESET <FONT COLOR="#FF0000">COLS="20%,80%"</FONT>&gt;<BR>
+<FONT COLOR="#FF0000">&nbsp;&nbsp;&nbsp;&nbsp;&lt;FRAME SRC="directory.html"&gt;<BR></FONT>
+<FONT COLOR="#FF0000">&nbsp;&nbsp;&nbsp;&nbsp;&lt;FRAME SRC="home.html"&gt;<BR></FONT>
+&nbsp;&nbsp;&lt;/FRAMESET&gt;<BR>
+&lt;/FRAMESET&gt;<P>
+
+&lt;/HTML&gt;<P>
+</KBD>
+<A HREF="practice2/practice02.html"><STRONG>확인</STRONG></A><BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+우리 디렉토리는 왼쪽에 있고, 페이지는 오른쪽 프레임에 뜰 것입니다. 그 프레임에 이름을 주어야 합니다. 
+그 안에 떠서 내용을 가질 유일한 것이기 때문에, 우리가 꼭 이름을 주어야하는 유일한 것입니다. <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;A Practice Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+
+&lt;FRAMESET ROWS="83,*"&gt;<BR>
+&nbsp;&nbsp;&lt;FRAME SRC="banner.html"&gt;<BR>
+&nbsp;&nbsp;&lt;FRAMESET COLS="20%,80%"&gt;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;FRAME SRC="directory.html"&gt;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;FRAME SRC="home.html" <FONT COLOR="#FF0000">NAME="MAIN-WINDOW"</FONT>&gt;<BR>
+&nbsp;&nbsp;&lt;/FRAMESET&gt;<BR>
+&lt;/FRAMESET&gt;<P>
+
+&lt;/HTML&gt;<P>
+</KBD>
+<A HREF="practice2/practice03.html"><STRONG>확인</STRONG></A><BR>
+네, 이제 이것을 끝마쳤습니다. 
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+<KBD>banner.html</KBD>을 만듭시다. 아래의 것으로 시작을 하고, 저장을 해주세요.<P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Practice Page- Banner&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY BGCOLOR="#0000FF"&gt;<BR>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+배경색깔을 블루로 한 것을 주의하세요.<BR>
+<A HREF="practice2/banner01.html"><STRONG>banner.html 보기</STRONG></A>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="practice2/practice04.html"><STRONG>Master Page 보기</STRONG></A><BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+그림을 키우고 <KBD>&lt;CENTER&gt;</KBD>로 오게 합시다.<P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Practice Page- Banner&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY BGCOLOR="#0000FF"&gt;<BR>
+<FONT COLOR="#FF0000">&lt;CENTER&gt;&lt;IMG SRC="framz1.gif" WIDTH=500 HEIGHT=75&gt;&lt;/CENTER&gt;<BR></FONT>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+<A HREF="practice2/banner02.html"><STRONG>banner.html 보기</STRONG></A>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="practice2/practice05.html"><STRONG>Master Page 보기</STRONG></A><P>
+그것에 대해 생각하는 동안, 만약 여러분들이 <EM>여러분의</EM> 문서 작성을 돕기위해 만든 <EM>저의</EM> 문서소스를 보신다면, 
+말도 안되거나, 제가 평소에 주장하는 것에 반하는 몇개를 발견 하실 수 있을 겁니다. 
+그것은 <EM>저의</EM> 페이지를 다른 사람들이 보았을 때, Lesson이 잘 되도록, 훈련시켜야만 하기 때문이죠. 
+말되죠? 설령 그렇지 않다하더라도, 헷갈리고 싶지 않으시면, 보지 마세요. 
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+맞습니다... 보시는 바와 같이 문제가 있습니다. 
+길을 막는 스크롤바가 있죠. 그래서 그림이 창에 잘 위치하지 못합니다. 마스터 페이지를 여세요. 
+스크롤바를 없애고, 여백(margin)을 없애주세요.. <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;A Practice Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+
+&lt;FRAMESET ROWS="83,*"&gt;<BR>
+&nbsp;&nbsp;&lt;FRAME SRC="banner.html" <FONT COLOR="#FF0000">SCROLLING=NO MARGINWIDTH=1 MARGINHEIGHT=1</FONT>&gt;<BR>
+&nbsp;&nbsp;&lt;FRAMESET COLS="20%,80%"&gt;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;FRAME SRC="directory.html"&gt;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;FRAME SRC="home.html" NAME="MAIN-WINDOW"&gt;<BR>
+&nbsp;&nbsp;&lt;/FRAMESET&gt;<BR>
+&lt;/FRAMESET&gt;<P>
+
+&lt;/HTML&gt;<P>
+</KBD>
+<A HREF="practice2/practice06.html"><STRONG>확인</STRONG></A><BR>
+
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+자! 이제는 우리 디렉토리 페이지를 만듭시다. 아래의 예제를 <KBD>directory.html</KBD>로 저장합시다.<P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Practice Page- Directory&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<BR>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+<A HREF="practice2/directory01.html"><STRONG>directory.html 보기</STRONG></A>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="practice2/practice07.html"><STRONG>Master Page 보기</STRONG></A><BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+헤딩을 주고 모든 링크에 텍스트를 써줍시다. 우리는 즉시 링크정보를 추가할 예정입니다. <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Practice Page- Directory&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<P>
+
+<FONT COLOR="#FF0000">
+&lt;H3&gt;Directory&lt;/H3&gt;<P>
+
+Home&lt;P&gt;<P>
+
+Go here&lt;BR&gt;<BR>
+or there&lt;P&gt;<P>
+
+or visit&lt;BR&gt;<BR>
+Yahoo&lt;BR&gt;<BR>
+Netscape<P>
+</FONT>
+
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+<A HREF="practice2/directory02.html"><STRONG>directory.html 보기</STRONG></A>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="practice2/practice08.html"><STRONG>Master Page 보기</STRONG></A><BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+
+이젠 링크 정보를 추가해 줍시다. <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Practice Page- Directory&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY BGCOLOR="#FFFFFF"&gt;<P>
+
+&lt;H3&gt;Directory&lt;/H3&gt;<P>
+
+<FONT COLOR="#FF0000">&lt;A HREF="home.html"&gt;</FONT>Home<FONT COLOR="#FF0000">&lt;/A&gt;</FONT>&lt;P&gt;<P>
+
+<FONT COLOR="#FF0000">&lt;A HREF="here.html"&gt;</FONT>Go here<FONT COLOR="#FF0000">&lt;/A&gt;</FONT>&lt;BR&gt;<BR>
+<FONT COLOR="#FF0000">&lt;A HREF="there.html"&gt;</FONT>or there<FONT COLOR="#FF0000">&lt;/A&gt;</FONT>&lt;P&gt;<P>
+
+or visit&lt;BR&gt;<BR>
+<FONT COLOR="#FF0000">&lt;A HREF="http://www.yahoo.com/"&gt;</FONT>Yahoo<FONT COLOR="#FF0000">&lt;/A&gt;</FONT>&lt;BR&gt;<BR>
+<FONT COLOR="#FF0000">&lt;A HREF="http://home.netscape.com/"&gt;</FONT>Netscape<FONT COLOR="#FF0000">&lt;/A&gt;</FONT><P>
+
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+<A HREF="practice2/directory03.html"><STRONG>directory.html 보기</STRONG></A>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="practice2/practice09.html"><STRONG>Master Page 보기</STRONG></A><BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+잼있죠? 절대 그렇지 않으실 겁니다. 손뼉을 쳐주시고, 몸을 쭉 뻗어주세요. 소변도 해결하시고, 커피도 한잔 마시세요. 
+엉뎅이나 아무곳이나 두드려주세요. 숨도 크게 쉬시고요. <P>
+
+<CENTER>
+<A HREF="lesson04.html"><FONT SIZE=5><STRONG><KBD>&lt;--BACK&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson06.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER>
+
+<P><CENTER>
+<TABLE WIDTH=500 BORDER=1 CELLSPACING=0 CELLPADDING=8>
+<TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson01.html">Lesson 1</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson02.html">Lesson 2</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson03.html">Lesson 3</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 5</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html">Lesson 6</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson07.html">Lesson 7</A></TD>
+</TR><TR>
+<TD ALIGN=center VALIGN=bottom COLSPAN=8>
+<EM><STRONG><FONT SIZE=4><A HREF="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD></TR></TABLE></CENTER>
+
+</BODY>
+</HTML>

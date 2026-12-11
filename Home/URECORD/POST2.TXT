@@ -1,0 +1,9 @@
+<html>
+
+<body>
+<?echo ("$code <br> $div <br> $id <br> $name <br> $dept<br> $email");
+?>
+<p>
+</body>
+</html>
+

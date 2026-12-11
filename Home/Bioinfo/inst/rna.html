@@ -1,0 +1,376 @@
+
+<p><font size="5" color="#660000"><u>RNA 이차구조 예측</u></font></p>
+<p><font size="3" color="#660000"><b><font color="#0000FF">개요 </font></b></font></p>
+<p><img src="inst/rna/fig5_1.gif" width="385" height="176" border="1"></p>
+<p><font size="2">그림 5.1 줄기와 고리 구조</font></p>
+<p><img src="inst/rna/rna001.gif" width="600" height="525" border="1"></p>
+<p><font size="2">그림 5.2 몇 가지의 RNA 2차구조</font></p>
+<p><img src="inst/rna/rna002.gif" width="600" height="286"></p>
+<p><font size="2">그림 5.3 RNA 이차구조 사이의 상호작용</font></p>
+<p><img src="inst/rna/rna003.gif" width="600" height="437"></p>
+<p><font size="2">그림 5.4 원형 플롯에 그린 RNA 이차구조의 염기쌍 표현</font></p>
+<p><b><font color="#0000FF">방법</font></b></p>
+<p><font size="2">표 5.2 </font></p>
+<table width="600" border="0">
+  <tr> 
+    <td colspan="7"><font size="2">Table 5.2 Predicted free-energy values (kcal/mole 
+      at 37oC) for base pairs and other feathers of predicted RNA 2ndary structures</font></td>
+  </tr>
+  <tr> 
+    <td colspan="7" height=1 bgcolor=black></td>
+  </tr>
+  <tr> 
+    <td colspan="7"> 
+      <div align="center"><font size="2"><b><font color="#0000FF">A. Stacking 
+        energies for base pairs</font></b></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2"></font></td>
+    <td> 
+      <div align="center"><b><font size="2">A/U</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">C/G</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">G/C</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">U/A</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">G/U</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">U/G</font></b></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="7" height=1 bgcolor=black></td>
+  </tr>
+  <tr> 
+    <td><font size="2">A/U</font></td>
+    <td> 
+      <div align="center"><font size="2">-0.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.8</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.3</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-0.8</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2">C/G</font></td>
+    <td> 
+      <div align="center"><font size="2">-1.7</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-3.4</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.3</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.4</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2">G/C</font></td>
+    <td> 
+      <div align="center"><font size="2">-2.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.0</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.8</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.2</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2">U/A</font></td>
+    <td> 
+      <div align="center"><font size="2">-0.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.7</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-0.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.0</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-0.5</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2">G/U</font></td>
+    <td> 
+      <div align="center"><font size="2">-0.5</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.2</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.4</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-0.8</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-0.4</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-0.2</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2">U/G</font></td>
+    <td> 
+      <div align="center"><font size="2">-1.0</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-2.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-1.5</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">-0.4</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="7" height=1 bgcolor=black></td>
+  </tr>
+  <tr> 
+    <td colspan="7"> 
+      <div align="center"><font size="2"><b><font color="#0000FF">B. Destabilizing 
+        energies for loops</font></b></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="2"><b><font size="2">Number of bases</font></b></td>
+    <td> 
+      <div align="center"><b><font size="2">1</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">5</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">10</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">20</font></b></div>
+    </td>
+    <td> 
+      <div align="center"><b><font size="2">30</font></b></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="7" height=1 bgcolor=black> </td>
+  </tr>
+  <tr> 
+    <td><font size="2">Internal</font></td>
+    <td><font size="2"></font></td>
+    <td> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">5.3</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">6.6</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">7.0</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">7.4</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2">Bulge</font></td>
+    <td><font size="2"></font></td>
+    <td> 
+      <div align="center"><font size="2">3.9</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">4.8</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">5.5</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">6.3</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">6.7</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td><font size="2">Hairpin</font></td>
+    <td><font size="2"></font></td>
+    <td> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">4.4</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">5.3</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">6.1</font></div>
+    </td>
+    <td> 
+      <div align="center"><font size="2">6.5</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="7" height=1 bgcolor=black>
+    </td>
+  </tr>
+</table>
+<p><img src="inst/rna/rna004.gif" width="600" height="337" border="1"></p>
+<p><font size="2">그림 5.6 RNA 서열에 있는 이차구조를 찾는(평가)하는 예</font></p>
+<p><img src="inst/rna/rna005.gif" width="600" height="323" border="1"></p>
+<p><font size="2">그림 5.7 선형 RNA 분자에서 최적의 에너지 형태를 분석하는 동적 프로그램 방법</font></p>
+<p><img src="inst/rna/rna006.gif" width="600" height="618" border="1"></p>
+<p><font size="2">그림 5.8 에너지 도트 플롯</font></p>
+<p>** <a href="http://www.bioinfo.rpi.edu/%7Ezukerm/rna/"><font color="#0000FF"><b><u>MFOLD</u></b></font></a></p>
+<p><img src="inst/rna/rna007.gif" width="600" height="701" border="1"></p>
+<p><font size="2">그림 5.9 인간 아데노바이러스의 RNA 이차구조 예</font></p>
+<p><img src="inst/rna/rna008.gif" width="600" height="820"></p>
+<p><font size="2">그림 5.10 염기쌍의 가능한 비율 분포를 사용한 RNA 서열의 아최적 접힘</font></p>
+<p>** <a href="http://www.tbi.univie.ac.at/%7Eivo/RNA/"><font color="#0000FF"><u>Vienna 
+  RNA</u></font></a></p>
+<p><img src="inst/rna/rna009.gif" width="600" height="302" border="1"></p>
+<p><font size="2">그림 5.11 상동성있는 RNA 구조의 예측</font></p>
+<p><img src="inst/rna/rna010.gif" width="600" height="644" border="1"></p>
+<p><font size="2">그림 5.12 tRNA 이차구조의 공변화</font></p>
+<p><img src="inst/rna/rna011.gif" width="600" height="536" border="1"></p>
+<p><font size="2">그림 5.14 트리 모델</font></p>
+<p><img src="inst/rna/rna012.gif" width="600" height="1163" border="1"></p>
+<p><font size="2">그림 5.16 Stochastic Context-free Grammars for Modeling RNA 2ndary 
+  Structure</font></p>
+<p><font size="2"><a href="inst/rna_sites.html"><font color="#0000FF"><b><u>표 
+  5.1 RNA DB와 분석 관련 사이트</u></b></font></a></font></p>
+<p><font size="2" color="#0000FF"><b>문제 1</b></font><font size="2"><br>
+  1. By looking for runs of complementary base pairs (A/U and G/C base pairs only 
+  for simplicity) when the following RNA molecule is folded back on itself, show 
+  that the molecule can form a stem-and-loop structure. Using the base-stacking 
+  energy values and destabilizing energy values of loops provided in Chapter 5, 
+  what will be the energy of the molecule? <br>
+  5'-AGCCAUUUUUUGGCU-3'</font></p>
+<p><font size="2"><b><font color="#0000FF">(답)</font></b><br>
+  The following stem-loop secondary structure can form due to internal complementary 
+  sequence regions in the molecule: </font></p>
+<p><font size="2"><img src="inst/rna/ch5_stemloop.gif" width="124" height="77"></font></p>
+<p><font size="2">The free energy stabilizing energy conferred by the stem can 
+  be calculated by using the values in Table 5.2.</font></p>
+<p><font size="2">A/U followed by G/C = -1.7 kcal/mol<br>
+  G/C followed by C/G = -3.4 kcal/mol<br>
+  C/G followed by C/G = -2.9 kcal/mol<br>
+  C/G followed by A/U = -1.8 kcal/mol<br>
+  sum = -9.8 kcal/mol</font></p>
+<p><font size="2">문제 2<br>
+  Problems 2 and 3 illustrate two ways of finding runs of complementary sequence 
+  in the same RNA molecule used in Problem 1; i.e., regions that can potentially 
+  base-pair by using a dot matrix appoach. The first type of matrix is made by 
+  MFOLD for predicting RNA secondary structure. The second type can be used by 
+  dot matrix programs like DNA Strider to reveal RNA secondary structure. </font></p>
+<p><font size="2">2. The following matrix shows the sequence of the above RNA 
+  molecule both across the top of the matrix and down the side. Place an X at 
+  each position where the bases across the top are capable of base-pairing with 
+  those down the side (i.e., G/C and A/U base pairs). Look for a diagonal row 
+  of X's running from the upper right of the matrix to the lower left. What is 
+  the longest run of X's? What is the significance of this run? Describe any symmetry 
+  in the matrix. </font></p>
+<p><font size="2"><img src="inst/rna/ch5_direct.gif" width="273" height="294"></font></p>
+<p></p>
+<p><font size="2">(답)<br>
+  Answer: The longest complementary region is 5 bases in length, as predicted 
+  by the structure in problem 1. Symmetry in this matrix runs from the upper left 
+  to the lower right. Regions that are not perpendicular to this line of symmetry 
+  (i.e., horizontal or vertical runs) indicate non-complementary bases that cannot 
+  form double-stranded regions. </font></p>
+<p><font size="2"><img src="inst/rna/ch5_direct_key.gif" width="273" height="294"></font></p>
+<p><font size="2">문제 3<br>
+  3. The following matrix shows the sequence of the above RNA molecule across 
+  the top of the matrix and the sequence of the complementary strand of the molecule 
+  down the side. This time, place an X at each position where the bases across 
+  the top and down the side are the same. (Since the sequence down the side is 
+  that of the complementary strand, then the original strand will have the complementary 
+  base pair that can base-pair with other base pairs in the original sequence.) 
+  Now look for a diagonal row of X's running from the upper left of the matrix 
+  to the lower right. What is the longest run of X's? What is the significance 
+  of this run? Describe any symmetry in the matrix. </font></p>
+<p><font size="2"><img src="inst/rna/ch5_comp.gif" width="273" height="294"> </font></p>
+<p></p>
+<p></p>
+<p><font size="2">(답)Answer: As seen in problem 2, the longest run of complementary 
+  bases is 5. Note that the symmetry in this matrix is about a different axis 
+  which runs from the lower left to the upper right. However, if we rotate the 
+  matrix 90 degrees clockwise, we obtain an identical matrix to the one from part 
+  2, which indicated non-complementary regions in the central part of the molecule. 
+  As before, these regions are predicted to form the loop structure. </font></p>
+<p><img src="inst/rna/ch5_comp_key.gif" width="273" height="294"></p>
+<p><font size="2">문제 5<br>
+  5. Go to Michael Zuker's RNA analysis page for finding the minimum energy structure 
+  of an RNA molecule by the program MFOLD (multiple foldings of RNA). Copy and 
+  paste the PSTV sequence into the input window of MFOLD and using the program 
+  parameters provided, the immediate option, click fold RNA box, and wait for 
+  the results. In the output, click on structures 1,2,3, etc. to view the alternative 
+  structures. Describe the first structure reported, find its energy, and report 
+  it.</font></p>
+<p><font size="2">&gt;gi|11497497|ref|NC_002030.1| Potato spindle tuber viroid, 
+  complete genome<br>
+  CGGAACTAAACTCGTGGTTCCTGTGGTTCACACCTGACCTCCTGAGCAGAAAAGAAAAAAGAAGGCGGCT<br>
+  CGGAGGAGCGCTTCAGGGATCCCCGGGGAAACCTGGAGCGAACTGGCAAAAAAGGACGGTGGGGAGTGCC<br>
+  CAGCGGCCGACAGGAGTAATTCCCGCCGAAACAGGGTTTTCACCCTTCCTTTCTTCGGGTGTCCTTCCTC<br>
+  GCGCCCGCAGGACCACCCCTCGCCCCCTTTGCGCTGTCGCTTCGGCTACTACCCGGTGGAAACAACTGAA<br>
+  GCTCCCGAGAACCGCTTTTTCTCTATCTTACTTGCTTCGGGGCGAGGGTGTTTAGCCCTTGGAACCGCAG<br>
+  TTGGTTCCT<br>
+  </font><br>
+  <font size="2">Answer: The predicted free energy reduction for the PSTV sequence 
+  is -166.70 kcal/mol. As suggested by dot matrix analysis in problem 4, the most 
+  favorable structure is a hairpin loop with several internal bulges and loops. 
+  Also note that other favored structures include more complex regions with junctions 
+  and multiloops. </font></p>
+

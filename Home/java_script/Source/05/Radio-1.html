@@ -1,0 +1,30 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Show()
+			{
+				str = "라디오 단추의 형태 : " + document.myForm.radio_button[1].type + "\n";
+				str += "라디오 단추의 이름 : " + document.myForm.radio_button[1].name + "\n";
+				str += "라디오 단추의 개수 : " + document.myForm.radio_button.length;
+				alert(str);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Radio 객체 예제 </H1>
+		다음 단추를 누르면 라디오 단추 전체에 대한 정보를 알 수 있습니다.<P>
+		<FORM NAME="myForm">
+			<INPUT TYPE="radio" NAME="radio_button">빨강색<P>
+			<INPUT TYPE="radio" NAME="radio_button">초록색<P>
+			<INPUT TYPE="radio" NAME="radio_button">파랑색<P>
+			<INPUT TYPE="radio" NAME="radio_button">하얀색<P>
+			<INPUT TYPE="radio" NAME="radio_button">검정색<P>
+			<INPUT TYPE="button" VALUE="보기" onClick="Show()">
+		</FORM>
+	</BODY>
+</HTML>

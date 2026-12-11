@@ -1,0 +1,30 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Change(option)
+			{
+				url = option.value;
+				document.myLayer.background.src = url;
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 라디오 단추를 선택하세요. 레이어의 배경 무늬가 바뀝니다.<P>
+		<LAYER ID="myLayer" TOP = 100 LEFT = 100 WIDTH = 400 HEIGHT = 150>
+		이곳의 배경이 변화됩니다.
+		</LAYER>
+		<FORM>
+			<INPUT TYPE="radio" VALUE="bg_01.gif" NAME="color" onClick="Change(this)"><IMAGE SRC="bg_01.gif" WIDTH = 30 HEIGHT = 30><BR>
+			<INPUT TYPE="radio" VALUE="bg_02.gif" NAME="color" onClick="Change(this)"><IMAGE SRC="bg_02.gif" WIDTH = 30 HEIGHT = 30><BR>
+			<INPUT TYPE="radio" VALUE="bg_03.gif" NAME="color" onClick="Change(this)"><IMAGE SRC="bg_03.gif" WIDTH = 30 HEIGHT = 30><BR>
+			<INPUT TYPE="radio" VALUE="bg_04.gif" NAME="color" onClick="Change(this)"><IMAGE SRC="bg_04.gif" WIDTH = 30 HEIGHT = 30><BR>
+			<INPUT TYPE="radio" VALUE="bg_05.gif" NAME="color" onClick="Change(this)"><IMAGE SRC="bg_05.gif" WIDTH = 30 HEIGHT = 30>
+		</FORM>
+	</BODY>
+</HTML>

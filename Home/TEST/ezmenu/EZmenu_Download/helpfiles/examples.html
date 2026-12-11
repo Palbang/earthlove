@@ -1,0 +1,50 @@
+<html>
+<head><title>EZmenu Demo</title>
+</head>
+<body topmargin="20" leftmargin="20" background="images/bgimg.gif" >
+
+<script language="JavaScript" src="menus_data/examples.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+
+<script>menusGo()</script>
+<script>showPermPanel('Types', 20, 60) </script>
+<script>showPermPanel('Div', 20, 180) </script>
+<script>showPermPanel('VertMode', 20, 280) </script>
+<script>showPermPanel('Special', 180, 280) </script>
+<script>showPermPanel('Floating', 620, 20) </script>
+
+<script>
+window.onscroll = updateMenuPosition;
+function updateMenuPosition()
+{
+var x = document.body.scrollLeft;
+var y = document.body.scrollTop;
+showPermPanel('Floating', 620, 20+y);
+}
+</script>
+
+<table style='font-size:10pt; font-family:arial; color:#000000'>
+<tr>
+<td width=350><img src='images/dot.gif' width=350 height=0></td>
+<td>
+<img src='images/dot.gif' width=0 height=250><br>
+<a href=# onmouseover="showRelativePanel('Inset',event)" onmouseout="hidePanel()">Move Mouse Here</a>
+<br><br><br><br><a href=# onmouseover="showPanel('Type2D',490,340)" onmouseout="hidePanel()"><img src='images/button.gif' width=113 size=23 border=0></a><br>(Absolute Positioning)
+
+</td>
+</tr>
+<tr> 
+<td colspan=2>
+<img src='images/dot.gif' width=0 height=240><br>
+<i>Note: Special and Animation Effects are only activated for IE5.5 and above</i>
+<p><a href='helptext/examples_js.txt'>See Menu Maker input for this menu</a>
+
+</td>
+</tr>
+</table>
+
+
+</body>
+</html>

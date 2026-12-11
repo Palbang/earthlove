@@ -1,0 +1,221 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p>제 7장 문제</p>
+<p><font size="2">1. FASTA 는 두 서열에 공통적으로 존재하는 글자나 단어를 빠르게 찾는 방법으로 &quot;일람표(Lookup 
+  table)&quot;를 사용한다. 다음의 두 단백질서열에서 단일 아미노산 일람표를 만들고 이러한 정보를 바탕으로 어떻게 두 단백질이 정렬되어야 
+  하는지를 설명하세요.</font></p>
+<p>서열1: ACNGTSCHQE<br>
+  서열2: GCHCLSAGQD</p>
+<table width="516" border="1">
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2">아미노산</font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">서열 1에서의 위치</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">서열 2에서의 위치</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">위치 차</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2">A</font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">1</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">-6</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2">C</font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2">D</font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2">E</font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2">G</font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="89"> 
+      <div align="center"><font size="2">H</font></div>
+    </td>
+    <td width="170"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+    <td width="158"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+    <td width="71"> 
+      <div align="center"><font size="2">( )</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="4"> 
+      <div align="center"><font color="#000000" size="2">아래 행들은 생략</font></div>
+    </td>
+  </tr>
+</table>
+<p><font size="2">2. SwissProt에서 E. coli RecA 단백질의 아미노산 서열을 찾아서 버지니아 대학교의 FASTA 
+  서버에 넣어보세요. NCBI ENTREZ Human proteins library를 탐색 자료(DB)로 하고 다른 파라미터는 프로그램에서 
+  제공하는 디폴트 변수를 사용하세요. 그리고 다음 질문에 답하세요.</font></p>
+<p><font size="2">(단백질 서열을 찾기 어려우면 PIR identifier 로 &quot;RQECA&quot;, Genbank 
+  identifier 로&quot; gi|7429034&quot;를 사용하여 찾아보세요.)</font></p>
+<p><font size="2">A. 최고점수가 나온 서열의 이름과 gi?</font></p>
+<p><font size="2">B. 이 서열의 z' 값은 (Fasta 출력에서 z'는 Z와 같다)? </font></p>
+<blockquote>
+  <p><font size="2">이 값은 평균 더하기 표준편차(standard deviations)의 몇 배인가? z' 값은 표준화(normalized) 
+    값이며 z'= 50 + 10z 으로 계산된다. 여기서 z는 원 z 값이다. 원 z 값은 주어진 점수 s 가 평균에서 몇 배의 표준편차 
+    만큼 떨어져 있는지를 말한다. z = (s - m)/&sigma;, 여기서 &sigma;는 표준편차이다.</font></p>
+</blockquote>
+<p><font size="2">C. 아무 관계없는 서열에서 이 최고 z 값이 나올 확율은?</font></p>
+<p><font size="2">D. 탐색된 자료 서열 수는? 탐색된 많은 서열의 z 값에 대한 기대값(Expecte value)는?</font></p>
+<p><font size="2">E. 탐색 결과 나온 서열의 점수와 기대값을 보면 기대 점수 0.02(중요도 결정 값, cutoff for 
+  significance)에 해당되는 개략적인 z' (z'= 50 + 10z) 값은? 몇 개의 서열이 이 값에 도달했는가?</font></p>
+<p><font size="2">F. </font><font size="2">RecA protein과 최고점수 서열과는 서열 유사성이 신뢰할 
+  만 한가? 그렇다면 그 이유는? 신뢰도를 확인하는 다른 방법은?</font></p>
+<p><font size="2">G .조사된 유사성으로 세균 RecA 단백질과 사람의 단백질과 어떤 생물학적인 연관(단백질 구조와 기능)이 
+  있다는 것을 말해줍니까?</font></p>
+<p><font size="2">H. 탐색 결과 최저점수는 어떤 서열이며 이 점수는 신뢰성이 있는가?</font></p>
+<p><font size="2">I. </font><font size="2">Fasta 프로그램에서 사용하는 점수표와 공백벌점은 무엇인가?</font></p>
+<p><font size="2">3. 단백질 자료 탐색에서 BLASTP 알고리즘은 질의 서열에 나타나는 3 글자 목록을 먼저 만들고 이 3 
+  글자와 어느 점수 선에서 일치하는(유사한) 다른 3 글자 서열을 BLOSUM62 점수표를 이용하여 작성한다. 각 3 글자 마다 50 개의 
+  높은 점수를 갖는 3 글자 서열이 선정된다. 자료 서열은 이러한 높은 점수의 3 글자 단어와의 일치되는가 탐색되어 이러한 단어가 발견되면 
+  질의 서열과 지역정렬을 하게된다.</font></p>
+<p><font size="2">A. 질의 서열의 3 글자 단어가 &quot;HFA&quot;라 하고 이 것과 곡 일치하는 단어의 대수 확률 
+  값(log odd score)은?</font></p>
+<p><font size="2">B. </font><font size="2">&quot;H&quot;와 가장 높은 점수가 나오는 아미노산은?(이를 
+  아미노산 X라 하며 이 X는 H 는 아니다). 질의 서열의 HFA와 자료의 XFA 는 지역 정렬 점수는?<br>
+  </font></p>
+<p><font size="2">C. H와ㅏ 가장 낮은 점수의 아미노산은?(이를 아미노산 Y로 한다) HFA와 YFA의 점수는? </font></p>
+<p><font size="2">D. 3 글자단어 HFA 에서 두번째와 세번째 아미노산에 대해서도 앞의 과정을 뒤풀이 한다.</font></p>
+<p><font size="2">E. HFA 단어에는 몇 개의 대응하는 3 글자 단어가 존재하는가? (BLASTP에서는 대체로 높은 점수 50개를 
+  사용)</font></p>
+<p><font size="2">F. 질의 서열이 300 아미노산 길이이면 탐색에 필요한 3 글자 단어는 모두 몇 개 정도인가?</font></p>
+<p><font size="2">4. E. coli RecA 단백질을 BLAST 서버에서 효모 게놈에 대해 탐색해보자. 기본 BLAST를 택하고 
+  선택 메뉴로 나타나는 여러 옵션을 잘 살펴본다. BLASTP를 선택하고 자료로서 효모를 택한다. Fasta 형식으로 질의창에 넣거나 질의 
+  서열의 IR identifier 또는 자료 입력 창에 &quot;RQECA&quot; 을 입력한다. 다른 선택 사항은프로그램에서 제공하는 
+  디폴트를 사용한다. 결과를 보고 다은 질문에 답하세요.</font></p>
+<p><font size="2">A. 도표가 나오면 가장 높은 점수의 효모 서열을 클릭한다. 최고점수 서열의 이름과 gi는 그리고 그 점수는(비트로)?</font></p>
+<p><font color="#000000" size="2">B. 사용된 점수표와 공백 벌점은?</font></p>
+<p><font size="2">C. 공백이 있는 정렬에서 기대값을 계산하는데 사용되는 K 와 l 값은? 이 값은 어디서 나온 것인가?</font></p>
+<p><font size="2">D. 프로그램 출력에서 보여주는 점수는 정규화된 비트(= [(l x raw score) - ln K] / ln2)이다. 
+  원 점수는 괄호 안에 보여진다. 원 점수의 단위는(BLOSUM62 점수표 단위)? &quot;정규화된 비트&quot;에서 원 점수를 계산해내세요.</font></p>
+<p><font size="2">E. 탐색 자료 서열 수는?</font></p>
+<p><font size="2">F. P</font><font size="2">art A 점수와 같아지게 위한 각 서열의 기대값을 계산하세요. 
+  계산식에서 서열의 유효 길이를 써야합니다.<br>
+  </font></p>
+<p><font size="2">G. 탐색 결과 점수와 기대값을 살펴보아, 기대값 0.06(신뢰도 한계인 0.02-0.05에 가까운 값)에 
+  해당되는 정규화된 비트 정렬 점수는?<br>
+  </font></p>
+<p><font size="2">H. 이 점수에 도달한 서열은 모두 몇 개인가?</font></p>
+<p><font size="2">I. RecA 단백질과 가장 높은 점수를 얻은 서열은 신뢰도가 있는다? 있다면 이유는? 조사된 유사성으로 세균 
+  RecA 단백질과 사람의 단백질과 어떤 생물학적인 연관(단백질 구조와 기능)이 있다는 것을 말해줍니까?</font></p>
+<p><font size="2">J. 탐색 결과 최저점수는 어떤 서열이며 이 점수는 신뢰성이 있는가?<br>
+  </font></p>
+<p><font size="2"><br>
+  </font> </p>
+</body>
+</html>

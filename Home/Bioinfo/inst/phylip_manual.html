@@ -1,0 +1,167 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<br>
+PHYLIP (Phylogeny Inference Package) Version 3.5c<br>
+Executables for Windows95, 98, NT systems<br>
+<p></p>
+<p></p>
+<p> COPYRIGHT NOTICE</p>
+<p>(c) Copyright 1986-1999 by Joseph Felsenstein and the University of Washington.<br>
+  Permission is granted to copy this document provided that no fee is charged 
+  for<br>
+  it and that this copyright notice is not removed.</p>
+<p></p>
+<p><br>
+  These executables are for Intel-compatible systems that are running<br>
+  Windows95, Windows98, or Windows/NT . They were compiled from the C source<br>
+  code of PHYLIP version 3.5c using the Watcom C/386 compiler. They are 32-bit<br>
+  executables which should be more tolerant of other processes on the same<br>
+  machine than are our 16-bit Windows executables.</p>
+<p>Two of the programs, DrawGram and DrawTree, cannot run as Windows<br>
+  executables, as in the 3.5 version they do not do Windows-compatible graphics.<br>
+  These two also do not have icons, except in the program group. When run they<br>
+  will automatically open an &quot;MSDOS Window&quot;. They are 386 DOS applications 
+  using<br>
+  the Tenberry Systems DOS extender DOS4GW, which is included here. It is<br>
+  distributed along with the Watcom C/386 compiler, which may be redistributed<br>
+  along with the executables produced by that compiler.</p>
+<p>About Junk on the Screens above the Menus</p>
+<p> The programs clear the screen before displaying their menu, and they have<br>
+  been compiled to as to assume you are using an ANSI standard terminal. The<br>
+  character-mode windows that the programs use should have the ANSI.SYS driver<br>
+  installed and should clear the screen properly. If not there will be some<br>
+  &quot;junk&quot; characters at that point on the screen. By choosing the &quot;IBM 
+  PC&quot; option<br>
+  in menu item &quot;0&quot; twice, you should then be able to get the screen 
+  clearing<br>
+  working properly. This problem is a nuisance which we will fix in the next<br>
+  major release of the package.</p>
+<p> Several of the programs (Retree, Move, DnaMove, and DolMove) attempt to<br>
+  use the graphics character set of the ANSI terminal to display a tree on the<br>
+  screen. This will lead to strange collections of characters in the tree. You<br>
+  should choose &quot;0&quot; twice from the menu of the program to set the &quot;IBM 
+  PC&quot;<br>
+  terminal type. Then the trees will look more reasonable.</p>
+<p><br>
+  It Can't Find &quot;infile&quot;? Is That a Problem?</p>
+<p> Most of the programs read from a default input file with a name like<br>
+  &quot;infile&quot;. If they do not find such a file in the current directory 
+  they will<br>
+  prompt you for the file name. For some programs other files such as &quot;fontfile&quot;<br>
+  and &quot;treefile&quot; will also be looked for, and if not found, you will 
+  be prompted<br>
+  for their file names as well. The DrawGram and DrawTree programs will ask for<br>
+  the name of a font file. We provide six of these called Font1 through Font6.<br>
+  If you copy one of those and call it &quot;fontfile&quot;, they will use that. 
+  Otherwise<br>
+  you have to type one of these font file names.</p>
+<p><br>
+  Where Do I Find Out How to Use These Programs?</p>
+<p> It is essential if you want to run these programs to have a copy of the<br>
+  PHYLIP 3.5c documentation, including the general documentation file &quot;main.doc&quot;,<br>
+  the documentation file for the specific group of programs that includes the<br>
+  ones you want to run (such as &quot;sequence.doc&quot; if you want to use the 
+  programs<br>
+  that analyze DNA sequences, for example), and the documentation file for the<br>
+  specific program (for example, for the program dnapars.exe you need<br>
+  &quot;dnapars.doc&quot;). These documentation files are distributed along with 
+  the C</p>
+<p> </p>
+<p><br>
+  source code of the programs. They may be separate from these executable<br>
+  programs, and you should check whether you have them and how to get them. All<br>
+  are available from my computer evolution.genetics.washington.edu (IP number<br>
+  128.95.144.41) over Internet by anonymous ftp in directory &quot;pub/phylip&quot;. 
+  The<br>
+  self-extracting archive of the documentation and source code is called<br>
+  phylip.exe in that directory. You can also get the archives from our World<br>
+  Wide Web site:<br>
+  http://evolution.genetics.washington.edu/phylip.html</p>
+<p>and European ftp users may instead wish to get the files from bioss.sari.ac.uk,<br>
+  which mirrors our distribution and which can be used to avoid the bottlenecks<br>
+  on the translatlantic satellite systems.</p>
+<p><br>
+  CONTENTS OF THIS PACKAGE</p>
+<p> Files Contents<br>
+  ---- --------<br>
+  1 README.W32 -- this description of the contents of the executables<br>
+  2 phylip.grp -- group file to make PHYLIP Program Manager window<br>
+  3 phylip.icl -- PHYLIP Icon Library<br>
+  4 dos4gw.exe -- Rational Systems DOS extender<br>
+  5 wemu387.386 -- math coprocessor emulator library<br>
+  6 protpars.exe -- parsimony for protein sequence data<br>
+  7 dnapars.exe -- DNA parsimony program<br>
+  8 dnamove.exe -- interactive DNA parsimony<br>
+  9 dnapenny.exe -- branch and bound method for DNA<br>
+  10 dnacomp.exe -- DNA compatibility program<br>
+  11 dnainvar.exe -- computation of Lake's and Cavender's invariants<br>
+  12 dnaml.exe -- DNA maximum likelihood program<br>
+  13 dnamlk.exe -- DNA maximum likelihood with molecular clock<br>
+  14 dnadist.exe -- computes distance matrix from sequences<br>
+  15 protdist.exe -- computes distance matrix from sequences<br>
+  16 restml.exe -- maximum likelihood for restriction sites<br>
+  17 seqboot.exe -- makes multiple data sets by bootstrap resampling<br>
+  18 fitch.exe -- Fitch-Margoliash and least-squares methods<br>
+  19 kitsch.exe -- F-M, L-S methods with evolutionary clock<br>
+  20 neighbor.exe -- neighbor-joining and UPGMA methods<br>
+  21 contml.exe -- maximum likelihood program<br>
+  22 gendist.exe -- computes genetic distances<br>
+  23 contrast.exe -- contrasts etc. for comparative method studies<br>
+  24 mix.exe -- Wagner, Camin-Sokal parsimony and mixtures<br>
+  25 move.exe -- interactive Wagner, Camin-Sokal and mixed parsimony<br>
+  26 penny.exe -- finds all most parsimonious trees<br>
+  27 dollop.exe -- Dollo and polymorphism parsimony methods<br>
+  28 dolmove.exe -- interactive Dollo and polymorphism parsimony<br>
+  29 dolpenny.exe -- branch and bound for Dollo, polymorphism<br>
+  30 clique.exe -- compatibility program<br>
+  31 factor.exe -- recode multistate to binary characters<br>
+  32 drawgram.exe -- makes plots of cladograms, phenograms<br>
+  33 drawtree.exe -- makes plots of unrooted phylogenies<br>
+  34 consense.exe -- majority-rule and strict consensus trees<br>
+  35 retree.exe -- reroots, rearranges and changes lengths on trees<br>
+  36 font1 -- digitized font (simple sans-serif Roman)<br>
+  37 font2 -- digitized font (medium quality sans-serif Roman)<br>
+  38 font3 -- digitized font (high quality serifed Roman)<br>
+  39 font4 -- digitized font (medium quality sans-serif Italic)<br>
+  40 font5 -- digitized font (high quality serifed Italic)<br>
+  41 font6 -- digitized font (Russian Cyrillic)</p>
+<p></p>
+<p> </p>
+<p><br>
+  Before using any of the programs you should read the main documentation<br>
+  file main.doc, the documentation file for that group of programs, and<br>
+  the documentation file for the program.</p>
+<p><br>
+  Joe Felsenstein</p>
+<p>Electronic mail address: joe@genetics.washington.edu</p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p>&nbsp;</p>
+</body>
+</html>

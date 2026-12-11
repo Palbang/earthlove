@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html>
+<head>
+<base target="detail">
+<title>ªÁ¡¯πÊ 1</title>
+<meta name="generator" content="Namo WebEditor v3.0">
+<style type="text/css">
+ <!--
+ A {color:white;font-family:"±º∏≤";font-size:9pt;text-decoration:none}    
+ A:hover {color:#FF0419}
+ .font {font-size:9pt;font-family:"±º∏≤";line-height:18px}
+ //-->
+h1 { font-family:±º∏≤; font-size:14pt; color:rgb(2,167,230); }
+h2 { font-family:±º∏≤; font-size:12pt; color:rgb(51,207,240); }
+
+p { font-family:±º∏≤; color:rgb(128,128,128); }
+p.namo-bullet1 { font-family:±º∏≤; font-size:11pt; color:rgb(77,37,180); }
+p.namo-bullet2 { font-family:±º∏≤; font-size:10pt; color:rgb(19,78,200); }
+ </style>
+</head>
+
+<body background="/image/aaaa.jpg" bgcolor="#DADADA" text="black" link="blue"
+ vlink="purple" alink="red">
+
+<table border="0" cellpadding="0" cellspacing="0">
+    <tr>
+        <td width="115" height="54"><p>&nbsp;&nbsp;&nbsp;<font size="2" color="yellow"><b>æ»≥Á«œººø‰! 
+            </b></font></p>
+            <p><font size="2" color="yellow"><b>&nbsp;»ÒªÛ¿Ã »®¿‘¥œ¥Ÿ</b></font></td>
+        
+    <td width="629" height="54"> 
+      <p><a href="http://www.speed.co.kr
+             target="_blank"><img src="image/kosta.gif" width="120" height="50"
+             border="0"><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=4,0,2,0" width="125" height="50">
+          <param name=movie value="concert.swf">
+          <param name=quality value=high>
+          <embed src="concert.swf" quality=high pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash" type="application/x-shockwave-flash" width="125" height="50">
+          </embed> 
+        </object></a><a href="http://www.zzimclub.co.kr"
+             target="_top"><img src="zzimclub.gif" width="122"
+             height="50" border="0" alt="(¡÷)¿Œ√˜"></a><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=4,0,2,0" width="125" height="50">
+          <param name=movie value="speed1.swf">
+          <param name=quality value=high>
+          <embed src="speed1.swf" quality=high pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash" type="application/x-shockwave-flash" width="125" height="50">
+          </embed> 
+        </object> 
+    </td>
+    </tr>
+</table>
+<table border="0" cellpadding="0" cellspacing="0" bordercolor="white">
+    <tr>
+        <td width="737" height="13" align="center" bgcolor="#999999"><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a
+             href="http://www.banana.co.kr/gallery1.htm"><font face="µ∏øÚ" size="2">ªÁ¡¯πÊ 
+            1</font></a><font face="µ∏øÚ" size="2"> </font><a href="http://www.banana.co.kr/gallery2.htm"><font
+             face="µ∏øÚ" size="2">&nbsp;ªÁ¡¯πÊ 2 </font></a><font face="µ∏øÚ"
+             size="2">&nbsp;</font><a href="http://www.banana.co.kr/gallery3.htm"><font
+             face="µ∏øÚ" size="2">ªÁ¡¯πÊ 3</font></a><font face="µ∏øÚ" size="2"> 
+            &nbsp;</font><a href="http://www.banana.co.kr/gallery4.htm"><font
+             face="µ∏øÚ" size="2">ªÁ¡¯πÊ 4</font></a><font face="µ∏øÚ" size="2"> 
+            &nbsp;</font><a href="http://www.banana.co.kr/fifa2000.htm"><font
+             face="µ∏øÚ" size="2">FIFA2000 </font></a></td>
+    </tr>
+</table>
+<p>&nbsp;</p>
+</body>
+
+</html>

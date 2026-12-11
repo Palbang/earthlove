@@ -1,0 +1,78 @@
+<?
+include "header.inc"; 
+?>  
+<body bgColor="<?echo("$BG_COLOR")?>">
+<? 
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT sid, id, div, name, dept, email,homepage, attend , report, midexam, finalexam, total, final_eval, passwd FROM $code where div=$div order by id"; 
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+$tno = mysql_num_rows($result);
+########## 원칙상 제목에는 HTML 태그를 허용하지 않는다. ########## 
+$my_subject = htmlspecialchars($my_subject);
+?> 
+<p> <center> <font size=5><?echo"$coll_name";?></font> </center> <p>  
+<table border=0 align="center">
+<tr>
+<td width="30" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">번호</font></td>
+<td width="90" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">학번</font></td>
+<td width="40"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">Div.</font></td>
+<td width="150"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">이름</font></td>
+<td width="200"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">mail</font></td>
+<td width="300"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">학과</font></td>
+<td width="50"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">출석</font></td>
+<td width="50"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">과제</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">비번</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">중간</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">기말</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">종합</font></td>
+<td width="50"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">평점</font></td>
+</tr>
+<?
+for ($j = 1; $j <= $tno*2; $j++) 
+{
+$i = round($j/2);
+$row = mysql_fetch_array($result,$i); 
+$my_sid = $row["sid"];
+$my_id = $row["id"]; 
+$my_div = $row["div"]; 
+$my_name = $row["name"]; 
+$my_dept = $row["dept"]; 
+$my_email = $row["email"]; 
+$my_homepage = $row["homepage"]; 
+$my_attend = $row["attend"];
+$my_passwd = $row["passwd"]; 
+$my_report = $row["report"]; 
+$my_midexam = $row["midexam"]; 
+$my_finalexam = $row["finalexam"]; 
+$my_total = $row["total"];
+$my_eval = $row["final_eval"];  
+echo ("
+<tr>
+    <td bgColor=$VW_TD_COLOR)><font size='2'> $j</font></td>
+    <td bgColor=$VW_TD_COLOR><font size='2'> $my_id </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_div </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_name </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_email </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_dept </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_attend </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_report </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_passwd </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_midexam </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_finalexam </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_total </font></td>
+    <td bgColor=$VW_TD_COLOR><font size= '2'> $my_eval </font></td>
+</tr>
+");
+
+}
+?>	
+</table>
+</body> 
+</html> 

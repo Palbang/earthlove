@@ -1,0 +1,75 @@
+<?
+include "header.inc"; 
+?>  
+<body bgColor="<?echo("$BG_COLOR")?>">
+<? 
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT id, div, name, attend , report, midexam, finalexam, total, final_eval FROM $code 
+where div=$div order by id";  
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+$tno = mysql_num_rows($result);
+########## 원칙상 제목에는 HTML 태그를 허용하지 않는다. ########## 
+$my_subject = htmlspecialchars($my_subject);
+?> 
+<p> <center> <font size=5><?echo"$coll_name";?></font> </center> <p>  
+<table border=0 align="center">
+<tr>
+<td width="30" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">번호</font></td>
+<td width="90" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">학번</font></td>
+<td width="40"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">Div.</font></td>
+<td width="150"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">이름</font></td>
+<td width="200"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">mail</font></td>
+<td width="300"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">학과</font></td>
+<td width="50"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">출석</font></td>
+<td width="50"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">과제</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">비번</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">중간</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">기말</font></td>
+<td width="100"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">종합</font></td>
+<td width="50"align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">평점</font></td>
+</tr>
+<?
+for ($i = 0; $i <= $tno; $i++) 
+{
+$my_id = $mysql_result($result,$i,"id"); 
+$my_div = $mysql_result($result,$i,"div"); 
+$my_name = $mysql_result($result,$i,"name"); 
+$my_dept = $mysql_result($result,$i,"dept"); 
+$my_email = $mysql_result($result,$i,"email"); 
+$my_homepage = $mysql_result($result,$i,"homepage"); 
+$my_attend = $mysql_result($result,$i,"attend");
+$my_passwd = $mysql_result($result,$i,"passwd"); 
+$my_report = $mysql_result($result,$i,"report"); 
+$my_midexam = $mysql_result($result,$i,"midexam"); 
+$my_finalexam = $mysql_result($result,$i,"finalexam"); 
+$my_total = $mysql_result($result,$i,"total");
+$my_eval = $mysql_result($result,$i,"final_eval");  
+?>
+<tr>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$j")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_id")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_div")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_name")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_email")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_dept")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_attend")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_report")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_passwd")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_midexam")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_finalexam")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_total")?></font></td>
+    <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_eval")?></font></td>
+</tr>
+<?
+}
+?>	
+</table>
+</body> 
+</html> 

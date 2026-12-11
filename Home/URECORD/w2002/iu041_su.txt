@@ -1,0 +1,36 @@
+sid	id	div	name	dept	passwd	mail	home	attend	report	midexam	finalexam	total	final_eval
+387	199682015	su	박준하	일본어과	521	zziby77@hanmail.net	www.cyworld.com/zziby77	25		23	29.5	77.5	B
+388	199700080	su	강현택	마인어과	72001287	cyklus@hanmail.net		26		31	39	96	A+
+389	199702927	su	정현민	정보통계학과	juntam	43034@hanmail.net		25		26	35	86	A
+390	199701809	su	염승희	법	opstardust	amurojedi@hanafos.com		25		24	27.5	76.5	B
+391	199901595	su	소지섭	경제학과	1502	sohchisup@hanmail.net		25		26	32.5	83.5	B+
+392	199800769	su	김진오	서반아어과	1234	kjo-98@hanmail.net		24.4		32	36	92.4	A+
+393	199800809	su	김태국	정보통계학과	373812	xdark2000@hotmail.com		24.4		19.5	17.5	61.4	C
+394	199801778	su						25		25	28.5	78.5	B
+395	199902527	su	이지웅	독일어과	great	oops-baby-@hanmail.net		23		26	27.5	76.5	C+
+396	199802348	su	이재선	중국어과	9802348	rpaalcls@hanmail.net		25		30	36.5	91.5	A
+397	199802478	su	이창복	경영학과	623	changfu0081@hanmail.net		23		9.5	15	47.5	D
+398	199802281	su	이원영	환경학과	210777	superleewy@hanmail.net		26		29	28.5	83.5	B+
+399	199802461	su	이지훈	인도어과	1234			21		25	32.5	78.5	B
+400	199803033	su	차윤호	생공	65486	tunolove@hanmail.net		24.7		29	30	83.7	B+
+401	199900200	su	권혁록	경제학과	2204	9900200@hanmail.net		25		35	33.5	93.5	A+
+402	200000624	su	김용덕	경제학과	kolon166	dydejrl486@hanmail.net		25		28	31	84	B+
+403	199901189	su	박상진	경제학과	7162	rps4wh@hanmir.com		25		27	33	85	A
+404	200101039	su	남형규	체코어과	7904			25		26	29.5	80.5	B
+405	199902038	su	윤나영	독일어과	2074617	maru402@hanmail.net		24.7		30	35	89.7	A
+406	199902308	su	이수호	무역학과	2459	mysueho@hanmail.net		25		34	35	94	A+
+407	199801914	su	유정식	정보통계학과	35243524	mayonnaise09@naver.com		25		24	25.5	74.5	C
+408	199903664	su	이창훈	서반아어	2501	soulbrain@hitel.net	ronny.wo.to	25		29	37.5	91.5	A
+409	200000565	su	김신범	경제학과	tlsqja80	CHASING-AMY@HANMAIL.NET	없음	24.4		28.5	31.5	84.4	B+
+410	199900288	su	김도형	정보통계학과	1000212	dohyungi@empal.com		23		30	30	83	B+
+411	200100571	su	김아람	체코어과	117	muchachaaram@hanmail.net		25		22	28.5	75.5	C+
+412	200002165	su	윤선호	포르투갈어과	1058434	mirneva@hanmail.net		26		32	36	94	A+
+413	200002617	su	이정희	영어학과	ljh7385	angkeum81@hanmail.net		26		31	39.5	96.5	A+
+414	200100504	su	김성준	일본어과	11111			22.7		25	28.5	76.2	C+
+415	200001509	su	배윤정	무역학과	4699658	jjangbyj@hanmail.net		25		22	24.5	71.5	C
+416	199701520	su	성재훈	루마니아어과	413	lemonbob83@hanmail.net	www.cyworld.com/oezy	23		28	27	78	B
+417	200104181	su	이용걸	무역	200104181	longjie0617@hanmail.net		21		13	14.5	48.5	D
+418	200104391	su						20.4		12	16.5	48.9	D
+419	200200623	su	김유진	노어과	e623623	lulu-top@hanmail.net		25		20.5	29.5	75	C
+420	200204188	su	유음	무역	liuyin			25		9	14	48	D
+421	200302991	su	정선미	수학과	2168015	j119sun@hanmail.com		26		22	28	76	C+

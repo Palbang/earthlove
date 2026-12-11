@@ -1,0 +1,26 @@
+<? // login.php3 ?>
+<html><head></head>
+<body  background=images/bg-chalk.jpg>
+
+<? 
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc"; 
+$query = ("select * from $code");
+$result = mysql_query($query); 
+echo "<center>";
+echo "<table>";
+
+for ($i=1; $i<=17; $i++)
+{
+$string = mysql_field_name($result, $i);
+echo "<tr><td>";
+echo $string;
+echo "</tr></td>";
+}
+?>
+
+</table>
+
+</center>
+</body>
+</html>

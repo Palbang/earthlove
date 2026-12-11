@@ -1,0 +1,20 @@
+<?
+
+
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+
+
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "load data infile '/home/knt/www/urecord/w2000/iu00wm.txt' INTO iu00lfw ignore 1 lines";
+$result = mysql_query($query, $dbconn);
+
+if ($result) {
+   ########## OK 출력 ##########
+  echo "OK";
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+
+?>

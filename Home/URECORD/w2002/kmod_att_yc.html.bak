@@ -1,0 +1,29 @@
+<?
+
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "update $code set attend = 1 where id = 199655077";
+$query = "update $code set attend = 1 where id = 199900758";
+$query = "update $code set attend = 1 where id = 199900940";
+$query = "update $code set attend = 1 where id = 199903899";
+$query = "update $code set attend = 1 where id = 199904040";
+$query = "update $code set attend = 1 where id = 200001083";
+$query = "update $code set attend = 1 where id = 200004105";
+$query = "update $code set attend = 1 where id = 200104280";
+$query = "update $code set attend = 1 where id = 200300755";
+$query = "update $code set attend = 1 where id = 200301902";
+$query = "update $code set attend = 1 where id = 200302093";
+$query = "update $code set attend = 1 where id = 200303115";
+$result = mysql_query($query, $sock);
+
+if ($result) {
+   ########## 리스트 출력화면으로 이동한다. ##########
+  echo ("결석일수 수정 완료!");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+
+?>

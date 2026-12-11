@@ -1,0 +1,20 @@
+<html
+<head>
+<script> 
+function if_Resize() 
+{ 
+if_td.height = myframe.document.body.scrollHeight; 
+if_td.width = myframe.document.body.scrollWidth; 
+} 
+</script> 
+</head>
+
+<body>
+<table border="0" cellpadding="0" cellspacing="0"> 
+<tr> 
+<td id="if_td">
+<iframe src="innerFrame.html" name="myframe" width="100%" height="100%" marginwidth="0" marginheight="0" frameborder="no" onload="if_Resize()"></iframe>
+</td> 
+</tr> 
+</table>
+</body> 

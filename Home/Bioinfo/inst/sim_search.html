@@ -1,0 +1,1771 @@
+
+<p><font size="5" color="#660000">제 7장 유사서열을 찾기 위한 DB 탐색(Database Search for Similar 
+  Sequences)</font></p>
+<p><font color="#000099" size="4"><u><b>개 요</b></u></font></p>
+<p><font size="2">유사 자료 탐색(Database Similarity Search)이 생물정보학의 큰 주류가 되가고 있다.</font></p>
+<p>&nbsp;
+<table width="100%" border="0" cellspacing="1" cellpadding="4">
+  <tr bgcolor="#40778E"> 
+    <td colspan="11"><font color="#FFFFFF"><b>Table 7.1.</b> Types of database 
+      searches for proteins</font></td>
+  </tr>
+  <tr valign="bottom"> 
+    <td width="15%"><b><font size="2">Type of search </font></b></td>
+    <td width="1"><font size="2"></font></td>
+    <td width="10%"><b><font size="2">Target database</font></b></td>
+    <td width="1"><font size="2"></font></td>
+    <td width="18%"><b><font size="2">Method</font></b></td>
+    <td width="1"><font size="2"></font></td>
+    <td width="15%"><b><font size="2">Type of query data</font></b></td>
+    <td width="1"><font size="2"></font></td>
+    <td width="25%"><b><font size="2">Examples of programs used,<br>
+      location (also see Tables<br>
+      7.2, 7.4, 7.7, and 7.8)</font></b></td>
+    <td width="1"><font size="2"></font></td>
+    <td width="17%"><b><font size="2">Results of database search</font></b></td>
+  </tr>
+  <tr> 
+    <td width="15%" valign="top"><font size="2">A. Sequence similarity search 
+      with query sequence</font></td>
+    <td valign="top" rowspan="5"><font size="2"></font></td>
+    <td width="10%" valign="top"><font size="2">protein sequence database (or 
+      genomic sequences<sup>a</sup>)</font></td>
+    <td valign="top" rowspan="5"><font size="2"></font></td>
+    <td width="18%" valign="top"><font size="2">search for database sequence that 
+      can be aligned with query sequence</font></td>
+    <td valign="top" rowspan="5"><font size="2"></font></td>
+    <td width="15%" valign="top"> 
+      <p><font size="2">single sequence, e.g.,<br>
+        <font face="Courier New, Courier, mono"> DAHQSNGA</font></font></p>
+    </td>
+    <td valign="top" rowspan="5"><font size="2"></font></td>
+    <td width="25%" valign="top"><font size="2">FASTA (TFASTA<sup>a</sup>), SSEARCH<br>
+      <a href="http://fasta.bioch.virginia.edu/fasta/" target=_blank>http://fasta.bioch.virginia.edu/fasta/</a><br>
+      BLASTP (TBLASTN<sup>a</sup>)<br>
+      <a href="http://www.ncbi.nlm.nih.gov/BLAST/" target=_blank>http://www.ncbi.nlm.nih.gov/BLAST/</a><br>
+      WU-BLAST<br>
+      <a href="http://blast.wustl.edu/" target=_blank>http://blast.wustl.edu/</a></font></td>
+    <td valign="top" rowspan="5"><font size="2"></font></td>
+    <td width="17%" valign="top"><font size="2">list of database sequences having 
+      the most significant similarity scores</font></td>
+  </tr>
+  <tr> 
+    <td width="15%" valign="top"><font size="2">B. Alignment search with profile 
+      (scoring matrix<sup>b,d</sup> with gap penalties)</font></td>
+    <td width="10%" valign="top"><font size="2">protein sequence database</font></td>
+    <td width="18%" valign="top"><font size="2">prepare profile from a multiple 
+      sequence alignment (Profilemake) and align profile with database sequence</font></td>
+    <td width="15%" valign="top"><font size="2">profile representing gapped multiple 
+      sequence alignment, e.g.,<br>
+      <font face="Courier New, Courier, mono">D-HQSNGA<br>
+      ESHQ-YTM<br>
+      EAHQSN-L<br>
+      EGVQSYSL</font></font></td>
+    <td width="25%" valign="top"><font size="2">PROFILESEARCH <br>
+      <a href="ftp://ftp.sdsc.edu/pub/sdsc/biology" target=_blank>ftp.sdsc.edu/pub/sdsc/biology</a></font></td>
+    <td width="17%" valign="top"><font size="2">list of database sequences that 
+      can be aligned with the profile</font></td>
+  </tr>
+  <tr> 
+    <td width="15%" valign="top"><font size="2">C. Search with position-specific 
+      scoring matrix<sup>c,d </sup>(PSSM) representing ungapped sequence alignment 
+      (BLOCK)</font></td>
+    <td width="10%" valign="top"><font size="2">protein sequence database</font></td>
+    <td width="18%" valign="top"><font size="2">prepare PSSM from ungapped region 
+      of multiple sequence alignment or search for patterns of same length in 
+      unaligned sequences,<sup>c</sup> then use for database search</font></td>
+    <td width="15%" valign="top"><font size="2">PSSM representing ungapped alignment, 
+      e.g.,<br>
+      <font face="Courier New, Courier, mono">DAHQSN<br>
+      ESHQSY<br>
+      EAHQSN<br>
+      EGVQSY</font></font></td>
+    <td width="25%" valign="top"><font size="2">MAST<br>
+      <a href="http://meme.sdsc.edu/meme/website/mast.html" target=_blank>http://meme.sdsc.edu/meme/<br>
+      website/mast.html</a></font></td>
+    <td width="17%" valign="top"><font size="2">list of database sequences with 
+      one or more patterns represented by PSSM but not necessarily in the same 
+      order</font></td>
+  </tr>
+  <tr> 
+    <td width="15%" valign="top" height="26"><font size="2">D. Iterative alignment 
+      search for similar sequences that starts with a query sequence, builds a 
+      gapped multiple alignment, and then uses the alignment to augment the search<sup>d</sup></font></td>
+    <td width="10%" valign="top" height="26"><font size="2">protein sequence database</font></td>
+    <td width="18%" valign="top" height="26"><font size="2">uses initial matches 
+      to query sequence to build a type of scoring matrix and searches for additional 
+      matches to the matrix by an iterative search method<sup>d</sup></font></td>
+    <td width="15%" valign="top" height="26"> 
+      <p><font size="2">builds matches to query sequence, e.g.,<br>
+        <font face="Courier New, Courier, mono">DAHQSNGA</font></font></p>
+      <p><font size="2">iteration 1<br>
+        <font face="Courier New, Courier, mono">&nbsp;&nbsp;H-SNGA EAHQSN-L<br>
+        |</font></font><font size="2"><br>
+        further iterations </font></p>
+      </td>
+    <td width="25%" valign="top" height="26"><font size="2">PSI- BLAST<br>
+      <a href="http://www.ncbi.nlm.nih.gov/BLAST/" target=_blank>http://www.ncbi.nlm.nih.gov/BLAST/</a></font></td>
+    <td width="17%" valign="top" height="26"><font size="2">PSI-BLAST finds a 
+      set of sequences related to each other by the presence of common patterns 
+      (not every sequence may have same patterns).</font></td>
+  </tr>
+  <tr> 
+    <td width="15%" valign="top"><font size="2">E. Search query sequence for patterns 
+      representative of protein families<sup>e</sup></font></td>
+    <td width="10%" valign="top"><font size="2">database of patterns found in 
+      protein families</font></td>
+    <td width="18%" valign="top"><font size="2">search for patterns represented 
+      by scoring matrix or hidden Markov model (profile HMM)<sup>e</sup></font></td>
+    <td width="15%" valign="top"><font size="2">single sequence, e.g.,<br>
+      <font face="Courier New, Courier, mono"> DAHQSNGA</font></font></td>
+    <td width="25%" valign="top"><font size="2">PROSITE<br>
+      <a href="http://www.expasy.ch/prosite" target=_blank>http://www.expasy.ch/prosite</a><br>
+      INTERPRO<br>
+      <a href="http://www.ebi.ac.uk/interpro" target=_blank>http://www.ebi.ac.uk/interpro</a><br>
+      PFAM<br>
+      <a href="http://www.sanger.ac.uk/Pfam" target=_blank>http://www.sanger.ac.uk/Pfam</a><br>
+      CDD/IMPALA <br>
+      <a href="http://www.ncbi.nlm.nih.gov/Structure/cdd/cdd.shtml" target=_blank>http://www.ncbi.nlm.nih.gov/<br>
+      Structure/cdd/cdd.shtml</a> <br>
+      (also see Table 9.5)</font></td>
+    <td width="17%" valign="top"><font size="2">list of sequence patterns found 
+      in query sequence</font></td>
+  </tr>
+  <tr> 
+    <td colspan="11"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="11"><font size="2">&nbsp;&nbsp;&nbsp;&nbsp;a Searches of this 
+      type include the use of programs that search nucleic acid databases for 
+      matches to a query protein sequence by automatically translating the nucleic 
+      acid sequences in all six possible reading frames (TFASTA, TBLASTN). These 
+      searches may be useful when only genomic sequences or partial cDNA sequences 
+      (expressed sequence tag or EST sequences) of an organism are available. 
+      Genomic sequences that encode proteins may also have been found by gene 
+      prediction programs (Chapter 8). The predicted protein is then usually entered 
+      in the protein sequence databases. Matches to these predicted proteins may 
+      be found by searches of the protein sequence databases. These gene predictions 
+      are error-prone (see Chapter 8).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;b A multiple sequence alignment that includes gaps 
+      may be represented by a profile, a type of scoring matrix discussed in Chapter 
+      4, page 162. The consecutive rows of the matrix represent columns of the 
+      multiple sequence alignment, and the column values represent the distribution 
+      of amino acids in each column of the alignment. The profile includes extra 
+      columns with gap opening and extension penalties. The profile is aligned 
+      to a sequence by sliding the profile along the sequence and finding the 
+      position with the best alignment score by means of a dynamic programming 
+      method. The alignment may include gaps in the database sequence. The best 
+      scoring alignments are with database sequences that have a pattern similar 
+      to that represented by the profile.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;c The position-specific scoring matrix (PSSM), or 
+      weight matrix as it is sometimes called, is a representation of a multiple 
+      sequence alignment that has no gaps (a BLOCK). The matrix may be made from 
+      a multiple sequence alignment or by searching for patterns of the same length 
+      in a set of sequences using pattern-finding or statistical methods, e.g., 
+      expectation maximization, Gibbs sampling, ASSET, and by aligning these patterns, 
+      as discussed in Chapter 4. The consecutive columns of the matrix represent 
+      columns of the aligned patterns and the rows represent the distribution 
+      of amino acids in each column of the alignment. The PSSM columns include 
+      log odds scores for evaluating matches with a target sequence. The matrix 
+      is used to search a sequence for comparable patterns by sliding the matrix 
+      along the sequence and, at each position in the sequence, evaluating the 
+      match at each column position using the matrix values for that column. The 
+      log odds scores for each column are added to obtain a log odds score for 
+      the alignment to that sequence position. High log odds scores represent 
+      a significant match.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp; d Using a scoring matrix instead of a single query 
+      sequence can enhance a database search because the matrix represents the 
+      greater amount of sequence variation found in a multiple sequence alignment. 
+      Amino acid representation in each column of the alignment is also reflected 
+      in the matrix scores for that column; the more common an amino acid, the 
+      higher the score for a match to that amino acid. Note also that the matrix 
+      does not store any information about correlations between sequence positions. 
+      Thus, if two amino acids are commonly found together in the sequences at 
+      two positions of the alignment, these will each be independently scored 
+      by the matrix, but there will be no information as to their co-occurrence 
+      (or covariation) in the sequences. Since this type of information is missing, 
+      the matrix can give high scores to patterns that include new combinations 
+      of amino acids not found in the original set of sequences. Scoring covariation 
+      in sequence positions is discussed further in Chapters 5, 8, and 9.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;e Pattern databases are described in Chapter 9.</font></td>
+  </tr>
+</table>
+<hr width="90%">
+<p><font color="#FF0000">질의 서열 하나로 유사 서열 탐색하기 </font>
+<p>
+<table width="100%" border="0" cellspacing="1" cellpadding="4">
+  <tr bgcolor="#40778E"> 
+    <td colspan="5"><font color="#FFFFFF"><b>Table 7.2.</b> Web resources for 
+      performing database searches with a simple query sequence</font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><b><font size="2">Server/program</font></b></td>
+    <td rowspan="6"><font size="2"></font></td>
+    <td width="50%"><b><font size="2">Web address or FTP site</font></b></td>
+    <td rowspan="6"><font size="2"></font></td>
+    <td width="25%"><b><font size="2">Reference</font></b></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">BLAST(Basic Local Alignment Search 
+      Tool)<sup>a</sup></font></td>
+    <td width="50%" valign="top"><font size="2"><a href="http://www.ncbi.nlm.nih.gov/BLAST" target=_blank>http://www.ncbi.nlm.nih.gov/BLAST</a><br>
+      FTP to <a href="ftp://ncbi.nlm.nih.gov/blast/executables" target=_blank>ncbi.nlm.nih.gov/blast/executables</a></font></td>
+    <td width="25%" valign="top"><font size="2">Altschul et al. (1990, 1997);<br>
+      Altschul and Gish (1996)</font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">WU-BLAST<sup>b</sup></font></td>
+    <td width="50%" valign="top"><font size="2">sites that run WU-BLAST 2.0 are 
+      listed at <a href="http://blast.wustl.edu" target=_blank>http://blast.wustl.edu</a><br>
+      programs obtainable at <a href="http://blast.wustl.edu/blast/executables" target=_blank>http://blast.wustl.edu/blast/executables</a> 
+      with licensing agreement</font></td>
+    <td width="25%" valign="top"><font size="2">Altschul et al. (1990, 1997);<br>
+      Altschul and Gish (1996)</font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">FASTA<sup>c</sup></font></td>
+    <td width="50%" valign="top"><font size="2"><a href="http://fasta.bioch.virginia.edu/fasta" target=_blank>http://fasta.bioch.virginia.edu/fasta</a><br>
+      FTP to <a href="ftp://ftp.virginia.edu/pub/fasta" target=_blank>ftp.virginia.edu/pub/fasta</a></font></td>
+    <td width="25%" valign="top"><font size="2">Pearson (1995, 1996, 1998, 2000)</font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">BCM Search Launcher (Baylor College 
+      of Medicine)</font></td>
+    <td width="50%" valign="top"><a href="http://searchlauncher.bcm.tmc.edu/" target=_blank><font size="2">http://searchlauncher.bcm.tmc.edu/</font></a></td>
+    <td width="25%" valign="top"><font size="2">see Web site</font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">TIGR gene indices search</font></td>
+    <td width="50%" valign="top"><a href="http://www.tigr.org" target=_blank><font size="2">http://www.tigr.org</font></a></td>
+    <td width="25%" valign="top"><font size="2">see Web site</font></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="5" valign="top"><font size="2">&nbsp;&nbsp;&nbsp;&nbsp;Additional 
+      resources for performing a database sequence search using a dynamic programming 
+      method are described in Table 7.7. There are also many other BLAST and FASTA 
+      servers on the Web, including ones for searches in specific organisms (see 
+      Chapter 10). The TIGR site is given as an example of such a site.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>a</sup> A stand-alone BLAST server may also 
+      be established on a local machine running Windows, UNIX, or MacOS.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>b</sup> Executable programs for UNIX platforms 
+      are available from the FTP site. Note the advice given to increase search 
+      speed in protein searches by an order of magnitude (<a href="http://blast.wustl.edu/blast/TO-FLY.html" target=_blank>http://blast.wustl.edu/blast/TO-FLY.html</a>).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>c</sup> Executable programs that run on PC, 
+      Macintosh, or UNIX platforms are available from the FTP site. The FASTA 
+      package also includes programs for performing pair-wise sequence alignments 
+      and for a statistical analysis of alignment scores (see Chapter 3). A number 
+      of Web sites offer FASTA database search, including the FASTA server and 
+      the BCM Search Launcher.</font></td>
+  </tr>
+</table>
+<hr width="90%">
+<p><font color="#FF0000">빠른 탐색</font>
+<p><font size="2"><b>FASTA </b></font>
+<p><b><font size="2">BLASTA </font></b>
+<p><b><font size="2">SSERCH : Smith-Waterman dynamic progrmming algorithm, 50 
+  배 이상 탐색 속도가 느림</font></b></p>
+<p><b><font size="2">DNA 대 단백질 탐색</font></b></p>
+<p><img src="img/fig71.gif" width="385" height="193" border="1"></p>
+<p><font size="2">Figure 7.1. Structural prediction in database similarity searches.</font></p>
+<hr width="90%">
+<p><font size="3" color="#FF0000">유사성 검색에 사용되는 점수표</font></p>
+<p><font size="2" color="#000000"><b>PAM 250 점수표</b></font></p>
+<p><b><font size="2" color="#000000">BLOSUM 62 점수표</font></b></p>
+<p><b><font size="2" color="#000000">다른 점수표</font></b></p>
+<hr width="90%">
+<p><font color="#FF0000">검색 <font size="3">결과 출력 제한</font></font></p>
+<hr width="100%" noshade>
+<p><font color="#000099" size="4"><u><b>방 법</b></u></font></p>
+<p><img src="img/7_methods.gif" width="681" height="262" border="1"></p>
+<hr width="90%">
+<p><font color="#FF0000">FASTA</font></p>
+<p><font size="2">서열 정렬이 아니라 패턴/단어(k-tuples) 일치를 조사.<br>
+  </font><font size="2">유사성 검색에서는 유사하지 않게 보이는 의미 있는 서열을 찾는 민감도(sensitivity)가 중요.<br>
+  BLASTA 의 k-tuple(DNA min. 7, default 11; a.a 3) 보다 작은 k-tuple 로 이론적으로 더 민감.<br>
+  k-tuple : DNA 4-6, 단백질 서열 1-2</font></p>
+<p><font size="2">Figure 7.2 유사 서열을 찾기 위한 FASTA 방법</font></p>
+<p><img src="img/blast001.gif" width="600" height="591"></p>
+<blockquote> 
+  <p><font size="2">1) 질의 서열과 자료 서열 간의 일치 부분을 &quot;Lookup Table&quot;을 사용하여 빠르게 
+    찾는다.<br>
+    2) The best matching region 10개의 거리를 확인하여 32(k=2면 16) 거리 내는 통합한다.</font><br>
+    <font size="2">3) 점수표(PAM, BLOSUM)을 사용하여 최고 점수대(INIT1)를 찾는다.<br>
+    4) INIT1에 기초하여 기준 역치(threshold)까지 확장하여(gap 허용)더 긴 일치 부분(INITN)을 찾는다.<br>
+    5) 최신 버젼은 &quot;최적화&quot; 과정이 더해진다.<br>
+    5) S-W 동적 프로그램을 이용하여 질의 서열과 최고점수 DB 서열을 지역 정렬한다.</font></p>
+</blockquote>
+<p><font size="2"><b>Lookup Table</b></font></p>
+<table width="600" border="0">
+  <tr> 
+    <td colspan="13"><font size="2"><b>Table 7.3. Lookup method for finding an 
+      alignment(modifieded by knt)</b></font></td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">위치</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">1</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">3</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">5</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">6</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">8</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">9</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">10</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">11</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">서열 A</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">n</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">p</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">t</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">a</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">v</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">f</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">.</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">.</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">.</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">위치</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">1</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">3</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">5</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">6</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">8</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">9</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">10</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">11</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">서열B</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">t</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">r</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">i</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">a</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">p</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">r</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">k</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td colspan="10"> 
+      <div align="center"><font size="2">아미노산 위치</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">차이</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">아미노산</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td colspan="5"> 
+      <div align="center"><font size="2">단백질 A</font></div>
+    </td>
+    <td colspan="5"> 
+      <div align="center"><font size="2">단백질 B</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">위치 A - 위치 B</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">a</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">6</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">6</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">1</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">-1</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">2</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">f</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">8</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">k</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">11</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">n</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">1</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">p</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">9</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">r</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">4</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">3</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">3</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">0</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">3</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">8</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"><font size="2"></font></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2">-5</font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">t</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">5</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">v</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">7</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">-</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">단백질 A</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">n</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">p</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">t</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">a</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">v</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">f</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">|</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">|</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">단백질 B</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">t</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">r</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">i</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">a</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">p</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">r</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">k</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"><font size="2"></font></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">단백질 A</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2" color="#FF0000">-1</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2" color="#FF0000">-2</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2" color="#FF0000">-3</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#FF0000">-4</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2" color="#FF0000">-5</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">n</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">p</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">t</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">a</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">|</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">|</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">|</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+  <tr> 
+    <td width="58"> 
+      <div align="center"><font size="2">단백질 B</font></div>
+    </td>
+    <td width="26"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="21"> 
+      <div align="center"><font size="2">t</font></div>
+    </td>
+    <td width="25"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">r</font></div>
+    </td>
+    <td width="27"> 
+      <div align="center"><font size="2">i</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">a</font></div>
+    </td>
+    <td width="28"> 
+      <div align="center"><font size="2">c</font></div>
+    </td>
+    <td width="32"> 
+      <div align="center"><font size="2">s</font></div>
+    </td>
+    <td width="33"> 
+      <div align="center"><font size="2">p</font></div>
+    </td>
+    <td width="35"> 
+      <div align="center"><font size="2">r</font></div>
+    </td>
+    <td width="30"> 
+      <div align="center"><font size="2">k</font></div>
+    </td>
+    <td width="174"> 
+      <div align="center"><font size="2"></font></div>
+    </td>
+  </tr>
+</table>
+<p><font size="2"><b>FASTA 일치 중요성(significance of FASTA Matches)</b></font></p>
+<p><b><font size="2">FASTA 버젼</font></b></p>
+<p><b><font size="2">낮은 서열 복잡성 영역</font></b></p>
+<p><b><font size="2">FASTA 검색 과정</font></b></p>
+<hr width="90%">
+<p><font color="#FF0000">BLASTA</font></p>
+<p><font color="#000000" size="2">NCBI-BLASTA, Gapped BLASTA or BLASTA, </font><font color="#000000" size="2">WU-BLASTA</font></p>
+<p><font size="2" color="#000000">k-turple : 단백질 3 고정, 핵산 11</font></p>
+<p><font size="2" color="#000000"><b>BLASTA 알고리즘 과정</b></font></p>
+<blockquote> 
+  <p><font size="2">1) low-complexity region 필터(옵션)<br>
+    2) 질의 서열을 3자 길이로 나누어 여러 단어(Word)로 만든다.<br>
+    3) BLOSM62 점수표를 써서 질의 단어에 대한 여러 조합의 단어(20*20*20=8000) 점수를 계산. 염기에서는 일치는 +5, 
+    불일치는 -4(PAM40)을 사용한다.<br>
+    4) Cutoff score(T)를 정하여 이 이하 점수의 상응 단어는 버린다. 약 50개 정도가 남는다.<br>
+    5) 의 과정을 반복하여 모든 질의 서열 단어(코돈과 같고)에 상응하는 단어(안티코돈 같음)와 그 점수를 표로 만든다. 205 아미노산 
+    서열이면 약 50 * 250 = 12,500 단어(안티코돈과 같은)가 나타난다.</font></p>
+  <p><font size="2">6) 자료에서 유사서열을 찾는 효율적인 자려 탐색 트리가만들어진다.<br>
+    7) 각자료 서열에서 질의 단어와 꼭 일치하는 단어를 찾아나가며 발견되면 다음 정렬을 위한 씨앗(seed)로 사용한다.<br>
+    8) (a) 원래의 BLASTA에서는 이 일치 단어의 앞, 뒤로 연장하면서 점수가 증가되면 계속 연장하여 긴 일치 유사서열 부분을 찾는다.<br>
+    8) (b) BLASTA2에서는 낮은 T 값을 써서 더 많은 일치 단어를 찾아 이를 연결한다(fig. 7.4.).</font></p>
+</blockquote>
+<p><font size="2"><img src="img/blast002.gif" width="562" height="425"><br>
+  </font><font size="2">9) Cutoff score &quot;S&quot;보다 높은 HSP(HIgh Scoring Pairs)를 
+  찾는다. &quot;S&quot; 값은 무작위 서열과 비교하여 실험적으로 구하여 significant 한 것을 선정한다. 전체 자로(DB)에서 
+  발견된 HSP를 목록화 한다.</font></p>
+<blockquote>
+  <p><font size="2">10) 각 HSP에 대한 통계학적 중요도를 평가한다. <br>
+    </font></p>
+  <blockquote> 
+    <p><font size="2"> 이때 k, &lambda; 변수가 나타난다. BOSUM62 에 공백벌점 없으면 k=0.14, &lambda;=0.318 
+      <br>
+      p(S&gt;=x) = 1 - exp(-e<sup>-&lambda;(x-u)</sup>) ,u = [log9Km'n')]&lambda<br>
+      E = 1 - e<sup>-p(s&gt;x)D</sup> , DB 서열 길이<br>
+      E = pD (p &lt; 0.1), E = 1 이면 아무 관계가 없는 서열이 자료에서 하나 나타날 수 있다는 뜻이다.</font></p>
+  </blockquote>
+  <p><font size="2">11) 두 개 이상의 HSP 가 합쳐질 경우 신뢰도는 두개의 합으로 평가된다.<br>
+    12) 자료에서 찾아진 HSP 영역(또는 합쳐진 영역)은 질의 서열과 S-W 지역정렬을 하게된다.</font></p>
+</blockquote>
+<p><img src="img/blast003.gif" width="600" height="393"><br>
+  <img src="img/blast004.gif" width="600" height="390"> <br>
+  <img src="img/blast005.gif" width="600" height="406"> </p>
+<p><font size="2"><b>단계별 BLASTA 알고리즘</b></font></p>
+<p><b><font size="2">서열 여과</font></b></p>
+<p><font size="2">아미노산은 X 염기는 N으로 표기된다.</font></p>
+<p><font size="2">반복서열과 낮은 복잡도 서열이 제거된다. 낮은 복잡도 서열은 길이와 서열이 따르며 K=0 이면 가장 낮은 복잡도, 
+  1 이면 가장 높은 값이다.</font></p>
+<blockquote>
+  <p><font size="2">GGGG k = 0, CTGA k = 0.573</font></p>
+</blockquote>
+<p><b><font size="2">다른 BLASTA 프로그램과 옵션</font></b></p>
+<p><img src="img/blast008.gif" width="600" height="489"></p>
+<blockquote>
+  <p><font size="2">1) <a href="ftp://ftp.ncbi.nlm.nih.gov/netblast" target="_blank">BLASTA 
+    CLIENT</a> : BLAST2 서버 연결</font></p>
+  <p><font size="2">2) <a href="ftp://ftp.ncbi.nlm.nih.gov/blast" target="_blank">Stand-alone 
+    BLAST</a> : BLAST 프로그램 실행(Mac., Unix, Win.)</font></p>
+  <p><font size="2">3) BLAST E-mail Server</font></p>
+</blockquote>
+<p><b><font size="2">다른 BLASTA 관련 프로그램</font></b></p>
+<blockquote> 
+  <p><font size="2">1) BEAYTY(BLAST-enhanced alignment utility)</font></p>
+</blockquote>
+<p><img src="img/blast006.gif" width="600" height="403"><br>
+  <img src="img/blast007.gif" width="600" height="232"> </p>
+<blockquote>
+  <p><font size="2">2) Cobbler sequence</font></p>
+  <p><font size="2">3) <a href="http://www.ncbi.nlm.nih.gov/gorf/bl2.html">BLAST2</a> 
+    : 긴 서열을 갖는 pairwise 정렬, 150kb 이상은 추천하지 않음.</font></p>
+</blockquote>
+<hr width="90%">
+<p><font size="3" color="#FF0000">동적 프로그램을 이용한 자료 검색</font></p>
+<p><font size="2"><a href="ftp://ftp.virginia.edu/pub/fasta" target="_blank">SSERCH</a> 
+  : S-W 동적 프로그램 이용, 50-100 배 정도 느림, Unix 서버에서 이용 가능</font></p>
+<p>&nbsp;
+<table width="100%" border="0" cellspacing="1" cellpadding="4">
+  <tr bgcolor="#40778E"> 
+    <td colspan="5"><font color="#FFFFFF"><b>Table 7.7.</b> Examples of guest 
+      Web sites for performing a database search based on the Smith-Waterman dynamic 
+      programming algorithm</font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><b><font size="2">Program</font></b></td>
+    <td rowspan="7"><font size="2"></font></td>
+    <td width="25%"><b><font size="2">Host</font></b></td>
+    <td rowspan="7"><font size="2"></font></td>
+    <td width="50%"><b><font size="2">Web address</font></b></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">BCM Search Launcher (with programming 
+      links to several servers)</font></td>
+    <td width="25%" valign="top"><font size="2">Baylor College of Medicine</font></td>
+    <td width="50%" valign="top"><a href="http://searchlauncher.bcm.tmc.edu/seq-search/protein-search.html" target=_blank><font size="2">http://searchlauncher.bcm.tmc.edu/seq-search/protein-search.html</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">bic-sw<sup>a</sup></font></td>
+    <td width="25%" valign="top"><font size="2">Bic server European Bioinformatics 
+      Institute</font></td>
+    <td width="50%" valign="top"><a href="http://www.ebi.ac.uk/bic_sw/" target=_blank><font size="2">http://www.ebi.ac.uk/bic_sw/</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">MPsearch<sup>b</sup></font></td>
+    <td width="25%" valign="top"><font size="2">National Institute of Agrobiological 
+      Resources, Tsukuba, Japan</font></td>
+    <td width="50%" valign="top"><a href="http://www.dna.affrc.go.jp/htbin/mp_PP.pl" target=_blank><font size="2">http://www.dna.affrc.go.jp/htbin/mp_PP.pl</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">Scanps</font></td>
+    <td width="25%" valign="top"><font size="2">G.Barton, European Bioinformatics 
+      Institute</font></td>
+    <td width="50%" valign="top"><font size="2"><a href="http://barton.ebi.ac.uk" target=_blank>http://barton.ebi.ac.uk</a>; 
+      <a href="http://www.ebi.ac.uk/scanps">http://www.ebi.ac.uk/scanps</a></font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">SSEARCH E-mail server</font></td>
+    <td width="25%" valign="top"><font size="2">DNA Databank of Japan</font></td>
+    <td width="50%" valign="top"><a href="http://www.ddbj.nig.ac.jp/E-mail/homology.html" target=_blank><font size="2">http://www.ddbj.nig.ac.jp/E-mail/homology.html</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">Swat<sup>c</sup></font></td>
+    <td width="25%" valign="top"><font size="2">Phil Green, University of Washington</font></td>
+    <td width="50%" valign="top"><a href="http://www.genome.washington.edu/UWGC/analysistools/swat.cfm" target=_blank><font size="2">http://www.genome.washington.edu/UWGC/analysistools/swat.cfm</font></a></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="5"><font size="2">&nbsp;&nbsp;&nbsp;&nbsp;A comprehensive list 
+      of servers for these types of analyses may be found at <a href="http://restools.sdsc.edu/biotools/biotools1.html" target=_blank>http://restools.sdsc.edu/biotools/biotools1.html</a><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>a</sup> Bic-sw provides a combination of amino 
+      acid scoring matrix and gap penalties and also length-normalized z scores 
+      (similar to FASTA and BLAST) which are most appropriate for resolving more 
+      distantly related sequences.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>b</sup> MPsearch is an extremely fast implementation 
+      of the Smith-Waterman dynamic programming algorithm by J.F. Collins and 
+      S. Sturrock, Biocomputing Resource Unit, the University of Edinburgh, distribution 
+      rights by Oxford Molecular Ltd. An E-mail server is at <a href="http://www.gen-info.osaka-u.ac.jp/" target=_blank>http://www.gen-info.osaka-u.ac.jp/</a>. 
+      Some versions of the MPsearch algorithm at this site use the same penalty 
+      for all gaps, others use gap opening and extension penalties. The former 
+      is designed to find similar sequences in which gaps are less important in 
+      the align-ment, the latter the more distant sequence alignments. An on-line 
+      manual is available at <a href="http://www.dna.affrc.go.jp/htdocs/MPsrch/MPsrchMain.html" target=_blank>http://www.dna.affrc.go.jp/htdocs/MPsrch/MPsrchMain.html</a>. 
+      Current versions of these programs rank the sequences found by two kinds 
+      of scoring systems. A statistical analysis is performed but the scores do 
+      not appear to be length-normalized. Hence, the sensitivity of the program 
+      may not exceed that shown by FASTA (Pearson 1996).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>c</sup> Includes Smith-Waterman and Needleman-Wunsch 
+      search algorithms. Calculates statistical significance using extreme value 
+      statistics (like FASTA and BLAST).</font></td>
+  </tr>
+</table>
+<p>
+<hr width="90%">
+<p><font color="#FF0000">Bayes Blocks Aligner 를 이용한 자료 검색</font></p>
+<p><img src="img/blast010.gif" width="600" height="248"></p>
+<hr width="90%">
+<p><font color="#FF0000">점수표나 프로파일을 사용한 자료 검색</font></p>
+<p><font color="#000000" size="2">1) 다중정렬을 하며 공통적인 서열 패턴을 찾아낸다.<br>
+  </font><font color="#000000" size="2">2) 패턴을 찾아내는 수학적 방법을 사용한다.<br>
+  3) 패턴 자료를 가지고 새로운 자료/서열에서 이 패턴을 찾아본다. updating</font></p>
+<p><font size="2" color="#000000">PSSM(같은 길이, 공백 없음)</font></p>
+<p><font size="2" color="#000000">BLOCK</font></p>
+<p><font color="#FF0000">PSSP 나 서열 프로파일을 사용한 서열 검색</font></p>
+  
+<p><font color="#000000" size="2">(figure 7.10)<br>
+  <img src="img/blast011.gif" width="600" height="523"> </font></p>
+<p>&nbsp;</p>
+<p>&nbsp;
+<table width="100%" border="0" cellspacing="1" cellpadding="4">
+  <tr bgcolor="#40788F"> 
+    <td colspan="5"><font color="#FFFFFF"><b>Table 7.8.</b> Programs and Web sites 
+      for database similarity searches with a regular expression, motif, block, 
+      or profile</font></td>
+  </tr>
+  <tr> 
+    <td colspan="5" valign="top"><b><font size="2">1. Regular Expression and Motifs<sup>a</sup></font></b></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><b><font size="2">Program</font></b></td>
+    <td rowspan="7"><font size="2"></font></td>
+    <td width="25%"><b><font size="2">Database searched</font></b></td>
+    <td rowspan="7"><font size="2"></font></td>
+    <td width="50%"><b><font size="2">Source or location or analysis</font></b></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">EMOTIF Scan</font></td>
+    <td width="25%" valign="top"><font size="2">SwissProt and Genpept</font></td>
+    <td width="50%" valign="top"><a href="http://motif.stanford.edu/emotif/emotif-scan.html" target=_blank><font size="2">http://motif.stanford.edu/emotif/emotif-scan.html</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">Prosite patterns</font></td>
+    <td width="25%" valign="top"><font size="2">SwissProt and TrEMBL</font></td>
+    <td width="50%" valign="top"><a href="http://www.expasy.ch/tools/scnpsit2.html" target=_blank><font size="2">http://www.expasy.ch/tools/scnpsit2.html</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">ISREC pattern-finding service</font></td>
+    <td width="25%" valign="top"><font size="2">SwissProt and non-redundant EMBL 
+      database</font></td>
+    <td width="50%" valign="top"><a href="http://www.isrec.isb-sib.ch/software/PATFND_form.html" target=_blank><font size="2">http://www.isrec.isb-sib.ch/software/PATFND_form.html</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">fpat</font></td>
+    <td width="25%" valign="top"><font size="2">PDB SwissProt Genpept</font></td>
+    <td width="50%" valign="top"><a href="http://stateslab.bioinformatics.med.umich.edu/service/fpat/" target=_blank><font size="2">http://stateslab.bioinformatics.med.umich.edu/service/fpat/</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">PHI-BLAST</font></td>
+    <td width="25%" valign="top"><font size="2">BLAST databases</font></td>
+    <td width="50%" valign="top"><a href="http://www.ncbi.nlm.nih.gov/" target=_blank><font size="2">http://www.ncbi.nlm.nih.gov/</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">MOTIF</font></td>
+    <td width="25%" valign="top"><font size="2">SwissProt, PDB, PIR, PRF, Genes</font></td>
+    <td width="50%" valign="top"><a href="http://www.motif.genome.ad.jp/MOTIF2.html" target=_blank><font size="2">http://www.motif.genome.ad.jp/MOTIF2.html</font></a></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="5" valign="top"><b><font size="2">2. Blocks</font></b></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><b><font size="2">Program</font></b></td>
+    <td rowspan="6"><font size="2"></font></td>
+    <td width="25%"><b><font size="2">Database searched</font></b></td>
+    <td rowspan="6"><font size="2"></font></td>
+    <td width="50%"><b><font size="2">Source or location or analysis</font></b></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">BLOCKS<sup>b</sup></font></td>
+    <td width="25%" valign="top"><font size="2">most databases</font></td>
+    <td width="50%" valign="top"><a href="http://www.blocks.fhcrc.org/blockmkr/make_blocks.html" target=_blank><font size="2">http://www.blocks.fhcrc.org/blockmkr/make_blocks.html</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">MAST<sup>c</sup></font></td>
+    <td width="25%" valign="top"><font size="2">most databases</font></td>
+    <td width="50%" valign="top"><a href="http://meme.sdsc.edu/meme/website/" target=_blank><font size="2">http://meme.sdsc.edu/meme/website/</font></a></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">BLIMPS<sup>d</sup></font></td>
+    <td width="25%" valign="top"><font size="2">locally available databases</font></td>
+    <td width="50%" valign="top"><font size="2">anonymous FTP <a href="ftp://ncbi.nlm.nih.gov/repository/blocks/unix/blimps" target=_blank>ncbi.nlm.nih.gov/repository/blocks/unix/blimps</a></font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">Probe<sup>e</sup></font></td>
+    <td width="25%" valign="top"><font size="2">BLAST databases</font></td>
+    <td width="50%" valign="top"><font size="2">anonymous FTP <a href="ftp://ncbi.nlm.nih.gov/pub/neuwald/probe1.0" target=_blank>ncbi.nlm.nih.gov/pub/neuwald/probe1.0</a></font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">Genefind<sup>f</sup></font></td>
+    <td width="25%" valign="top"><font size="2">PIR</font></td>
+    <td width="50%" valign="top"><a href="http://pir.georgetown.edu/gfserver" target=_blank><font size="2">http://pir.georgetown.edu/gfserver</font></a></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="5" valign="top"><b><font size="2">3. Profiles</font></b></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><b><font size="2">Program</font></b></td>
+    <td rowspan="3"><font size="2"></font></td>
+    <td width="25%"><b><font size="2">Database searched</font></b></td>
+    <td rowspan="3"><font size="2"></font></td>
+    <td width="50%"><b><font size="2">Source or location or analysis</font></b></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">Profilesearch<sup>g</sup></font></td>
+    <td width="25%" valign="top"><font size="2">locally available databases</font></td>
+    <td width="50%" valign="top"><font size="2">anonymous FTP <a href="ftp://ftp.sdsc.edu/pub/sdsc/biology/profile_programs" target=_blank>ftp.sdsc.edu/pub/sdsc/biology/profile_programs</a></font></td>
+  </tr>
+  <tr> 
+    <td width="25%" valign="top"><font size="2">Profile-SS<sup>h</sup></font></td>
+    <td width="25%" valign="top"><font size="2">most databases</font></td>
+    <td width="50%" valign="top"><a href="http://www.psc.edu/general/software/packages/profiless/profiless.html" target=_blank><font size="2">http://www.psc.edu/general/software/packages/<br>
+      profiless/profiless.html</font></a></td>
+  </tr>
+  <tr> 
+    <td colspan="5"> 
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td bgcolor="#40778E"><font size="2"><img src="/graphics/shim.gif" width="1" height="1"></font></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr> 
+    <td colspan="5"><font size="2">&nbsp;&nbsp;&nbsp;&nbsp;These resources search 
+      for similarity to a sequence pattern. Resources for producing patterns from 
+      aligned or unaligned sequences are described in Chapter 4. An individual 
+      sequence may also be searched for matches to a motif database, and this 
+      procedure is discussed in Chapter 9. Additional resources for database searching 
+      are listed in Bork and Gibson (1996).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;A statistical estimate of finding the site by random 
+      chance in a sequence is sometimes but not always given. Reading how these 
+      estimates are derived by the individual programs is strongly recommended. 
+      The statistical theory for sequence alignments described in Chapter 3 can 
+      be used in these types of analyses (Bailey and Gribskov 1998) but may not 
+      always be implemented.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>a</sup> The Scan Web page shows how to compile 
+      a regular expression. Mismatches with the expression are allowed. The Prosite 
+      form of a regular expression is at <a href="http://www.expasy.ch/tools/scnpsit3.html" target=_blank>http://www.expasy.ch/tools/scnpsit3.html</a>. 
+      PHI-BLAST is a BLAST derivative that searches a given sequence for a regular 
+      expression and then searches iteratively for other sequences matching the 
+      pattern found, at each iteration including the newly found sequences to 
+      expand the search.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>b</sup> The BLOCKS server will send a new block 
+      analysis to the MAST server.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>c</sup> MAST is the Motif Alignment and Search 
+      Tool (Bailey and Gribskov 1998). Available protein databases are similar 
+      to those on the BLAST server. It is also possible to search translated nucleotide 
+      sequence databases.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>d</sup> BLIMPS will prepare a PSSM from a motif 
+      and perform a database search with the PSSM (see README file on FTP site).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>e</sup> PROBE (Neuwald et al. 1997) is described 
+      in the text.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>f</sup> The GENEFIND site has the program MOTIFIND 
+      for Motif Identification by Neural Design (Wu et al. 1996). This motif finder 
+      uses a neural network design to generate motifs and a search strategy for 
+      those motifs. The method performed favorably in sensitivity and selectivity 
+      with others such as Blimps and Profilesearch and is in addition very fast. 
+      Neural networks are described in Chapters 8 and 9.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>g</sup> Profilesearch is one of a set of programs 
+      in the GCG suite (see text). It is important to review the parameters of 
+      the program which if used inappropriately can lead to incomplete or low-efficiency 
+      searches (Bork and Gibson 1996).<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<sup>h</sup> A version of Profilesearch running 
+      at the University of Pittsburgh Supercomputing Center.</font></td>
+  </tr>
+</table>
+<p><font size="2" color="#0000FF"><b><a href="http://www.earthlove.co.kr/bioinfo/down/macawz.exe" target="_blank">MACAW</a> 
+  </b></font><font size="2">: 윈도우 O/S 에서 작동, 아미노산 점수표나 gibbs 샘플링 방법에 의한 수학적 방법을 
+  이용하여 정렬하고 Motif(Bolck) 탐색</font></p>
+<p><font size="2"><b>BLOCKS 서버</b></font></p>
+<p><b><font size="2">모티프 정렬 및 검색 도구(MAST)</font></b></p>
+<p><img src="img/blast012.gif" width="600" height="510"><br>
+  <img src="img/blast013.gif" width="600" height="627"> <br>
+</p>
+<hr width="90%">
+<p><font color="#FF0000">기타 서열 자료와 패턴 비교 방법</font></p>
+<p><font size="2"><b>PSI-BLAST</b></font></p>
+<p><img src="img/blast014.gif" width="600" height="483"></p>
+<p><b><font size="2">PHI-BLAST</font></b></p>
+<p><font size="2">알려진 정규식 패턴 이용, Prosite 카타로그</font></p>
+<p><font size="2">[LIVME]-G-E-x-[GAS]-[LIVM]-x(5,11)-R-[STAQ]-A-x-[LIVMA]-x-[STACV]</font></p>
+<p><font size="2"><b>PROBE </b></font></p>
+<p><font size="2">PSIBLAST 와 비슷하나 더 정교한 방법 이용, Bayesian 수학적 접근 사용하여 정렬, Gibbs 
+  샘플링 모델 적용</font></p>
+<hr width="100%" noshade>
+
+<p><a href="http://www.earthlove.co.kr/bioinfo/problems/p71.html" target="_blank">제 
+  7장 문제</a></p>

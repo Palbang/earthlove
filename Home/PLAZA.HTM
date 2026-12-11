@@ -1,0 +1,403 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>하이텔 플라자</title>
+<meta http-equiv="Content-Type" content="text/html; charset=EUC-KR">
+<meta name="description" content="하이텔 플라자">
+<meta http-equiv="keywords" content="HITEL, 하이텔, 한국PC통신, 플라자, plaza">
+<style><!--
+
+A:link { color:navy; text-decoration:none; }
+A:visited { color:navy; text-decoration:none; }
+A:active { color:blue; text-decoration:none; }
+A:hover { color:blue; text-decoration:none; }
+
+.enexen0 { font-family:Arial; font-size:12pt; line-height:110%; }
+.enexen1 { font-family:Arial; font-size:10pt; line-height:100%; color:white}
+.enexkrttl { font-family:굴림체; font-size:10pt; line-height:100%; }
+.enexkrttlgb { font-family:굴림체; color:#555555; font-weight:bold; font-size:10pt; line-height:100%; }
+.enexenttl { font-family:Arial; font-size:10pt; line-height:100%;}
+.enexenttlwb { font-family:Arial; color:white; font-weight:bold; font-size:10pt; line-height:100%;}
+.enexenttlrb { font-family:Arial; color:red; font-weight:bold; font-size:10pt; line-height:100%;}
+.celldata { font-family:굴림체; font-size:10pt; line-height:150%; }
+.celldata2 { font-family:굴림체; font-size:10pt; line-height:150%; }
+.copyright { font-family:'Courier New'; font-size:9pt; line-height:110%; }
+--></style>
+
+<script language="Javascript">
+<!--
+function inputCheck(theForm) {
+	var TargetUrl;
+	removeChar( theForm.xid.value, ' ');
+	if( 4 > theForm.xid.value.length ) {
+		alert( "이용자번호는 4문자 이상입니다." );
+		return false;
+	}
+
+	removeChar( theForm.pwd.value, ' ');
+	if( 4 > theForm.pwd.value.length ) {
+		alert( "비밀번호는 4문자 이상입니다." );
+		return false;
+	}
+
+
+	TargetUrl = "/cgi-bin/weblogin/weblogin_hi.cgi?xid=" +
+				theForm.xid.value +
+				"&pwd=" +
+				theForm.pwd.value;
+
+	window.open(TargetUrl,"HitelUserCheck","width=300,height=160,toolbar=0,directories=0,menubar=0,status=yes,resizable=0,location=0,scrollbars=0,copyhistory=0");
+	return true;
+}
+
+function removeChar( value, ch )
+{
+	/* Remove char - */
+	var str ="";
+	for( var i=0 ; i < value.length ; i++ )
+	{
+		if( value.charAt(i) != ch )
+			str += value.charAt(i);
+	}
+	return str;
+}
+//-->
+</script>
+
+</head>
+
+<body bgcolor="white" text="black" link="blue" vlink="purple" alink="red" marginwidth="5" marginheight="0" leftmargin="0" topmargin="0">
+<p><script language="Javascript"><!--
+function getImage()
+{
+
+	var today = new Date();
+
+	var hour = today.getHours();
+	var min = today.getMinutes();
+	var sec = today.getSeconds();
+	var year = today.getYear();
+	var mon = today.getMonth() + 1;
+	var day = today.getDate();
+
+	var value = "" + year + mon + day + hour + min + sec;
+	var imgValue ="http://www1.hitel.net/cgi-bin/ad/ad_imgLoad.cgi?site=HITEL&pool_name=hitelad1&nocache=";
+	var adImage = "<a href=\"http://www1.hitel.net/cgi-bin/ad/ad_click.cgi\" target=_top>" + "<img src=\"" + imgValue + value + "\" border=1 alt='광 고' width=374 height=48>" + "</a>";
+
+	return adImage;
+}
+
+function setToday()
+{
+
+	var today = new Date();
+
+	var year = today.getYear() + 1900;
+	var mon = today.getMonth() + 1;
+	var date = today.getDate();
+	var day = today.getDay();
+	var szDay = "";
+
+	switch (day) {
+		case 0:
+			szDay = "(일)";
+			break;
+		case 1:
+			szDay = "(월)";
+			break;
+		case 2:
+			szDay = "(화)";
+			break;
+		case 3:
+			szDay = "(수)";
+			break;
+		case 4:
+			szDay = "(목)";
+			break;
+		case 5:
+			szDay = "(금)";
+			break;
+		case 6:
+			szDay = "(토)";
+			break;
+	}
+
+	var strToday = "" + year + ". " + mon + ". " + date + " " + szDay;
+	return strToday;
+}
+//-->
+</script>
+ 
+<div align="center">
+<br>
+
+<!-- 로고, 섹션탭 -->
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr><td rowspan="2" height="30"><a href="/index.html"><img src="/image/199903/toplogo.jpg" width="296" height="30" border="0" alt="HITEL.net"></a></td><td height="4"></td></tr>
+<tr><td align="center" height="26"><a href="/index.html"><img width="63" height="26" src="/image/199903/tap-cen-g.jpg" border="0" alt="center"><a href="/dir/index.html"><img width="83" height="26" src="/image/199903/tap-dir-g.jpg" border="0" alt="directory"></a><a href="/today/index.html"><img width="64" height="26" src="/image/199903/tap-tod-g.jpg" border="0" alt="today"></a><img width="63" height="26" src="/image/199903/tap-pla-r.jpg" alt="plaza"></td>
+</tr>
+</table>
+
+<table width="100%" bgcolor="#e6e6e6" border="0" cellpadding="0" cellspacing="0">
+
+<!-- 레퍼런스 바 -->
+<tr><td colspan="3" width="100%" height="16" align="center" bgcolor="red" class="enexenttl">
+<b><a href="http://www1.hitel.net/download/"><font color="white">Download</font></a>
+&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://jsurf.hitel.net"><font color="white">Jsurf</font></a> 
+&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://atlas.hitel.net"><font color="white">Atlas</font></a> 
+&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://ezshop.hitel.net"><font color="white">EzShop</font></a> 
+&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www1.hitel.net/card/"><font color="white">Greeting Card</font></a></b></font></td></tr>
+
+<!-- 광고, 검색창 -->
+<tr>
+<td width="100%" colspan="2" height="70" bgcolor="white" align="center">
+<script language="Javascript"><!--	
+	document.write(getImage());
+//-->
+</script></td>
+<td width="150" height="70" align="right" bgcolor="#e6e6e6">
+<table width="150" border="0" bgcolor="#e6e6e6">
+<tr><td align="center" valign="middle" class="enexkrttl">
+<img src="/image/199903/search-icon.jpg" width="17" height="16" alt="검색"></td>
+<td valign="middle" class="enexkrttlgb">인터넷 검색</td></tr>
+<tr><td>&nbsp;</td><td valign="middle" class="enexkrttl">
+<FORM name="form" action="/cgi-bin/websearch/search.cgi" method="post">
+<INPUT type="text" name="keyword" size="8" maxlength="30">
+</td></tr><tr><td>&nbsp;</td><td class="celldata">
+    <SELECT name="part">
+    <OPTION selected value="0"> 웹(국내)
+    <OPTION value="1"> 웹(해외)
+    <OPTION value="2"> 신문(국내)
+    <OPTION value="3"> 신문(국외)
+    <OPTION value="4"> 유즈넷 뉴스
+    </SELECT>
+</td></tr></FORM></table>
+</td></tr><!-- 1st Row 시작 -->
+<tr><td width="150" bgcolor="#e6e6e6" valign="top" align="center"><!-- 전자우편 -->
+<table border="0" width="150" cellpadding="2" cellspacing="1">
+<tr><td height="14" bgcolor="red" align="center" class="enexenttlwb">HITEL 전자우편</td></tr>
+<tr><td width="100%" align="center" valign="middle" bgcolor="#E6E6E6" class="celldata">
+<a href="/himail/index.html"><img src="./images/mail.gif" width="69" height="74" border="0" alt="하이텔 전자우편"></a>
+</td></tr></table>
+
+<!-- 1st Row의 1차 경계선 -->
+</td><td width="100%" bgcolor="white" align="center">
+
+<!-- 회원 확인 -->
+<table border="0" width="100%" align="center" cellpadding="2" cellspacing="0">
+<tr><td width="100%" height="14" bgcolor="#ffcc00" align="center" class="enexenttlwb">&nbsp;</td></tr>
+<tr><td bgcolor="white" class="celldata" align="center"><br>
+<form action="'/cgi-bin/weblogin/weblogin.cgi'" METHOD="'POST'">
+하이텔ID &nbsp; <input type="text" name="xid" size="8" Maxlength="9"><br>
+비밀번호 &nbsp; <input type="password" name="pwd" size="8" Maxlength="8"><br><br>
+<input type="button" value=" 확  인 " align="middle" onClick="inputCheck(this.form)">
+<input type="reset" value=" 취  소 " align="middle">
+</form>
+</td></tr></table>
+
+<!-- 1st Row의 2차 경계선 -->
+</td><td width="150" bgcolor="#e6e6e6" valign="top" align="center">
+
+<!-- 날짜, 회원가입, 대화실 -->
+<table border="0" width="150" align="center" cellpadding="2" cellspacing="0">
+<tr><td width="100%" height="14" bgcolor="#ffcc00" align="center" class="enexenttlwb">
+<script language="Javascript">
+<!--	
+	document.write(setToday());
+//-->
+</script>
+</td></tr>
+<tr><td height="120" valign="middle"><br>
+<a href="/hiwentry/"><img src="./images/register.jpg" width="116" height="25" border="0" alt="하이텔 회원가입"></a><br><br>
+<a href="/chat/"><img src="./images/chat.jpg" width="105" height="25" border="0" alt="인터넷 대화실"></a>
+</td></tr></table>
+
+<!-- 1st Row 끝 -->
+</td></tr>
+
+<!-- 2nd Row 시작 -->
+<tr><td width="150" bgcolor="#e6e6e6" valign="top" align="center"><!-- 하이텔 동호회 -->
+<table border="0" width="150" cellpadding="2" cellspacing="0">
+<tr><td height="14" bgcolor="red" align="center" class="enexenttlwb">HITEL 동호회</td></tr></table>
+
+<table border="0" width="150" cellpadding="8" cellspacing="0">
+<tr><td width="100%" bgcolor="#E6E6E6" class="celldata">
+<li><a href="./forum/fsociety.html">사회/종교</a>
+<LI><a href="./forum/flife.html">생활/가정</a>
+<LI><a href="./forum/fculture.html">문화/예술</a> 
+<LI><a href="./forum/fmusic.html">음악/영상</a> 
+<LI><a href="./forum/ffun.html">게임/취미/오락</a> 
+<LI><a href="./forum/fleisure.html">레저/여행</a> 
+<LI><a href="./forum/fsports.html">스포츠</a> 
+<LI><a href="./forum/fstudy.html">학술/교육/투자</a> 
+<LI><a href="./forum/flanguage.html">외국어</a> 
+<LI><a href="./forum/fscience.html">과학/기술</a> 
+<LI><a href="./forum/fhealth.html">의료/건강</a> 
+<LI><a href="./forum/fap.html">컴퓨터 응용</a> 
+<LI><a href="./forum/fos.html">컴퓨터 OS</a> 
+<LI><a href="./forum/fprogram.html">컴퓨터프로그래밍</a> 
+<LI><a href="./forum/fcomm.html">친목/통신</a> 
+<LI><a href="./forum/flocal.html">지역</a> 
+<LI><a href="./forum/fcampus1.html">대학(가-바)</a> 
+<LI><a href="./forum/fcampus2.html">대학(사-아)</a> 
+<LI><a href="./forum/fcampus3.html">대학(자-하)</a> 
+</td></tr></table>
+
+<!-- 2nd Row의 1차 경계선 -->
+</td><td width="100%" bgcolor="white" valign="top" align="center">
+
+<!-- 하이텔 게시판 -->
+<table border="0" width="100%" align="center" cellpadding="2" cellspacing="0">
+<tr><td width="100%" height="14" bgcolor="#ffcc00" align="center" class="enexenttlrb">HITEL 게시판</td></tr>
+<tr><td width="100%" height="210" align="center" valign="top" bgcolor="white" class="celldata">
+<img src="./images/bbs.jpg" width="316" height="200" border="0" alt="하이텔 게시판" usemap="#bbs">
+</td></tr></table>
+
+<!-- 인터넷 플라자 -->
+<table border="0" width="100%" bgcolor="white" align="center" cellpadding="2" cellspacing="0">
+<tr><td colspan="2" width="100%" height="14" bgcolor="#ffcc00" align="center" class="enexenttlrb">인터넷 플라자</td></tr></table>
+
+<table border="0" width="100%" bgcolor="white" cellpadding="2" cellspacing="0">
+<tr><td valign="top" align="center">
+<br>
+<table border="0" align="center" cellpadding="5" cellspacing="0">
+<tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+ <a href="/cgi-bin/supkgweb/supkg_title.cgi?db=supkg01&table=iplaza&menuval=01&title=인터넷+실시간+뉴스&cmd=1">인터넷 실시간 뉴스</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/supkgweb/supkg_title.cgi?db=supkg01&table=iplaza&menuval=02&title=최신동향/신기술&cmd=1">최신동향, 신기술</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/supkgweb/supkg_title.cgi?db=supkg01&table=iplaza&menuval=21&title=인터넷+용어&cmd=1">인터넷 용어</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/supkgweb/supkg_title.cgi?db=supkg01&table=iplaza&menuval=22&title=인터넷+팁&cmd=1">인터넷 팁</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/supkgweb/supkg_title.cgi?db=supkg01&table=iplaza&menuval=31&title=인터넷+영어공부&cmd=1">인터넷 영어공부</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/supkgweb/supkg_title.cgi?db=supkg01&table=iplaza&menuval=32&title=인터넷+진기명기&cmd=1">인터넷 진기명기</a>
+</td></tr></table>
+
+<!------------->
+
+</td><td valign="top" width="50%" class="celldata2">
+<br>
+<table border="0" align="center" cellpadding="5" cellspacing="0">
+<tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/webbbs/nof_title.cgi?db=bbsbbs&table=ibbs1">웹/브라우저 FAQ</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/webbbs/nof_title.cgi?db=bbsbbs&table=ibbs2">플러그인 FAQ</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/webbbs/nof_title.cgi?db=bbsbbs&table=ibbs3">메일/뉴스 FAQ</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/webbbs/nof_title.cgi?db=bbsbbs&table=ibbs4">ftp/gopher/telnet FAQ</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/webbbs/nof_title.cgi?db=bbsbbs&table=ibbs5">HTML/JAVA 광장</a>
+</td></tr><tr><td valign="top">
+<img src="/image/199903/3rd-on.gif" width="9" height="11">
+</td><td valign="top" class="celldata2">
+<a href="/cgi-bin/webbbs/nof_title.cgi?db=bbsbbs&table=ibbs6">서로 묻고 가르쳐줍시다</a>
+</td></tr></table>
+<br>
+</td></tr></table>
+
+<!-- 2nd Row의 2차 경계선 -->
+</td><td width="150" bgcolor="#e6e6e6" valign="top" align="center">
+
+<!-- 큰마을 핫이슈 -->
+<table border="0" width="150" cellpadding="2" cellspacing="0">
+<tr><td height="14" bgcolor="#adadad" align="center" class="enexenttlwb">오늘의  핫이슈</td></tr></table>
+
+<table border="0" width="150" cellpadding="5" cellspacing="0">
+<tr><td width="100%" bgcolor="#E6E6E6" align="center" class="celldata">
+<table border="0" width="135" cellpadding="2" cellspacing="0">
+<TR><TD width="10" class="celldata" valign=top> <IMG src="/image/199903/dot.gif" width="4" height="4"></TD>
+<TD class="celldata"><a href="http://www1.hitel.net/cgi-bin/hibbs/hibbs_title.cgi/?db=bbs03&table=plaza&cmd=lt&achkey1=연금&max=83091">
+국민연금시행 연기한다는 소식이
+</A></TD></TR>
+<TR><TD width="10" class="celldata" valign=top> <IMG src="/image/199903/dot.gif" width="4" height="4"></TD>
+<TD class="celldata"><a href="http://www1.hitel.net/cgi-bin/hibbs/hibbs_title.cgi/?db=bbs03&table=plaza&cmd=lt&achkey1=대신문&max=83091">
+또 하나의 언론 대학신문 현주소
+</A></TD></TR>
+<TR><TD width="10" class="celldata" valign=top> <IMG src="/image/199903/dot.gif" width="4" height="4"></TD>
+<TD class="celldata"><a href="http://www1.hitel.net/cgi-bin/hibbs/hibbs_title.cgi/?db=bbs03&table=plaza&cmd=lt&achkey1=의보수&max=83091">
+의보수가 인상 불만의 목소리 커
+</A>
+...(하이텔 뉴스인플라자 nip)
+</TD></TR>
+</table>
+</td></tr></table>
+<br><br>
+<!-- 핫이슈 토론 -->
+<table border="0" width="150" cellpadding="2" cellspacing="0">
+<tr><td height="14" bgcolor="#adadad" align="center" class="enexenttlwb">핫이슈 토론</td></tr>
+<tr><td width="100%" bgcolor="#E6E6E6" class="celldata">
+<br><p align="center" class="enexkrttlgb">
+표절가수들이<br>다시 돌아온다</p>
+가요계의 고질적병 중 하나인 표절, 하지만 우린 그것에 너무 관대한 건 아닌지, 근본적인 해결방안을 생각할 때다. (하이텔 newconf / 2527)
+</td></tr></table>
+
+<br>
+
+<!-- 플라자 칼럼 -->
+<!--
+<table border="0" width="150" cellpadding="2" cellspacing="0">
+<tr><td height="14" bgcolor="#adadad" align="center" class="enexenttlwb">플라자 칼럼</td></tr>
+<tr><td width="100%" bgcolor="#E6E6E6" class="celldata">
+
+<br><p align="center" class="enexkrttlgb">'목욕탕'에서 만난  조선일보 사람들</p>
+회사 근처에 목욕탕이 몇개 있는데, 출근전이나 퇴근후 또는 점심시간을 이용하여 목욕하려고 들어가면 인근에 있는 '조선일보' 사람들을 심심챦게
+<a href="http://www3.hitel.net/ip/event/hp/plaza/netcol990304.html">...next</a>
+</td></tr></table>
+-->
+
+
+<!-- 2nd Row 끝 -->
+</td></tr>
+
+<!-- Bottom Row -->
+<tr><td colspan="3" width="100%" height="14" align="center" bgcolor="#ffcc00">&nbsp;</td></tr>
+
+</table>
+
+<br>
+<p align="center" class="celldata">
+<a href="/index.html"><font color="gray">HOME</font></a> <font color="orange">|</font> <a href="http://www1.hitel.net/cgi-bin/guestbook/guest_title.cgi?db=sig11&table=guest"><font color="gray">방명록</font></a> <font color="orange">|</font> <a href="http://www.hitel.net/internet/internetguide/internet/"><font color="gray">인터넷 가이드</font></a> <font color="orange">|</font> <a href="http://www1.hitel.net/faq/"><font color="gray">FAQ</font></a> <font color="orange">|</font> <a href="/about/index.html"><font color="gray">About HITEL</font></a></p>
+<p align="center" class="copyright">
+<font color="gray">Copyright Korea PC Telecom Co., Ltd. All rights reserved
+</font></p>
+<CENTER>
+<A href="http://www1.hitel.net" target=_top><IMG src="/image/199903/side-logo.jpg" width=119 height=26 border=0></A>
+<BR><BR>
+</CENTER>
+<map name="bbs">
+<area shape="rect" alt="feel" coords="98,0,201,70" href="./bbs/feel.html">
+<area shape="rect" alt="square.html" coords="2,68,93,162" href="./bbs/square.html">
+<area shape="rect" alt="plaza" coords="96,73,199,157" href="/cgi-bin/hibbs/hibbs_title.cgi?db=bbs03&table=plaza">
+<area shape="rect" alt="hobby" coords="201,72,314,153" href="./bbs/hobby.html">
+<area shape="rect" alt="life" coords="95,159,219,198" href="./bbs/life.html">
+<area shape="default" nohref>
+</map>
+
+
+</body>
+</html>

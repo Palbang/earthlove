@@ -1,0 +1,101 @@
+<html>
+<head>
+<title>생물 이야기 표제</title>
+<script language="JavaScript">
+<!--
+function showSubMenu(currMenu)
+{
+	thisMenu = eval("document.all." + currMenu + ".style")
+	if (thisMenu.display == "block")
+	{
+		thisMenu.display = "none";
+	}
+	else
+	{
+		thisMenu.display = "block";
+	}
+}
+//-->
+</script>
+<style type="TEXT/CSS">
+<!--
+A.mainmenu
+{
+	color="#000000";
+	text-decoration:none;
+	font:15px;
+	font:Verdana,Arial,Helvetica,sans-serif;
+	font-weight:bold;
+}
+A.submenu
+{
+	color="#0000ff";
+	text-decoration:none;
+	font:13px;
+	font:Verdana,Arial,Helvetica,sans-serif;
+	font-weight:none;
+}
+#menu1
+{
+	display:none;
+	margin-left:20px;
+}
+#menu2
+{
+	display:none;
+	margin-left:20px;
+}
+#menu3
+{
+	display:none;
+	margin-left:20px;
+}
+//-->
+</style>
+</head>
+
+<body bgcolor="#ffffcc" >
+<p>
+<br>
+<a href="../mainmn.html" target="_top"> <img src="bioninli0.jpg"  alt="Home again!" border=0></a>
+<p>
+<br>
+
+<a href="#imsi" CLASS = "mainmenu" onClick="showSubMenu('menu1')"> <img src="bioninli1.jpg"  alt="강의 요약" border=0></a>
+<br>
+<span id = "menu1">
+<a href="bionin1.html" target="_top" class="submenu">&nbsp;&nbsp;생물과 산업</a><br>
+<a href="bionin2.html" target="_top" class="submenu">&nbsp;&nbsp;생명의 흐름</a><br>
+<a href="bionin3.html" target="_top" class="submenu">&nbsp;&nbsp;유전자 조작</a><br>
+<a href="microind.html" target="_top" class="submenu">&nbsp;&nbsp;미생물 산업</a><br>
+</span>
+<p>
+
+<a href="#imsi" class="mainmenu" onClick="showSubMenu('menu2')"> <img src="bioninli2.jpg"  alt="생물학을 발전 시킨 사람들" border=0></a>
+<br>
+<span id ="menu2">
+<a href="insulin/dm22inh.html" target="_top" class="submenu">&nbsp;&nbsp;밴팅과 베스트</a>
+<br>
+<a href="Dna/do53dn.html" target="_top" class="submenu">&nbsp;&nbsp;왓슨과 크릭</a>
+<br>
+<a href="aceton/cheim.html" target="_top" class="submenu">&nbsp;&nbsp;하임 바이츠만</a>
+<br>
+</span>
+<p>
+<a href="#imsi" class="mainmenu" onClick="showSubMenu('menu3')"> <img src="bioninli3.jpg"  alt="비디오 이야기" border=0></a>
+<br>
+<span id = "menu3">
+<a href="bbcspc1.html" target="_top" class="submenu">&nbsp;&nbsp;미생물, 게놈</a>
+<br>
+<a href="bbcspc2.html" target="_top" class="submenu">&nbsp;&nbsp;발생, 진화</a>
+<br>
+<a href="bbcspc3.html" target="_top" class="submenu">&nbsp;&nbsp;유전병, 암</a>
+<br>
+<a href="bbcspc4.html" target="_top" class="submenu">&nbsp;&nbsp;형질전환동물</a>
+<br>
+<a href="kbssp1.html" target="_top" class="submenu" title="G.M.O">&nbsp;&nbsp;유전자변형.. </a>
+<br>
+</span>
+
+</body>
+</html>

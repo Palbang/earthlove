@@ -1,0 +1,34 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function click(e)
+			{
+				return document.myForm.button1.handleEvent(e);
+			}
+			function button1Click()
+			{
+				alert("버튼 1에서 발생한 이벤트");
+				return true;
+			}
+			function button2Click()
+			{
+				alert("버튼 2에서 발생한 이벤트");
+				return true;
+			}
+			document.captureEvents(Event.CLICK);
+			document.onClick = click;
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Event 잡기 예제 </H1>
+		<FORM NAME="myForm">
+			<INPUT TYPE="button" NAME="button1" VALUE="버튼 1" onClick="button1Click()">
+			<INPUT TYPE="button" NAME="button2" VALUE="버튼 2" onClick="button2Click()">
+		</FORM>
+	</BODY>
+</HTML>

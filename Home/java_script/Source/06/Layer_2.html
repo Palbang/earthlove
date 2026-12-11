@@ -1,0 +1,41 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			cnt = 10;
+			function Start()
+			{
+				Left=document.myLayer.left;
+				if(Left > 680)
+				{
+					cnt = -10;
+				}
+				if(Left < 10)
+				{
+					cnt = 10;
+				}
+				document.myLayer.left = Left + cnt;
+				Timer = setTimeout("Start()", 100);
+			}
+			function Stop()
+			{
+				clearTimeout(Timer);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 단추를 누르면 레이어가 이동될 것입니다.<P>	
+		<LAYER ID="myLayer" TOP = 150 LEFT = 10 WIDTH = 100 HEIGHT = 50 BGCOLOR="yellow">
+		반가와요.
+		</LAYER>
+		<FORM>
+			<INPUT TYPE="button" VALUE="시작" onClick="Start()">
+			<INPUT TYPE="button" VALUE="끝냅시다" onClick="Stop()">
+		</FORM>
+	</BODY>
+</HTML>

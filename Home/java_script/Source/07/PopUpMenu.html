@@ -1,0 +1,152 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			팝업 메뉴
+		</TITLE>
+		<SCRIPT>
+			<!--
+			function OnMenu(currentMenu)
+			{
+				for( i = 1; i <= 5; i++)
+				{
+					menu = eval("document.all.menu" + i + ".style");
+					menu.visibility = "hidden";
+				}
+				menu = eval("document.all." + currentMenu + ".style");
+				menu.visibility = "Visible";
+				menu.pixelLeft = event.clientX + 20;
+			}
+			function MouseLocationCheck(e)
+			{
+				yLocation = window.event.y;
+				if(yLocation > 200)
+				{
+					for( i = 1; i <= 5; i++)
+					{
+						menu = eval("document.all.menu" + i + ".style");
+						menu.visibility = "hidden";
+					}
+				}
+			}
+			document.onmousemove = MouseLocationCheck;
+			//-->
+		</SCRIPT>
+		<STYLE>
+			<!--
+			A.mainmenu
+			{
+				color : "#000000";
+				text-decoration:none;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:bold;
+			}
+			A.submenu
+			{
+				color:"#FFFFFF";
+				font:11px;
+				text-decoration:none;
+			}
+			A:Hover
+			{
+				color:"#FF0000";
+				text-decoration:none;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY>
+		<CENTER>
+		<A HREF = "#imsi" CLASS = "mainmenu" onMouseOver = "OnMenu('menu1')">
+			언론사</A>
+		<DIV ID = "menu1" STYLE = "position:absolute; visibility:hidden; top:30">
+			<TABLE BORDER = "1" CELLPADDING = "5" CELLSPACING = "1"
+				BGCOLOR = "#000000">
+				<TR><TD><A HREF = "http://www.joins.com" CLASS = "submenu">
+					중앙일보</A></TD></TR>
+				<TR><TD><A HREF = "http://www.donga.com" CLASS = "submenu">
+					동아일보</A></TD></TR>
+				<TR><TD><A HREF = "http://www.chosun.com" CLASS = "submenu">
+					조선일보</A></TD></TR>
+				<TR><TD><A HREF = "http://www.khan.co.kr" CLASS = "submenu">
+					경향신문</A></TD></TR>
+				<TR><TD><A HREF = "http://www.hk.co.kr" CLASS = "submenu">
+					한국일보</A></TD></TR>
+			</TABLE>
+		</DIV>
+		<A HREF = "#imsi" CLASS = "mainmenu" onMouseOver = "OnMenu('menu2')">
+			IPS 업체</A>
+		<DIV ID = "menu2" STYLE = "position:absolute; visibility:hidden; top:30">
+			<TABLE BORDER = "1" CELLPADDING = "5" CELLSPACING = "1"
+				BGCOLOR = "#000000">
+				<TR><TD><A HREF = "http://channel.shinbiro.com" CLASS = "submenu">
+					신비로</A></TD></TR>
+				<TR><TD><A HREF = "http://www.netsgo.com" CLASS = "submenu">
+					레츠고</A></TD></TR>
+				<TR><TD><A HREF = "http://www.channeli.net" CLASS = "submenu">
+					채널아이</A></TD></TR>
+				<TR><TD><A HREF = "http://www.unitel.co.kr" CLASS = "submenu">
+					유니텔</A></TD></TR>
+				<TR><TD><A HREF = "http://www.chollian.net" CLASS = "submenu">
+					천리안</A></TD></TR>
+			</TABLE>
+		</DIV>
+		<A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu3')">
+			한글 검색 엔진</A>
+		<DIV ID = "menu3" STYLE = "position:absolute; visibility:hidden; top:30">
+			<TABLE BORDER = "1" CELLPADDING = "5" CELLSPACING = "1"
+				BGCOLOR = "#000000">
+				<TR><TD><A HREF = "http://www.simmani.com" CLASS = "submenu">
+					심마니</A></TD></TR>
+				<TR><TD><A HREF = "http://www.kachi.com" CLASS = "submenu">
+					까치네</A></TD></TR>
+				<TR><TD><A HREF = "http://www.mochanni.com" CLASS = "submenu">
+					미스다찾니</A></TD></TR>
+				<TR><TD><A HREF = "http://www.hanmir.com" CLASS = "submenu">
+					한미르</A></TD></TR>
+				<TR><TD><A HREF = "http://www.naver.com" CLASS = "submenu">
+					네이버</A></TD></TR>
+			</TABLE>
+		</DIV>
+		<A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu4')">
+			영문 검색 엔진</A>
+		<DIV ID = "menu4" STYLE = "position:absolute; visibility:hidden; top:30">
+			<TABLE BORDER = "1" CELLPADDING = "5" CELLSPACING = "1"
+				BGCOLOR = "#000000">
+				<TR><TD><A HREF = "http://www.altavista.com" CLASS = "submenu">
+					알타비스타</A></TD></TR>
+				<TR><TD><A HREF = "http://www.excite.com" CLASS = "submenu">
+					엑사이트</A></TD></TR>
+				<TR><TD><A HREF = "http://www.lycos.com" CLASS = "submenu">
+					라이코스</A></TD></TR>
+				<TR><TD><A HREF = "http://www.yahoo.com" CLASS = "submenu">
+					야후</A></TD></TR>
+				<TR><TD><A HREF = "http://magellan.excite.com" CLASS = "submenu">
+					마젤란</A></TD></TR>
+			</TABLE>
+		</DIV>
+		<A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu5')">
+			홈 쇼핑 업체</A>
+		<DIV ID = "menu5" STYLE = "position:absolute; visibility:hidden; top:30">
+			<TABLE BORDER = "1" CELLPADDING = "5" CELLSPACING = "1"
+				BGCOLOR = "#000000">
+				<TR><TD><A HREF = "http://www.hansolcs.co.kr" CLASS = "submenu">
+					한솔 CS 클럽</A></TD></TR>
+				<TR><TD><A HREF = "http://www.isarang.com" CLASS = "submenu">
+					아이사랑</A></TD></TR>
+				<TR><TD><A HREF = "http://www.art2000.co.kr" CLASS = "submenu">
+					아트 2000</A></TD></TR>
+				<TR><TD><A HREF = "http://shinbimall.com" CLASS = "submenu">
+					신비몰</A></TD></TR>
+				<TR><TD><A HREF = "http://www.ebye.com" CLASS = "submenu">
+					e-Bye</A></TD></TR>
+			</TABLE>
+		</DIV>
+		<H1> 메뉴에 마우스를 가져가면 팝업 메뉴가 나옵니다. </H1>
+		<IMG SRC="Image_23.gif">
+		<BR><BR><BR><BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		Copyright@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

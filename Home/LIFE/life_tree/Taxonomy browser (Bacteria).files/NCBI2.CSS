@@ -1,0 +1,99 @@
+.TEXT {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 90%
+}
+.TEXTWIDE {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 90%
+}
+.medium1 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%
+}
+.medium2 {
+	FONT-FAMILY: verdana; FONT-SIZE: 75%
+}
+.medium3 {
+	FONT-FAMILY: courier; FONT-SIZE: 75%
+}
+.medium4 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%; FONT-STYLE: italic
+}
+.GUTTER1 {
+	COLOR: #ffcc66; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%
+}
+.GUTTER2 {
+	COLOR: #ccccff; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%
+}
+.GUTTER3 {
+	COLOR: #ffffff; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%; TEXT-DECORATION: none
+}
+A {
+	COLOR: #0033cc
+}
+A.BOOK {
+	COLOR: #085a29; FONT-WEIGHT: bold
+}
+A.BAR {
+	COLOR: #ffffff; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%; TEXT-DECORATION: none
+}
+A.HELPBAR {
+	COLOR: #000000; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%; TEXT-DECORATION: none
+}
+A.GUTTER {
+	COLOR: #ffffff; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%; TEXT-DECORATION: none
+}
+A.GUTTER1 {
+	COLOR: #ffcc66; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%; TEXT-DECORATION: none
+}
+A.GUTTER2 {
+	COLOR: #ccccff; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%; TEXT-DECORATION: none
+}
+A.GUTTER3 {
+	COLOR: #ffffff; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%; TEXT-DECORATION: none
+}
+A.BUTTON {
+	COLOR: #000000; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%; TEXT-DECORATION: none
+}
+H1 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 125%; FONT-WEIGHT: bold
+}
+.H1 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 125%; FONT-WEIGHT: bold
+}
+H2 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 125%; FONT-WEIGHT: bold
+}
+.H2 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 125%; FONT-WEIGHT: bold
+}
+H3 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 100%; FONT-WEIGHT: bold
+}
+.H3 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 100%; FONT-WEIGHT: bold
+}
+H4 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 100%; FONT-WEIGHT: bold
+}
+.H4 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 100%; FONT-WEIGHT: bold
+}
+H5 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%; FONT-STYLE: italic; FONT-WEIGHT: bold
+}
+.H5 {
+	FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%; FONT-STYLE: italic; FONT-WEIGHT: bold
+}
+.pmlinka {
+	COLOR: #336699; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%; FONT-WEIGHT: bold; TEXT-ALIGN: center; TEXT-DECORATION: none; VERTICAL-ALIGN: baseline
+}
+.pmlinkna {
+	COLOR: #336699; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 85%; TEXT-ALIGN: center; TEXT-DECORATION: none; VERTICAL-ALIGN: baseline
+}
+.taba {
+	BACKGROUND: #ffffff; TEXT-ALIGN: center; VERTICAL-ALIGN: baseline
+}
+.tabna {
+	BACKGROUND: #cccccc; TEXT-ALIGN: center; VERTICAL-ALIGN: baseline
+}
+.dblinks {
+	COLOR: #336699; FONT-FAMILY: arial,helvetica,sans-serif; FONT-SIZE: 75%; TEXT-DECORATION: none
+}

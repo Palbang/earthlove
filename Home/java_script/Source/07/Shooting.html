@@ -1,0 +1,65 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			나잡아 봐라.
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			var level = 500;
+			var count = 0;
+			var shot = 0;
+			function Init()
+			{
+				screenX = screen.availWidth - 150;
+				screenY = screen.availHeight - 200;
+				imageX = Math.round(Math.random() * screenX);
+				imageY = Math.round(Math.random() * screenY);
+				Merong.style.pixelLeft = imageX;
+				Merong.style.pixelTop = imageY;
+				if ((count % 10) == 0 && (count != 0))
+				{
+					level -= 10;
+				}
+				timerID = setTimeout("Init()", level);
+			}
+			function Shot()
+			{
+				alert("<== Very Good ==>");
+				shot++;
+			}
+			function Count()
+			{
+				count++;
+			}
+			function Score()
+			{
+				count--;
+				percent = Math.round(eval(shot * 100 / count));
+				str = "당신의 점수를 알려드리겠습니다.\n";
+				str += "시도한 회수 : \t" + count + "회\n";
+				str += "잡은 회수 : \t" + shot + "회\n";
+				str += "그래서 당신은 " + percent + "% 성공했습니다.";
+				alert(str);
+			}
+			//-->
+		</SCRIPT>
+		<STYLE>
+			<!--
+			#Merong
+			{
+				position: absolute;
+				cursor: hand;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY onMouseDown = "Count()" onLoad = "Init()">
+		<CENTER>
+		<H1>나잡아 봐라 게임입니다.</H1>
+		<FONT SIZE = 4 COLOR = "red">
+		<A NAME = "#imsi" STYLE = "cursor:hand" onClick = "Score()">SCORE</A>
+		</FONT>
+		</CENTER>
+		<IMG SRC = "ShootImage.gif" ID = "Merong" onMousedown="Shot()">
+	</BODY>
+</HTML>

@@ -1,0 +1,38 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			var str;
+			function mouseDown(e)
+			{
+				str = "이벤트 종류는 " + e.type + " 입니다.\n";
+				if(e.which == 1)
+				{
+					str = str + "왼쪽 단추가 눌러졌습니다.\n";
+		                }
+			        else if(e.which == 3)
+				{
+			                str = str + "오른쪽 단추가 눌러졌습니다.\n";
+		                }
+				switch (e.modifiers)
+				{
+					case 1 : str = str + "Alt키가 같이 눌려졌습니다.\n";break;
+					case 2 : str = str + "Ctrl키가 같이 눌려졌습니다.\n";break;
+					case 4 : str = str + "Shift키가 같이 눌려졌습니다.\n";break;
+				}
+		                str = str + "페이지상의 위치 : [" + e.pageX + " , " + e.pageY + "]\n";
+		                str = str + "화면상의   위치 : [" + e.screenX + " , " + e.screenY + "]\n";
+				alert(str);
+		                return true;
+		         }
+		         document.onMouseDown = mouseDown;
+ 			 //-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Event 객체 예제 </H1>
+	</BODY>
+</HTML>

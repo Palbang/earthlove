@@ -1,0 +1,45 @@
+<?
+include "header.inc"; 
+     
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT sid, id, div, name, dept, email,homepage, attend, report, midexam, finalexam, total, final_eval, passwd FROM $code where div = '$div'"; 
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+$tno = mysql_num_rows($result);
+$sw = 1;
+for ($i = 1; $i <= $tno*2; $i++) 
+{
+if($sw == 1)
+{
+$id = 'id'.$i;
+$attend = 'attend'.$i;
+$report = 'report'.$i;
+$midexam = 'midexam'.$i;
+$finalexam = 'finalexam'.$i;
+$s_id = $$id;
+$s_attend = $$attend;
+$s_report = $$report;
+$s_midexam = $$midexam;
+$s_finalexam = $$finalexam;
+$total = $s_attend + $s_report + $s_midexam + $rs_finalexam;
+if ($s_report)
+{
+$query = "update $code set attend='$s_attend', report='$s_report' where id='$s_id'";
+$result = mysql_query($query, $sock);
+if (!$result) {
+   error("QUERY_ERROR");
+   exit;
+   }
+}
+}
+if($sw==1) { $sw = 2; }
+else {$sw = 1; }
+}
+echo "OK! Correction Succeeded!";
+?>

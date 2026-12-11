@@ -1,0 +1,343 @@
+<html>
+<head>
+<STYLE>
+BODY
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    COLOR: #ffffff;
+    FONT-FAMILY: Arial;
+    FONT-SIZE: 1em;
+    LINE-HEIGHT: 1em
+}
+.mnContainer
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    LEFT: 11px;
+    POSITION: relative;
+    TOP: 15px;
+    Z-INDEX: 2
+}
+.mnSection
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    POSITION: absolute;
+    WIDTH: 100px
+}
+.mnTitle
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    BORDER-BOTTOM: #000000 solid 1px;
+    BORDER-LEFT: #ffffff solid 1px;
+    BORDER-RIGHT: #000000 solid 1px;
+    BORDER-TOP: #ffffff solid 1px;
+    COLOR: #222222;
+    CURSOR: hand;
+    FONT-FAMILY: 굴림;
+    FONT-SIZE: 10pt;
+    HEIGHT: 18px;
+    POSITION: absolute;
+    TEXT-ALIGN: center;
+    WIDTH: 90px
+}
+.mnItem
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    BORDER-BOTTOM: #E3E3E3 solid 1px;
+    BORDER-LEFT: #E3E3E3 solid 1px;
+    BORDER-RIGHT: #E3E3E3 solid 1px;
+    BORDER-TOP: #E3E3E3 solid 1px;
+    COLOR: 009999;
+    CURSOR: hand;
+    FONT-FAMILY: 굴림체;
+    FONT-SIZE: 10pt;
+    HEIGHT: 18px;
+    POSITION: absolute;
+    WIDTH: 90px
+}
+.mnItemHot
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    BORDER-BOTTOM: #000000 solid 1px;
+    BORDER-LEFT: #ffffff solid 1px;
+    BORDER-RIGHT: #000000 solid 1px;
+    BORDER-TOP: #ffffff solid 1px;
+    COLOR: 0066CC;
+    CURSOR: hand;
+    FONT-FAMILY: 굴림체;
+    FONT-SIZE: 10pt;
+    HEIGHT: 18px;
+    POSITION: absolute;
+    WIDTH: 90px
+}
+.mnItemActive
+{
+    BACKGROUND-COLOR: #dddddd;
+    BORDER-BOTTOM: #ffffff solid 1px;
+    BORDER-LEFT: #000000 solid 1px;
+    BORDER-RIGHT: #ffffff solid 1px;
+    BORDER-TOP: #000000 solid 1px;
+    COLOR: 009999;
+    CURSOR: hand;
+    FONT-FAMILY: 굴림체;
+    FONT-SIZE: 10pt;
+    HEIGHT: 18px;
+    POSITION: absolute;
+    WIDTH: 90px
+}
+.mnItemActiveHot
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    BORDER-BOTTOM: #ffffff solid 1px;
+    BORDER-LEFT: #000000 solid 1px;
+    BORDER-RIGHT: #ffffff solid 1px;
+    BORDER-TOP: #000000 solid 1px;
+    COLOR: 0066CC;
+    CURSOR: hand;
+    FONT-FAMILY: 굴림;
+    FONT-SIZE: 10pt;
+    HEIGHT: 18px;
+    POSITION: absolute;
+    WIDTH: 90px
+}
+.mnItemBlank
+{
+    BACKGROUND-COLOR: #E3E3E3;
+    BORDER-BOTTOM: #E3E3E3 solid 1px;
+    BORDER-LEFT: #E3E3E3 solid 1px;
+    BORDER-RIGHT: #E3E3E3 solid 1px;
+    BORDER-TOP: #E3E3E3 solid 1px;
+    HEIGHT: 18px;
+    POSITION: absolute;
+    WIDTH: 90px
+}
+A.fav
+{
+    COLOR: #ffffff;
+    FONT-FAMILY: Arial, Helvetica;
+    FONT-SIZE: 0.8em
+}
+.fav
+{
+    COLOR: #ffffff;
+    FONT-FAMILY: Arial, Helvetica;
+    FONT-SIZE: 0.8em
+}
+</STYLE>
+</head>
+
+<script>
+<!--
+var mlMaxMenus = 4;				
+var moActiveItem, mlAbsBot;		
+var mlInterval = 0;
+var maoSubMenus = new Array();	
+
+function SubMenu(Name,Ref,Max) {
+	this.name = Name;
+	this.ref = Ref;
+	this.max = Max;
+	this.move = false;
+	this.pos = 1;
+	this.item = new Array;
+}
+
+function Setup() {
+	var lCount, lNum;
+	
+	maoSubMenus[0] = new SubMenu("1_",id1_Container,15);maoSubMenus[1] = new SubMenu("2_",id2_Container,15);maoSubMenus[2] = new SubMenu("3_",id3_Container,15);maoSubMenus[3] = new SubMenu("4_",id4_Container,15);maoSubMenus[4] = new SubMenu("5_",id5_Container,15);
+	
+	for (lNum = 0; lNum <= mlMaxMenus; lNum++) {
+		eval("maoSubMenus[lNum].item[0] = idMn" + maoSubMenus[lNum].name);
+		for (lCount = 1; lCount <= maoSubMenus[lNum].max; lCount++)	{ 
+		   eval("maoSubMenus[lNum].item[lCount] = id" + maoSubMenus[lNum].name + lCount);
+		}
+	}
+	
+	mlAbsBot = (idMenuContainer.style.posHeight - 24) - (18 * mlMaxMenus);
+
+	showMenu(0);
+	moActiveItem = id1_1;	
+
+}
+
+function moveMenu() {
+	var lCount, lNum, bAll;
+	bAll = false;
+	for (lNum = 1; lNum <= mlMaxMenus; lNum++) {
+		bAll = (bAll || maoSubMenus[lNum].move);
+		if (maoSubMenus[lNum].move) {
+			if (maoSubMenus[lNum].pos == 1) {
+				maoSubMenus[lNum].ref.style.posTop += 18;
+				lCount = Math.round((324 - (maoSubMenus[lNum].ref.style.posTop - 4)) / 18);
+				if (lCount <= maoSubMenus[lNum].max && lCount > 0) maoSubMenus[lNum].item[lCount].style.display = "none";
+				if (maoSubMenus[lNum].ref.style.posTop >= (mlAbsBot + (lNum * 18))) {
+					maoSubMenus[lNum].move = false;
+					maoSubMenus[lNum].pos = 0;
+				}
+			} else {
+				maoSubMenus[lNum].ref.style.posTop -= 18;
+				lCount = Math.round((324 - (maoSubMenus[lNum].ref.style.posTop - 4) - 18) / 18);
+				if (lCount <= maoSubMenus[lNum].max && lCount > 0) maoSubMenus[lNum].item[lCount].style.display = "";
+				if (maoSubMenus[lNum].ref.style.posTop <= (4 + (lNum * 18))) {
+					maoSubMenus[lNum].move = false;
+					maoSubMenus[lNum].pos = 1;
+				}
+			}
+		}
+	}
+	if (!bAll) {
+		window.clearInterval(mlInterval);
+		mlInterval = 0;
+	}
+}
+
+function showMenu(lNum) {
+
+	var lCount;
+
+	for (lCount = 1; lCount <= mlMaxMenus; lCount++) {
+		if (lCount > lNum) {
+			maoSubMenus[lCount].move = maoSubMenus[lCount].pos;
+		} else {
+			maoSubMenus[lCount].move = (!maoSubMenus[lCount].pos);
+		}
+	}
+         //여기에 주어진 10을 높은 숫자로 지정하면 메뉴의 열리는 속도가 느려집니다.
+	mlInterval = window.setInterval("moveMenu()", 100);	
+}
+
+function mOver(oItem) {
+	var szName = oItem.className
+	if (mlInterval) return false;
+	if (szName.indexOf("Hot") < 1) {
+		oItem.className = szName + "Hot";
+	}
+}
+
+function mOut(oItem) {
+	var szName = oItem.className
+	if (szName.indexOf("Hot") > 0) {
+		oItem.className = szName.substring(0,szName.length - 3);
+	}
+}
+
+function mActive(oItem) {
+	moActiveItem.className = "mnItem";
+	oItem.className = "mnItemActive";
+	moActiveItem = oItem;
+}
+
+function navTo(oItem,szURL,bNewWin) {
+	mActive(oItem);
+	if (bNewWin) 
+		window.open(szURL);
+	else
+		parent.main.location.href = szURL;
+}
+
+//-->
+</script>
+
+<BODY onload="Setup();"topmargin="20" leftmargin="20">
+<table>  
+<tr>
+<td align="left" valign="top" nowrap> 
+<div id="idMenuContainer" class="mnContainer" style="width:162;height:200;left:0;top:0">
+<div id="id1_Container" class="mnSection" style="width:150;top:4;left:0;z-index:3;" onMouseOver="showMenu(0);"> 
+<div id="idMn1_" class="mnTitle" style="width:150;top:0; left:5">메인 메뉴</div>  
+<div id="id1_1" class="mnItem" style="width:150;top:18; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ A-1 ]</div>        
+<div id="id1_2" class="mnItem" style="width:150;top:36; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ A-2 ]</div>        
+<div id="id1_3" class="mnItem" style="width:150;top:54; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ A-3 ]</div>    
+<div id="id1_4" class="mnItem" style="width:150;top:72; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ A-4 ]</div>  
+<div id="id1_5" class="mnItem" style="width:150;top:90; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ A-5 ]</div>  
+<div id="id1_6" class="mnItem" style="width:150;top:108; left:5" > </div>      
+<div id="id1_7" class="mnItem" style="width:150;top:126; left:5" ></div>          
+<div id="id1_8" class="mnItem" style="width:150;top:144; left:5" ></div>          
+<div id="id1_9" class="mnItem" style="width:150;top:162; left:5" ></div>          
+<div id="id1_10" class="mnItem" style="width:150;top:180; left:5" ></div>          
+<div id="id1_11" class="mnItem" style="width:150;top:198; left:5" ></div>          
+<div id="id1_12" class="mnItem" style="width:150;top:216; left:5" ></div>          
+<div id="id1_13" class="mnItem" style="width:150;top:234; left:5" ></div>          
+<div id="id1_14" class="mnItem" style="width:150;top:252; left:5" ></div>          
+<div id="id1_15" class="mnItem" style="width:150;top:270; left:5" ></div>          
+</div>          
+	        
+<div id="id2_Container" class="mnSection" style="width:150;top:22;left:0;z-index:4;" onMouseOver="showMenu(1);">          
+<div id="idMn2_" class="mnTitle" style="width:150;top:0; left:5">첫번째 메뉴</div>    
+<div id="id2_1" class="mnItem" style="width:150;top:18; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ B-1 ]</div>              
+<div id="id2_2" class="mnItem" style="width:150;top:36; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ B-2 ]</div>       
+<div id="id2_3" class="mnItem" style="width:150;top:54; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ B-3 ]</div>  
+<div id="id2_4" class="mnItem" style="width:150;top:72; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ B-4 ]</div>       
+<div id="id2_5" class="mnItem" style="width:150;top:90; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ B-5 ]</div>              
+<div id="id2_6" class="mnItem" style="width:150;top:108; left:5" ></div>              
+<div id="id2_7" class="mnItem" style="width:150;top:126; left:5" ></div>              
+<div id="id2_8" class="mnItem" style="width:150;top:144; left:5" ></div>              
+<div id="id2_9" class="mnItem" style="width:150;top:162; left:5" ></div>              
+<div id="id2_10" class="mnItem" style="width:150;top:180; left:5" ></div>              
+<div id="id2_11" class="mnItem" style="width:150;top:198; left:5" ></div>              
+<div id="id2_12" class="mnItemBlank" style="width:150;top:216;left:5"></div>              
+<div id="id2_13" class="mnItemBlank" style="width:150;top:234;left:5"></div>              
+<div id="id2_14" class="mnItemBlank" style="width:150;top:252;left:5"></div>              
+<div id="id2_15" class="mnItemBlank" style="width:150;top:270;left:5"></div>              
+</div> 
+   
+<div id="id3_Container" class="mnSection" style="width:150;top:22;left:0;z-index:4;" onMouseOver="showMenu(2);">          
+<div id="idMn3_" class="mnTitle" style="width:150;top:0; left:5">두번째 메뉴</div>    
+<div id="id3_1" class="mnItem" style="width:150;top:18; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ C-1 ]</div>              
+<div id="id3_2" class="mnItem" style="width:150;top:36; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ C-2 ]</div>       
+<div id="id3_3" class="mnItem" style="width:150;top:54; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ C-3 ]</div>  
+<div id="id3_4" class="mnItem" style="width:150;top:72; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ C-4 ]</div>       
+<div id="id3_5" class="mnItem" style="width:150;top:90; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ C-5 ]</div>              
+<div id="id3_6" class="mnItem" style="width:150;top:108; left:5" ></div>              
+<div id="id3_7" class="mnItem" style="width:150;top:126; left:5" ></div>              
+<div id="id3_8" class="mnItem" style="width:150;top:144; left:5" ></div>              
+<div id="id3_9" class="mnItem" style="width:150;top:162; left:5" ></div>              
+<div id="id3_10" class="mnItem" style="width:150;top:180; left:5" ></div>              
+<div id="id3_11" class="mnItem" style="width:150;top:198; left:5" ></div>              
+<div id="id3_12" class="mnItemBlank" style="width:150;top:216;left:5"></div>              
+<div id="id3_13" class="mnItemBlank" style="width:150;top:234;left:5"></div>              
+<div id="id3_14" class="mnItemBlank" style="width:150;top:252;left:5"></div>              
+<div id="id3_15" class="mnItemBlank" style="width:150;top:270;left:5"></div>              
+</div>
+    
+<div id="id4_Container" class="mnSection" style="width:150;top:22;left:0;z-index:4;" onMouseOver="showMenu(3);">          
+<div id="idMn4_" class="mnTitle" style="width:150;top:0; left:5">세번째 메뉴</div>    
+<div id="id4_1" class="mnItem" style="width:150;top:18; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ D-1 ]</div>              
+<div id="id4_2" class="mnItem" style="width:150;top:36; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ D-2 ]</div>       
+<div id="id4_3" class="mnItem" style="width:150;top:54; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ D-3 ]</div>  
+<div id="id4_4" class="mnItem" style="width:150;top:72; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ D-4 ]</div>       
+<div id="id4_5" class="mnItem" style="width:150;top:90; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ D-5 ]</div>              
+<div id="id4_6" class="mnItem" style="width:150;top:108; left:5" ></div>              
+<div id="id4_7" class="mnItem" style="width:150;top:126; left:5" ></div>              
+<div id="id4_8" class="mnItem" style="width:150;top:144; left:5" ></div>              
+<div id="id4_9" class="mnItem" style="width:150;top:162; left:5" ></div>              
+<div id="id4_10" class="mnItem" style="width:150;top:180; left:5" ></div>              
+<div id="id4_11" class="mnItem" style="width:150;top:198; left:5" ></div>              
+<div id="id4_12" class="mnItemBlank" style="width:150;top:216;left:5"></div>              
+<div id="id4_13" class="mnItemBlank" style="width:150;top:234;left:5"></div>              
+<div id="id4_14" class="mnItemBlank" style="width:150;top:252;left:5"></div>              
+<div id="id4_15" class="mnItemBlank" style="width:150;top:270;left:5"></div>              
+</div>
+                        
+<div id="id5_Container" class="mnSection" style="width:150;top:22;left:0;z-index:4;" onMouseOver="showMenu(4);">          
+<div id="idMn5_" class="mnTitle" style="width:150;top:0; left:5">네번째 메뉴</div>    
+<div id="id5_1" class="mnItem" style="width:150;top:18; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ E-1 ]</div>              
+<div id="id5_2" class="mnItem" style="width:150;top:36; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ E-2 ]</div>       
+<div id="id5_3" class="mnItem" style="width:150;top:54; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ E-3 ]</div>  
+<div id="id5_4" class="mnItem" style="width:150;top:72; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ E-4 ]</div>       
+<div id="id5_5" class="mnItem" style="width:150;top:90; left:5" onmouseout="mOut(this);" onmouseover="mOver(this);" onclick="navTo(this,'http://www.wkhc.ac.kr/~cbkim', true);">&nbsp;메뉴 [ E-5 ]</div>              
+<div id="id5_6" class="mnItem" style="width:150;top:108; left:5" ></div>              
+<div id="id5_7" class="mnItem" style="width:150;top:126; left:5" ></div>              
+<div id="id5_8" class="mnItem" style="width:150;top:144; left:5" ></div>              
+<div id="id5_9" class="mnItem" style="width:150;top:162; left:5" ></div>              
+<div id="id5_10" class="mnItem" style="width:150;top:180; left:5" ></div>              
+<div id="id5_11" class="mnItem" style="width:150;top:198; left:5" ></div>              
+<div id="id5_12" class="mnItemBlank" style="width:150;top:216;left:5"></div>              
+<div id="id5_13" class="mnItemBlank" style="width:150;top:234;left:5"></div>              
+<div id="id5_14" class="mnItemBlank" style="width:150;top:252;left:5"></div>              
+<div id="id5_15" class="mnItemBlank" style="width:150;top:270;left:5"></div>              
+</div>
+</td>
+</tr>  
+</table> 
+</body>

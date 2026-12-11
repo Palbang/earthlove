@@ -1,0 +1,24 @@
+BODY,TD,SELECT,input,DIV,form,TEXTAREA,center,option,pre,blockquote {font-family:±¼¸²;font-size:9pt;color:#003333;}
+
+
+A:link    {color:#003333;text-decoration:none;}
+A:visited {color:#003333;text-decoration:none;}
+A:active  {color:#003333;text-decoration:none;}
+A:hover  {color:FF9900;text-decoration:none;}
+
+.head {border:solid 0 #F4F4F4;font-family:verdana;font-size:8pt;color:#333333;background-color:white;height:19px}
+
+.textarea {border:solid 0; font-family:verdana;font-size:8pt;color:#333333;background-color:#F4F4F4}
+
+.input{border:solid 0;font-family:verdana;font-size:8pt;color:#333333;background-color:#F4F4F4;height:19px}
+.input2{border:solid 0;font-family:verdana;font-size:8pt;color:F4F4F4;background-color:white;height:16px}
+.submit {border:solid 0;font-family:verdana;font-size:8pt;color:navy;background-color:white;height:19px}
+.comment_submit {font-family:Verdaba; font-size:8pt; color:rgb(102,102,102); background-color:rgb(249,249,249); border-width:1px; border-color:silver; border-style:solid;}
+.setup {font-family:tahoma;font-size:6pt;color:gray}
+.list_header {font-family:verdana;font-size:8pt;color:333333}
+.listnum {font-family:verdana;font-size:7pt;color:333333}
+.commentnum {font-family:verdana;font-size:7pt;color:333333;}
+.view_title1 {font-family:verdana;font-size:8pt;font-weight:bold;color=#333333}
+.view_title2 {font-family:verdana;font-size:15px;letter-spacing:-1px;font-weight:bold;color=#333333}
+.view_left_menu {font-family:verdana;font-size:12px;font-weight:bold;color=#333333}
+.write {font-family:verdana;font-size:7pt;color:969696; font-weight:bold}

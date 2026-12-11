@@ -1,0 +1,584 @@
+
+<td bgcolor="#ffffff"> 
+  <p><font size="5"> <font size="4" color="#FF0000">동적 서열 정렬(Dynamic Sequence 
+    Aligment) 예</font></font></p>
+  <p><font size="2" color="#000000">1) 공백벌점을 채운다. 여기서는 GOP = -12, GEP = -4</font></p>
+  <font size="5"> 
+  <p> <img src="file:///D|/data_recovery/Ori_data/Home/Bioinfo/img/s3-1a.gif">
+  <p><font size="2">2) 첫 GAP-GAP는 0점 다른 칸의 아미노산 쌍에 따라 점수표에 따라 아미노산 치환 점수를 넣는다.</font>
+  <p> <img src="file:///D|/data_recovery/Ori_data/Home/Bioinfo/img/s3-1b.gif">
+  <p><font size="2">3) 대각선 방향으로는 치환점수를 합하여 누적하고 옆이나 아래 방향으로는 공백벌점을 계산한다. 각 칸마다 
+    최고값(왼쪽 위칸에서 온 경우, 위 칸들로부터 온 경우, 또는 왼쪽 칸들로부터 온 경우 들에서 가장 큰 값을 선택)을 적는다.</font>
+  <p> <img src="file:///D|/data_recovery/Ori_data/Home/Bioinfo/img/s3-1c.gif">
+  <p><font size="2">4) 맨 끝까지 모두 최고값을 선택하여 채운다. 맨 아래줄과 오른쪽 줄에서 가장 큰 값을 선택해야하나 전역정렬에서는 
+    마지막 공백벌점이 있으므로 아래 오름쪽 끝 칸까지의 공백벌점을 감안하여 가장 큰 값을 찾아야 한다. </font>
+  <p><font size="2">아래 그림에서 5점이 가장 크나 아래 3칸을 내려가야하므로 3칸에 대한 벌점 -20을 더하면 5-20=-15 
+    이므로 전역정렬에서는 맨 끝칸의 -5점이 최고값이며 이 값이 나오기 까지의 점수 합산 방향을 거꾸로 추적하면(역추적 표 작성된 것을 
+    참고) 굵은 줄로 연결된 서열 비교 정렬을 찾을 수 있다. 여기서는 2 개가 나타난다.</font>
+  <p> <img src="file:///D|/data_recovery/Ori_data/Home/Bioinfo/img/s3-1d.gif">
+  <p><font size="2">이 표는 역추적 표(Trace back matrix)이다.</font>
+  <p> <img src="file:///D|/data_recovery/Ori_data/Home/Bioinfo/img/s3-1e.gif"">
+  </font>
+  <p>&nbsp;</p>
+  <table width="420" border="0">
+    <tr> 
+      <td colspan="10"><font size="3"><b>Alignment 1</b></font></td>
+    </tr>
+    <tr> 
+      <td><font size="3">Sequence 1</font></td>
+      <td> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">N</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">A</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">L</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td><font size="3">Sequence 2</font></td>
+      <td> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">G</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">E</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td><font size="3">Score</font></td>
+      <td> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-12</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">1</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-3</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">1</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-1</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">3</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td><font size="3">Calculation</font></td>
+      <td> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-5</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-5</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-8</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-7</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-7</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-8</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3"><b><font color="#FF0000">-5</font></b></font></div>
+      </td>
+    </tr>
+  </table>
+  <font size="5"> 
+  <p>&nbsp; 
+  </font>
+  <table width="420" border="0">
+    <tr> 
+      <td colspan="10"><font size="3"><b>Alignment 2</b></font></td>
+    </tr>
+    <tr> 
+      <td><font size="3">Sequence 1</font></td>
+      <td> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">N</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">A</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">L</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td><font size="3">Sequence 2</font></td>
+      <td> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">G</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">E</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td><font size="3">Score</font></td>
+      <td> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-12</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-3</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">1</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-1</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">3</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td><font size="3">Calculation</font></td>
+      <td> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-6</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-9</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-8</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-8</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3">-9</font></div>
+      </td>
+      <td> 
+        <div align="center"><font size="3"><b><font color="#FF0000">-6</font></b></font></div>
+      </td>
+    </tr>
+  </table>
+  <br>
+  <font size="5"> </font> 
+  <table width="420" border="0">
+    <tr> 
+      <td colspan="12"><font size="3"><b>Alignment 3</b></font></td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Sequence 1</font></td>
+      <td width="20"> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td width="36"> 
+        <div align="center"><font size="3">N</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">A</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">L</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center">-</div>
+      </td>
+      <td width="27"> 
+        <div align="center">-</div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Sequence 2</font></td>
+      <td width="20"> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+      <td width="36"> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">G</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center">T</div>
+      </td>
+      <td width="27"> 
+        <div align="center">E</div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Score</font></td>
+      <td width="20"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="36"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">-1</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">-4</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">2</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">4</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">3</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center">0</div>
+      </td>
+      <td width="27"> 
+        <div align="center">0</div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Calculation</font></td>
+      <td width="20"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="36"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">-1</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">-5</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">-3</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">1</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">7</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">10</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center"></div>
+      </td>
+      <td width="27"> 
+        <div align="center"></div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3"><b><font color="#FF0000">10</font></b></font></div>
+      </td>
+    </tr>
+  </table>
+  <br>
+  <font size="5"> <font size="2"><b>지역정렬을 위한 정렬표 계산</b></font><br>
+  <p> <img src="file:///D|/data_recovery/Ori_data/Home/Bioinfo/img/s3-2a.gif">
+  <p> <img src="file:///D|/data_recovery/Ori_data/Home/Bioinfo/img/s3-2b.gif">
+  </font> <br>
+  <table width="420" border="0">
+    <tr> 
+      <td colspan="12"><font size="3"><b>Alignment 4</b></font></td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Sequence 1</font></td>
+      <td width="20"> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td width="36"> 
+        <div align="center"><font size="3">N</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">A</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">L</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center">-</div>
+      </td>
+      <td width="27"> 
+        <div align="center">-</div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Sequence 2</font></td>
+      <td width="20"> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+      <td width="36"> 
+        <div align="center"><font size="3">-</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">M</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">G</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">S</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">D</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">R</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center">T</div>
+      </td>
+      <td width="27"> 
+        <div align="center">E</div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3">T</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Score</font></td>
+      <td width="20"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="36"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">2</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">4</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">3</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center">0</div>
+      </td>
+      <td width="27"> 
+        <div align="center">0</div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3">0</font></div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="126"><font size="3">Calculation</font></td>
+      <td width="20"> 
+        <div align="center"></div>
+      </td>
+      <td width="36"> 
+        <div align="center"></div>
+      </td>
+      <td width="24"> 
+        <div align="center"></div>
+      </td>
+      <td width="24"> 
+        <div align="center"></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">2</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">6</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">12</font></div>
+      </td>
+      <td width="24"> 
+        <div align="center"><font size="3">15</font></div>
+      </td>
+      <td width="21"> 
+        <div align="center"></div>
+      </td>
+      <td width="27"> 
+        <div align="center"></div>
+      </td>
+      <td width="27"> 
+        <div align="center"><font size="3"><b><font color="#FF0000">15</font></b></font></div>
+      </td>
+    </tr>
+  </table>
+  <p>&nbsp;</p>
+  <p><font size="3" color="#FF0000">전역이냐 지역정렬이냐 하는 것은 파라미터(치환점수, 공백벌점 등)에 따라 결정된다.</font><font size="5"><br>
+    </font> </p>
+

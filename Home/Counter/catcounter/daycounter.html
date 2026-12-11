@@ -1,0 +1,20 @@
+<?php		// counter.php3
+
+require "DayCounter.class";
+
+$co = new DayCounter;
+$co->ReadDataFile();
+$co->Increment();
+$co->WriteDataFile();
+$resulta = $co->GetCount();
+$resultd = $co->GetDayCount();
+$resultw = $co->GetWtday();
+
+echo ("<table><td boarder=0 background='catcounter.gif' align='right' width=115 height=55>");
+echo ("<font size=1><br>");
+echo $resultd;
+echo ("&nbsp;&nbsp;&nbsp;&nbsp;<br>");
+echo $resulta;
+echo ("&nbsp;&nbsp;&nbsp;&nbsp;</font></td></table>");
+
+?>

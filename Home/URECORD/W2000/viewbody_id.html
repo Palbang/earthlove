@@ -1,0 +1,36 @@
+<?include "header.inc";?><body bgColor="<?echo("$BG_COLOR")?>">
+<?########## 데이터베이스에 연결한다.###########
+include "dbconn.inc";
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT sid,id, div, name, dept, email,homepage, absent, report, ever_eval, midexam, finalexam, passwd, final_eval FROM $code WHERE id = $id";
+$result = mysql_query($query);
+if(!$result) {   error("QUERY_ERROR");   exit;}
+$row = mysql_fetch_array($result);
+$my_id = $row["id"];
+$my_div = $row["div"];
+$my_name = $row["name"];
+$my_dept = $row["dept"];
+$my_email = $row["email"];
+$my_homepage = $row["homepage"];
+$my_absent = $row["absent"];
+$my_report = $row["report"];
+$my_midexam = $row["midexam"];
+$my_finalexam = $row["finalexam"];
+$my_total = $row["ever_eval"];
+$my_passwd = $row["passwd"];
+//$my_total = $my_absent*0.7 + $my_report*0.3 + $my_midexam*0.4 + $my_finalexam*0.5; 
+//$my_total = round($my_total*10)/10;
+$my_eval = $row["final_eval"];
+if ($my_midexam > 200) { 
+$my_midexam = $my_midexam - 200; }
+//$query = "select avg(midexam) from $code"; 
+//$reult = mysql_query($query);//$row = mysql_fetch_array;
+//$ave_all =$row["midexam"];
+//$ave_all = $query;
+########## 원칙상 제목에는 HTML 태그를 허용하지 않는다. ##########
+$my_subject = htmlspecialchars($my_subject);
+?>
+<p>
+<center><font size=5><?echo"$coll_name";?></font></center><p><table width=650 border=0 cellpadding=1 cellspacing="0" align="center"><tr>   <td bgColor="<?echo("$VW_FRAME_BG")?>">
+<table width=648 border=0 cellpadding=5 cellspacing="1" align="center">
+<tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">학 번</font></td>      <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_id")?></font></td></tr>	<tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">이 름</font></td>	   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_name")?></font></td>   </tr><tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">E-Mail</font></td>	   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_email")?></font></td>   </tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">학 과</font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_dept")?></font></td></tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">출 석</font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_absent")?></font></td></tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">과 제</font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_report")?></font></td></tr><tr>   <td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">중간 성적</font></font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_midexam")?></font></td></tr>   <td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">기말 성적</font></font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_finalexam")?></font></td></tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">총 점</font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_total")?></font></td></tr>   <td width="25%" align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">평 점</font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_eval")?></font></td></tr><tr>   <td align="center" bgColor="<?echo($VW_TH_COLOR)?>"><font color="<?echo("$VW_BODY_TITLE")?>" size="2">비밀 번호</font></font></td>   <td bgColor="<?echo($VW_TD_COLOR)?>"><font size="2"><?echo("$my_passwd")?></font></td></tr></table></td></tr></table><p><center><a href="javascript:history.go(-1)">Return</a></body></html>

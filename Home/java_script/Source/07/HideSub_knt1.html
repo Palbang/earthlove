@@ -1,0 +1,129 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			선택하면 서브 메뉴가 보이는 메뉴
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			function showSubMenu(currMenu)
+			{
+			   for (i=1;i<=5;i++)
+			   {
+				menu = eval("document.all.menu" + i + ".style") 
+				if ("menu"+i == currMenu) 
+				{
+					if (menu.display == "block")
+					{
+					menu.display = "none";
+					}
+					else
+					{
+					menu.display = "block";
+					}
+				}
+			   	else 
+				{	 
+					menu.display = "none";
+			        }
+			   }
+				   				
+			}
+			//-->
+		</SCRIPT>
+		<STYLE TYPE="TEXT/CSS">
+			<!--
+			A.mainmenu
+			{
+				color:"#000000";
+				text-decoration:none;
+				font:15px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:bold;
+			}
+			A.submenu
+			{
+				color : "#FF0000";
+				text-decoration:none;
+				font:13px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:bold;
+			}
+			#menu1
+			{
+				display:none;
+				margin-left:20px;
+			}
+			#menu2
+			{
+				display:none;
+				margin-left:20px;
+			}
+			#menu3
+			{
+				display:none;
+				margin-left:20px;
+			}
+			#menu4
+			{
+				display:none;
+				margin-left:20px;
+			}
+			#menu5
+			{
+				display:none;
+				margin-left:20px;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY>
+		<IMG SRC = "Image_24.gif"><P>
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu1')">
+			언론사</A><P>
+		<SPAN ID="menu1">
+			<A HREF = "http://www.joins.com" CLASS = "submenu">중앙일보</A><BR>
+			<A HREF = "http://www.donga.com" CLASS = "submenu">동아일보</A><BR>
+			<A HREF = "http://www.chosun.com" CLASS = "submenu">조선일보</A><BR>
+			<A HREF = "http://www.khan.co.kr" CLASS = "submenu">경향신문</A><BR>
+			<A HREF = "http://www.hk.co.kr" CLASS = "submenu">한국일보</A><BR>
+		</SPAN>
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu2')">
+			ISP 업체</A><P>
+		<SPAN ID="menu2">
+			<A HREF = "http://channel.shinbiro.com" CLASS = "submenu">신비로</A><BR>
+			<A HREF = "http://www.netsgo.com" CLASS = "submenu">레츠고</A><BR>
+			<A HREF = "http://www.channeli.net" CLASS = "submenu">채널아이</A><BR>
+			<A HREF = "http://www.unitel.co.kr" CLASS = "submenu">유니텔</A><BR>
+			<A HREF = "http://www.chollian.net" CLASS = "submenu">천리안</A><BR>
+		</SPAN> 
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu3')">
+			한글 검색 엔진</A><P>
+		<SPAN ID="menu3">
+			<A HREF = "http://www.simmani.com" CLASS = "submenu">심마니</A><BR>
+			<A HREF = "http://www.kachi.com" CLASS = "submenu">까치네</A><BR>
+			<A HREF = "http://www.mochanni.com" CLASS = "submenu">미스다찾니</A><BR>
+			<A HREF = "http://www.hanmir.com" CLASS = "submenu">한미르</A><BR>
+			<A HREF = "http://www.naver.com" CLASS = "submenu">네이버</A><BR>
+		</SPAN>
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu4')">
+			영문 검색 엔진</A><P>
+		<SPAN ID="menu4">
+			<A HREF = "http://www.altavista.com" CLASS = "submenu">알타비스타
+				</A><BR>
+			<A HREF = "http://www.excite.com" CLASS = "submenu">엑사이트</A><BR>
+			<A HREF = "http://www.lycos.com" CLASS = "submenu">라이코스</A><BR>
+			<A HREF = "http://www.yahoo.com" CLASS = "submenu">야후</A><BR>
+			<A HREF = "http://magellan.excite.com" CLASS = "submenu">마젤란</A><BR>
+		</SPAN>
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu5')">
+			홈 쇼핑 업체</A><P>
+		<SPAN ID="menu5">
+			<A HREF = "http://www.hansolcs.co.kr" CLASS = "submenu">
+				한솔 CS 클럽</A><BR>
+			<A HREF = "http://www.isarang.com" CLASS = "submenu">아이사랑</A><BR>
+			<A HREF = "http://www.art2000.co.kr" CLASS = "submenu">아트 2000</A><BR>
+			<A HREF = "http://shinbimall.com" CLASS = "submenu">신비몰</A><BR>
+			<A HREF = "http://www.ebye.com" CLASS = "submenu">e-Bye</A><BR>
+		</SPAN>
+	</BODY>
+</HTML>

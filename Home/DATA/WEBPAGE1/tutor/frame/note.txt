@@ -1,0 +1,10 @@
+For those that may have looked at the source of 
+"MY FRAMZ PAGE" and found some absolute dimensions 
+(incorect absolute dimensions at that)... 
+I just wanted to include a note to say I deliberately did that so that 
+it would look equally screwed up to everyone. 
+The screw-up you see is what happens when someone using 
+a 800x600 monitor designs a page using % dimensions for 
+images OR uses absolute dimensions without an elastic frame. 
+When a person using 640x480 (저와 같이) gets it, 
+the images are all chopped off.

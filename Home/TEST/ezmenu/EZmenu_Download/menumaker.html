@@ -1,0 +1,410 @@
+<html>
+<head><title>EZmenu Menu Maker</title>
+<style type="text/css">
+<!--
+.f1 {font-family: verdana; font-size: 8pt; color: #3300FF; }
+-->
+</style>
+</head>
+
+<script>
+var entry = new Array();
+var id = "ez_";
+var menuID;	
+var sample = "Type:Bar,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,,images/arrow.gif,images/arrowhi.gif,10,0,0,{},{}\r\n\r\nPanel=MainBar\r\nItem 1^^SubMenu1\r\nItem 2^http://yahoo.com^SubMenu2\r\nItem 3^http://yahoo.com\r\n\r\nPanel=SubMenu1\r\nItem 4\r\nItem 5\r\n\r\nType:Vertical,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,,images/arrow.gif,images/arrowhi.gif,10,0,0,{},{}\r\n\r\nPanel=SubMenu2\r\n!Title Item\r\nItem 6\r\nItem 7";
+
+
+var isIE = (navigator.appVersion.indexOf("MSIE")>-1 & navigator.userAgent.indexOf("Opera")<0)?1:0;
+
+
+function deal_with_error(msg, url, line) {
+   alert('Message: ' + msg + '\n' + 'In file: ' + url + '\n' + 'At line: ' + line);
+   return true;
+}
+
+self.onerror = deal_with_error;
+
+function genInput(name, size, value, preText, postText,max) {
+	if (!max) max = size;
+	var str = preText + "&nbsp<input class=f1 type=text name=" + name + " size=" + size + " maxlength=" + max + " value=" + value + ">" + postText;
+	document.write(str);
+}
+
+var transOpt = new Array();
+transOpt[0] = "None^";
+transOpt[1] = "Fade^progid:DXImageTransform.Microsoft.Fade(Overlap=1.00,duration=0.5)";
+transOpt[2] = "Dissolve^progid:DXImageTransform.Microsoft.RandomDissolve(duration=0.5)";
+transOpt[3] = "Wipe^progid:DXImageTransform.Microsoft.GradientWipe(GradientSize=0.25,wipestyle=0,motion=forward,duration=0.5)";
+transOpt[4] = "Inset^progid:DXImageTransform.Microsoft.Inset(duration=0.5)";
+transOpt[5] = "Slide^progid:DXImageTransform.Microsoft.Slide(slidestyle=HIDE,Bands=3,duration=0.5)";
+
+var sfxOpt = new Array();
+sfxOpt[0] = "None^";
+sfxOpt[1] = "Shadow^progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)";
+sfxOpt[2] = "Translucent (Gradient)^progid:DXImageTransform.Microsoft.Alpha(style=1,opacity=25,finishOpacity=100,startX=0,finishX=100,startY=100,finishY=0)";
+sfxOpt[3] = "Translucent (Whole)^progid:DXImageTransform.Microsoft.Alpha(style=1,opacity=60,finishOpacity=60,startX=0,finishX=100,startY=0,finishY=100)";
+sfxOpt[4] = "Translucent with Shadows^progid:DXImageTransform.Microsoft.Alpha(style=1,opacity=60,finishOpacity=60,startX=0,finishX=100,startY=0,finishY=100) progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#888888,strength=5)";
+sfxOpt[5] = "Wave^progid:DXImageTransform.Microsoft.Wave(freq=1,LightStrength=10,Phase=10,Strength=5)";
+
+function genSfxOpt() {
+	var str="";
+	for (var i=0; i<sfxOpt.length; i++) {
+		str += '<Option value="'+i+'">'+sfxOpt[i].split("^")[0];
+	}
+	document.write(str);
+}
+
+function genTransOpt() {
+	var str="";
+	for (var i=0; i<transOpt.length; i++) {
+		str += '<Option value="'+i+'">'+transOpt[i].split("^")[0];
+	}
+	document.write(str);
+}
+
+
+
+var panelopt=new Array ('paneltype', 'panel3D','fonttype','fontsize','fontcol','fontcolhi','tfonttype','tfontsize','tfontcol','bgcol','bgcolhi','tbgcol','borcol', 'outerborsize', 'innerborsize', 'textpad', 'bgimg','arrow', 'arrowhi', 'arrowsz', 'xover', 'yover');
+
+
+function generateHeader() {
+	var str="Type:";
+	str += document.menuProperties.paneltype.options[document.menuProperties.paneltype.selectedIndex].value+",";
+	str += document.menuProperties.panel3D.options[document.menuProperties.panel3D.selectedIndex].value+",";
+	for (var i=2;i<panelopt.length; i++) {
+		 str += eval("document.menuProperties."+ panelopt[i]+".value");
+		 str += ","; 
+	}
+	
+	if (document.menuProperties.transKey.value != "") 
+		str += "{" + document.menuProperties.transKey.value + "}";
+	else	
+		str += "{" + transOpt[document.menuProperties.transSel.selectedIndex].split("^")[1] + "}";
+	str += ",";
+	if (document.menuProperties.sfxKey.value != "") 
+		str += "{" + document.menuProperties.sfxKey.value + "}";
+	else	
+		str += "{" + sfxOpt[document.menuProperties.sfxSel.selectedIndex].split("^")[1] + "}";
+	
+	str += "\n";
+	var st = document.menuEntries.entries.value;
+	if (st != "") st = "\n"; else st = "";
+	document.menuEntries.entries.value += st+str;
+	document.menuEntries.entries.focus();
+}
+
+function generateMenus() {	
+	document.menuVar.menuvar.value = "";
+	document.menuVar.menuvar.value = menuArrays();
+	
+}
+
+function menuArrays() {
+
+	var MenuNum = -1;
+	var ItemNum = -1;
+	var menu = new Array();
+	var root = new Array();
+	var rootProp = new Array();
+	var rootNum = -1;
+	var bar=false;
+	var isBar = new Array();
+	var panelname=new Array();
+	var panelWd = new Array();
+	menuID = new Array();
+
+	readEntries();
+	for (var i=0; i< entry.length; i++) {
+		if (entry[i].substring(0,5) == "Type:") { //new Panel
+			rootNum++;
+			root[rootNum] = MenuNum+1;
+			rootProp[rootNum] = entry[i];
+			if (entry[i].substring(0,8) == "Type:Bar") bar=true; else bar=false;
+		} 
+		
+		else if (entry[i].substring(0,6) == "Panel=") { //new Panel
+			MenuNum++;			
+			menu[MenuNum] = new Array();
+			pnw = entry[i].substring(6).split(",");
+			menuID[MenuNum] = pnw[0];
+			if (pnw.length>1) panelWd[MenuNum] = pnw[1]-0; else panelWd[MenuNum]=0;	
+			ItemNum = -1;	
+			isBar[MenuNum] = bar;				
+		} 
+		
+		else {
+			ItemNum++;
+			menu[MenuNum][ItemNum] = entry[i];			
+		}	
+				
+	}			
+	
+	//replacing all the menu IDs in the menu entries with the appropriate menu index
+	for (var i=0; i< menu.length; i++) {
+		for (var j =0; j < menu[i].length; j++) {
+			var contents = menu[i][j].split("^");
+			if (contents.length >= 3) { //i.e. there is a child menu
+				var childIndex = -1;
+				var pname = contents[2].split(",")[0];
+				for (k=0; k< menu.length; k++) if (menuID[k] == pname) childIndex = k;
+				menu[i][j] = contents[0] + "^" + contents[1] + "^" + childIndex + contents[2].substring(pname.length);
+			}
+		}
+	}
+					
+	var output = "var "+id+"Menu = new Array();\n";
+	for (var i=0; i< menu.length; i++) {		
+		output += id+'Menu['+i+']= new Array(';		
+		for (var j =0; j < menu[i].length; j++) {
+			output += '"' + menu[i][j];			 		
+			if (j < menu[i].length-1) output += '", '; else output+= '");';
+		}		
+		output += "\n";
+	}
+	
+	var ez_fontInfo = "var ez_fontInfo = new Array(";
+	var ez_tfontInfo = "var ez_tfontInfo = new Array(";
+	var ez_colInfo = "var ez_colInfo = new Array(";
+	var ez_borSize = "var ez_borSize = new Array(";
+	var ez_txtPad = "var ez_txtPad = new Array(";
+	var ez_arrow = "var ez_arrow = new Array(";
+	var ez_root = "var ez_root = new Array(";
+	var ez_xover = "var ez_xover = new Array(";
+	var ez_yover = "var ez_yover = new Array(";
+	var ez_bg = "var ez_bg = new Array(";
+	var ez_sfx = "var ez_sfx = new Array(";
+	var ez_animate = "var ez_animate = new Array(";
+	var ez_3D = "var ez_3D = new Array(";
+	
+
+	for (var i=0; i <= rootNum; i++) {
+		var rprop = rootProp[i].split(",{");
+		var panelprop = rprop[0].split(",");
+		if (i == rootNum) var term = ");\n" ; else var term = ", ";
+		var prop=new Array();	
+		for (j=0; j<panelopt.length; j++){
+			prop[panelopt[j]]= panelprop[j];	
+		}
+		ez_fontInfo += '"' + prop['fonttype'] + ',' + prop['fontsize'] + 'pt,#' + prop['fontcol'] + ',#' + prop['fontcolhi'] + '"' + term;
+		ez_tfontInfo += '"' + prop['tfonttype'] + ',' + prop['tfontsize'] + 'pt,#' + prop['tfontcol'] + '"' + term;
+		ez_colInfo += '"#' + prop['bgcol'] + ',#' + prop['bgcolhi'] + ',#' + prop['tbgcol'] + ',#' + prop['borcol'] + '"' + term;
+		ez_borSize += '"' + prop['outerborsize'] + ',' + prop['innerborsize'] + '"' + term;
+		ez_txtPad += '"' + prop['textpad'] + '"' + term;
+		ez_arrow += '"' + prop['arrow'] + ',' + prop['arrowhi'] + ',' + prop['arrowsz'] + '"' + term;
+		ez_root += '"' + root[i] + '"' + term;
+		ez_xover += '"' + prop['xover'] + '"' + term;
+		ez_yover += '"' + prop['yover'] + '"' + term;
+		ez_bg += '"' + prop['bgimg'] + '"' + term;
+		ez_3D += '"' + prop['panel3D'] + '"' + term;
+		ez_animate += '"' + rprop[1].split("}")[0] + '"' + term;
+		ez_sfx += '"' + rprop[2].split("}")[0] + '"' + term;
+
+	}
+	
+	var ez_isBar = "var ez_isBar = new Array(";
+	var ez_pname = "var ez_pname = new Array(";
+	var ez_pwidth = "var ez_pwidth = new Array(";
+	for (var i=0; i< menu.length; i++) {
+		ez_pname += "'" + menuID[i] + "'";
+		ez_pwidth += panelWd[i];
+		if (isBar[i]) ez_isBar += "true"; else ez_isBar += "false";
+		if (i == menu.length-1) term = ');\n' ; else term = ', ';
+		ez_isBar+=term;
+		ez_pname+=term;
+		ez_pwidth+=term;
+	}
+	return (output + ez_fontInfo + ez_tfontInfo + ez_colInfo + ez_borSize + ez_txtPad + ez_arrow + ez_root + ez_isBar + ez_xover + ez_yover + ez_bg + ez_pname + ez_pwidth + ez_3D + ez_sfx + ez_animate );
+
+}
+
+
+	
+
+function readEntries() {
+	//Certain browsers terminate new lines witn \r\n others with \n only
+	entry = new Array();
+	var lines = document.menuEntries.entries.value;
+	if (lines.indexOf('\n') > -1) 
+		{ var testlines=lines.split('\n');}
+	else
+		{ var testlines=lines.split('\r');} //Mac's line feed char
+	var numLines = 0;
+	for (var i=0; i<testlines.length; i++) {
+		if (testlines[i] != "\r" && testlines[i] != "") { //valid line
+			numLines++;
+			if (testlines[i].substring(testlines[i].length-1,testlines[i].length) == "\r")  { 
+				testlines[i] = testlines[i].substring(0,testlines[i].length-1); //remove the "\r" from the end
+			} 
+			while(testlines[i].substring(testlines[i].length-1,testlines[i].length) == " ") { 
+				testlines[i] = testlines[i].substring(0,testlines[i].length-1); //remove spaces from the end
+			} 
+			entry[numLines-1] = testlines[i];
+		}
+	}
+}
+
+
+function preview(){
+	if (isIE == 0) {
+		alert("Preview is only enabled in Internet Explorer.");
+		return;
+	}
+
+	generateMenus();
+
+	loadmenu = '<scr' + 'ipt language="JavaScript">' + document.menuVar.menuvar.value + '</scr' + 'ipt>';
+	loadmenu += '<scr' + 'ipt language="JavaScript"> ez_codePath ="code/" </scr' + 'ipt>';
+	loadmenu += '<scr' + 'ipt language="JavaScript">document.write("<SCR" + "IPT SRC=' + "'" + 'code/ezloader.js'+ "'" + '><\/SCR" + "IPT>")</scr' + 'ipt>';
+
+	
+	msg = '<table width=600 border=0><tr><td style="font-family:verdana;font-size:9pt;color:#000000;">In order for the preview feature to work properly, please run the MenuMaker from its original location in the download as it needs to access the script in the "code/" subdirectory.<br><br>Please note that any images used in the menus may not be displayed properly in the preview if the paths of the image filenames are not with reference to the directory containing the MenuMaker. The images should display OK when the menu is used on your actual webpage.<br><br>If you encounter difficulties, please contact technical support at support@web-nova.com<br><br>Select a Panel to display<br></td></tr></table>';
+
+	selectmenu = "<form name='select'><input type=button value='Display Panel' onclick=displayPanel()><br><br><select name='panel'>";
+	for (var i=0; i< menuID.length; i++) {
+		selectmenu += "<Option value='" + menuID[i] + "'>" + menuID[i];
+	}
+	selectmenu += "</select></form>";
+	selectmenu += "<scr" + "ipt>var mg=0;function displayPanel(){if (mg==0){menusGo();mg=1;}for (var i=0; i < ez_Menu.length; i++){_6[i]=false;}v_();pname=document.select.panel.value;showPanel(pname, 250,250);_6[panelnum(pname)]=true;}</scr"+"ipt>";
+	
+	prewin = window.open("","prewin");
+	prewin.document.open();
+	prewin.document.write("<html><head><title>EZmenu Preview</title></head><body>");
+	prewin.document.write(msg + selectmenu);
+	prewin.document.write(loadmenu);
+	prewin.document.close();
+	prewin.location.reload();
+	prewin.focus();
+	document.menuVar.menuvar.value = "";
+}
+
+function dosample() {
+	document.menuEntries.entries.value=sample;
+	document.menuVar.menuvar.value = "";
+}
+
+</script>
+
+<body>
+
+<table border=0 width=800 cellpadding=2 style='font-size:8pt; font-family:verdana; color:#657733'>
+
+<tr><td>
+
+<p style='font-size:12pt;color:#000080'><b>EZmenu Menu Maker</b></p>
+<p>For help on making menus, please refer to the Making Menus Guide in <a href='OpenMe.html' target='guide'>OpenMe.html</a>.</p>
+
+<form name='menuProperties'>
+<b><u>Step One:</u> Change the menu panel properties in the table below if necessary</b><br><br>
+<table width=700 cellpadding=2 cellspacing=0 border=1 style='font-size:8pt; font-family:verdana; color:#000000'>
+<tr><td colspan=2 bgcolor=#dddddd align=center><b>Panel Properties</b></td>
+    <td bgcolor=#dddddd align=center><b>What's this</b></td></tr>
+<tr><td bgcolor=#abcdef width=30%>Select the panel type</td>
+	<td><Select class=f1 name=paneltype><Option value="Bar">Bar<Option value="Vertical">Vertical</Select>
+	    <Select class=f1 name=panel3D><Option value="3D1">3 Dimensional Type 1<Option value="3D2">3 Dimensional Type 2<Option value="2D">2 Dimensional</Select></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#panel_type' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Font style of menu items</td><td><script>
+	genInput("fonttype",15,"Arial","Type: "," ");
+	genInput("fontsize",2,"9","Size: ","pts<br>");
+	genInput("fontcol",6,"000000"," Color (hex):"," ");
+	genInput("fontcolhi",6,"FFFFFF"," Highlighted Color (hex):"," ")</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#font_style' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Font style of menu title items</td><td><script>
+	genInput("tfonttype",15,"Arial","Type: "," ");
+	genInput("tfontsize",2,"9","Size: ","pts<br>");
+	genInput("tfontcol",6,"FFFFFF"," Color (hex):"," ");</script></td>
+	<td  bgcolor=#abcdef align=center><a href='parameters/parameters.html#font_style_title' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Menu color scheme</td><td><script>
+	genInput("bgcol",6,"ABCDEF"," Background Color (hex):","<br>");
+	genInput("bgcolhi",6,"0000AA"," Highlighted Background Color (hex):","<br>");
+	genInput("tbgcol",6,"0007EE"," Title Background Color (hex):","<br>");
+	genInput("borcol",6,"111111"," Border Color (hex):","<i> Leave blank for transparent borders</i>")</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#menu_color' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Border sizes</td><td><script>
+	genInput("outerborsize",1,"1","Outer Border: ","pixels<br>");
+	genInput("innerborsize",1,"1","Inner Border: ","pixels<br>");</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#border_sizes' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Text Padding</td><td><script>
+	genInput("textpad",2,"3","","pixels");</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#text_pad' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Background Image (Tiled)</td><td><script>
+	genInput("bgimg",30,"","Filename","",255);</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#background' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Arrow Graphics</td><td><script>
+	genInput("arrow",30,"images/arrow.gif","Normal Arrow Graphics","<br>",255);
+	genInput("arrowhi",30,"images/arrowhi.gif","Highlighted Arrow Graphics","<br>",255);
+	genInput("arrowsz",2,"10","Dimension","pixels (same width and height)");</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#arrows' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Submenus Overlap</td><td><script>
+	genInput("xover",3,"0","X-overlap","pixels &nbsp;");
+	genInput("yover",3,"0","Y-overlap","pixels");</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#overlap' target='param'>Info</a></td></tr>
+<!--
+<tr><td bgcolor=#eeeeee>Horizontal space between items (for bar panels only)</td><td><script>
+	genInput("horizspc",3,"50","","pixels");</script></td>
+	<td>&nbsp</td></tr>
+<tr><td bgcolor=#abcdef>Width of Menu Panels<br></td><td><script>
+	genInput("panWidth",4,"0","","pixels &nbsp");</script><i>Enter "0" to size menus automatically.</i></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#width' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Viewport Edges<br></td><td><script>
+	genInput("rightEdge",4,"9999","Rightmost Edge","pixels<br>");
+	genInput("botEdge",4,"9999","Bottom-most Edge","pixels");
+	</script></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#viewport' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Submenus Orientation</td><td>
+	<Select class=f1 name=subdirx><Option value="false">Right<Option value="true">Left</Select>
+	<Select class=f1 name=subdiry><Option value="false">Down<Option value="true">Up</Select></td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#orientation' target='param'>Info</a></td></tr>
+-->
+<tr><td bgcolor=#abcdef>Animation Effects</td><td>
+	Select one&nbsp;<Select class=f1 name=transSel><script>genTransOpt()</script></select>
+	<br><b>OR</b><br> Key in your own (overwrites above selection)<br><script>genInput("transKey",50,"","","",500);</script>
+	</td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#animation' target='param'>Info</a></td></tr>
+<tr><td bgcolor=#abcdef>Special Effects</td><td>
+	Select one&nbsp;<Select class=f1 name=sfxSel><script>genSfxOpt()</script></select>
+	<br><b>OR</b><br> Key in your own (overwrites above selection)<br><script>genInput("sfxKey",50,"","","",500);</script>
+	</td>
+	<td bgcolor=#abcdef align=center><a href='parameters/parameters.html#special' target='param'>Info</a></td></tr>
+</table>
+<br>
+<b><u>Step Two:</u> Click to generate and add panel header to the panel entries box below</b>
+<input class=f1 type=button value='Generate Header' onclick=generateHeader()>
+</form>
+
+</td><td>&nbsp;</td></tr>
+
+<tr><td>
+<form name='menuEntries'>
+<b><u>Step Three:</u> Enter the panel entries in the box below after the panel header.</b><br> Go back to Step One to add extra panel headers if necessary(i.e. if you want to add panels of different properties)
+<table cellpadding=0 cellspacing=0 border=1 style='font-size:8pt; font-family:verdana; color:#000000'>
+<tr><td bgcolor=#dddddd align=center><b>Panel Entries</b></td></tr>
+<tr><td><textarea class=f1 wrap='off' name='entries' cols=112 rows=30></textarea></td></tr>
+</table>
+</form>
+</td><td align=center>
+<u><b>Utilities</b></u>
+<form>
+<input class=f1 type=button value='Sample Menu' onclick=dosample()><br><br>
+<input class=f1 type=button value='Preview Menus' onclick=preview()><br><br><input class=f1 type=button value='Highlight Entries' onclick=document.menuEntries.entries.select()>
+</form>
+</td></tr>
+
+<tr><td>
+<form name='menuVar'>
+<b><u>Step Four:</u> Click to generate the javascript code in the box below</b>
+<input class=f1 type=button value='Generate Code' onclick=generateMenus()><br><br><br>
+<b><u>Step Five:</u> Click to highlight the generated javascript code, copy and paste it in a text editor and save it as "ezdata.js"</b>
+<input class=f1 type=button value='Highlight Code' onclick=this.form.menuvar.select()><br><br>
+<table cellpadding=0 cellspacing=0 border=1 style='font-size:8pt; font-family:verdana; color:#000000'>
+<tr><td bgcolor=#dddddd align=center><b>Menu Javascript Code</b></td></tr>
+<tr><td><textarea class=f1 wrap='off' name='menuvar' cols=112 rows=30></textarea></td></tr>
+</table>
+</form>
+
+<p>That's it! You have completed making your menus. The final steps are to tell your webpage to load and display the menus. Please refer to the Making Menus Guide in <a href='OpenMe.html' target='guide'>OpenMe.html</a> for the simple instructions. You may also want to save the panel entries that you have entered above in a text file so that you can paste it back and not retype it in the future. 
+
+</td><td>&nbsp;</td></tr>
+
+</table>
+</body>
+</html>

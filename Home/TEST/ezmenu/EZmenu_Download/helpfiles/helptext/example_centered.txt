@@ -1,0 +1,44 @@
+<html>
+<head><title>EZmenu Simple Example</title></head>
+
+<body topmargin="20" leftmargin="20" >
+
+<script language="JavaScript" src="menus_data/example_menu_divider.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+<script language="JavaScript">menusGo()</script>
+
+
+<script> 
+
+/* Code to detect dimensions of current window */
+if (!ez_NN4) { onresize = function() { location.reload()} }
+var height, width; 
+if (document.all) { 
+	height = document.body.offsetHeight; 
+	width = document.body.offsetWidth; 
+} 
+else { 
+	height = window.innerHeight; 
+	width = window.innerWidth; 
+} 
+/* Pass the width of the window to showPermPanelCentered to center the menu */
+showPermPanelCentered('Bar',width/2,30) 
+
+</script> 
+
+
+<table align=center><tr><td>
+<table width=500 style='font-size:10pt; font-family:arial; color:#000000'><tr><td>
+<img src='images/dot.gif' width=0 height=50><br>
+<p><b>Keeping Menu Always Centered in Browser</b>
+<p>To center the menu in the middle of the browser, you can use javascript to detect the
+width of the browser window and pass the width to showPermPanelCentered to display the menu.
+See the source of this page for the code required. 
+<p><a href='helptext/example_centered.txt'>See HTML for this page</a>
+</td></tr></table>
+</td></tr></table>
+
+</body>
+</html>

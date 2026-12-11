@@ -1,0 +1,36 @@
+<html>
+<head><title>EZmenu Example</title></head>
+
+<body topmargin="20" leftmargin="20" >
+
+<script language="JavaScript" src="menus_data/example_menu_width.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+<script>menusGo()</script>
+
+<script>showPermPanel('Auto', 20, 25) </script>
+<script>showPermPanel('Manual', 20, 125) </script>
+<script>showPermPanel('Auto2', 200, 25) </script>
+<script>showPermPanel('Manual2', 200, 125) </script>
+
+<table width=520 style='font-size:10pt; font-family:arial; color:#000000'>
+<tr><td>
+
+<img src='images/dot.gif' width=0 height=230><br>
+<b>Specifying Menu Width</b>
+<p>By default, the menu panels are sized automatically to fit the menu contents. However
+there may be instances where you would want to specify the width of a particular menu panel
+manually. This is done by appending the width (in pixels) after the panel name in the 
+Menumaker, i.e.
+
+<p><b>Panel=PanelName,300</b>
+
+<p>This will fix this particular panel's width at 300 pixels.
+
+<p><a href='helptext/example_menu_width_js.txt'>See Menu Maker input for this menu</a>
+<p><a href='helptext/example_menu_width.txt'>See HTML for this page</a>
+</td></tr></table>
+
+</body>
+</html>

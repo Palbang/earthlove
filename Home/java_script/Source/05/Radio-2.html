@@ -1,0 +1,34 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Change(form)
+			{
+				str = prompt("어떤 단추를 선택할까요?");
+				for(i = 0; i < form.radio_button.length; i++)
+				{
+					if(form.radio_button[i].value == str)
+					{
+						form.radio_button[i].checked = true;
+					}
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Radio 객체 예제 </H1>
+		다음 단추를 누르면 원하는 항목의 라디오 단추를 선택할 수 있습니다.<P>
+		<FORM NAME="myForm">
+			<INPUT TYPE="radio" VALUE="빨강색" NAME="radio_button" CHECKED>빨강색<P>
+			<INPUT TYPE="radio" VALUE="초록색" NAME="radio_button">초록색<P>
+			<INPUT TYPE="radio" VALUE="파랑색" NAME="radio_button">파랑색<P>
+			<INPUT TYPE="radio" VALUE="하얀색" NAME="radio_button">하얀색<P>
+			<INPUT TYPE="radio" VALUE="검정색" NAME="radio_button">검정색<P>
+			<INPUT TYPE="button" VALUE="바꾸기" onClick="Change(this.form)">
+		</FORM>
+	</BODY>
+</HTML>

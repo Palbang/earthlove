@@ -1,0 +1,24 @@
+<?php		// counter.php3
+
+require "Counter.class";
+
+$co = new Counter;
+
+<script>
+function reset()
+{
+	function Counter();
+}
+</script>
+
+$co->ReadDataFile();
+$co->Increment();
+$co->WriteDataFile();
+$result = $co->GetCount();
+
+echo $result;
+
+<form name="reset">
+<input type="button" name="button1" value="Reset" onClick="reset()">
+</form>
+?>

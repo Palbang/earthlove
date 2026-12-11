@@ -1,0 +1,543 @@
+<html>
+<head>
+<title> 방명록 </title>
+</head>
+
+<body color='#006699' link='#99ccff' text='#ffffff'>
+<br><p>
+
+<?
+
+// mysql_connect("호스트네임","DB 사용자 ID","DB 사용자 비밀번호");
+// mysql_select_db("DB명","연결변수명);
+ 
+
+$connect = mysql_connect( "localhost",  "sangjun",  "" ) or  die(  "  SQL server에 연결할 수 없습니다."); 
+mysql_select_db( "guest", $connect );
+
+
+echo "<center>
+      <table width='600' border='0' cellpadding='0' cellspacing='0' background='./img/guestbook_top.gif' height='50'>
+       <tr>
+        <td width='35'>&nbsp;</td>
+        <td width='50'><a href=$PHP_SELF?mode=adminpassform><img src='./img/admin.gif' width='55' height='50' border='0'></td>
+        <td>&nbsp;</td>
+       </tr>
+      </table>
+      </center>";
+
+// 방명록 삭제시 비밀 번호 확인 Form을 출력하는 루틴 
+
+if($mode=='delpassform') {
+   echo "<form method='post' action='$PHP_SELF'>
+         <center>
+         <table width='200' border='0' height='60'>
+          <tr bgcolor='#66CCCC'> 
+           <td height='24' width='100'> 
+            <div align='center'><font size='2' color='black'>password</font></div>
+           </td>
+           <td height='24' width='100'> 
+            <div align='center'>
+            <input type='password' name='checkpass'>
+            <input type='hidden' name='id' value='$id'>    
+            </div>
+           </td>
+          </tr>
+          <tr bgcolor='#CCCCFF'> 
+           <td colspan='2' height='40'> 
+            <div align='center'>
+            <input type='submit' name='submit' value='확    인'>
+            </div>
+           </td>
+          </tr>
+         </table>
+         <input type=hidden name=mode value='del'>
+         </form>";
+ }
+
+
+
+// 관리자 화면으로 이동하기 위해 비밀번호 확인 Form을 출력하는 루틴
+
+if($mode=='adminpassform') {
+   echo "<form method='post' action='$PHP_SELF'>
+         <center>
+         <table width='200' border='0' height='60'>
+          <tr bgcolor='#66CCCC'> 
+           <td height='24' width='100'> 
+            <div align='center'><font size='2' color='black'>password</font></div>
+           </td>
+           <td height='24' width='100'> 
+            <div align='center'>
+            <input type='password' name='checkpass'>
+            </div>
+           </td>
+          </tr>
+          <tr bgcolor='#CCCCFF'> 
+           <td colspan='2' height='40'> 
+            <div align='center'>
+            <input type='submit' name='submit' value='확    인'>
+            </div>
+           </td>
+          </tr>
+         </table>
+         <input type=hidden name=mode value='adminform'>
+         </form>";
+ }
+
+//방명록 기초 자료를 입력하는 루틴
+
+if($mode=='admininput') {
+   $newpasswd =  addslashes($newpasswd) ;
+   $lcolor =  addslashes($lcolor) ;
+   $rcolor =  addslashes($rcolor) ;
+   $headtitle =  addslashes($headtitle) ;
+   $tailtitle = addslashes($tailtitle) ;
+   $textcolor = addslashes($textcolor) ;
+   $homepage  = addslashes($homepage) ;
+   $scale = addslashes($scale) ;
+   
+   if($newpasswd) {
+      $query = "UPDATE adminnt SET passw='$newpasswd' , lcolor='$lcolor' ,rcolor='$rcolor' , headtitle='$headtitle', 
+                tailtitle='$tailtitle', textcolor='$textcolor', homepage='$homepage' ,scale='$scale'
+                 WHERE id=1";
+   } else {
+      $query = "UPDATE adminnt SET lcolor='$lcolor' ,rcolor='$rcolor' , 
+                headtitle='$headtitle', tailtitle='$tailtitle', textcolor='$textcolor', homepage='$homepage' ,scale='$scale'
+                WHERE id=1 ";
+   }
+  
+   $result=mysql_query($query,$connect);
+
+   if( !$result) {
+      echo "<script>
+               window.alert('DB 오류가 발생하였습니다.')
+               history.go(-1)
+            </script>";
+      exit;
+   }
+}
+
+
+//adminnf db 초기값 입력
+
+$query= "SELECT id,passw,newpasswd,lcolor,rcolor,headtitle,tailtitle,textcolor,homepage,scale FROM adminnt";
+$result = mysql_query($query,$connect);
+$adminvalue = mysql_num_rows($result);
+ 
+if($adminvalue == 0) {
+   $query = "INSERT INTO adminnt VALUES ('1','1234','','#eeeebb','white','연습용 방명록',
+             '많이 공부하세요.','black','sj.speed.co.kr','5' ) ";
+   $result = mysql_query($query,$connect);
+  
+   $passw = '1234' ;
+   $lcolor = '#eeeebb' ;
+   $rcolor = 'white' ;
+   $headtitle = '연습용 방명록' ;
+   $tailtitle = '많이 공부하세요.' ;
+   $textcolor = 'black' ;
+   $homepage = 'sj.speed.co.kr';  
+   $scale = '5';
+} else {
+   $query= "SELECT id,passw,newpasswd,lcolor,rcolor,headtitle,tailtitle,textcolor,homepage,scale FROM adminnt
+";
+   $result = mysql_query($query,$connect);
+   $high=mysql_fetch_array($result);
+   $passw = $high[newpasswd];
+   $lcolor = $high[lcolor];
+   $rcolor = $high[rcolor];
+   $headtitle = $high[headtitle];
+   $tailtitle = $high[tailtitle];
+   $textcolor = $high[textcolor];
+   $homepage = $high[homepage];
+   $scale = $high[scale];
+}
+ 
+
+// 방명록 데이타를 삭제하는 루틴
+
+if($mode=='del') {
+    $query= "SELECT id,passw,newpasswd,lcolor,rcolor,headtitle,tailtitle,textcolor,homepage,scale FROM adminnt";
+    $result = mysql_query($query,$connect);
+    $high=mysql_fetch_array($result);
+    $passcheck = $high[passw];
+        
+    $query = "SELECT DATE_FORMAT(reg_date,'Y.m.d') ,id,name,home,email,comment,ip,passwd FROM guestnt ORDER BY id DESC ";
+    $result = mysql_query($query,$connect);
+    $row=mysql_fetch_array($result);
+    $passcheck1 = $row[passwd];
+    
+    if($checkpass != $passcheck && $checkpass!= $passcheck1 || $checkpass ==''){
+       echo " <script>
+                  window.alert('패스워드가 틀립니다.')
+              </script>";
+       echo "<meta http-equiv='Refresh' content='0; URL=$PHP_SELF'>";
+       exit;
+    }    
+
+    $query = "DELETE FROM guestnt WHERE id = $id ";
+    $result = mysql_query($query,$connect);
+}
+  
+
+// 자료를 입력하는 루틴
+
+if($mode == 'input') {
+   if( !$name || !$comment  ) {
+      echo "<script>
+               window.alert('이름과 남기실 말씀을 적어 주세요')
+               history.go(-1)
+            </script>";
+      exit;
+   } 
+   $name =  addslashes($name) ;
+   $home =  addslashes($home) ;
+   $email =  addslashes($email) ;
+   $comment =  addslashes($comment) ;
+   $passwd = addslashes($passwd) ;
+
+   $query = "INSERT INTO guestnt VALUES ('','$name','$home','$email','$comment','$REMOTE_ADDR','$passwd',now() ) ";
+   $result = mysql_query($query,$connect);
+   if( !$result ) {
+     echo "<script>
+              window.alert('DB 오류가 발생하였습니다.')
+              history.go(-1)
+           </script>";
+     exit;
+   }
+}
+
+//자료 입력 품을 출력해주는 루틴
+
+if($mode == 'newform') {
+   echo "<form method='post' action = '$PHP_SELF'>
+         <center>     
+         <table width='700' border='0' cellspacing='1'>
+          <tr> 
+           <td bgcolor='#99CCCC'> 
+            <div align='center'><font size='2'></font> <font size='2'> name</font></div>
+           </td>
+           <td bordercolor='#FFFFFF' bgcolor='white'> 
+            <input type='text' name='name'>
+           </td>
+          </tr>
+          <tr> 
+           <td width='134' bgcolor='#99CCCC'> 
+            <div align='center'><font size='2'> password</font></div>
+           </td>
+           <td width='486' bordercolor='#FFFFFF' bgcolor='white'><font size='2'> 
+            <input type='password' name='passwd'>
+            </font>
+           </td>
+          </tr>
+          <tr> 
+           <td width='134' bgcolor='#99CCCC'> 
+            <div align='center'><font size='2'>e - mail</font></div>
+           </td>
+           <td width='486' bordercolor='#FFFFFF' bgcolor='white'><font size='2'> 
+            <input type='text' name='email' size='50'></font>
+           </td>
+          </tr>
+          <tr> 
+           <td width='134' bgcolor='#99CCCC'> 
+            <div align='center'><font size='2'>homepage</font></div>
+           </td>
+           <td width='486' bordercolor='#FFFFFF' bgcolor='white'><font size='2' color='black'>http:// 
+            <input type='text' name='home' size='50'></font>
+           </td>
+          </tr>
+          <tr> 
+           <td width='134' height='143' bgcolor='#99CCCC'> 
+            <div align='center'><font size='2'>comment</font></div>
+           </td>
+           <td width='486' height='143'  bgcolor='white'><font size='2'> 
+            <textarea name='comment' cols='60' rows='10'></textarea></font>
+           </td>
+          </tr>
+          <tr bgcolor='white'> 
+           <td width='600' colspan='2'> 
+            <div align='center'><font size='2'></font><font size='2'> 
+            <input type='reset' name='reset' value='다시쓰기'>
+            <INPUT type='submit' name='submit' value='글올리기'>
+            </font></div>
+           </td>
+          </tr>
+         </table></center>
+        <input type=hidden name=mode value='input'>
+        </form>";
+ 
+   echo "<p><div align='center'><font size='2' color='black'>$tailtitle</font></div>";     
+}
+
+
+// 관리자 로그온시 아이디 / 패스워드를 확인하는 루틴
+
+if($mode=='adminform') { 
+   $query= "SELECT id,passw,newpasswd,lcolor,rcolor,headtitle,tailtitle,textcolor,homepage FROM adminnt";
+   $result = mysql_query($query,$connect);
+   $high = mysql_fetch_array($result);
+   $passcheck = $high[passw];
+        
+    
+    
+   if($checkpass != $passcheck) {
+       echo "<script>
+                 window.alert('패스워드가 틀립니다.')
+             </script>";
+       echo  "<meta http-equiv='Refresh' content='0; URL=$PHP_SELF'>";
+       exit;
+    }    
+
+    echo "<center>
+          <form method='post' action = '$PHP_SELF'>  
+          <table width='600' border='0' cellspacing='1'>
+           <tr> 
+            <td width='35%' bgcolor='#bbcc33'> 
+             <div align='center'><font size='2' color = 'black'>new password</font></div>
+            </td>
+            <td width='65%' bgcolor='white'> 
+             <div align='left'><font size='2' color='#99CCFF'> 
+             <input type='text' name='newpasswd'>
+             </font></div>
+            </td>
+            </tr>
+            <tr>
+             <td width='35%' bgcolor='#bbcc33'> 
+              <div align='center'><font size='2' color = 'black'>페이지당 게시물수</font></div>
+             </td>
+             <td width='65%' bgcolor='white'> 
+              <div align='left'><font size='2' color='#99CCFF'> 
+              <input type='text' name='scale' value=$scale>
+              </font></div>
+             </td>
+            </tr>
+            <tr> 
+             <td width='23%' bgcolor='#bbcc33'> 
+              <div align='center'><font size='2' color = 'black'>bgcolor(왼쪽)</font></div>
+             </td>
+             <td width='77%' bgcolor='white'> 
+              <div align='left'><font size='2' color='#99CCFF'> 
+              <input type='text' name='lcolor' value='$lcolor'>
+              </font></div>
+             </td>
+            </tr>
+            <tr> 
+             <td width='23%' bgcolor='#bbcc33'> 
+             <div align='center'><font size='2' color = 'black'>bgcolor(오른쪽)</font></div>
+            </td>
+            <td width='77%' bgcolor='white'> 
+             <div align='left'><font size='2' color='#99CCFF'> 
+             <input type='text' name='rcolor' value='$rcolor'>
+             </font></div>
+            </td>
+           </tr>
+           <tr> 
+            <td width='23%' bgcolor='#bbcc33'> 
+             <div align='center'><font size='2' color = 'black'>textcolor</font></div>
+            </td>
+            <td width='77%' bgcolor='white'> 
+             <div align='left'><font size='2' color='99CCFF'> 
+             <input type='text' name='textcolor' value='$textcolor'>
+             </font></div>
+            </td>
+           </tr>
+           <tr> 
+            <td width='23%' bgcolor='#bbcc33'> 
+             <div align='center'><font size='2' color = 'black'>HOME URL</font></div>
+            </td>
+            <td width='77%' bgcolor='white'> 
+             <div align='left'><font size='2' color='black'>http://</font><font color='#99CCFF'> 
+             <input type='text' name='homepage' size='50' value='$homepage'>
+             </font></div>
+            </td>
+           </tr>
+           <tr> 
+            <td width='23%' bgcolor='#bbcc33'> 
+             <div align='center'><font size='2' color = 'black'>머리글</font></div>
+            </td>
+            <td width='77%' bgcolor='white'> 
+             <div align='left'><font size='2' color='#99CCFF'> 
+             <input type='text' name='headtitle' size='70' value='$headtitle'>
+             </font></div>
+            </td>
+           </tr>
+           <tr> 
+            <td width='23%' bgcolor='#bbcc33'> 
+             <div align='center'><font size='2' color = 'black'>바닥글</font></div>
+            </td>
+            <td width='77%' bgcolor='white'> 
+             <div align='left'> <font color='#99CCFF'> 
+             <input type='text' name='tailtitle' size='70' value='$tailtitle'>
+             </font></div>
+            </td>
+           </tr>
+           <tr bgcolor='white'> 
+            <td colspan='2'> 
+             <div align='center'> 
+             <input type='submit' name='submit' value='저장하기'>
+             </div>
+            </td>
+           </tr>
+          </table></center>
+          <input type=hidden name=mode value='admininput'>
+          </form>";
+   echo "<p><div align='center'><font size='2' color='black'>$tailtitle</font></div>";     
+}
+
+
+//화면 보여주기
+if($mode=='newform' || $mode=='adminform' || $mode=='adminpassform' || $mode=='delpassform') { 
+   $result ='';
+   $result1=''; 
+}
+
+if(!$mode || $result || $result1) {
+   if(!$start) $start = 0 ;
+    
+// Admin Table에서 필요한 자료 추출
+   $query = "SELECT id,passw,newpasswd,lcolor,rcolor,headtitle,tailtitle,textcolor,homepage,scale FROM adminnt";
+   $result = mysql_query($query,$connect);
+   $high = mysql_fetch_array($result);
+   $scale = $high["scale"];  
+   $headtitle = $high["headtitle"];
+
+   $query = "SELECT DATE_FORMAT(reg_date,'Y년 m월 d일') ,id,name,home,email,comment,ip,passwd FROM guestnt order by id DESC ";
+   $result = mysql_query($query,$connect);
+   $total = mysql_affected_rows();
+
+   echo "<div align='center'><font size='4' color='blue'> $headtitle </font></div>";
+   for( $i = $start ; $i < $start + $scale ; $i++ ) {
+      if( $i < $total ) { 
+         mysql_data_seek($result,$i);
+	 $row = mysql_fetch_array($result);
+         $row["comment"] = stripslashes($row["comment"]);
+	 $row["comment"] = nl2br($row["comment"]);
+         echo "<center>
+               <table width='600' border='0' cellspacing='1' cellpadding='3'>
+               <tr> 
+                <td  bgcolor='$lcolor'> 
+                 <div align='center'> <a href=$PHP_SELF?mode=delpassform&id=" . $row["id"] . "><IMG src='./img/delete.gif' border='0'></a></div>
+                </td>
+                <td  bgcolor='$rcolor'> 
+                 <div align='center'><font size='2' color='$textcolor'>$row[0] from " . $row["ip"] . "</font></div>
+                </td>
+               </tr>
+               <tr> 
+                <td width='25%' bgcolor='$lcolor'> 
+                 <div align='center'><font size='2' color='$textcolor'>이름</font></div>
+                </td>
+                <td width='75%' bgcolor='$rcolor'> 
+                 <div align='left'><font size='2' color='$textcolor'>$row[name]</font></div>
+                </td>
+               </tr>";
+         if( $row["home"] ) {
+            echo "<tr> 
+                   <td width='25%' bgcolor='$lcolor'> 
+                    <div align='center'><font size='2' color='$textcolor'>홈페이지</font></div>
+                   </td>
+                   <td width='75%' bgcolor='$rcolor'> 
+                    <div align='left'><a href='http://$row[home]'><font size='2' color='$textcolor'>$row[home]</font></a></div>
+                   </td>
+                  </tr>";
+         }
+         if( $row[email] ) {
+            echo "<tr> 
+                   <td width='25%' bgcolor='$lcolor'> 
+                    <div align='center'><font size='2' color='$textcolor'>E-mail</font></div>
+                   </td>
+                   <td width='75%' bgcolor='$rcolor'> 
+                    <div align='left'><a href='mailto:$row[email]'><font size='2' color='$textcolor'>$row[email]</font></a></div>
+                   </td>
+                  </tr>";
+         }
+         echo "<tr> 
+                <td width='25%' bgcolor='$lcolor' height='50'> 
+                 <div align='center'><font size='2' color='$textcolor'>comment</font></div>
+                </td>
+                <td width='75%' height='40' bgcolor='$rcolor'> 
+                 <div align='left'><font size='2' color='$textcolor'>$row[comment]</font></div>
+                </td>
+               </tr>
+              </table> </center>
+              <br>";
+      }
+   }
+}
+
+//밑의 버튼
+
+if( !$mode || $result ) {
+   if(!$start1) $start1=0;
+   
+   $namege = $total % $scale; 
+   
+   if($namege==0) {
+      $pagenum =(int)($total/$scale) ; 
+   } else {
+      $pagenum =(int)($total/$scale) +1 ;  
+   }
+   $pagenum1=(int)($start/(10*$scale))*10; 
+   $num = 11 ;
+   echo "<table width='600' width='3' border='0' cellspacing='0' cellpadding='0'>
+          <tr>
+           <td><div align='right'>";
+   for($i=$start1+1 ; $i<$start1+$num ; $i++) {
+      if($i<= $pagenum ) { 
+          $j=($i-1) * $scale;
+          echo "<a href='$PHP_SELF?start=$j&start1=$pagenum1'>
+                <font size='1' color='blue'>$i</a></font>"; 
+      }
+   }
+   
+   $prev=$start1 - 10 ;
+   $next=$start1 + 10 ;
+     
+
+   if( $prev >= 0 && $mode != 'newform' ) {
+      $ii=$prev*$scale; 
+      echo "<a href='$PHP_SELF?start1=$prev&start=$ii'><font size='1' color='blue'>back</a></font>";
+   }
+   if($next<$pagenum && $mode !=  'newform') {
+      $jj=$next*$scale;
+      echo "<a href='$PHP_SELF?start1=$next&start=$jj'><font size='1' color='blue'>next</a></font>";
+   }
+              
+   echo "</div> </td> 
+         </tr>
+        </table>";   
+
+   echo "<center> 
+         <table width='600' border='0' cellspacing='0' cellpadding='0' height='50' background='./img/guestbook_bottom2.gif'>
+          <tr> 
+           <td>
+            <div align='center'><a href=http://$homepage><img src='./img/home.gif' width='40' height='50' border='0'></a> ";
+   $p_p=$start - $scale ;
+   $n_p=$start + $scale ;
+   if ( $start ) $pagenum2 = (int)($n_p / (10 * $scale) )*10; 
+   if ( $start ) $pagenum3=(int)($P_p/(10*$scale))*10; 
+   if($p_p>=0 && $mode!= 'newform') 
+      echo "<a href='$PHP_SELF?start=$p_p&start1=$pagenum3'><img src='./img/prev.gif' width='40' height='50' border='0'></a>"; 
+       
+   if($n_p<$total && $mode != 'newform')
+      echo "<a href='$PHP_SELF?start=$n_p&start1=$pagenum2'><img src='./img/next.gif' width='40' height='50' border='0'></a>";
+   echo "<a href=$PHP_SELF?mode=newform><img src='./img/write.gif' width='40' height='50' border='0'></a>
+</div> 
+         </td>
+        </tr>
+       </table> </center>";
+  
+   echo "<p><div align='center'><font size='2' color='black'>$tailtitle</font></div>";
+  
+}
+
+?>
+
+<center>
+<table border=0>
+<td align=right width=550><font size=2>
+<a href="../cgi-bin/CrazyWWWBoard.cgi?db=knt4">옛 방명록</a>
+</font></td></table>
+</center>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+document.write ('<font class=f9black>\n');
+document.write ('<a href="http://www.kinds.or.kr" target="_blank">뉴스전문 검색포털\n');
+document.write ('<br><font color=0000aa>KINDS</font></a>\n');
+document.write ('</font>\n');
+document.write ('\n');

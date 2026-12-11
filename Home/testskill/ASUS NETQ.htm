@@ -1,0 +1,1094 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0035)http://www.asusnetq.com.tw/English/ -->
+<HTML><HEAD><TITLE>ASUS NETQ</TITLE>
+<META content="text/html; charset=ks_c_5601-1987" http-equiv=Content-Type><LINK 
+href="ASUS NETQ.files/rollte1.css" rel=stylesheet>
+<STYLE type=text/css>.billboard {
+	FONT-FAMILY: "Arial", "Helvetica", "sans-serif"; FONT-SIZE: 10pt; LINE-HEIGHT: 15px
+}
+</STYLE>
+<!--  sof  HierMenu -->
+<SCRIPT language=JavaScript>
+<!--
+isMac = (navigator.appVersion.indexOf("Mac")!=-1) ? true : false;
+NS4=(document.layers) ? true : false;
+IE4=(document.all && !isMac)?true:false;
+ver4 = (NS4 || IE4) ? true : false;
+if (document.images) {
+arImLoad = new Array (
+"../art/b_left_over",
+"../art/b_left_down",
+"../art/b_right_over",
+"../art/b_right_down",
+"menu","triangle");
+arImList = new Array ();
+for (counter in arImLoad) {
+arImList[counter] = new Image();
+arImList[counter].src = arImLoad[counter] + ".gif";
+}}
+function navOver(imName,dir,over) {
+if (!document.images) {return};
+whichIm = document.images[imName];
+if (over) {whichIm.src = "../art/b_" + dir + "_over.gif"}
+else {whichIm.src = "../art/b_" + dir + ".gif"}
+}
+function navPress(imName,dir,press) {
+whichIm = document.images[imName];
+if (press) {whichIm.src = "../art/b_" + dir + "_down.gif"}
+else {whichIm.src = "../art/b_" + dir + ".gif"}
+}
+function popUp(){return};
+function popDown(){return};
+areCreated=false;
+if (!ver4) event=null;
+//-->
+</SCRIPT>
+
+<SCRIPT language=JavaScript>
+function countrySelector(theForm)
+{
+	top.location=theForm.elements[0].options[theForm.elements[0].selectedIndex].value
+}
+</SCRIPT>
+
+<SCRIPT language=JavaScript1.2>
+if (ver4) {
+/* hierMenu Settings of ASUSNetQ */
+
+menuWidth = 120;
+childOverlap = 5;
+childOffset = 3;
+perCentOver = null;
+secondsVisible = .5;
+fntCol = "blue";
+fntSiz = "12px";
+fntWgh = "normal";
+fntSty = "normal";
+fntFam = "Arial";
+backCol = "#E1F0FF";  
+overCol = "white";
+
+overFnt = "blue";
+
+linHgt = "normal";
+borWid = 2;
+borCol = "#E1F0FF"
+borSty = "outset";
+imgSrc = "js/tri.gif";
+imgSiz = 10;
+
+padding = "2px";
+}
+</SCRIPT>
+
+<SCRIPT language=JavaScript1.2>
+
+if (ver4) {
+arMenu1 = new Array(
+"Motherboards","",1,
+"CPU","Component/cpu.asp",0,
+"Chipset","Component/chipset.asp",0,
+"VGA Card","Component/vga.asp",0,
+"Lan Card","Component/lan.asp",0,
+"SCSI Card","Component/scsi.asp",0,
+"Sound Card","Component/sound.asp",0,
+"Memory","Component/memory.asp",0
+)
+
+arMenu1_1 = new Array(
+"Asus Slot A","Component/slota.asp",0,
+"Asus Slot 2","Component/slot2.asp",0,
+"Asus Slot 1","Component/slot1.asp",0,
+"Asus Socket A","Component/socketa.asp",0,
+"Asus Socket 7","Component/socket7.asp",0,
+"Asus Socket 370","Component/socket370.asp",0,
+"Misc","Component/misc.asp",0
+)
+/*hierMenus.js - cross-browser
+* Copyright (c) 1998 Mecklermedia Corp. To receive the right to license
+* this code to use on your site the original code must be copied from
+* Webreference.com. License is granted if and only if this entire copyright 
+* notice is included, and you link from the page on which the code is used 
+* to Webreference at http://webreference.com/dhtml/ for the latest version.
+* By Peter Belesis. v1.0 980227
+*/
+
+if (perCentOver != null) {
+	childOverlap = (perCentOver/100) * menuWidth
+}
+mSecsVis = secondsVisible*1000;
+
+semi = ";";
+styleStr = "<STYLE TYPE='text/css'>"
+styleStr += ".items {"
+styleStr += "width:" + menuWidth + semi
+styleStr += "color:"+ fntCol + semi
+styleStr += "font-size:"+ fntSiz + semi
+styleStr += "font-weight:"+ fntWgh + semi
+styleStr += "font-style:"+ fntSty + semi
+styleStr += "font-family:"+ fntFam + semi
+styleStr += "border-width:" + borWid + semi
+styleStr += "border-color:" + borCol + semi
+styleStr += "border-style:" + borSty + semi
+styleStr += "line-height:" + linHgt + semi
+styleStr += "}"
+styleStr += "</STYLE>";
+ 
+document.write(styleStr);
+
+imgStr = "<IMG SRC=" + imgSrc + " WIDTH=" + imgSiz + " HEIGHT=" + imgSiz +" BORDER=0 VSPACE=2 ALIGN=RIGHT>"
+
+topCount = 1;
+areCreated = false;
+isOverMenu = false;
+currentMenu = null;
+allTimer = null;
+
+function menuSetup(hasParent,lastItem,openCont,openItem) {
+
+	this.menuOver = menuOver;
+	this.menuOut = menuOut;
+
+	this.onmouseover = this.menuOver;
+	this.onmouseout = this.menuOut;
+
+	this.showIt = showIt;
+	this.keepInWindow = keepInWindow;
+
+	this.hideTree = hideTree
+	this.hideParents = hideParents;
+	this.hideChildren = hideChildren;
+	this.hideTop = hideTop;
+	
+	this.hasChildVisible = false;
+	this.isOn = false;
+	
+	this.hideTimer = null;
+
+	if (hasParent) {
+		this.hasParent = true;
+		this.parentMenu = openCont;
+		this.parentItem = openItem;
+		this.parentItem.child = this;
+	}
+	else {
+		this.hasParent = false;
+		this.hideSelf = hideSelf;
+	}
+
+	if (NS4) {
+		this.fullHeight = lastItem.top + lastItem.document.height;
+		this.clip.bottom = this.fullHeight;
+	}
+	else {
+	    this.fullHeight = lastItem.style.pixelTop + lastItem.offsetHeight;
+		this.showIt(false);
+		this.onselectstart = cancelSelect;
+		this.moveTo = moveTo;
+		this.moveTo(0,0);
+	}
+}
+
+function itemSetup(arrayPointer,whichArray) {
+
+	this.itemOver = itemOver;
+	this.itemOut = itemOut;
+	this.onmouseover = this.itemOver;
+	this.onmouseout = this.itemOut;
+
+	this.dispText = whichArray[arrayPointer];
+	this.linkText = whichArray[arrayPointer + 1];
+	this.hasMore = whichArray[arrayPointer + 2];
+
+	if (this.linkText.length > 0) {
+		this.linkIt = linkIt;
+		if (NS4) {
+			this.onfocus = this.linkIt;
+		}
+		else {
+			this.onclick = this.linkIt;
+			this.style.cursor = "hand";
+		}
+	}
+      
+	if (this.hasMore) {
+		htmStr = imgStr + this.dispText;
+	}
+	else {
+		htmStr = this.dispText;
+	}
+
+	if (NS4) {
+		layStr = "<SPAN CLASS=items>" + htmStr+ "</SPAN>";
+		this.document.write(layStr);
+		this.document.close();
+
+		this.bgColor = backCol;
+		this.clip.right = menuWidth;
+		this.visibility = "inherit";
+		this.container = this.parentLayer;
+
+		if (arrayPointer == 0) {
+			this.top = 0;
+		}
+		else {
+			this.top = this.prevItem.top + this.prevItem.document.height - borWid;
+		}
+		this.left = 0;
+	}
+	else {
+		this.className = "items";
+		this.style.padding = 3;
+		this.innerHTML = htmStr;
+
+		this.style.backgroundColor = backCol; 
+		this.container = this.offsetParent;
+
+		if (arrayPointer == 0) {
+			this.style.pixelTop = 0;
+		}
+		else {
+			this.style.pixelTop = this.prevItem.style.pixelTop + this.prevItem.offsetHeight - borWid;
+		}
+		this.style.pixelLeft = 0;
+	}
+}
+
+function makeElement(whichEl,whichContainer) {
+	if (arguments.length==1)
+		whichContainer = (NS4) ? window : document.body;
+
+	if (NS4) {
+		eval(whichEl + "= new Layer(menuWidth,whichContainer)");
+	}
+	else {
+		elStr = "<DIV ID=" + whichEl + " STYLE='position:absolute'></DIV>";
+		whichContainer.insertAdjacentHTML("BeforeEnd",elStr);
+	}
+
+	return eval(whichEl);
+}
+
+function makeTop() {
+	while(eval("window.arMenu" + topCount)) {
+		topArray = eval("arMenu" + topCount);
+		topName = "elMenu" + topCount;
+
+		topMenu = makeElement(topName);
+    	topMenu.setup = menuSetup;
+
+		topItemCount = 0;
+		for (i=0; i<topArray.length; i+=3) {
+			topItemCount++;
+			status = "Creating Hierarchical Menus: " + topCount + " / " + topItemCount;
+			topItemName = "item" + topCount + "_" + topItemCount;
+			topItem = makeElement(topItemName,topMenu);
+
+			if (topItemCount >1)
+				topItem.prevItem = eval("item" + topCount + "_" + (topItemCount-1));
+
+			topItem.setup = itemSetup;
+			topItem.setup(i,topArray);
+
+			if (topItem.hasMore) makeSecond();
+		}
+		
+		topMenu.setup(false,topItem);
+		topCount++
+	}
+
+	status = (topCount-1) + " Heirarchical Menu Trees Created"
+	areCreated = true;
+}
+
+function makeSecond() {
+
+	secondCount = topCount + "_" + topItemCount;
+	
+	secondArray = eval("arMenu" + secondCount);
+	secondName = "elChild" + secondCount;
+	
+	secondMenu = makeElement(secondName);
+	secondMenu.setup = menuSetup;
+
+	secondItemCount=0;
+	for (j=0; j<secondArray.length; j+=3) {
+		secondItemCount++;
+		secondItemName = "item" + secondCount +"_" + secondItemCount;
+
+		secondItem = makeElement(secondItemName,secondMenu)		
+		
+		if (secondItemCount >1)
+			secondItem.prevItem = eval("item" + secondCount  + "_" + (secondItemCount-1));
+
+		secondItem.setup = itemSetup;
+		secondItem.setup(j,secondArray);
+
+		if (secondItem.hasMore) makeThird();
+	}
+
+	secondMenu.setup(true,secondItem,topMenu,topItem);
+}
+
+function makeThird() {
+	thirdCounter = secondCount + "_" + secondItemCount 
+	
+	thirdArray = eval("arMenu" + thirdCounter);
+	thirdName = "elGrandChild" + thirdCounter;
+	thirdMenu = makeElement(thirdName)
+	
+	thirdMenu.setup = menuSetup;
+
+	thirdItemCount=0;
+	for (k=0; k<thirdArray.length; k+=3) {
+		thirdItemCount++;
+		thirdItemName = "item" + thirdCounter + "_" + thirdItemCount;
+		thirdItem = makeElement(thirdItemName,thirdMenu);
+
+		if (thirdItemCount >1)
+			thirdItem.prevItem = eval("item" + thirdCounter + "_" +(thirdItemCount-1));
+
+		thirdItem.setup = itemSetup;
+		thirdItem.setup(k,thirdArray);
+
+	}
+
+	thirdMenu.setup(true,thirdItem,secondMenu,secondItem);
+}
+
+function linkIt() {
+	location.href = this.linkText;
+}
+
+function showIt(on) {
+	if (NS4) {this.visibility = (on) ? "show" : "hide"}
+		else {this.style.visibility = (on) ? "visible" : "hidden"}
+}
+
+function keepInWindow() {
+//	alert("keepInWindow")
+	scrBars = 20;
+
+	if (NS4) {
+		winRight = (window.pageXOffset + window.innerWidth) - scrBars;
+		rightPos = this.left + menuWidth;
+   
+		if (rightPos > winRight) {
+			if (this.hasParent) {
+				parentLeft = this.parentMenu.left;
+				newLeft = ((parentLeft-menuWidth) + childOverlap);
+				this.left = newLeft;
+			}
+			else {
+				dif = rightPos - winRight;
+				this.left -= dif;
+			}
+		}
+
+		winBot = (window.pageYOffset + window.innerHeight) - scrBars;
+		botPos = this.top + this.fullHeight;
+
+		if (botPos > winBot) {
+			dif = botPos - winBot;
+			this.top -= dif;
+		}
+	}
+	else {
+    	winRight = (document.body.scrollLeft + document.body.clientWidth) - scrBars; // Lynn Modify here
+
+		rightPos = this.style.pixelLeft + menuWidth;
+
+		if (rightPos > winRight) {
+			if (this.hasParent) {
+				parentLeft = this.parentMenu.style.pixelLeft;
+				newLeft = ((parentLeft - menuWidth) + childOverlap);
+				this.style.pixelLeft = newLeft;
+			}
+			else {
+				dif = rightPos - winRight;
+				this.style.pixelLeft -= dif;
+			}
+		}
+		if ( this.style.pixelLeft < 0 )
+			this.style.pixelLeft =  this.parentMenu.style.pixelLeft + childOffset*5 // Lynn Modify here
+
+//		alert(this.style.pixelLeft)		
+
+		winBot = (document.body.scrollTop + document.body.clientHeight) - scrBars;
+		botPos = this.style.pixelTop + this.fullHeight;
+
+		if (botPos > winBot) {
+			dif = botPos - winBot;
+			this.style.pixelTop -= dif;
+		}
+	}
+	
+}
+
+function popUp(menuName,e){
+	if (!areCreated) return;
+
+	hideAll();
+
+	currentMenu = eval(menuName);
+	xPos = (NS4) ? e.pageX : event.x;
+	yPos = (NS4) ? e.pageY : event.y;
+	currentMenu.moveTo(xPos,yPos);
+
+	currentMenu.keepInWindow()
+	currentMenu.isOn = true;
+	currentMenu.showIt(true);
+}
+
+function popDown(menuName){ 
+	if (!areCreated) return;
+	whichEl = eval(menuName);
+	whichEl.isOn = false;
+	whichEl.hideTop();
+}
+
+function menuOver() {
+	this.isOn = true;
+	isOverMenu = true;
+	currentMenu = this;
+	if (this.hideTimer) clearTimeout(this.hideTimer);
+}
+
+function menuOut() {
+	if (IE4 && event.srcElement.contains(event.toElement)) return;
+	this.isOn = false;
+	isOverMenu = false;
+	if (IE4) allTimer = setTimeout("currentMenu.hideTree()",10); 
+}
+
+function itemOver(){
+
+	var strTst
+
+	if (IE4 && event.srcElement.tagName == "IMG") return;
+
+	if (NS4) {
+		this.bgColor = overCol;
+	}
+	else {
+		this.style.backgroundColor = overCol;
+		this.style.color = overFnt;
+	}
+	
+	if (this.container.hasChildVisible) {
+		this.container.hideChildren(this);
+	}            
+// modify here
+	if(this.hasMore) {
+		if (NS4) {
+			this.childX = this.container.left + (menuWidth - childOverlap);
+			this.childY = this.pageY + childOffset;
+		}
+		else {
+			this.childX = this.container.style.pixelLeft + (menuWidth - childOverlap);
+			this.childY = this.style.pixelTop + this.container.style.pixelTop + childOffset;
+		}
+
+//		if ( this.childX < 300 )
+//			this.chilldX = 200
+		strTst = "[" +  this.container.style.pixelLeft +"][" +  menuWidth + "][" + childOverlap +"][" + this.childX + "][" + this.childY + "]"
+//		alert(strTst)
+		this.child.moveTo(this.childX,this.childY);
+		this.child.keepInWindow();
+		this.container.hasChildVisible = true;
+		this.container.visibleChild = this.child;
+		this.child.showIt(true);
+	}
+}
+
+
+function itemOut() {
+    if (IE4 && (event.srcElement.contains(event.toElement)
+     || (event.fromElement.tagName=="IMG" && event.toElement.contains(event.fromElement))))
+        return;
+
+	if (NS4) {
+		this.bgColor = backCol;
+		if (!isOverMenu) {
+			allTimer = setTimeout("currentMenu.hideTree()",10);
+		}
+	}
+	else {
+		this.style.backgroundColor = backCol;
+		this.style.color = fntCol;
+	}
+}
+
+function hideAll() {
+	for(i=1; i<topCount; i++) {
+		temp = eval("elMenu" + i);
+		temp.isOn = false;
+		if (temp.hasChildVisible) temp.hideChildren();
+		temp.showIt(false);
+	}	
+}
+
+function hideTree() { 
+	allTimer = null;
+	if (isOverMenu) return;
+	if (this.hasChildVisible) {
+		this.hideChildren();
+	}
+	this.hideParents();
+}
+
+function hideChildren(item) {
+	if (this.visibleChild.hasChildVisible) {
+		this.visibleChild.visibleChild.showIt(false);
+		this.visibleChild.hasChildVisible = false;
+	}
+
+	if (!this.isOn || !item.hasMore || this.visibleChild != this.child) {
+		this.visibleChild.showIt(false);
+		this.hasChildVisible = false;
+	}
+}
+
+function hideParents() {     
+
+	if (this.hasParent) {
+		this.showIt(false);
+		if (this.parentMenu.hasParent) {
+			this.parentMenu.isOn = false;		
+			this.parentMenu.showIt(false);
+			this.parentMenu.parentMenu.isOn = false;
+			whichEl = this.parentMenu.parentMenu
+		}
+		else {
+			this.parentMenu.isOn = false;
+			whichEl = this.parentMenu;
+		}
+	}
+	else {
+		whichEl = this;
+	}
+
+	whichEl.hideTop();
+}
+
+function hideTop() {
+	whichEl = this;
+	this.hideTimer = setTimeout("whichEl.hideSelf()",mSecsVis);
+}
+
+function hideSelf() {
+	this.hideTimer = null;
+	if (!this.isOn && !isOverMenu) { 
+		this.showIt(false);
+	}
+}
+
+function cancelSelect(){return false}
+
+function moveTo(xPos,yPos) {
+	this.style.pixelLeft = xPos;
+	this.style.pixelTop = yPos;
+}
+
+window.onload = makeTop;
+
+}
+
+</SCRIPT>
+<!--  eof HierMenu --><!--<body background="../Image/bk_tmp.gif" topmargin="5" leftmargin="5" vlink="#0000FF" onLoad="init()">-->
+<META content="MSHTML 5.00.2014.210" name=GENERATOR></HEAD>
+<BODY leftMargin=5 topMargin=5 vLink=#0000ff><IMG border=0 height=35 
+src="ASUS NETQ.files/topbar_netq.gif" useMap=#Map width=643><BR>
+<TABLE bgColor=#04349e border=0 cellPadding=0 cellSpacing=0 width=640>
+  <TBODY>
+  <TR>
+    <TD width="100%">
+      <TABLE border=0 cellPadding=0 cellSpacing=0 width=640>
+        <TBODY>
+        <TR>
+          <TD align=left rowSpan=2 vAlign=top width=180><A 
+            href="http://www.asusnetq.com.tw/English/index.asp"><IMG border=0 
+            height=60 src="ASUS NETQ.files/netq.gif" width=180></A></TD>
+          <TD bgColor=#ffffff width=460><IMG 
+            src="ASUS NETQ.files/etban-www3.gif"></TD></TR>
+        <TR>
+          <TD width=460><FONT color=white size=2><IMG height=1 
+            src="ASUS NETQ.files/dot.gif" 
+    width=460></FONT></TD></TR></TBODY></TABLE></TD></TR>
+  <TR>
+    <TD bgColor=#e1f0ff>
+      <TABLE border=0 cellPadding=0 cellSpacing=0 width=640>
+        <TBODY>
+        <TR>
+          <TD align=middle bgColor=#ffffff rowSpan=2 vAlign=top width=1><IMG 
+            border=0 height="100%" src="ASUS NETQ.files/dot.gif" width=1></TD>
+          <TD align=middle bgColor=#e1f0ff rowSpan=2 vAlign=top width=177>
+            <TABLE border=0 cellPadding=0 cellSpacing=0 width=175>
+              <TBODY>
+              <TR>
+                <TD width="100%"><IMG height=21 src="ASUS NETQ.files/list.gif" 
+                  width=175></TD></TR>
+              <TR>
+                <TD bgColor=#e1f0ff width="100%">
+                  <TABLE border=0 cellPadding=0 cellSpacing=0 width=175>
+                    <TBODY>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width=175><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><B><FONT 
+                        color=#0000ff face=Arial size=2> 
+                        <!--  sof  HierMenu --><A href="javascript:void(0)" 
+                        onclick="return false" onmouseout="popDown('elMenu1')" 
+                        onmouseover="popUp('elMenu1',event)">PC Components</A><!--  eof  HierMenu --> 
+                        </FONT></B></STRONG></FONT></B></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=17 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT><A 
+                        href="http://www.asusnetq.com.tw/English/Peripheral/index.asp">PC 
+                        Peripherals</A></FONT></B></STRONG></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT></FONT><FONT color=#0000ff face=Arial 
+                        size=2><U><A 
+                        href="http://www.asusnetq.com.tw/English/Server/index.asp">Server</A></U></FONT></B></STRONG></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT></FONT></B></STRONG><STRONG><B><FONT 
+                        color=#0000ff face=Arial size=2><U><A 
+                        href="http://www.asusnetq.com.tw/English/Notebook/index.asp">Notebook 
+                        PC</A></U></FONT></B></STRONG></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT></FONT><FONT color=#0000ff face=Arial 
+                        size=2><U><A 
+                        href="http://www.asusnetq.com.tw/English/Netpc/index.asp">Booksize 
+                        PC</A></U></FONT></B></STRONG></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT></FONT><FONT color=#0000ff face=Arial 
+                        size=2><U><A 
+                        href="http://www.asusnetq.com.tw/English/Tech/index.asp">Technical</A></U></FONT></B></STRONG></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT></FONT><FONT color=#0000ff face=Arial 
+                        size=2><U><A 
+                        href="http://www.asusnetq.com.tw/English/Os/index.asp">Operation 
+                        System</A></U></FONT></B></STRONG></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT></FONT><FONT color=#0000ff face=Arial 
+                        size=2><U><A 
+                        href="http://www.asusnetq.com.tw/English/Software/index.asp">Software</A></U></FONT></B></STRONG></TD></TR>
+                    <TR bgColor=#e1f0ff>
+                      <TD height=18 width="100%"><STRONG><B><FONT face=Arial 
+                        size=2><FONT color=#ff0000>&raquo;</FONT><FONT color=#0000ff> 
+                        </FONT></FONT><FONT color=#0000ff face=Arial 
+                        size=2><U><A 
+                        href="http://www.asusnetq.com.tw/English/Game/index.asp">Game</A></U></FONT></B></STRONG></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+            <TABLE border=0 cellPadding=0 cellSpacing=0 width=177>
+              <TBODY>
+              <TR bgColor=#000099>
+                <TD colSpan=2 width=177>
+                  <DIV align=center><FONT color=#ffffff><B><FONT 
+                  face="Arial, Helvetica, sans-serif" size=2>Member 
+                  Login</FONT></B></FONT></DIV></TD></TR>
+              <TR bgColor=#e1f0ff>
+                <TD colSpan=2 width=177></FORM>
+                  <FORM 
+                  action=https://www.asusmall.com.tw/accounts/asp_gate/submit.asp 
+                  method=post name=form1><INPUT name=lang type=hidden> <INPUT 
+                  name=_USA_ type=hidden value=index.html> <FONT color=#525252 
+                  face="Arial, Helvetica, sans-serif" size=1><B>Your e-mail 
+                  :</B></FONT> <INPUT name=userid size=12> <BR><FONT 
+                  color=#525252 face="Arial, Helvetica, sans-serif" 
+                  size=1><B>Password:</B></FONT> <INPUT name=passwd size=12 
+                  type=password> <BR>
+                  <CENTER><INPUT name=Action size=10 style="FONT-FAMILY: Arial; FONT-SIZE: 8pt" type=submit value="    Login   "> 
+<!----Kokomo update start---><INPUT name=Action onclick="javascript: window.open('https://www.asusmall.com.tw/accounts/asp_apply/apply.asp?lang=en&amp;src_email=' + escape(document.form1.userid.value)+ '&amp;src_page=netq2e','_top');" size=10 style="FONT-FAMILY: Arial; FONT-SIZE: 8pt" type=button value="     Join      "></CENTER><!--        <input type="submit" name="Submit2" value="     Join      " style="font-family: Arial; font-size: 8pt" size="10"></center> --><!--Kokomo update end--></FORM></TD></TR>
+              <TR>
+                <TD bgColor=#000099 colSpan=2 width=177>
+                  <CENTER><B><FONT color=#ffffff face=Arial size=2>Opinion and 
+                  Rating</FONT></B></CENTER></TD></TR>
+              <FORM action=Rating/simplevote.asp method=post name=vote><INPUT 
+              name=action type=hidden value=vote> <INPUT name=question 
+              type=hidden> 
+              <TR>
+                <TD align=right bgColor=#e1f0ff vAlign=top><STRONG><FONT 
+                  color=#ff0000 face=Arial size=3>&raquo;</FONT></STRONG></TD>
+                <TD bgColor=#e1f0ff><FONT color=#0000cc face=Arial 
+                  size=2><B>&nbsp;Why Do You Prefer To On-line 
+                  Purchase?</B></FONT> <INPUT name=Q1 type=hidden 
+                  value=6><BR><SELECT name=A1 
+                  style="FONT-FAMILY: Arial; FONT-SIZE: 8pt"> <OPTION selected 
+                    value=1>Price</OPTION> <OPTION value=2>Time Saving</OPTION> 
+                    <OPTION value=3>Web Only</OPTION> <OPTION value=4>Many 
+                    Variety</OPTION></SELECT> <INPUT name=submit1 onclick="javascript:document.vote.question.value='1';document.vote.submit();" style="FONT-FAMILY: Arial; FONT-SIZE: 8pt" type=button value=Vote> 
+
+              <TR>
+                <TD align=right bgColor=#e1f0ff vAlign=top><STRONG><FONT 
+                  color=#ff0000 face=Arial size=3>&raquo;</FONT></STRONG></TD>
+                <TD bgColor=#e1f0ff><FONT color=#0000cc face=Arial 
+                  size=2><B>&nbsp;Which ASUS Slot-1 Motherboard Do You Like 
+                  Best?</B></FONT> <INPUT name=Q2 type=hidden 
+                  value=1><BR><SELECT name=A2 
+                  style="FONT-FAMILY: Arial; FONT-SIZE: 8pt"> <OPTION selected 
+                    value=1>P3C2000</OPTION> <OPTION value=2>P3C-E</OPTION> 
+                    <OPTION value=3>P3W</OPTION> <OPTION value=4>P3W-E</OPTION> 
+                    <OPTION value=5>P3B-F</OPTION> <OPTION 
+                    value=6>P3B-1394</OPTION> <OPTION value=7>P2B</OPTION> 
+                    <OPTION value=8>P2B-F</OPTION> <OPTION value=9>P2V</OPTION> 
+                    <OPTION value=10>P2L97</OPTION></SELECT> <INPUT name=submit2 onclick="javascript:document.vote.question.value='2';document.vote.submit();" style="FONT-FAMILY: Arial; FONT-SIZE: 8pt" type=button value=Vote> 
+                  <INPUT name=total type=hidden value=2> 
+              </B></FONT></TD></TR></TBODY></TABLE>
+            <DIV></DIV>
+            <DIV align=left>
+            <TABLE border=0 cellPadding=0 cellSpacing=0 width=177><!--<tr>                <td width="175" bgcolor="#00006C">                  <p align="center"><font face="Arial" size="2" color="#F4A90B"><b>ASUSNetQ Member</b></font></td>              </tr>              <tr>                <td width="175" bgcolor="#FFFFFF"><img border="0" src="Image/clear.gif" width="100%" height="2"></td>              </tr>-->
+              <TBODY>
+              <TR bgColor=#e1f0ff>
+                <TD colSpan=2 width=177>
+                  <TABLE border=0 cellPadding=0 cellSpacing=0 width=175>
+                    <TBODY>
+                    <TR>
+                      <TD><IMG height=26 src="ASUS NETQ.files/left_site.gif" 
+                        width=175></TD></TR>
+                    <TR bgColor=#000099>
+                      <TD></FORM>
+                        <FORM action="" method=post><SELECT name=select2> 
+                          <OPTION selected 
+                          value=http://www.asus.com/index.html>USA</OPTION> 
+                          <OPTION value=http://www.asus.com.cn>China</OPTION> 
+                          <OPTION value=http://www.asus.com.tw>Taiwan</OPTION> 
+                          <OPTION value=http://france.asus.com>France</OPTION> 
+                          <OPTION 
+                          value=http://www.asus.com/italia/index.html>Italia</OPTION> 
+                          <OPTION value=http://www.asuscom.de>Germany</OPTION> 
+                          <OPTION value=http://www.asus.co.jp>Japan</OPTION> 
+                          <OPTION 
+                          value=http://www.asus.com.br/cgi-bin/index.pl>Brazil</OPTION> 
+                          <OPTION 
+                          value=http://www.asus.com.br/cgi-bin/index.pl>Russia</OPTION></SELECT> 
+<INPUT name=B1 onclick=javascript:countrySelector(this.form); style="FONT-FAMILY: Arial; FONT-SIZE: 10px" type=button value=GO> 
+                        </FORM></TD></TR><!--<tr>             <td><img src="Image/left_site1.gif" width="175" height="12"></td>          </tr>--></TBODY></TABLE></TD></TR>
+              <TR bgColor=#e1f0ff>
+                <TD colSpan=2 width=177>
+                  <DIV align=center><IMG height=16 
+                  src="ASUS NETQ.files/left_ad.gif" width=175></DIV></TD></TR>
+              <TR bgColor=#e1f0ff>
+                <TD colSpan=2 width=177>
+                  <DIV align=center><IMG height=80 
+                  src="ASUS NETQ.files/ad_emag.gif" width=175></DIV></TD></TR>
+              <TR>
+                <TD width="100%"><IMG border=0 height=2 
+                  src="ASUS NETQ.files/dot.gif" 
+            width="100%"></TD></TR></TBODY></TABLE></DIV></TD>
+          <TD align=middle bgColor=#000000 borderColor=#000000 rowSpan=2 
+          vAlign=top width=2><IMG border=0 height=2 
+            src="ASUS NETQ.files/clear.gif" width=2></TD>
+          <TD align=middle bgColor=#e6e6e6 vAlign=top width=340>
+            <TABLE bgColor=#ffffff border=0 cellPadding=0 cellSpacing=0 
+            width="100%">
+              <TBODY>
+              <TR>
+                <TD width="100%">
+                  <P align=center><MAP name=FPMap0><AREA 
+                    alt="To subscribe e-Paper" coords=63,2,164,19 
+                    href="https://www.asusmall.com.tw/accounts/asp_apply/subs.asp?lang=en" 
+                    shape=RECT target=join><AREA coords=166,4,275,19 
+                    href="http://www.asusnetq.com.tw/English/Member/member.html" 
+                    shape=RECT><AREA coords=274,4,335,19 
+                    href="http://www.asusnetq.com.tw/English/Forum/advsearch.asp" 
+                    shape=RECT></MAP><IMG border=0 height=20 
+                  src="ASUS NETQ.files/nav2_1.gif" useMap=#FPMap0 
+                width=336></P></TD></TR>
+              <TR>
+                <TD>
+                  <CENTER><IMG border=0 
+                  src="ASUS NETQ.files/highlight1.gif"></CENTER></TD></TR></TBODY></TABLE>
+            <DIV align=center>
+            <CENTER>
+            <TABLE border=0 cellPadding=2 cellSpacing=0 width=330><!--<tr> 
+                    <td width="100%" valign="top" align="center" bgcolor="#e6e6e6" colspan="2"> 
+                      <font face="Arial" size="3" color="#04349E"><b><strong>Congratulations to NetQ PC Doctor of September, 2000. 
+</b></font></td>
+	</tr><tr><td width="100%" valign="top" colspan="2"><font size="2" face="Arial, Helvetica, sans-serif">
+	
+		<p>The 
+<font color="cc0000">Top 3 </font>PC Doctors each has helped over 100 ASUS users online this month. We're honored to announce and to reward these PC Doctors with beta motherboards of ASUS' newest products. </p>
+<blockquote>
+  <p>1. ChristB4258 with 305 replies<br>
+    2. Bufflig with157 replies<br>
+    3. Turner with 139 replies
+</p>
+</blockquote>
+<p>As a way to say thank you for supporting and helping ASUS, we would like to give these PC Doctors  ASUS Limited Free Giveaways!
+</p>
+<blockquote>
+  <p>4. Josh with 84 replies
+<br>
+    5. Sky.Yarbrough with 78 replies
+<br>
+    6. Marius with 59 replies<br>
+    7. Phoenixb with 40 replies
+<br>
+    8. Sci90148 with 26 replies
+<br>
+    9. Earthro with 25 replies
+<br>
+    10. Kwmack with 22 replies</p>
+</blockquote>
+<p><img src="Image/gift1.gif">To claim your beta motherboard/free giveaways, remember to reply our notification and come to
+<a href="http://e-service.asus.com.tw/asp_gate/gate.asp?lang=" target="blank">register</a> with us.</p>
+<p><a href="http://www.asusnetq.com.tw/english/doctor.asp">Here</a> for more information on ASUS PC Doctor Event! </p>
+  
+	</font></td>
+</tr>-->
+              <TBODY>
+              <TR>
+              <TR>
+                <TD align=left bgColor=#e6e6e6 colSpan=2 vAlign=top 
+width="100%">
+                  <P><FONT color=#cc0000 face="Arial, Helvetica, sans-serif" 
+                  size=2><B>Ding-ding! Round two of the new PC Doctor 
+                  event!</B></FONT> 
+                  <P><FONT color=#000000 face="Arial, Helvetica, sans-serif" 
+                  size=2>Many thanks to ASUS members for their support and 
+                  participation in the NetQ PC Doctor event and congratulation 
+                  to all our Monthly PC Doctors!! We sure hope you've enjoyed 
+                  our token of gifts. <BR><BR>We're happy to inform you that 
+                  <FONT color=#000099>another round of ASUS NetQ PC doctor event 
+                  will be taking place from 12/01/2000 to 1/31/2001. </FONT>So, 
+                  for those who missed the 1st round and consider yourself as a 
+                  so-called computer wizard or tech know-how, stop tapping your 
+                  fingers and start surfing!! Visit our NetQ site and provide 
+                  correct answers to the questions posted on any discussion 
+                  group. 10 PC Doctors who have answer the most questions 
+                  correctly will be selected. </FONT></P><FONT color=#000000 
+                  face="Arial, Helvetica, sans-serif" size=2><B>Here's how it 
+                  works: <BR></B></FONT><FONT color=#000000 
+                  face="Arial, Helvetica, sans-serif" size=2>
+                  <OL>
+                    <LI>Join ASUS Member &amp; Visit NetQ 
+                    <LI>Provide Useful Solutions to Technical Inquiries in our 
+                    discussion group list 
+                    <LI>NetQ will run a statistical count to select 10 ASUS 
+                    Members among all NetQ visitors who answered <FONT 
+                    color=#cc0000>CORRECTLY</FONT> the most inquiries. 
+                  </LI></OL></FONT><FONT color=#000000 
+                  face="Arial, Helvetica, sans-serif" 
+                  size=2><B>Rewards:<BR></B></FONT><FONT color=#000000 
+                  face="Arial, Helvetica, sans-serif" size=2>
+                  <UL>
+                    <LI>1st ~3rd Place PC Doctors: ASUS beta VGA card. 
+                    <LI>4th ~ 10th Place PC Doctors: ASUS Giveaways. 
+                  </LI></UL></FONT>
+                  <P><FONT color=#000000 face="Arial, Helvetica, sans-serif" 
+                  size=2><B>Notification: </B><BR>PC Doctor list will be posted 
+                  on ASUS NetQ. In addition, each PC Doctor will be notified via 
+                  email. So don't forget to give us your true email address when 
+                  you apply!</P>
+                  <P></FONT><FONT color=#000000 
+                  face="Arial, Helvetica, sans-serif" size=2>Event ends 31st 
+                  Jan, 2001</FONT> 
+                  <P><FONT color=#000000 face="Arial, Helvetica, sans-serif" 
+                  size=2><B>Terms: </B></FONT></P><FONT color=#000000 
+                  face="Arial, Helvetica, sans-serif" size=2>
+                  <OL>
+                    <LI>The accuracy of solutions posted are determined by ASUS 
+                    technical engineers. 
+                    <LI>All rewards are based on what ASUS currently has 
+                    available and will not be predetermined or ordered by user's 
+                    request. 
+                    <LI>All rewards are not covered by warranty. If the product 
+                    is damaged upon arrival, the product must be sent back 
+                    within 7 days of arrival in order to receive exchange. 
+                    <LI>Rewards will be sent to the mailing address the member 
+                    stated in his/her membership profile. ASUS will not be held 
+                    liable for product not received due to the lack of or 
+                    mistake in the address stated. </LI></OL></FONT>
+                  <UL></UL></TD></TR><!--<tr><td width="100%" valign="top" colspan="2"><font size="2" face="Arial, Helvetica, sans-serif">
+	<p align="center"><font face="Arial" size="3" color="#04349E"><b>Essays You Ought to Read!
+</b></font></p>
+		<p><a href="http://www.asusemag.com.tw/fundamentals/mb/mb-ch4/mb-ch4-1.asp" class="rolltegrey" target="blank">* Desktop CPU</a><br>
+Recently, the updating of CPU becomes more and more rapid. The specification and product of CPU keep coming out in a fast pace. People who want to purchase CPUs may get confused and lost with these various products... 
+<a href="http://www.asusemag.com.tw/fundamentals/mb/mb-ch4/mb-ch4-1.asp" target="blank" class="rollte1">Here for more </a></p>
+
+<p><a href="http://www.asusemag.com.tw/latest/ch3/ch3-1.asp" target="blank"class="rolltegrey">* Welcome to the Broadband Era: ADSL & Cable Modems</a><br>
+As the Internet spreads rapidly, a lot of people are talking about broadband data communication and WAN (wide area network) due to the fact that people are eager for a faster Internet connection for massive data transfers... 
+<a href="http://www.asusemag.com.tw/latest/ch3/ch3-1.asp" target="blank"class="rollte1">Here for more</a> 
+</p>
+
+<p><a href="http://www.asusemag.com.tw/" class="rolltegrey">* DVD Home Theater- A Total Solution Based on a PC</a><br>
+Who says that you should spend a lot of money to enjoy the high fidelity video and audio that come with DVD? If you have a state-of-the-art PC already, you can enjoy DVD films at home by easily equipping your PC with a DVDROM drive and a graphics card that supports TV-out. This article will tell you how to choose the relative hardware and software properly...    
+<a href="http://www.asusemag.com.tw/purchase/ch5/ch5-1.asp" target="blank" class="rollte1">Here for more</a></p>
+<p>For more articles, please visit <a href="http://www.asusemag.com.tw/" target="blank"class="rollteb1">ASUS e Magazine</a></p>
+  
+	</font></td>
+</tr>-->
+              <TR>
+                <TD align=left vAlign=top width=60><IMG border=0 height=10 
+                  src="ASUS NETQ.files/clear.gif"></TD>
+                <TD align=left vAlign=top 
+            width=270></TD></TR></TBODY></TABLE></CENTER></DIV></TD>
+          <TD align=middle bgColor=#000000 borderColor=#000000 rowSpan=2 
+          vAlign=top width=2><IMG border=0 height="100%" 
+            src="ASUS NETQ.files/clear.gif" width=2></TD>
+          <TD align=middle bgColor=#e1f0ff rowSpan=2 vAlign=top width=117>
+            <DIV align=center>
+            <CENTER>
+            <TABLE border=0 cellPadding=2 cellSpacing=0 width=120>
+              <TBODY>
+              <TR bgColor=#e1f0ff>
+                <TD>
+                  <TABLE border=0 cellPadding=0 cellSpacing=0 width=120>
+                    <TBODY>
+                    <TR>
+                      <TD><A 
+                        href="http://e-service.asus.com.tw/asp_gate/gate.asp?lang=" 
+                        target=eservice><IMG border=0 height=43 
+                        src="ASUS NETQ.files/rb_eservice.gif" 
+                    width=120></A></TD></TR>
+                    <TR>
+                      <TD><A 
+                        href="http://www.asusmall.com.tw/accounts/asp_eval/eval_en.asp" 
+                        target=eservice><IMG border=0 height=42 
+                        src="ASUS NETQ.files/rb_eva1.gif" 
+                    width=120></A></TD></TR></TBODY></TABLE></TD></TR>
+              <TR bgColor=#e1f0ff>
+                <TD class=rollte1 width=120><IMG height=28 
+                  src="ASUS NETQ.files/rb_vote.gif" width=120> <FONT 
+                  face="Arial, Helvetica, sans-serif" size=1><FONT 
+                  color=#cc3300>1.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Motherboards.Asus.Slot1.P3C2000&amp;ArtID={06E0B03C-254B-11D4-BA22-00E018007335}" 
+                  title="DOES INTEL BUG AFFECT P3C2000?">DOES INTEL BUG ...</A> 
+                  <BR><FONT color=#cc3300>2.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Motherboards.Asus.Slot1.P3C2000&amp;ArtID={33CBD642-0A8D-11D4-BA1A-00E018007335}" 
+                  title="News on P3C200 &amp; RAM problems">News on P3C200 
+                  ...</A> <BR><FONT color=#cc3300>3.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Motherboards.Asus.Slot1.P3C2000&amp;ArtID={1ACA3209-F1C4-11D3-BA15-00E018007335}" 
+                  title="Problems with my P3C2000">Problems with m...</A> 
+                  <BR><FONT color=#cc3300>4.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Vga.ASUS%20AGP-V6600%20GeForce%20256%20Series&amp;ArtID={B5F2FE6F-0473-11D4-BA19-00E018007335}" 
+                  title="Geforce 256">Geforce 256...</A> <BR><FONT 
+                  color=#cc3300>5.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=&amp;ArtID={8D9F0861-FDFD-11D3-BA17-00E018007335}" 
+                  title="VX97 &amp; Large Hard Drive">VX97 &amp; Large Ha...</A> 
+                  <BR><FONT color=#cc3300>6.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Motherboards.Asus.Slot1.P3C2000&amp;ArtID={D8561A0C-1430-11D4-BA1D-00E018007335}" 
+                  title="pc133 ram at 100 mhz">pc133 ram at 10...</A> <BR><FONT 
+                  color=#cc3300>7.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Technical.Flashing%20BIOS&amp;ArtID={1ACA334A-F1C4-11D3-BA15-00E018007335}" 
+                  title="BIOS UPGRADE">BIOS UPGRADE...</A> <BR><FONT 
+                  color=#cc3300>8.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Vga.ASUS%20AGP-V6600%20GeForce%20256%20Series&amp;ArtID={F49BB8D2-F491-11D3-BA16-00E018007335}" 
+                  title="v6800 DOES NOT  WORK!!!!!!!!!">v6800 DOES NOT ...</A> 
+                  <BR><FONT color=#cc3300>9.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Motherboards.Asus.Slot1.P3C2000&amp;ArtID={B5F2FCA8-0473-11D4-BA19-00E018007335}" 
+                  title="Here is whats going on.">Here is whats g...</A> 
+                  <BR><FONT color=#cc3300>10.</FONT> <A class=rollte1 
+                  href="http://www.asusnetq.com.tw/English/forum/trans.asp?gpname=Components.Motherboards.Asus.Socket7.P5A&amp;ArtID={D8561F69-1430-11D4-BA1D-00E018007335}" 
+                  title="Will the P5A not read AMD K6/2 550Mhz Properly??">Will 
+                  the P5A no...</A> <BR></FONT></TD></TR>
+              <TR bgColor=#e1f0ff>
+                <TD bgColor=#e1f0ff width=120><A 
+                  href="http://www.asusnetq.com.tw/English/doctor.asp"><IMG 
+                  border=0 height=41 src="ASUS NETQ.files/rb_doctor.gif" 
+                  width=120></A><BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">1.</FONT></B> 
+                  ChrisB4258 <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">2.</FONT></B> 
+                  Bufflig <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">3.</FONT></B> 
+                  Turner <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">4.</FONT></B> 
+                  Josh <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">5.</FONT></B> 
+                  Sky.Yarbrough <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">6.</FONT></B> 
+                  Marius <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">7.</FONT></B> 
+                  Phoenixb <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">8.</FONT></B> 
+                  Sci90148 <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">9.</FONT></B> 
+                  Earthro <BR><FONT face="Arial, Helvetica, sans-serif" 
+                  size=1><B><FONT color=#cc3300 bgcolor="#E1F0FF">10.</FONT></B> 
+                  Kwmack 
+                  <BR></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></FONT></TD></TR>
+              <TR bgColor=#e1f0ff vAlign=top>
+                <TD height=65 width=120>
+                  <TABLE border=0 cellPadding=0 cellSpacing=0 width=120>
+                    <TBODY>
+                    <TR>
+                      <TD><IMG height=32 src="ASUS NETQ.files/rb_faq.gif" 
+                        width=120></TD></TR>
+                    <TR bgColor=#99cc99>
+                      <TD><IMG height=13 src="ASUS NETQ.files/dot%20_faq.gif" 
+                        width=14><FONT face="Arial, Helvetica, sans-serif" 
+                        size=2> <A class=rollteb1 
+                        href="http://www.asus.com.tw/products/techref/Tech-report/qa-mb1220.html">English</A></FONT><BR><IMG 
+                        height=14 src="ASUS NETQ.files/dot%20_faq.gif" 
+                        width=14><FONT face="Arial, Helvetica, sans-serif" 
+                        size=2> <A class=rollteb1 
+                        href="http://www.asus.com.tw/chinese/techref/faq/mbmm/mbmm0012.html">Chinese</A><BR><IMG 
+                        height=14 src="ASUS NETQ.files/dot%20_faq.gif" width=14> 
+                        <A class=rollteb1 
+                        href="http://www.asuscom.de/de/support/techmain/technical.htm">German</A><BR><IMG 
+                        height=14 src="ASUS NETQ.files/dot%20_faq.gif" width=14> 
+                        <A class=rollteb1 
+                        href="http://www.asus.co.jp/Products/Techref/tech-report/qa-mb1220.html">Japanese</A> 
+                        </FONT></TD></TR>
+                    <TR>
+                      <TD><IMG height=15 src="ASUS NETQ.files/rb_faq1.gif" 
+                        width=120></TD></TR><!--<tr><td width="100%"><img border="0" src="Image/dot.gif" width="100%" height="2"></td>              </tr>--></TBODY></TABLE></TD></TR><!--<tr bgcolor="#E8E8E8">     <td width="120"><img src="Image/rb_ad2.gif" width="120" height="24"><br>       <img src="Image/ad_gsm1.gif" ></td>  </tr>  <tr>                  <td width="124" bgcolor="#FFFFFF"><p align="center"><img src="Image/dot.gif" width="110"                height="1"></td>              </tr>                  <td width="124" bgcolor="#FFFFFF">&nbsp;</td>              </tr>              <tr>                  <td width="124" bgcolor="#FFFFFF"><p align="center"><img src="Im          <tr>    age/dot.gif" width="110"                height="1"></td>              </tr>              <tr>                  <td width="124" bgcolor="#FFFFFF">&nbsp;</td>              </tr>              <tr>                  <td width="124" bgcolor="#FFFFFF"><img src="Image/dot.gif" width="110" height="1"></td>              </tr>--></TBODY></TABLE></CENTER></DIV></TD>
+          <TD align=middle bgColor=#ffffff rowSpan=2 vAlign=top width=1><IMG 
+            border=0 height="100%" src="ASUS NETQ.files/dot.gif" width=1></TD></TR>
+        <TR>
+          <TD align=middle bgColor=#e6e6e6 vAlign=bottom width=340>
+            <TABLE bgColor=#04349e border=0 cellPadding=0 cellSpacing=0 
+            width=336>
+              <TBODY>
+              <TR>
+                <TD colSpan=3 width=336>
+                  <P align=left><A 
+                  href="http://www.asusnetq.com.tw/English/privacy.asp"><FONT 
+                  color=#ffffff face=Arial size=2><B>&nbsp;<U>Privacy 
+                  Policy</U></B></FONT></A> <IMG border=0 height=10 
+                  src="ASUS NETQ.files/line.gif" width=1> <A 
+                  href="mailto:netq@asus.com.tw"><FONT color=#ffffff face=Arial 
+                  size=2><B><U>Contact NETQ</U></B></FONT></A> <IMG border=0 
+                  height=10 src="ASUS NETQ.files/line.gif" width=1> <!--<u><font face="Arial" size="2" color="#FFFFFF"><b>Ad Info</u></b></font>--></P></TD></TR><!--<tr>                   <td width="1" bgcolor="#04349E">                     <img border="0" src="Image/clear.gif" width="1" height="100%"></td>                  <td width="334" bgcolor="#E1F0FF">                <p align="center"><font face="Arial" size="2"><a href="http://www.asus.com"><br>                ASUS Global</a> | <a href="http://www.asus.com.tw">ASUS Taiwan</a>                 | <a href="http://www.asus.com/index.asp">ASUS USA</a> | <a href="http://www.asuscom.de">ASUS Germany</a> | <a href="http://www.asus.com.cn">ASUS China</a> | <a href="http://www.asus.com.br/cgi-bin/index.pl">ASUS                 Brazil</a></font></p>              </td>                  <td width="1" bgcolor="#04349E">                    <img border="0" src="Image/clear.gif" width="1" height="100%"></td>                </tr>                <tr>                  <td width="336" bgcolor="#04349E" colspan="3">                    <img border="0" src="Image/clear.gif" width="336" height="1"></td>                </tr>--></TBODY></TABLE></TD></TR></TBODY></TABLE>
+      <TABLE border=0 cellPadding=0 cellSpacing=0 width="100%">
+        <TBODY>
+        <TR>
+          <TD width="100%"><IMG border=0 height=2 
+            src="ASUS NETQ.files/line.gif" 
+  width="100%"></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+<TABLE border=0 width=640>
+  <TBODY>
+  <TR>
+    <TD width="100%">
+      <P align=center><FONT color=#000000 face=Arial size=2><B>Copyright (C) 
+      1999 ASUSTeK COMPUTER INC. All rights 
+  reserved.</B></FONT></P></TD></TR></TBODY></TABLE><MAP name=Map><AREA 
+  alt="ASUS Official Site" coords=6,1,115,33 href="http://www.asus.com/" 
+  shape=RECT target=new_win title="ASUS Official Site"><AREA 
+  alt="ASUS e-magazine" coords=393,3,425,30 href="http://www.asusemag.com.tw/" 
+  shape=RECT target=new_win title="ASUS e-magazine"><AREA 
+  alt="ASUS Knowledge Base" coords=430,4,465,31 
+  href="http://knowledge.asus.com.tw/" shape=RECT target=new_win 
+  title="ASUS Knowledge Base"><AREA alt="ASUS Software Download" 
+  coords=467,4,495,32 href="http://download.asus.com.tw/" shape=RECT 
+  title="ASUS Software Download"><AREA alt="ASUS Certification Center" 
+  coords=499,4,533,33 href="http://www.asusnetq.com.tw/English/#" shape=RECT 
+  title="ASUS Certification Center"><AREA alt="ASUS Reseller Square" 
+  coords=535,3,567,33 href="http://reseller.asus.com.tw/" shape=RECT 
+  target=new_win title="ASUS Reseller Square"><AREA alt="ASUS Member" 
+  coords=569,2,637,33 href="http://e-service.asus.com.tw/default.asp" shape=RECT 
+  target=new_win title="ASUS Member"></MAP></BODY></HTML>

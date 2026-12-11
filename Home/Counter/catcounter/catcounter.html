@@ -1,0 +1,19 @@
+<?php		// counter.php3
+
+require "DayCounter.class";
+
+$co = new DayCounter;
+$co->ReadDataFile();
+$co->Increment();
+$co->WriteDataFile();
+$resulta = $co->GetCount();
+$resultd = $co->GetDayCount();
+$resultw = $co->GetWtday();
+?>
+
+<table border=1 bordercolor=red cellspacing=0>
+<tr><td rowspan=2 bgcolor="yellow"><img src="catani.gif"></td><td bgcolor="#0000aa"><font color="yellow" size=1>Today</font></td><td bgcolor='#0000aa' align=right width=40><font color='yellow' size=1>
+<? echo $resultd; ?>
+</font>&nbsp;</td></tr><tr><td align="center" bgcolor="#0000aa"><font color="yellow" size=1>&nbsp;All&nbsp;</font></td><td bgcolor='#0000aa' align='right'><font color='yellow' size=1>
+<? echo $resulta; ?>
+</font>&nbsp;</td></tr></table>

@@ -1,0 +1,166 @@
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<h3><font color="#FF0000">정렬된 아미노산 서열에서 주요 활성부위 아미노산은 변하지 않으며 서로 맞추어져 있다.</font></h3>
+<h3>lalign output for mouse vs. crayfish </h3>
+<b>[ISREC-Server]</b> Date: Tue Sep 23 16:28:58 MET 2003 
+<p> 
+<hr>
+LALIGN finds the best local alignments between two sequences version 2.0u66 September 
+1998 Please cite: X. Huang and W. Miller (1991) Adv. Appl. Math. 12:373-381 <br>
+<pre> Comparison of:
+(A) ./wwwtmp/lalign/.10697.1.seq mouse                                              - 246 aa
+(B) ./wwwtmp/lalign/.10697.2.seq crayfish                                           - 237 aa
+ using matrix file: /export/molbio/share/fasta2/pam250.mat, gap penalties: -12/-2
+
+  44.4% identity in 234 aa overlap; score:  499
+<font size="4">
+            30        40             50        60               70 
+mouse  IVGGYTCRESSVPYQVSLNA-----GYHF<b><font color="#FF0000">C</font></b>GGSLINDQWVVSAA<b><font color="#0000FF">H</font><font color="#FF0000">C</font></b>-Y--KYR----IQV
+       :::: .   .. :::.:...     ..::::.:. :......:.:: :  .:     .:.
+crayfi IVGGTDAVLGEFPYQLSFQETFLGFSFHF<b><font color="#FF0000">C</font></b>GASIYNENYAITAG<font color="#0000FF"><b>H</b></font><b><font color="#FF0000">C</font></b>VYGDDYENPSGLQI
+               10        20        30        40        50        60
+
+              80        90       100       110       120       130 
+mouse  RLGEHNINVLEGNEQFVDSAKIIRHPNYNSWTLDN<font color="#0000FF"><b>D</b></font>IMLIKLASPVTLNARVASVPLPSS
+         :: ...: ::.:: .. .::: : :..   ::::: :.::....:.:..::...::. 
+crayfi VAGELDMSVNEGSEQTITVSKIILHENFDYDLLDN<font color="#0000FF"><b>D</b></font>ISLLKLSGSLTFNNNVAPIALPAQ
+               70        80        90       100       110       120
+
+             140       150       160       170        180       190
+mouse  CAPAGTQCLISGWGNTLSNGVNNPDLLQCVDAPVLPQAD<b><font color="#FF0000">C</font></b>EASY-PGDITNNMI<b><font color="#FF0000">C</font></b>VGFLE
+         .:... ...:::.: :.: :.::.:: :..:....:.: ..: ...: ..:::.:  :
+crayfi GHTATGNVIVTGWGTT-SEGGNTPDVLQKVTVPLVSDAE<b><font color="#FF0000">C</font></b>RDDYGADEIFDSMI<b><font color="#FF0000">C</font></b>AGVPE
+              130        140       150       160       170         
+
+              200           210       220       230       240
+mouse  GGK<b><i><font color="#FF00FF">D</font></i></b>S<b><font color="#FF0000">C</font></b>QGDSGGPVVCNGE----LQGIVSWGYG<b><font color="#FF0000">C</font></b>AQPDAPGVYTKVCNYVDWIQ
+       :::::::::::::.. ...    :.::::::::::.:. :::::.:. .::::.
+crayfi GGK<i><font color="#FF00FF">D</font></i>S<b><font color="#FF0000">C</font></b>QGDSGGPLAASDTGSTYLAGIVSWGYG<b><font color="#FF0000">C</font></b>ARPGYPGVYTEVSYHVDWIK
+     180       190       200       210       220       230   
+
+<font color="#FF0000"><b>C----C : S-S bond, <font color="#0000FF">H, D : active site, </font><i><font color="#FF00FF">D</font></i> : substrate specificity</b></font></font><hr>
+  19.4% identity in 36 aa overlap; score:   46
+
+         160       170       180       190 
+mouse  DLLQCVDAPVLPQADCEASYPGDITNNMICVGFLEG
+       : . :...:   ...:...  : .... .  ..:.:
+crayfi DSMICAGVPEGGKDSCQGDSGGPLAASDTGSTYLAG
+     170       180       190       200     
+
+<hr>
+  30.0% identity in 20 aa overlap; score:   43
+
+            220       230  
+mouse  IVSWGYGCAQPDAPGVYTKV
+       ...:: ...  ..:.:  ::
+crayfi VTGWGTTSEGGNTPDVLQKV
+     130       140         
+
+<hr><font size="4" color="#FF0000"><b>전역 정렬 예</b></font></pre>
+<h3>align output for LAMC1 vs. P22C2 </h3>
+<b>[ISREC-Server]</b> Date: Tue Sep 23 15:41:36 MET 2003 
+<p> 
+<hr>
+reset matrix file to /export/molbio/share/fasta2/pam250.mat ./wwwtmp/lalign/.6602.1.seq 
+: 236 aa <br>
+<pre>ALIGN calculates a global alignment of two sequences
+ version 2.0uPlease cite: Myers and Miller, CABIOS (1989) 4:11-17
+LAMC1                                               236 aa vs.
+P22C2                                               216 aa
+scoring matrix: /export/molbio/share/fasta2/pam250.mat, gap penalties: -12/-2
+30.4% identity;		Global alignment score: 294
+
+               10        20        30        40        50        60
+./wwwt STKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAY
+             .. . ...  :..:    ....: ..:.......:... ....  .. .. :. 
+P22C2  ------MNTQLMGE--RIRA----RRKKLKIRQAALGKMVGVSNVAISQWERSETEPNGE
+                       10            20        30        40        
+
+               70        80        90       100       110       120
+./wwwt NAALLAKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPELRT
+       :   :.: :. : . .  .  ...   :..   ...     .::..: : :: .  .. .
+P22C2  NLLALSKALQCSPDYLLKGDLSQTNVAYHSRHEPRG-----SYPLISWVSAGQWMEAVEP
+       50        60        70        80             90       100   
+
+              130       140       150       160       170       180
+./wwwt FTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFC
+       . : . :.: .:: . :...:::.:.:.:::::.:   :.:.::.:::::: .   :.. 
+P22C2  YHKRAIENWHDTTVDCSEDSFWLDVQGDSMTAPAGL--SIPEGMIILVDPEVEPRNGKLV
+           110       120       130         140       150       160 
+
+               190       200       210       220       230      
+./wwwt IARLGGD-EFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG
+       .:.:.:. : :::::..:.:. ::.:::::::::  :..:...: :.... ..  . 
+P22C2  VAKLEGENEATFKKLVMDAGRKFLKPLNPQYPMIEINGNCKIIGVVVDAKLAN--LP
+             170       180       190     </pre>
+<h3><font color="#FF0000">지역정렬의 예</font></h3>
+<h3>lalign output for LAMC1 vs. P22C2 </h3>
+<b>[ISREC-Server]</b> Date: Tue Sep 23 15:40:28 MET 2003 
+<p> 
+<hr>
+LALIGN finds the best local alignments between two sequences version 2.0u66 September 
+1998 Please cite: X. Huang and W. Miller (1991) Adv. Appl. Math. 12:373-381 <br>
+<pre> Comparison of:
+(A) ./wwwtmp/lalign/.6601.1.seq LAMC1                                              - 236 aa
+(B) ./wwwtmp/lalign/.6601.2.seq P22C2                                              - 216 aa
+ using matrix file: /export/molbio/share/fasta2/pam250.mat, gap penalties: -12/-2
+
+  34.0% identity in 206 aa overlap; score:  338
+
+           30        40        50        60        70        80    
+LAMC1  KKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLAKILKVSVEEFSPSIAREI
+       ....: ..:.......:... ....  .. .. :. :   :.: :. : . .  .  ...
+P22C2  RRKKLKIRQAALGKMVGVSNVAISQWERSETEPNGENLLALSKALQCSPDYLLKGDLSQT
+             20        30        40        50        60        70  
+
+           90       100       110       120       130       140    
+LAMC1  YEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPELRTFTKGDAERWVSTTKKASDSAFWLE
+          :..   ...     .::..: : :: .  .. .. : . :.: .:: . :...:::.
+P22C2  NVAYHSRHEPRG-----SYPLISWVSAGQWMEAVEPYHKRAIENWHDTTVDCSEDSFWLD
+             80             90       100       110       120       
+
+          150       160       170       180        190       200   
+LAMC1  VEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGD-EFTFKKLIRDSGQVFL
+       :.:.:::::.:   :.:.::.:::::: .   :.. .:.:.:. : :::::..:.:. ::
+P22C2  VQGDSMTAPAG--LSIPEGMIILVDPEVEPRNGKLVVAKLEGENEATFKKLVMDAGRKFL
+       130         140       150       160       170       180     
+
+           210       220         
+LAMC1  QPLNPQYPMIPCNESCSVVGKVIASQ
+       .:::::::::  :..:...: :....
+P22C2  KPLNPQYPMIEINGNCKIIGVVVDAK
+         190       200       210 
+
+<hr>
+  17.8% identity in 90 aa overlap; score:   37
+
+          20        30         40        50        60        70    
+LAMC1  RRLKAIYEKKKNELGLSQESVAD-KMGMGQSGVGALFNGINALNAYNAALLAKILKVSVE
+       ..::   .   . .:.:. .... ... .... ..:..  .::.   . ::   :. .  
+P22C2  KKLKIRQAALGKMVGVSNVAISQWERSETEPNGENLLALSKALQCSPDYLLKGDLSQTNV
+           20        30        40        50        60        70    
+
+            80        90       100   
+LAMC1  EF-SPSIAREIYEMYEAVSMQPSLRSEYEY
+       .. :.  .:. : . . ::  . . .   :
+P22C2  AYHSRHEPRGSYPLISWVSAGQWMEAVEPY
+           80        90       100    
+
+<hr>
+  40.0% identity in 15 aa overlap; score:   36
+
+       220       230  
+LAMC1  SCSVVGKVIASQWPE
+       :..... : :.:: :
+P22C2  SYPLISWVSAGQWME
+           90         
+
+<hr></pre>
+<pre>  200       210        </pre>
+<p>&nbsp;</p></body>
+</html>

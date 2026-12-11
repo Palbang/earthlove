@@ -1,0 +1,141 @@
+Type:Bar,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,,,,10,0,0,{},{progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)}
+
+Panel=Types,500
+2D Panels^^Type2D
+3D Type 1^^Type3D1
+3D Type 2^^Type3D2
+Transparent Borders^^Trans
+Background Image^^Bg
+
+Type:Bar,2D,Arial,9,FFFFFF,000000,Arial,9,FFFFFF,0000AA,FFFFFF,0000AA,0000AA,1,1,3,,,,10,0,0,{},{progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)}
+
+Panel=Div,500
+!|
+Up/Down/Left/Right^^Bg,ru
+!|
+Bar Link^^Barlink
+!|
+2D Divider^^Div2D,ru
+!|
+3D Divider^^Div3D
+!|
+
+Panel=Barlink
+Panel Item
+Panel Item
+Panel Item
+
+Type:Vertical,2D,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,FFFF00,0000AA,0007EE,111111,1,0,3,,images/arrow.gif,images/arrowhi.gif,10,0,0,{},{}
+
+Panel=Type2D
+Panel Item
+Panel Item^^Type2D2
+Panel Item
+
+Panel=Type2D2
+Panel Item
+Panel Item
+
+Type:Vertical,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,FF0000,1,1,3,,,,10,0,0,{},{}
+
+Panel=Type3D1
+Panel Item
+Panel Item
+Panel Item
+
+Panel=VertMode
+!<b>Title Item</b>
+Multiple Lines<br>supported
+<b>Bold</b><br><i>Italic</i><br><u>Underline</u><br><b>Mixed</b><i> styles</i>
+<img src='images/bullet.gif' height=10 width=10>&nbsp;&nbsp;Icons
+Images <img src='images/circle.gif' height=30 width=50>
+
+Type:Vertical,3D2,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,ABCDEF,000000,1,1,3,,,,10,0,0,{},{}
+
+Panel=Type3D2
+Panel Item
+Panel Item
+Panel Item
+
+Panel=Div3D
+Panel Item
+Panel Item
+!<img src='images/3d_divider.gif' height=2 width=60>
+Panel Item
+
+Type:Vertical,2D,Arial,9,FFFFFF,000000,Arial,9,FFFFFF,000000,FFFF00,0007EE,,1,2,3,,,,10,0,0,{},{}
+
+Panel=Trans
+Panel Item
+Panel Item
+Panel Item
+
+Type:Vertical,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,images/gradient.gif,,,10,0,0,{},{progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)}
+
+Panel=Bg
+Panel Item
+Panel Item
+Panel Item
+
+Type:Vertical,2D,Arial,9,FFFFFF,000000,Arial,9,FFFFFF,0000AA,FFFFFF,0000AA,0000AA,1,0,3,,,,10,0,0,{},{}
+
+Panel=Div2D
+Panel Item
+Panel Item
+!<img src='images/divider.gif' height=1 width=60>
+Panel Item
+
+Type:Vertical,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,,images/arrow.gif,images/arrow.gif,10,0,0,{},{progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)}
+
+Panel=Special
+!<b>Special Effects</b>
+Shadow
+Translucent^^Translucent
+Wave^^Wave,lu
+Many more!
+!<b>Animation Effects</b>
+Inset^^Inset
+Dissolve^^Dissolve
+Slide^^Slide
+Many more!
+
+Type:Bar,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,,images/arrow.gif,images/arrowhi.gif,10,0,0,{},{progid:DXImageTransform.Microsoft.Alpha(style=1,opacity=60,finishOpacity=60,startX=0,finishX=100,startY=0,finishY=100) progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#888888,strength=5)}
+
+Panel=Translucent
+Panel Item
+Panel Item
+
+Type:Vertical,3D2,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,000000,1,1,3,,,,10,0,0,{},{progid:DXImageTransform.Microsoft.Wave(freq=1,LightStrength=10,Phase=10,Strength=5)}
+
+Panel=Wave
+Panel Item
+Panel Item
+
+Type:Vertical,3D2,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,000000,1,1,3,,,,10,0,0,{progid:DXImageTransform.Microsoft.Inset(duration=0.5)},{progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)}
+
+Panel=Inset
+Panel Item
+Panel Item
+Panel Item
+
+Type:Vertical,3D2,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,000000,1,1,3,,,,10,0,0,{progid:DXImageTransform.Microsoft.RandomDissolve(duration=0.5)},{progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)}
+
+Panel=Dissolve
+Panel Item
+Panel Item
+Panel Item
+
+Type:Vertical,3D2,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,000000,1,1,3,,,,10,0,0,{progid:DXImageTransform.Microsoft.Slide(slidestyle=HIDE,Bands=3,duration=0.5)},{progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=5)}
+
+Panel=Slide
+Panel Item
+Panel Item
+Panel Item
+
+Type:Vertical,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,1,1,3,,images/arrow.gif,images/arrowhi.gif,10,0,0,{},{progid:DXImageTransform.Microsoft.Alpha(style=1,opacity=50,finishOpacity=50,startX=0,finishX=100,startY=0,finishY=100) progid:DXImageTransform.Microsoft.Shadow(direction=135,color=#aaaaaa,strength=9)}
+
+Panel=Floating
+!<b>Floating</b>
+Home^http://web-nova.com
+Contact Us^mailto:support@web-nova.com
+About EZmenu^http://web-nova.com/ezmenu.asp

@@ -1,0 +1,15 @@
+Appl Environ Microbiol, February 1998, p. 581-587, Vol. 64, No. 2
+0099-2240/98/$04.00+0
+Copyright ¨Ï 1998, American Society for Microbiology. All rights reserved. 
+
+Effect of Low Temperatures on Growth, Structure, and Metabolism of Campylobacter coli SP10 
+Christiane Holler,* Doris Witthuhn, and Birgit Janzen-Blunck 
+Institut fur Hygiene und Umweltmedizin, Christian-Albrechts-Universitat zu Kiel, D-24105 Kiel, Germany 
+
+
+Received 18 August 1997/Accepted 13 November 1997 
+
+The effect of low temperatures on the survival, structure, and metabolism of Campylobacter coli SP10, a virulent strain, was investigated. C. coli became nonculturable rapidly at 20 and 10¡ÆC and slightly later at 4¡ÆC. Incubation in a microaerobic atmosphere improved survival, but after day 8, campylobacters were detectable by direct-count procedures only. The increase in the number of coccoid cells was most pronounced at 37¡ÆC but also was noticeable at 20 and 10¡ÆC. Two forms of coccoid cells were seen electron microscopically, but only one (20 and 10¡ÆC) seemed to be a degenerative form. The flagella were shorter at 20 and 10¡ÆC, a result which correlates well with the observed slight changes in the 62-kDa protein band. The fatty acid composition of bacterial cells was influenced significantly by low temperatures. An increase in the short-chain and unsaturated acids was noted; above all, a drastic increase in C19:0 cyc at 20¡ÆC with a concomitant decrease in C18:1 trans9,cis11 was seen. The concentrations of excreted metabolites were analyzed to obtain information on metabolic activity. Depending on the magnitude of the temperature downshift, the production of organic acids decreased, but it was always observable after a temperature-specific lag phase and regardless of ability to be cultured. Under optimal conditions, succinate, lactate, and acetate were the main metabolites, other acids being of less importance. The pattern changed significantly at lower temperatures. Succinate was never detected at 20¡ÆC and was only occasionally detected at 10 and 4¡ÆC. At the same time, fumarate concentrations, which are normally not detectable at 37¡ÆC, were highest at 20¡ÆC and reduced at 10 and 4¡ÆC. Inactivation of fumarate reductase was considered to be a possible explanation. 
+
+
+--------------------------------------------------------------------------------

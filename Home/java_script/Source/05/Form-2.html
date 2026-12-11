@@ -1,0 +1,34 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Porgram
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!-- 
+			function Show()
+			{
+				irum = document.myForm.elements[0].value;
+				if(irum == "")
+				{
+					alert("이름이 입력되지 않았습니다.");
+				}
+				else
+				{
+					str = "입력 양식은 모두 " + document.myForm.elements.length + " 개 입니다.\n";
+					str += "이름은 " + document.myForm.elements[0].value + "입니다.";
+					alert(str);
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Location 객체 예제 </H1>
+		먼저 입력 상자에 내용을 입력한 후 단추를 누르면 입력 상자의 내용이 나타납니다.<P>
+		<FORM NAME="myForm">
+			이름을 입력하세요
+			<INPUT TYPE="text"><P>
+			<INPUT TYPE="button" VALUE="내용 확인" onClick="Show()">
+		</FORM>
+	</BODY>
+</HTML>

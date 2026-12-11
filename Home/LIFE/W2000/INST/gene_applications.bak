@@ -1,0 +1,105 @@
+<html>
+
+<head>
+<title>5.생명공학의응용</title>
+<meta name="generator" content="Namo WebEditor v4.0">
+</head>
+
+<body bgcolor="white" text="black" link="blue" vlink="purple" alink="red" background="backgrd1.gif">
+<p><font size="5">5. 생명공학의 응용</font></p>
+<p><font size="4" color="blue">(0) 의학 산업</font></p>
+<p><font size="3"><b>백신(Vaccin)</b></font></p>
+<p><font size="3"><b>유전자 치료(Gene Thearapy)<br>&nbsp;</b></font></p>
+<p><font size="4" color="blue">(1) 제약산업(Pharmaceutical Industry)</font></p>
+<p>유전자 조작 미생물(GEM)이나 형질전환 동물(Transgenic anmial)을 이용하여 사람에게서 
+미량으로 생산되는 단백질(호르몬, 효소, 치료제)을 경제적으로 대량 생산이 가능하게 
+ 되었다. 이렇게 만든 새로운 개념의 의약품을 생물의약품(Biopharmaceuticals라 
+하며 재조합 백신과 단세포 항체 등도 포함된다.</p>
+<p><img src="eutropin.gif" align="right" width="242" height="144" border="0" hspace="10"><b>성장 호르몬<br></b></p>
+<p><b> </b>깊은 
+잠을 잘 때 많이 나오는 성장호르몬은  hGH로 불리는 인체호르몬으로 뇌 밑, 뇌하수체라는 콩알만한 뇌분비선에서 생산되고 분비되고 
+있으며, 
+191개 아미노산으로 만들어졌다.<br>성장호르몬 mRNA을 분리하여 cDNA를 합성한 다음 
+이를 
+강력한 발현 벡터에 실어 대장균에 넣는다.</p>
+<p><b>Insulin Hormon</b></p>
+<p><b> </b>이자(췌장)의 <font face="Symbol">b </font>세포에서 
+분비되는 단백질 호르몬으로 포도당 이용과 글리코겐 합성을 촉진하여 혈당량울 낮추는 
+작용을 한다. 유전자 재조합 대장균을 이용하여 생산하고 있다. 최근에는 Insulin 
+Hormon을 생산하는 대신에 인슐린 의존형 당뇨병 환자의 몸 세포에 이 유전자를 삽입, 
+발현시켜 이 호르몬을 자체 생산케하는 &quot;유전자 치료(Gene thearapy)가 연구되고 
+있다. 작년 &lt;Nature&gt;지에 국내 이현철 박사팀이 '<a href="http://daraelaw.co.kr/data/일반특허/200011/약특허1123-1.htm" target="_blank">대체 
+인슐린 유전자를 아데노바이러스 벡터를 이용하여 쥐의 간 세포에 삽입하여 당뇨병을 
+치료한 내용</a>'이 보도되었다</p>
+<p><b>Interferon</b></p>
+<p><font size="3"><a href="http://kr.encycl.yahoo.com/result.html?id=129791" target="_blank">바이러스에 감염된 동물의 세포에서 생산되는 항(抗)바이러스성 단백질</a>로 
+분자량은 약 2만 정도이다. 1957년 A. Issacs과 J. Lindenman이 발견하여 이 공로로 
+노벨상을 수상하였다. Typt I 형으로 </font><font size="3" face="Symbol">a</font><font size="3">와 
+</font><font size="3" face="Symbol">b </font><font size="3">그리고 Type II 인 
+</font><font size="3" face="Symbol"> </font><font size="3">Interferon </font><font size="3" face="Symbol">g</font><font size="3">가 
+있다. 둘은 혈구(백혈구와 섬유아 세포)에 의해 생산되는 물질이며  </font><font size="3" face="Symbol"> 
+</font><font size="3">IFN</font><font size="3" face="Symbol">g</font><font size="3">은 
+면역세포인 T-세포에서 분비된다. IFN</font><font size="3" face="Symbol">g</font><font size="3"> 
+은 항암효과도 크며 이식 거부반응에도 효과적으로 알려졌다. IFN</font><font size="3" face="Symbol">a 
+</font><font size="3">는 국내 제일제당에서도 </font>- 만성 골수성 백혈병 ,<font size="3"> 
+B형 및 C형 간염 치료제로도 생산되어 판매되고 있다. 역시 재조합 대장균을 이용하여 
+대량 생산한다.</font></p>
+<p><font size="3"><b>진단 시약</b></font></p>
+<B>&nbsp;<img src="re_tb01.jpg" align="right" width="245" height="78" border="0" hspace="10"></B><font size="3" color="blue"><b>ELISA</b>(Enzyme-Linked 
+Immunoabsent Assay)</font><font size="3"> 효소면역 측정법으로 항원(세균, 바이러스)에 
+특이적으로결합하는 항체를 반응시킨 후 이 항체에 붙어 있는 분해효소의 작용으로 
+화합물이 분해되도록 고안되었다. 화합물은 분해되면 색을 띠므로 판별할 수 있다. 
+매우 쉽고도 빠르게 비교적 정확히 항원 유무를 확인 할 수 있다. </font>
+<p>항체에 효소 대신에 형광물질을 결합하여 형광여부로 판정하는 것도 많이 이용되고 
+있다.
+<p><font color="blue"><b>유전자 분석</b></font> &nbsp;병원균의 DNA에 상보적인 
+DNA 단편을 만들고 여기에 방사선 원소 또는 형광물질로 표식하여 DNA Probe(유전자표식자)를 
+만들어 병원균의 유무를 밝힌다.<br>그미량의 원인균 DNA를 PCR<font size="2">(Polymerase 
+Chain Reaction, 중합효소 연쇄반응) </font><font size="3">방법을 증폭하여 이를 
+표식자와의 결합 반응 또는 유전자 띠 크기로 판별할 수 있게 되었다.<br>암 진단(암 
+유전자 검사)이나 유전병 여부(유전병 유전자 검사) 등도 빠르게 발전하는분야이다.</font></p>
+<p><font size="4" color="blue"><br>(2) 식품 산업(Food Industry)</font></p>
+<p><font size="3">유전자 재조합 미생물을 이용한 발효 산업이 주류를 이루고 있다.</font></p>
+<P><FONT SIZE=4 COLOR=RED><SPAN STYLE="font-size:15pt;">발효</SPAN></FONT>(fermentation)는 원래 유기물이 산소가 없는 혐기성 상태에서 미생물에 의해 분해되는 과정을 말한다. 호기성 상태에서 당류는 물과 이산화탄소로 완전 분해되지만 혐기성 환경에서는 분해가 불완전하게 이루어지고 알코올과 유기산과 같은 분해산물이 남겨진다. 대표적인 발효 산업은 주조 산업이다. 
+<P>1910년대에 에탄올, 부탄올, 아세톤, 구연산, 젖산을 대량 생산하는 발효 공이 만들어 졌으며 1920년대에는 항생제 발효 산업이 발달되었다. 1950년대부터 아미노산의 일종인 글루탐산 조미료가 개발되며 이어 핵산 조미료도 개발되었다.  1960-1980년대에는 유기산 공업도 발전되며 발효공업이 전성기를 맞게되었다. 1980년대부터는 유전자재조합 기술이 도입되며 새로운 도약을 하게되었다
+<P>오늘날에는 알코올, 아미노산, 유기산, 핵산과 같은 1차 대사산물은 물론 항생물질, 색소, 향료와 같은 2차 대사산물과 스테로이드호르몬, 인슐린, 효소류에 이르는 다양한 대사물질이 생산되고 있다. 이외에도 증가된 미생물 군체를 이용하는 방법도 개발, 이용되고 있다.
+<BR>
+<P><b>아미노산
+</b><P><font color="blue"><b>글루탐산</b></font>은 주로 포도당, 원당(crude sugar), 당밀을 원료로 사용한다. 균주나 배양 환경을 특정 물질만 대량 생산토록 제어한다. 다시마 국물의 맛이 바로 글루탐산임을 밝혀내고 조미료로 대량 생산되었다. MSG는 MonoSodium Glutamte로 화학조미료를 일컫는 말로 쓰이지만 바로 이 아미노산을 뜻하는 말이다.
+<P><b><font color="blue">라이신</font></b>은 1973년 일본 초등학교 급식 빵에 라이신을 첨가한 결과 학생의 발육이 크게 향상되었다는 보고로 그 수요가 늘게 되었다. 우리나라에서는 미원 조미료를 생산하는 (주)세원이 생산한다.
+<P><b><font color="blue">페닐알</font></b>라닌은 필수아미노산으로 의료용 수액제, 영양강화제, 사료첨가제로 이용되며 최근에는 아스파탐의 원료로 그 수요가 늘고 있다. 이 방향족 아미노산은 단백질 중에 그 함량이 높지 않아 단백질 가수분해 방법은 그리 능률적이지 못하며 효소법에서도 비싼 원료를 사용하며 그 생산 농도도 낮았다. 그러나 1980년대 후반부터 재조합 대장균을 이용한 발효법 도입으로 고농도의 페닐알라닌이 생산되고 있다
+<BR>
+<P><b>핵산(Neucleic Acid)</b><P><b><font color="blue">IMP</font></b>(이노신산, Inosine MonoPhosphate)과 GMP(구아노신산, Guanosine MonoPhosphate)의 정미성이 밝혀짐에 따라 핵산 조미료 시대를 열었다.
+<P>IMP는 RNA를 가수분해하여 생산된 AMP에서 아민 제거 효소로 처리하여 만든다. 이 방법으로는 IMP와 GMP가 같이 생산된다. 최근에는 IMP 생산 균주를 이용하여 직접 IMP를 생산하는 방법으로 일본의Kyowa Hakko사가 개발하였다.
+<P><b><font color="blue">GMP</font></b>는 구아노신을 발효법으로 생산 한 후 이를 화학적 또는 효소적으로 인산화하는 방법이 많이 이용되며 이 두 과정을 일으키는 균주를 혼합하여 GMP를 한 공정에서 생산하는 방법도 있다. XMP를 중간 매체로 하여 GMP를 생산하는 2단계 공정 방법도 이용된다. AMP, GMP, IMP, XMP는 모두 퓨린 염기로 염기 곁 사슬 2개가 -NH<SUB>2</SUB>, -H, -OH로 조금씩 다를 뿐이다.
+<BR>
+<P><b><font color="blue">유기산(Organic Acid)</font></b><P>미생물이 생산하는 유기산은 식품첨가물이나 화학약품으로 그 용도가 넓다. 구연산은 식품과 제약, 화장품 산업에 쓰인다. 젖산은 식품, 제약, 제혁, 섬유, 플라스틱 산업 등 그 용도가 넓다. 초산은 식초 원료로 일상생활에 없어서는 안될 발효식품이다. 그 밖의 글루콘산 등은 그 수요가 미미하다.
+<P>유기산 생산 미생물로는 <I>Clostridium</I>(혐기성 발효균으로 알코올, 아세톤, 초산, 부틸산 생산에 이용), <I>Lactobacillus</I>(젖산균으로 젖산 생산), <I>Streptococcus</I>(포도상구균류로 젖산 발효), <I>Acetobacter</I>(초산균으로 초산 발효) 등이 있으며 구연산 발효에는 <I>Aspergillus niger</I>, <I>A. wentti</I>(곰팡이 무리)가 이용되며 <I>Candia</I> 속(효모)도 이용되고 있다.
+<p><font size="4" color="blue"><br>(3) 환경 생명공학</font></p>
+<p><font size="3"><b>Bioremediation</b>(생물복원, 생물치료)</font></p>
+<p><font size="3"><b>퇴비화(copmposting)</b> 고형 폐기물은 (1)재이용(물질) (2) 
+소각(열 재이용) (3)매립 순으로 처리되며, 재이용이 가장 좋은 방법이다. 음식물 
+폐기물은 호기성 미생물을 이용한 &quot;퇴비화(Composting)&quot; 방법이 오래, 
+많이 연구, 실용화되어 왔다. 그러나 국내 음식 폐기물 성상은 높은 수분율과 높은 
+염분(소금기) 등으로 퇴비화와 비료로서의 가치가 문제된다. 하수처리장에서 발생되는 
+엄청난 sludeg(오니)도 높은 중금속 농도 등으로 비료화에 큰 장애가 되고 있다. 
+식생활 개선부터 시작되어야 한다고 본다.</font></p>
+<p><font size="3"><b>바이오 에너지</b> 사람이나 동물이 직접 이용 가능한 녹말이 
+아니라 이용 불가능하여 버려지는 폐기물(특히 섬유소</font><font size="2">(Celluose)</font><font size="3">)를 
+미생물이 분해하여 포도당으로 만들어 이용하고 이어 에탄올 등을 생산하는 시스템이 
+연구, 개발되고 있다. 혐기성 발효에서생산되는 메탄 가스를 에너지로 이용하는 시스템도 
+발전될 것이다.</font></p>
+<p><font size="4" color="blue"><br>(4) 농업 생명공학</font></p>
+<p><font size="3"><b>질소고정균</b>(Nitrogen Fixer)</font></p>
+<p><font size="3"><b>미생물 살충제</b> Bt</font><font size="2"><i>(Bacillus 
+thuringgiensis) </i></font><font size="3">는 최초로 상용화된 미생물 살충제이다.</font></p>
+<p><font size="3"><b>유전자 변형 농작물</b> GMO(Genetically Modified Organism), 
+GM Crops, GM Food 등으로 쓰인다.</font></p>
+<p><font size="3" color="blue">라운드업 레디</font><font size="3"> 라운드업 
+레디 제초제 내성을 가진 옥수수</font></p>
+<p><font size="3" color="blue">썩지 않는 토마토</font><font size="3"> 칼진사의 
+세계 최초로 상품화된 유전자 변형 농작물, 숙성 유전자를 아그로박테리아 플라스미드를 
+이용하여 다른 것으로 대체하였다.</font></p>
+</body>
+
+</html>

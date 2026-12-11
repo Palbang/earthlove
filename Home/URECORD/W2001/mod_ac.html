@@ -1,0 +1,79 @@
+<?
+include "header.inc"; 
+echo ("  
+<body bgColor=$BG_COLOR>
+     ");
+     
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT id, div, name, attend , report, midexam, finalexam, total, final_eval FROM $code where div='$div'"; 
+$result = mysql_query($query); 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}  
+$tno = mysql_num_rows($result);
+########## 원칙상 제목에는 HTML 태그를 허용하지 않는다. ########## 
+$my_subject = htmlspecialchars($my_subject);
+echo ("
+<p> <center> <font size=5>$coll_name</font> </center> <p>  
+<form name='mod_a' method='POST' action='mod_ac_act.html?code=$code&div=$div'>
+<table border=0 align='center'>
+<tr>
+<td width='70' align='center'><font color=$VW_BODY_TITLE size='2'>반 </font></td>
+<td width='30' align='center'><font color=$VW_BODY_TITLE size='2'>학 번</font></td>
+<td width='60' align='center'><font color=$VW_BODY_TITLE size='2'>출석</font></td>
+<td width='40' align='center'><font color=$VW_BODY_TITLE size='2'>과제물</font></td>
+<td width='80' align='center'><font color=$VW_BODY_TITLE size='2'>중간</font></td>
+<td width='80' align='center'><font color=$VW_BODY_TITLE size='2'>기말</font></td>
+<td width='40' align='center'><font color=$VW_BODY_TITLE size='2'>종합</font></td>
+<td width='40' align='center'><font color=$VW_BODY_TITLE size='2'>평점</font></td>
+</tr>
+");
+$sw = 1;
+for ($i = 1; $i <= $tno*2; $i++) 
+{
+if($sw == 1)
+{
+$row = mysql_fetch_array($result,$i); 
+$my_id = $row["id"]; 
+$my_div = $row["div"]; 
+$my_attend = $row["attend"];
+$my_passwd = $row["passwd"]; 
+$my_report = $row["report"]; 
+$my_midexam = $row["midexam"]; 
+$my_finalexam = $row["finalexam"]; 
+$my_total = $row["total"];
+$my_eval = $row["final_eval"]; 
+$id = 'id'.$i;
+$attend = 'attend'.$i;
+$report = 'report'.$i; 
+$midexam = 'midexam'.$i;
+$finalexam = 'finalexam'.$i;
+echo("
+<tr>
+    <td align='center'><font size='2'>$my_div</font></td>
+    <td align='center'><font size='2'><input type='text' name=$id size='9' value=$my_id></font></td>
+    <td align='center'><input type='text' name=$attend size='3' value=$my_attend></td>
+    <td align='center'><font size='2'><input type='text' name=$report size='2' value=$my_report></font></td>
+    <td align='center'><font size='2'><input type='text' name=$midexam size='4' value=$my_midexam></font></td>
+    <td align='center'><font size='2'><input type='text' name=$finalexam size='4' value=$my_finalexam></font></td>
+    <td align='center'><font size='2'>$my_total</font></td>
+    <td align='center'><font size='2'>$my_eval</font></td>
+</tr>
+");
+}
+if($sw==1) { $sw = 2; }
+else {$sw = 1; }
+}
+echo ("	
+</table>
+      <input type='submit' value='자료 등록'>
+      <input type='reset' value='취   소'>
+</form>
+</body> 
+</html> 
+     ");
+?>

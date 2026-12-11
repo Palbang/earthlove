@@ -1,0 +1,73 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			글자가 올라가는 스크립트
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			var position;
+			var bgMessage;
+			var str = new Array();
+			str[0] = "안녕하십니까......";
+			str[1] = "제 홈페이지를 찾아주셔서 대단히 감사합니다......";
+			str[2] = "항상 노력하는 자세로 홈페이지를 보완하겠습니다.....";
+			str[3] = "또 찾아주시면 더욱 감사하구요......";
+			str[4] = "그럼 몸 건강히 안녕히 계십시요......";
+			function Init()
+			{
+				position = document.body.clientHeight;
+				bgMessage = document.all.bgScroll.style;
+				bgMessage.posLeft = 0;
+				bgMessage.posTop = position;
+				showMsg = "<CENTER><P>";
+				for (i = 0; i < 5; i++)
+				{
+					showMsg += str[i] + "<P>";
+				}
+				showMsg += "</CENTER>";
+				bgScroll.innerHTML = showMsg;
+				Scroll();
+			}
+			function Scroll()
+			{
+				if (position > -300)
+				{
+					position -= 2;
+					bgMessage.posTop = position;
+				}
+				else
+				{
+					position = document.body.clientHeight;
+				}
+				setTimeout("Scroll()", 20)
+			}
+			//-->
+		</SCRIPT>
+		<STYLE>
+			<!--
+			.scroll
+			{
+				position: absolute;
+				font-family:Alial;
+				font-weight:bold;
+				font-size:30px;
+				color:pink;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY onLoad = "Init()">
+		<CENTER>
+		<DIV ID = "bgScroll" class = "scroll"></DIV>
+		<H1> 글자가 올라가지요.</H1>
+		<IMG SRC = "Image_12.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>
+
+
+

@@ -1,0 +1,66 @@
+.f9black {
+	COLOR: black; FONT-SIZE: 9pt
+}
+.f9black A {
+	COLOR: black; TEXT-DECORATION: none
+}
+.f9black A:hover {
+	COLOR: #990033; TEXT-DECORATION: underline
+}
+.f9blue {
+	FONT-SIZE: 9pt
+}
+.f9blue A {
+	COLOR: #0000aa; TEXT-DECORATION: none
+}
+.f9blue A:visited {
+	COLOR: #7b7a8f; TEXT-DECORATION: none
+}
+.f9blue A:hover {
+	COLOR: #990033; TEXT-DECORATION: underline
+}
+.f9article {
+	COLOR: black; FONT-SIZE: 9pt
+}
+.f9article A {
+	COLOR: black; TEXT-DECORATION: none
+}
+.f9article A:visited {
+	COLOR: #7b7a8f; TEXT-DECORATION: none
+}
+.f9article A:hover {
+	COLOR: #990033; TEXT-DECORATION: underline
+}
+.f10blue {
+	FONT-SIZE: 10pt
+}
+.f10blue A {
+	COLOR: #0000aa; TEXT-DECORATION: none
+}
+.f10blue A:visited {
+	COLOR: #7b7a8f; TEXT-DECORATION: none
+}
+.f10blue A:hover {
+	COLOR: #990033; TEXT-DECORATION: underline
+}
+.f12blue {
+	FONT-SIZE: 12pt
+}
+.f12blue A {
+	COLOR: #0000aa; TEXT-DECORATION: none
+}
+.f12blue A:visited {
+	COLOR: #7b7a8f; TEXT-DECORATION: none
+}
+.f12blue A:hover {
+	COLOR: #990033; TEXT-DECORATION: underline
+}
+.f9white {
+	COLOR: white; FONT-SIZE: 9pt
+}
+.f9white A {
+	COLOR: white; TEXT-DECORATION: none
+}
+.f9white A:hover {
+	COLOR: white; TEXT-DECORATION: underline
+}

@@ -1,0 +1,116 @@
+<HTML>
+<HEAD>
+<TITLE>Form Tutor- Lesson 1</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#17" tppabs="http://ad.linkexchange.com/11/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="images/logoshowad-free1.gif" tppabs="http://ad.linkexchange.com/11/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+<FONT SIZE=6><STRONG>Form Tutor- Lesson 1</STRONG></FONT><P>
+순리대로, 메모장을 열고 저를 따라하세요. (네! 메모장입니다.)
+아래의 예문을 복사하고 시작을 합시다 : <P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Joe는 왕자병 환자라네&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY&gt;<P>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<BR>
+</KBD><P>
+
+이것을 <KBD>form1.html</KBD>로 임의의 폴더에 저장을 하세요. 
+따로 폴더를 하나만들까요? 브라우저[<A HREF="../../../../tppmsgs/msgs0.htm#13" tppabs="http://www.netscape.com/">plug Netscape</A>]를 띄웁시다. 넷스케입으로 <KBD>form1.html</KBD>을 열고 
+메모장을 순차적으로 실행을 시킵시다. 
+이런 식으로 여러분의 페이지를 만들고, 거의 지속적으로 작업한 결과를 확인할 수 있습니다. 
+reload 버튼을 눌러도 모든 것이 제대로 갱신되지 않으면, [Shift] 키를 누른 채로 reload를 눌러보세요. <P>
+
+form 태그를 쳐줍시다. <P>
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Joe는 왕자병 환자라네&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY&gt;<P>
+<FONT COLOR="#FF0000">&lt;FORM&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&lt;/FORM&gt;</FONT><P>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+다음은 우리가 수집한 데이터를 어디로 보내야 하는지, 어떻게 보내야 하는지를 브라우저에게 알려줘야 합니다. 
+여러분이 기본적으로 할 수 있는 두가지가 있습니다. <br>
+<dd> 1) 프로세싱이 되도록 cgi 스크립트에 데이터를 보낼 수 있습니다. 
+<dd> 2) 여러분이 자료를 E-Mail로 받을 수 있습니다. <br>
+
+전자는 누가 스크립트를 작성하건 간에 데이터가 어떻게 전송되는지 여러분이 알 수가 있습니다. <BR>
+두번째, <EM>mailto</EM> form은 <KBD>&lt;FORM&gt;</KBD> 태그 안에 다음과 같은 속성을 가져야 합니다. <P>
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;Joe는 왕자병 환자라네&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY&gt;<P>
+&lt;FORM <FONT COLOR="#FF0000">METHOD=POST ACTION="mailto:<FONT COLOR="#800080">xxx@xxx.xxx</FONT>" ENCTYPE="application/x-www-form-urlencoded"</FONT>&gt;<BR>
+&lt;/FORM&gt;<P>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+이 줄은 매우 중요합니다. 여러분이 하나해야 꼭 해야할 것은 mailto: 뒤에 E-Mail 주소를 넣어주는 것입니다. 
+나머지는 보는 바와 같이 정확히 쓰야 합니다. <KBD>FORM</KBD>, <KBD>METHOD</KBD>, <KBD>POST</KBD> 그리고 <KBD>ACTION</KBD>라는  글자들은 대문자로 써서는 안됩니다. 
+<EM>그러나</EM> 각각의 속성, <KBD>FORM</KBD> 그리고 <KBD>METHOD</KBD> 사이에, <KBD>POST</KBD> 그리고 <KBD>ACTION</KBD> 사이에, 그리고 
+<KBD>.com"</KBD> 과 <KBD>ENCTYPE</KBD> 사이에는 여백이 있어야 합니다.<P>
+
+불행히도 자료는 다음과 같이 컴퓨터만 알아먹는 형식으로 여러분에게 전달될 것입니다....<P>
+<KBD>FORMNAME=New+Entrant&NAME=R.U.+Havinfun&ADDRESS=1313+Mockingbird+Lane<BR>
+&CITY=Beverly+Hills&STATE=CA
+</KBD><P>
+우리는 인간도 유용하게 알아먹을 수 있도록 그 자료를 변환해주는 프로그램이 필요합니다...<P>
+<KBD>FORMNAME=New Entrant<BR>
+NAME=R.U. Havinfun<BR>
+ADDRESS=1313 Mockingbird Lane<BR>
+CITY=Beverly Hills<BR>
+STATE=CA<P></KBD><P>
+
+<A HREF="mtfsites.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/mtfsites.html">Mailto Formatter</A>는 이작업을 멋있게 해치우는 작고, 훌륭한 공짜 유틸리티입니다. <P>
+
+위의 예제는 form이 단지 input <EM>values</EM> 와 짝이되는 (<KBD>R.U. Havinfun</KBD>, <KBD>1313 Mockingbird Lane</KBD>, 등등) input <EM>names</EM> (<KBD>NAME</KBD>, <KBD>ADDRESS</KBD>, 등등) 에 지나지 않음을 보여 줍니다. 
+유일한 실제변수는  <EM>어떻게</EM> 우리가 그 값들을 얻을 수 있는가 하는 점입니다. <P>
+
+<CENTER><TABLE WIDTH=95% BORDER=2 CELLSPACING=0 CELLPADDING=5>
+<TR><TD BGCOLOR="#FF9999"><TABLE BORDER=0 CELLSPACING=0 CELLPADDING=20>
+<TR><TD BGCOLOR="#FFFFCC"> 어떤 메일 프로그램은 다른 개별적인 프로그램의 도움없이도 자료를 변환할 수 있습니다. 
+여러분은 우선 이 방법을 원하실 겁니다. <FONT COLOR="#FF0000"><KBD>ENCTYPE="application/x-www-form-urlencoded"</KBD></FONT>라는 지시사항을 없애고, 
+그 자리에 <FONT COLOR="#FF0000"><KBD>ENCTYPE="text/plain"</KBD></FONT>을 사용하세요.</TD></TR></TABLE></TD></TR></TABLE>
+</CENTER><P>
+
+<CENTER>
+<A HREF="index.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/index.html"><FONT SIZE=5><STRONG><KBD>&lt;--BACK&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson02.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson02.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER><P>
+
+<CENTER><TABLE WIDTH=470 BORDER=1 CELLSPACING=0 CELLPADDING=8><TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 1</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson02.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson02.html">Lesson 2</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson03.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson03.html">Lesson 3</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html#index" tppabs="http://junior.apk.net/~jbarta/tutor/forms/lesson05.html#index">Index</A></TD>
+</TR><TR><TD ALIGN=center VALIGN=bottom COLSPAN=7>
+<EM><STRONG><FONT SIZE=5><A HREF="../../../../tppmsgs/msgs0.htm#3" tppabs="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD></TR></TABLE></CENTER>
+
+</BODY>
+</HTML>

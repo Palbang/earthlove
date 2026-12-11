@@ -1,0 +1,43 @@
+<html>
+<head><title>EZmenu Installation Guide</title>
+<style type="text/css">
+<!--
+h1 {font-family: arial; font-size: 11pt; color: #000080; }
+h2 {font-family: arial; font-size: 10pt; color: #000080; }
+h3 {font-family: arial; font-size: 12pt; color: #000080; }
+p {font-family: arial; font-size: 10pt; color: #111111;}
+.f1 {font-family: arial; font-size: 10pt; color: #3300FF;}
+.f2 {font-family: arial; font-size: 9pt; color: #3300FF;}
+-->
+
+</style>
+
+</head>
+
+<body topmargin="5" leftmargin="5" marginwidth="10" marginheight="10">
+
+<table width=550 border=0 cellspacing=0 cellpadding=20 >
+<tr><td>
+<h1>Doctypes and EZmenu</h1>
+<p>This will only affect web page designers who use the &lt;!DOCTYPE...> specification on their webpages.
+
+<h2>What are Doctypes?</h2>
+<p>Modern browsers have two modes of operation - "loose" mode and "strict" mode. Each mode renders DHTML elements slightly differently. By default, the browsers will work in the loose mode unless it is instructed by the webpage to switch to the strict mode. This is achieved by specifying a strict doctype on the first line of the webpage. The first line of the page would then read something like &lt;!DOCTYPE .....> instead of &lt;HTML>. If no doctype is specified, the browser would operate in the default loose mode. (All the EZmenu examples in the download operate in the loose mode.)
+
+<p>Examples of doctype definitions:
+
+<p><b><i>Strict Doctype</i></b>
+<br>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 //EN" "http://www.w3.org/TR/html4/strict.dtd"> 
+<p><b><i>Loose Doctype</i></b>
+<br>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 transitional//EN"> 
+
+<h2>How does Doctype Definition affect EZmenu?</h2>
+<p>By default, EZmenu renders the menus in the loose mode. Therefore if you do not use doctypes or you specify a loose doctype, then there is nothing else that you need to do. However if you specify a strict doctype on your webpages, then you need to tell EZmenu to render the menus in the strict mode. This is done by using a text editor to open the file <b>ezloader.js</b> (located in the "code/" subdirectory) and changing the <b>FIRST</b> line to:
+<p><b>var ez_strictHTML=1;</b>
+<p>If you decide to use loose doc types later on, just revert the first line back to
+<p><b>var ez_strictHTML=0; </b>
+<p> That's all you need to do.<br><br>
+</td></tr>
+</table>
+</body>
+</html>

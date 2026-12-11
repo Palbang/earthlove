@@ -1,0 +1,472 @@
+<?
+###########ACESS LIMITATION#############
+if (!$member_sid || $member_level != "2") {
+	echo ("<meta http-equiv='Refresh' content='0; url=../login_pds.html?code=$code'>");
+exit;
+}
+
+########### 한 페이지당 출력할 게시물의 수
+
+$num_per_page = 10;
+
+
+
+########### 게시물 출력목록 하단에 링크를 걸 페이지의 개수
+
+$page_per_block = 10;
+
+
+
+########## 게시판 배경색(Background Color)
+
+$BG_COLOR = "#FFFFFF";
+
+
+
+########## 게시물 출력목록의 배경색 (Article List Color) 
+
+$LIST_TH_COLOR = "#f7b357";
+
+$LIST_TD_COLOR = "#E6FCE6";
+
+
+
+include "header.inc";
+
+?>
+
+
+
+<script language="javascript">
+
+<!--
+
+function profileWindow(ref) {
+
+   var window_left = (screen.width-700)/2;
+
+   var window_top = (screen.height-500)/2;   
+
+   window.open(ref,"profileWin",'width=700,height=500,status=no,scrollbars=yes,top=' + window_top + ',left=' + window_left + '');
+
+}
+
+//-->
+
+</script>
+
+
+
+<body bgColor=<?echo("$BG_COLOR")?>>
+
+
+
+<?
+
+########## 데이터베이스에 연결한다. ###########
+
+include "dbconn.inc";
+
+
+
+########## 사용자정의 함수파일 ##########
+
+include "../user_function.inc";
+
+
+
+if(!$page) {
+
+   $page = 1;
+
+}
+
+
+
+echo("<p align=center><font size=2><b>◎◎◎ [회원관리 프로그램 - 관리자용] ◎◎◎</b></font></p>");
+
+
+
+########## 현재 게시판의 아이콘 디렉토리 ##########
+
+$icon = "icon";
+
+
+
+########## 전체게시물의 총 개수를 각각 구한다. ##########
+
+if(!eregi("[^[:space:]]+",$key)) {
+
+   $query = "SELECT count(uid) FROM $code";
+
+} else {
+
+   $encoded_key = urlencode($key);
+
+   $query = "SELECT count(uid) FROM $code WHERE $keyfield LIKE '%$key%'";
+
+}
+
+$result = mysql_query($query,$dbconn);
+
+if (!$result) {
+
+   error("QUERY_ERROR");
+
+   exit;
+
+}
+
+$total_record = mysql_result($result,0,0);
+
+
+
+########## 현재의 페이지에서 출력할 게시물의 범위를 결정한다. ########## 
+
+if(!$total_record) {
+
+   $first = 1;
+
+   $last = 0;   
+
+} else {
+
+   $first = $num_per_page*($page-1);
+
+   $last = $num_per_page*$page;
+
+
+
+   $IsNext = $total_record - $last;
+
+   if($IsNext > 0) {
+
+      $last -= 1;
+
+   } else {
+
+      $last = $total_record - 1;
+
+   }      
+
+}
+
+
+
+########## 전체 페이지수를 계산한다. ##########
+
+$total_page = ceil($total_record/$num_per_page);
+
+?>
+
+
+
+<form name="signform" method="post" action="read.html?page=<?echo("$page")?>&keyfield=<?echo("$keyfield")?>&key=<?echo("$encoded_key")?>">
+
+
+
+<table width="700" border="0" align="center" cellspacing="0" cellpadding="0">
+
+<tr>
+
+   <td width="105">&nbsp;</td>
+
+   <td width="490" align="center">
+
+   <font size="2">   
+
+   
+
+<? 
+
+if(!eregi("[^[:space:]]+",$key)) {
+
+   echo("총 등록회원 : <b>$total_record</b> (Total <b>$total_record</b> 명)");   
+
+} else {
+
+   echo("검색된 등록회원 : <b>$total_record</b> (Total <b>$total_record</b> 명)");
+
+} 
+
+   echo(" - <b>[BBS 관리자용]</b>");
+
+?>
+
+
+
+   </font>
+
+   </td>
+
+   <td width="105" align="right"><font size=2>( <font color="red"><? echo("$page") ?></font> / <font color="red"><? echo("$total_page") ?></font> )</font></td>
+
+</tr>
+
+</table>
+
+		
+
+<table border="0" width="700" align="center" cellspacing="1" cellpadding="3">
+
+<tr>
+
+   <td align="center" bgColor=<?echo("$LIST_TH_COLOR")?> width=50><font size=2 color="#ffffff">번호</font></td>
+
+   <td align="center" bgColor=<?echo("$LIST_TH_COLOR")?> width=100><font size=2 color="#ffffff">이름</font></td>
+
+
+   <td align="center" bgColor=<?echo("$LIST_TH_COLOR")?> width=100><font size=2 color="#ffffff">아디디</font></td>   
+
+   <td align="center" bgColor=<?echo("$LIST_TH_COLOR")?> width=150><font size=2 color="#ffffff">전화번호</font></td>
+
+   <td align="center" bgColor=<?echo("$LIST_TH_COLOR")?> width=150><font size=2 color="#ffffff">관심분야</font></td>
+
+
+
+   <td align="center" bgColor=<?echo("$LIST_TH_COLOR")?> width=50><font size=2 color="#ffffff">수정</font></td>
+
+   <td align="center" bgColor=<?echo("$LIST_TH_COLOR")?> width=50><font size=2 color="#ffffff">삭제</font></td>
+
+</tr>
+
+
+
+<?
+
+$time_limit = 60*60*24*$notify_new_article; 
+
+
+
+########## 현재페이지의 범위내에 출력할 결과레코드세트를 얻는다. ##########
+
+if(!eregi("[^[:space:]]+",$key)) {
+
+   $query = "SELECT uid,name,id,email,ophone1,ophone2,ophone3,poll1 FROM $code ORDER BY name, id";
+
+} else {
+
+   $query = "SELECT uid,name,id,email,ophone1,ophone2,ophone3,poll FROM $code WHERE $keyfield LIKE '%$key%' ORDER BY name, id";
+
+}
+
+$result= mysql_query($query,$dbconn);
+
+if (!$result) {
+
+   error("QUERY_ERROR");
+
+   exit;
+
+}
+
+
+
+########## 게시물의 가상번호(게시물의 개수에 따른 일련번호) ##########
+
+$article_num = $total_record - $num_per_page*($page-1);
+
+
+
+for($i = $first; $i <= $last; $i++) {
+
+   $my_uid = mysql_result($result,$i,0);   
+
+   $my_name = mysql_result($result,$i,1); 
+
+   $my_id = mysql_result($result,$i,2); 
+
+   $my_email = mysql_result($result,$i,3);
+
+   $my_otel1 = mysql_result($result,$i,4);
+   $my_otel2 = mysql_result($result,$i,5);
+
+   $my_otel3 = mysql_result($result,$i,6);
+   $my_poll  = mysql_result($result,$i,7);
+ 
+
+   $my_otel  = $my_otel1.') '.$my_otel2.'-'.$my_otel3;
+
+
+   echo("<tr>");   
+
+   echo("   <td bgColor=$LIST_TD_COLOR align=\"center\"><font size=2>$article_num</font></td>");
+
+   
+
+   ########## 회원 이름 및 이메일주소 ##########
+
+   echo("   <td bgColor=$LIST_TD_COLOR align=\"center\"><font size=2><a href=\"javascript://\" onClick=\"profileWindow('viewmember.html?number=$my_uid')\" onMouseOver=\"status='view this record'\" onMouseOut=\"status=''\">$my_name</a></font></td>");
+
+
+
+   ########## 회원 아이디 ##########
+
+   if (!$my_email) {
+
+      echo("<td bgColor=$LIST_TD_COLOR align=\"center\"><font size=2>$my_id</font></td>");
+
+   } else {
+
+      echo("<td bgColor=$LIST_TD_COLOR align=\"center\"><a href=\"mailto:$my_email\"><font size=2>$my_id</font></a></td>");
+
+   }
+
+ 
+   ########## 회원 전화번호 ##########
+
+         echo("<td bgColor=$LIST_TD_COLOR align=\"center\"><font size=2>$my_otel</font></td>");
+
+   ########## 회원 관심분야 ##########
+		 switch ($my_poll) {
+	     case(1) : $my_poll='Call Center/CTI'; break;
+	     case(2) : $my_poll='ARS(예약/텔레뱅킹)';break;
+	     case(3) : $my_poll='녹취 시스템';break;
+	     case(4) : $my_poll='VoIP';break;
+	     case(5) : $my_poll='FAX 기능';break;	
+         default : $my_poll='UMS';
+		 }
+
+         echo("<td bgColor=$LIST_TD_COLOR align=\"center\"><font size=2>$my_poll</font></td>");
+
+
+
+   ########## 회원 수정 ##########   
+
+   echo("<td bgColor=$LIST_TD_COLOR align=\"center\"><font size=2><a href=\"modify.html?code=$code&mode=form&page=$page&number=$my_uid&keyfield=$keyfield&key=$encoded_key\" onMouseOver=\"status='modify this record'\" onMouseOut=\"status=''\"><img src=\"icon/check_modify.gif\" border=0></a></font></td>");
+
+
+   ########## 회원 삭제 ##########
+   echo("<td bgColor=$LIST_TD_COLOR align=\"center\"><font size=2><a href=\"delete.html?code=$code&mode=form&page=$page&number=$my_uid&keyfield=$keyfield&key=$encoded_key\" onMouseOver=\"status='drop this record'\" onMouseOut=\"status=''\"><img src=\"icon/check_delete.gif\" border=0></a></font></td>");
+
+   echo("</tr>");      
+
+
+
+   $article_num--;
+
+}
+
+
+
+echo("</table>");
+
+?>
+
+
+
+<table width="700" border="0" cellspacing="0" cellpadding="0" align="center">
+
+<tr>
+
+   <td align="center">
+
+<?
+
+########## 게시물 목록 하단의 각 페이지로 직접 이동할 수 있는 페이지링크에 대한 설정을 한다. ##########
+
+$total_block = ceil($total_page/$page_per_block);
+
+$block = ceil($page/$page_per_block);
+
+
+
+$first_page = ($block-1)*$page_per_block;
+
+$last_page = $block*$page_per_block;
+
+
+
+if($total_block <= $block) {
+
+   $last_page = $total_page;
+
+}
+
+
+
+########## 이전페이지블록에 대한 페이지 링크 ##########
+
+if($block > 1) {
+
+   $my_page = $first_page;
+
+   echo("<font size=2><a href=\"list.html?page=$my_page&keyfield=$keyfield&key=$encoded_key\" onMouseOver=\"status='load previous $page_per_block pages';return true;\" onMouseOut=\"status=''\">[이전 ${page_per_block}개]</a></font>");
+
+}
+
+
+
+########## 현재의 페이지 블럭범위내에서 각 페이지로 바로 이동할 수 있는 하이퍼링크를 출력한다. ##########
+
+for($direct_page = $first_page+1; $direct_page <= $last_page; $direct_page++) {
+
+   if($page == $direct_page) {
+
+      echo("<font size=2><b>[$direct_page]</b></font>");
+
+   } else {
+
+      echo("<font size=2><a href=\"list.html?page=$direct_page&keyfield=$keyfield&key=$encoded_key\" onMouseOver=\"status='jump to page $direct_page';return true;\" onMouseOut=\"status=''\">[$direct_page]</a></font>");
+
+   }
+
+}
+
+
+
+########## 다음페이지블록에 대한 페이지 링크 ##########
+
+if($block < $total_block) {
+
+   $my_page = $last_page+1;
+
+   echo("<font size=2><a href=\"list.html?page=$my_page&keyfield=$keyfield&key=$encoded_key\" onMouseOver=\"status='load next $page_per_block pages';return true;\" onMouseOut=\"status=''\">[다음 ${page_per_block}개]</a></font>");
+
+}
+
+?>   
+
+   </td>
+
+</tr>
+
+</table>
+
+
+
+<table width="700" border="0" cellspacing="0" cellpadding="0" align="center">
+
+<tr>
+
+   <td align="left">   
+
+   <a href="list.html" onMouseOver="status='reload articles';return true;" onMouseOut="status=''"><img src="<?echo("$icon")?>/list.gif" width=35 height=35 border=0></a>
+
+   </td>
+
+   <td align="right">   
+
+   <a href="/user/registration.html" onMouseOver="status='post a new article';return true;" onMouseOut="status=''"><img src="<?echo("$icon")?>/post.gif" width=35 height=35 border=0></a>
+
+   
+
+<?
+
+########## 이전페이지가 존재할 경우 이전페이지로 가는 링크를 활성화시킨다. ##########
+
+if ($page > 1) {
+
+   $page_num = $page - 1;
+
+   echo("<a href=\"list.html?page=$page_num&keyfield=$keyfield&key=$encoded_key\" onMouseOver=\"status='previous page';return true;\" onMouseOut=\"status=''\"><img src=\"$icon/prev.gif\" width=35 height=35 border=0></a>");
+
+} else {
+
+   echo("<img src=\"$icon/prev.gif\" width=35 height=35 border=0>");
+
+}
+
+
+
+########## 게시물이 다음페이지에도 존재할 경우 다음페이지로 가는 링크를 활성화시킨다. ##########if ($IsNext > 0) {   $page_num = $page + 1;      echo("<a href=\"list.html?page=$page_num&keyfield=$keyfield&key=$encoded_key\" onMouseOver=\"status='next page';return true;\" onMouseOut=\"status=''\"><img src=\"$icon/next.gif\" width=35 height=35 border=0></a></td>");} else {    echo("<img src=\"$icon/next.gif\" width=35 hegiht=35 border=0></td>");} ?></tr></table></form><center><form method="post" action="list.html"><font size=-1><select name="keyfield" size="1">   <option value="id">아이디(ID)</option>   <option value="name">이름</option>   <option value="email">전자우편주소</option>   <option value="sex">성별</option>   <option value="userlevel">사용자등급</option></select></font><input type="text" size="20" maxlength="30" name="key"><font size=2><input type="submit" value="검색"></font></form></center>

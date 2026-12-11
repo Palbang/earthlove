@@ -1,0 +1,28 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Show()
+			{
+				str = "Name " + document.layers[0].name + "\n"
+				str += "Left " + document.layers[0].left + "\n"
+				str += "Top " + document.layers[0].top
+				alert(str);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		<LAYER ID="myLayer" TOP = 150 LEFT = 100 WIDTH = 100 HEIGHT = 50 BGCOLOR="red">
+		이 부분이 레이어 부분입니다.<BR>
+		반갑습니다.
+		</LAYER>
+		<FORM>
+			<INPUT TYPE="button" VALUE="보기" onClick="Show()">
+		</FORM>
+	</BODY>
+</HTML>

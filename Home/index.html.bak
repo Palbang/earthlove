@@ -1,0 +1,56 @@
+<HTML><HEAD>
+<TITLE>My Home!!</TITLE>
+
+<meta http-equiv="REFRESH" content="20; url=mainmn.html">
+<META NAME="keywords" CONTENT="환경미생물학">
+
+<script language="JavaScript">
+<!--
+function na_open_window(name, url, left, top, width, height, toolbar, menubar, statusbar, scrollbar, resizable)
+{
+  toolbar_str = toolbar ? 'yes' : 'no';
+  menubar_str = menubar ? 'yes' : 'no';
+  statusbar_str = statusbar ? 'yes' : 'no';
+  scrollbar_str = scrollbar ? 'yes' : 'no';
+  resizable_str = resizable ? 'yes' : 'no';
+  window.open(url, name, 'left='+left+',top='+top+',width='+width+',height='+height+',toolbar='+toolbar_str+',menubar='+menubar_str+',status='+statusbar_str+',scrollbars='+scrollbar_str+',resizable='+resizable_str);
+}
+
+//-->
+</script>
+
+</HEAD>
+<BODY  bgcolor="#6bc69c" OnLoad="na_open_window('win', 'mail_sorry.html', 200, 200, 300, 260, 300, 300, 300, 300, 0);">OnLoad="na_open_window('win', 'mail_sorry.html', 200, 200, 300, 260, 0, 0, 0, 0, 0);">
+<center>
+<table width=640 border=4 cellpadding=0 cellspacing=3>
+<Tr>
+<td align=middle valign=middle> <font color=5555ff face="times new roman" size=7>
+<b><i>Welcome to Kwag's Island</i></b></font></td>
+</tr></table>
+<p>
+
+<?php   //COUNTER.PHP3
+
+include "counter_th.inc";
+
+counter();
+
+echo (" <table width='220' cellsapcin=5 cellpadding=5 border=2 bgcolor=black><td>
+<center>
+<font size=2 color=cyan>You are a&nbsp;
+<font color=yellow><b> $Count</b></font>'$ser&nbsp;Visitor.
+</center>
+</td></table>
+");
+?>
+
+<p>
+
+<table width=660 border=4 cellspacing=3><td>
+<center>
+<a href="mainmn.html">
+<img src="index.jpg" border="0">
+</a>
+</center></table>
+</center></BODY></HTML>
+

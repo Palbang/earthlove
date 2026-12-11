@@ -1,0 +1,75 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Left1()
+			{
+				l = document.myLayer.clip.left;
+				document.myLayer.clip.left = l - 10;
+			}
+			function Left2()
+			{
+				l = document.myLayer.clip.left;
+				document.myLayer.clip.left = l + 10;
+			}
+			function Right1()
+			{
+				r = document.myLayer.clip.right;
+				document.myLayer.clip.right = r + 10;
+			}
+			function Right2()
+			{
+				r = document.myLayer.clip.right;
+				document.myLayer.clip.right = r - 10;
+			}
+			function Up1()
+			{
+				u = document.myLayer.clip.top;
+				document.myLayer.clip.top = u - 10;
+			}
+			function Up2()
+			{
+				u = document.myLayer.clip.top;
+				document.myLayer.clip.top = u + 10;
+			}
+			function Bottom1()
+			{
+				b = document.myLayer.clip.bottom;
+				document.myLayer.clip.bottom = b + 10;
+			}
+			function Bottom2()
+			{
+				b = document.myLayer.clip.bottom;
+				document.myLayer.clip.bottom = b - 10;
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 단추를 누르면 레이어의 클리핑 영역이 확대 혹은 축소됩니다.<P>
+		<LAYER ID="myLayer" TOP = 200 LEFT = 50 WIDTH = 200 HEIGHT = 200 BGCOLOR="yellow">
+		이곳의 내용이 다 안보이도록 할 예정입니다.<BR>
+		각 단추를 눌러보세요.<BR>
+		그러면 결과를 알 수 있을 것입니다.<BR>
+		그래도 모르면 자꾸자꾸 눌러보세요.<BR>
+		언제까지냐 하면 알때까지요.<BR>
+		그럼 안녕
+		</LAYER>
+		<FORM>
+			확대:
+			<INPUT TYPE="button" VALUE="왼쪽" onClick="Left1()">
+			<INPUT TYPE="button" VALUE="오른쪽" onClick="Right1()">
+			<INPUT TYPE="button" VALUE="위쪽" onClick="Up1()">
+			<INPUT TYPE="button" VALUE="아래쪽" onClick="Bottom1()"><P>
+			축소:
+			<INPUT TYPE="button" VALUE="왼쪽" onClick="Left2()">
+			<INPUT TYPE="button" VALUE="오른쪽" onClick="Right2()">
+			<INPUT TYPE="button" VALUE="위쪽" onClick="Up2()">
+			<INPUT TYPE="button" VALUE="아래쪽" onClick="Bottom2()">
+		</FORM>
+	</BODY>
+</HTML>

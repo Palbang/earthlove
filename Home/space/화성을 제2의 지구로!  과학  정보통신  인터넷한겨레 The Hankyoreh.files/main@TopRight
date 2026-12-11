@@ -1,0 +1,5 @@
+document.write ('<font class=f9black>\n');
+document.write ('<a href="http://ad.hani.co.kr/RealMedia/ads/click_lx.ads/www.hani.co.kr/main/637441571/TopRight/hani_advert/hanimall.txt/64336363303235333363306462303430" target="_blank">월동 준비!\n');
+document.write ('<br><font color=0000aa>김치냉장고 특가전  </font></a>\n');
+document.write ('</font>\n');
+document.write ('\n');

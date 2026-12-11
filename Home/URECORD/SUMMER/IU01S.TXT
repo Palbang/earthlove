@@ -1,0 +1,73 @@
+sid	id	div	name	dept	passwd	email	homepage	attend	report	midexam	finalexam	total	final_eval																																																																																																																																																																																																																																									
+1	199392028							3		60	80	74	C+	9																																																																																																																																																																																																																																								
+2	199403006		경일수	불어과	2580	KISSES_me_kr@hotmail.com		0	0	95	68	83.85	B+																																																																																																																																																																																																																																									
+3	199435038							1		93	56	76.75	C+																																																																																																																																																																																																																																									
+4	199436030		오준영	행정학과	1112	sechs11@hanmail.net		0	0	82	62	76.6	C+																																																																																																																																																																																																																																									
+5	199438046		최성엽	신문방송	9438	yahp777@hanmail.net		0	0	90	62	79.4	B																																																																																																																																																																																																																																									
+6	199462003		공익선	디지탈정보공학	1019010	silverunjang@kebi.com		1	0	79	71	78.6	B																																																																																																																																																																																																																																									
+7	199462014		김정용	디지탈정보공학과	skanskan	jeo76@dreamwiz.com		1	0	77	68	76.55	C+																																																																																																																																																																																																																																									
+8	199462017		두용규	디지털정보공학과	5117	tsetse@hanmail.net		4	0	78	77	77.95	B																																																																																																																																																																																																																																									
+9	199462038		정평재	디지털정보공학과	acacia9	system9@nownuri.net		2	0	97	83	89.3	A																																																																																																																																																																																																																																									
+10	199465107		정지훈	영어과	1231	cooljihoon@hotmail.com		10	0	65	79	68.3	F																																																																																																																																																																																																																																									
+11	199474008		김창세	체코어과	1111			1	0	84	53	72.25	C																																																																																																																																																																																																																																									
+13	199501040		김희준	영어과	hufs9540	hee7joon@hanmail.net		0	0	87	94	92.75	A+																																																																																																																																																																																																																																									
+14	199501072		송인호	영어	7307	inho76@korea.com		0	0	87	86	89.15	A																																																																																																																																																																																																																																									
+15	199501132		조성철	영어과	1132	mrcheerful@hotmail.com		1	0	96	85	90.85	A+																																																																																																																																																																																																																																									
+16	199501136		조현주	영어학부	9455	issac95@hanmail.net		0	0	89	86	89.85	A+																																																																																																																																																																																																																																									
+17	199501138		최영수	영어과	405	cys00@intizen.com		1	0	87	69	80.5	B	
+18	199501156		이시원	영어	8211	korcool@hotmail.com		0	0	76	82	83.5	B+	
+19	199503110							2	0	67	70	72.95	C	
+20	199507020		이완호	포르투갈어과	leee0530	manuel75@hanimail.com		0	0	86	92	91.5	A+	
+21	199511006		김귀식	중국어과	9511	lookin4maself@yahoo.co.kr		1	0	92	73	84.05	B+	
+22	199515031		이종승	태국어학과	5031		nyoromo@hanmail.net	0	0	99	71	86.6	A	12
+23	199525034		김택년	법	25034			4	0	96	80	85.6	B+	
+24	199525053		박지훈	법학과	1933	redtaky@hanmail.net		2	0	97	77	86.6	B+	50.4
+25	199528012							0			59	67.2	C	수술
+26	199528037		박형석	경제학	1212	parksuk@hotmail.com		0	0	100	74	88.3	A	
+27	199529042		안진호	경영학과	4728	jinho_ahn@hanmail.net		0	0	100	72	87.4	A	
+28	199529070		정경렬	경영학과	1055	fory23@hanmail.net		1	0	89	80	86.15	B+	
+29	199532009		김주환	불어교육과	1111	noubliepas@hanmail.net		2	0	83	65	76.3	C+	
+30	199532012		박상훈	불어교육	102987	incroyable@hanmail.net		1	0	85	63	77.1	B	13
+31	199561013		권현태	영어과	1326	ht-gon@hanmail.net		0	0	90	70	83	B+	15
+32	199566012		김학재	포르투갈어	301	goong74@hanmail.net		0	0	84	68	80	B	
+33	199583035		최영재	아랍어과	4624	akbar1005@hanmail.net		0	0	84	75	83.15	B+	
+34	199601024		김승	영어과	1024			0	0	92	88	91.8	A+	
+35	199601118		장현진	영어과	1105	jins7677@hanmail.net		0	0	83	86	87.75	A	
+36	199601139		최주환	영어과	1139	choi31@yahoo.com		0	0	97	91	94.9	A+	21.6
+37	199601159		길기은	영어과	1159	kieunny@honmail.net		2	0	94	79	86.45	B+	
+38	199606007		류지현	이태리어과	2850547	moonbound76@hotmail.com		1	0	90	74	83.8	B+	
+39	199607030		허예리	포르투칼어학과	whattodo	spicylemon77@yahoo.co.kr		4	0	97	86	88.65	A	
+40	199616023		정민혁	v	443355	fadelife@hanmail.net		0	0	71	59	71.4	C	
+41	199616025		조성락	v	556677			0	0	85	67	79.9	B	
+42	199625127		정영준	법학과	1255912	destinyyj@lycos.co.kr		5			81	51.45	D	1
+43	199626145		윤재경	경제학과	1212			0	0	76	66	76.3	C+	
+44	199650084		이창훈	전자공학과	6775	iamhoon7@hanmail.net		0	0	89	80	87.15	A	
+45	199663009		김병범	독일어과	825	uptownboy@hanmail.net		0	0	86	50	72.6	C	
+46	199663043		이승호	독일어	3043	sungho711@hanmail.net		0	0	85	46	70.45	C	8
+47	199665007		김도연	서반아어과	1733	rcn76@hanmail.net		1	0	86	68	79.7	B	
+48	199666010		김형주	포르투갈어과	9666010	anibal96@hanmail.net		1	0	73	68	75.15	C+	
+49	199666023		용윤석	포르투갈어과	1234			0	0	89	58	77.25	B	
+50	199666030		이왕기	포르투갈어과	909090a	tomarin@hanmail.net		0	0	93	58	78.65	B	
+51	199683006		김재우	아랍어과	swat	allen77@hanmail.net		0	0	82	61	76.15	C+	
+52	199690034							11				9	F	4
+53	199700280		김도현	법학과	438250	kdh522@hanmail.net		0	0	97	83	91.3	A+	
+54	199700739		김지혜	마인어과	wizard97	imwizard@hanmail.net		0	0	97	89	94	A+	
+55	199701335		박혜정	태국어	2449215	ssai78@hanmail.net		2	0	86	61	75.55	C+	
+56	199701387		배철호	디지털정보공학과	b1387	"bch0708@hanmail,net"		0	0	76	71	78.55	B	
+57	199701771		양은경	정보통신공학과	2073	s9701771@hanmail.net		2	0	95	67	81.4	B	
+58	199702979		조상태	법	1122310	jost1027@hanmail.net		0	0	89	86	89.85	A+	11
+59	199703287		최희선	불어과	810			3	0	97	77	85.6	B+	
+60	199703338		한승만	영어과	1056823	seungmaan@hanmail.net		0	0	84	89	89.45	A	
+61	199703572		박한진	중국어과	kkkk	newbabypower@daum.net		4	0	73	72	73.95	C	
+62	199800524		김연수	법학과	201	soo79@lycos.co.kr		0	0	89	77	85.8	B+	
+63	199802126	\N	이보라	영어과	705	beaugo@hanmail.net		0	\N	93	83	89.9	A+	
+64	199802859		정한결	경제학과	single	junghankyul@hotmail.com		1	0	83	53	71.9	C	
+65	199803823		이주은	정보통신공학과	5317	blueday514@hanmail.net		0	0	85	82	86.65	A
+66	199803839		장현주	철학과	1468	hyunjoo1026@hanmauil.net		0	0	78	56	72.5	C
+67	199900084		고덕조	영어	67686960	etidorpha@korea.com		0	0	83	79	84.6	B+
+68	199903005		정혜진	독일어과	5220522	espace21c@hanmail.net		0	0	97	80	89.95	A+
+69	199903687		정지설	영어과	loveyou	cheekiez@hotmail.com		2	0	81	88	85.95	B+
+70	199903778		김경희	생명공학과	khkimqwer	63khkim@hanmail.net		0	0	92	82	89.1	A
+71	200001800		신용우	노어과	9117a	kickboxershin@hanmail.net		0	0	93	76	86.75	A
+72	1997201032							2	0	95	65	80.5	B
+73	1998488118							2	0	84	82	84.3	B+

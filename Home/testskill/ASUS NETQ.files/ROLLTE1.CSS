@@ -1,0 +1,33 @@
+STYLE typetextcss BODY {
+	COLOR: #525252; FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-SIZE: 10pt; FONT-WEIGHT: normal
+}
+A.rollte1 {
+	COLOR: #333333; FONT-FAMILY: "Arial", "Helvetica", "Helv", "sans-serif"; FONT-SIZE: 8pt; FONT-WEIGHT: normal; TEXT-DECORATION: underline
+}
+A.rollte1:hover {
+	COLOR: #000066; FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-SIZE: 8pt; FONT-WEIGHT: normal; TEXT-DECORATION: none
+}
+A.rollteb1 {
+	COLOR: #3366ff; FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-SIZE: 10pt; TEXT-DECORATION: underline
+}
+A.rollteb1:hover {
+	COLOR: #525252; FONT-SIZE: 10pt; TEXT-DECORATION: none
+}
+A.rolltew {
+	COLOR: #e8e8e8; FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-SIZE: 10pt; TEXT-DECORATION: underline
+}
+A.rolltew:hover {
+	COLOR: #ccffcc; FONT-SIZE: 10pt; TEXT-DECORATION: none
+}
+A.rolltegrey {
+	COLOR: #339999; FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-SIZE: 9pt; FONT-WEIGHT: bold; TEXT-DECORATION: underline
+}
+A.rolltegrey:hover {
+	COLOR: #3366ff; FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-SIZE: 9pt; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+A.rolltered {
+	COLOR: #cc0033; FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-SIZE: 9pt; FONT-STYLE: italic; FONT-WEIGHT: normal; TEXT-DECORATION: underline
+}
+A.rolltered:hover {
+	FONT-FAMILY: Arial,Helvetica,Helv,sans-serif; FONT-WEIGHT: normal; tyle>: 
+}

@@ -1,0 +1,50 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			Java Script Program
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			function Father_Show()
+			{
+				document.myLayer.visibility = "Show";
+			}
+			function Father_Hide()
+			{
+				document.myLayer.visibility = "Hide";
+			}
+			function Sun_Show()
+			{
+				document.myLayer.layers[0].visibility = "Show";
+			}
+			function Sun_Hide()
+			{
+				document.myLayer.layers[0].visibility = "Hide";
+			}
+			function Sun_Inherit()
+			{
+				document.myLayer.layers[0].visibility = "Inherit";
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<H1> Layer 객체 예제 </H1>
+		다음 단추를 누르면 레이어의 감추거나 보이게 할 수 있습니다.<P>
+		<LAYER ID="myLayer" TOP = 200 LEFT = 100 WIDTH = 400 HEIGHT = 150 BGCOLOR="yellow">
+		아빠 레이어
+			<LAYER ID="subLayer" TOP = 20 LEFT = 20 WIDTH = 360 HEIGHT = 110 BGCOLOR="pink">
+			아들 레이어
+			</LAYER>
+		</LAYER>
+		<FORM>
+			아빠 :
+			<INPUT TYPE="button" VALUE="보이기" onClick="Father_Show()">
+			<INPUT TYPE="button" VALUE="감추기" onClick="Father_Hide()"><P>
+			아들 : 
+			<INPUT TYPE="button" VALUE="보이기" onClick="Sun_Show()">
+			<INPUT TYPE="button" VALUE="감추기" onClick="Sun_Hide()">
+			<INPUT TYPE="button" VALUE="따라가기" onClick="Sun_Inherit()">
+		</FORM>
+	</BODY>
+</HTML>

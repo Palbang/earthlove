@@ -1,0 +1,160 @@
+<HTML>
+<HEAD>
+<TITLE>Frames Tutor- Lesson 1</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<!-- BEGIN INTERNET LINK EXCHANGE CODE -->
+<CENTER>
+<a href="../../../../tppmsgs/msgs0.htm#10" tppabs="http://ad.linkexchange.com/18/X025944/gotoad.map" 
+target="_top">
+<img width=440 height=40 border=1 ismap alt="Internet Link Exchange"
+src="logoshowad1-free.gif" tppabs="http://ad.linkexchange.com/18/X025944/logoshowad?free"></a>
+<br><font size=1><a href="../../../../tppmsgs/msgs0.htm#2" tppabs="http://www.linkexchange.com/" 
+target="_top">
+Member of the Internet Link Exchange</a></font><br>
+</CENTER><P>
+<!-- END INTERNET LINK EXCHANGE CODE  -->
+
+<FONT SIZE=6><STRONG>Frames Tutor- Lesson 1</STRONG></FONT><P>
+
+우선, 이 교재는 html 문서가 몇개 필요합니다. 메모장을 열고 아래의 예문을 복사하고 시작합시다.<P> 
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;My Framz Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY&gt;<P>
+
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+각각의 문서에 이름을 줄겁니다. <A HREF="../table/index.html">Table Tutor</A>와 <A HREF="../form/index.html">Form Tutor</A>에 우리는 남자의 이름을 사용했습니다. 여기서는 젊은 여자의 이름을 주는 것이 좋겠죠? 헐헐~<P> 
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;My Framz Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY&gt;<BR>
+<FONT COLOR="#FF0000">Lisa</FONT><BR>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+새 폴더를 만들어 이것을 <KBD>lisa.html</KBD>로 저장하세요. <P>
+
+자 또 다른 html 문서를 만듭시다.<P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;My Framz Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+&lt;BODY&gt;<BR>
+<FONT COLOR="#FF0000">Terri</FONT><BR>
+&lt;/BODY&gt;<BR>
+&lt;/HTML&gt;<P>
+</KBD>
+
+이것을 같은 폴더에 <KBD>terri.html</KBD>로 저장하세요.<P>
+
+자! 이런 식으로 Kim, Tina, Shannon, 그리고 Beth를 만들고, 똑같은 식으로 저장하세요. 하나의 폴더 안에 6개의 독립된 html 문서를 만들어야 합니다. <BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+Ok, 이젠 잼있는 것 ... 마스터 페이지를 만듭시다. 이걸로 시작하세요.<P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;My Framz Page- The Master Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+
+&lt;BODY&gt;<BR>
+&lt;/BODY&gt;<P>
+
+&lt;/HTML&gt;<BR>
+</KBD>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+<KBD>&lt;BODY&gt;</KBD> 태그를 제거하세요. 마스터 페이지는 그것을 사용하지 않습니다...<P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;My Framz Page- The Master Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<BR>
+<PRE>
+
+
+</PRE>
+&lt;/HTML&gt;<BR>
+</KBD>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+...대신 <KBD>&lt;FRAMESET&gt;</KBD> 태그를 사용하죠.<P>
+
+<KBD>
+&lt;HTML&gt;<BR>
+&lt;HEAD&gt;<BR>
+&lt;TITLE&gt;My Framz Page- The Master Page&lt;/TITLE&gt;<BR>
+&lt;/HEAD&gt;<P>
+<FONT COLOR="#FF0000">&lt;FRAMESET&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&lt;/FRAMESET&gt;</FONT><P>
+&lt;/HTML&gt;<BR>
+</KBD>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+좀 더 명확히 하기 위해, 저는 <KBD>&lt;HTML&gt;</KBD>, <KBD>&lt;HEAD&gt;</KBD> 그리고 <KBD>&lt;TITLE&gt;</KBD> 태그를 사용하지 않겠습니다. 말할 필요도 없겠지만, 여러분의 문서에는 가지고 있어야 겠죠.<P>
+
+<KBD>
+&lt;FRAMESET&gt;<BR>
+&lt;/FRAMESET&gt;<P>
+</KBD>
+저장을 합시다. 이것을 <KBD>index.html</KBD>로 저장하세요. 그것을 지금 브라우저로 열면 공백으로 보일 겁니다. 아직까지는 "This is my Master Page"라는 것밖에 안보이죠.
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+이제는 다른 것이 보이도록 정의를 시작합시다. 브라우저에서 메인 창을 2개의 칼럼으로 분리하게 합시다. 각각 반반씩 차지합니다.<P>
+
+<KBD>
+&lt;FRAMESET <FONT COLOR="#FF0000">COLS="50%,50%"</FONT>&gt;<BR>
+&lt;/FRAMESET&gt;<P>
+</KBD>
+여전히 공백이죠. 우리의 시스템이 작동하게 하려면 하나의 과정이 더 필요합니다. <BR>
+<HR ALIGN=left WIDTH=80% NOSHADE><P>
+
+브라우저에게 각각의 프레임에 무엇을 넣을 것인지 알려줘야 합니다.<P>
+
+<KBD>
+&lt;FRAMESET COLS="50%,50%"&gt;<BR>
+<FONT COLOR="#FF0000">&nbsp;&nbsp;&lt;FRAME SRC="lisa.html"&gt;</FONT><BR>
+<FONT COLOR="#FF0000">&nbsp;&nbsp;&lt;FRAME SRC="terri.html"&gt;</FONT><BR>
+&lt;/FRAMESET&gt;<P>
+</KBD>
+<A HREF="examples/xample01.html"><STRONG>확인</STRONG></A>. 여러분은 이제 완벽히 작동하는 <EM>Frame</EM> 페이지의 자랑스런 주인입니다!<P>
+계속하기 전에 마지막으로 해야 할 일은. <KBD>&lt;FRAMESET&gt;</KBD>는 <EM>container</EM> 태그이고, <KBD>&lt;FRAME&gt;</KBD>은 그렇지 않다는 것입니다. 그것이 무엇을 뜻하는 지 모른는 사람은 잘들으세요. container 태그는 <KBD>&lt;TAG&gt;</KBD>로 시작해 <KBD>&lt;/TAG&gt;</KBD>로 끝난 다는 겁니다.<P> 
+
+<CENTER>
+<A HREF="index.html"><FONT SIZE=5><STRONG><KBD>&lt;--BACK&nbsp;</KBD></STRONG></FONT></A>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<A HREF="lesson02.html"><FONT SIZE=5><STRONG><KBD>&nbsp;NEXT--&gt;</KBD></STRONG></FONT></A>
+</CENTER>
+
+<P><CENTER>
+<TABLE WIDTH=500 BORDER=1 CELLSPACING=0 CELLPADDING=8>
+<TR>
+<TD ALIGN=center VALIGN=middle><A HREF="index.html">Introduction</A></TD>
+<TD ALIGN=center VALIGN=middle>Lesson 1</TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson02.html">Lesson 2</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson03.html">Lesson 3</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson04.html">Lesson 4</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson05.html">Lesson 5</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson06.html">Lesson 6</A></TD>
+<TD ALIGN=center VALIGN=middle><A HREF="lesson07.html">Lesson 7</A></TD>
+</TR><TR>
+<TD ALIGN=center VALIGN=bottom COLSPAN=8>
+<EM><STRONG><FONT SIZE=4><A HREF="http://junior.apk.net/~jbarta/">PROFESSIONAL WEB DESIGN</A></FONT></STRONG></EM>
+</TD></TR></TABLE></CENTER>
+
+</BODY>
+</HTML>

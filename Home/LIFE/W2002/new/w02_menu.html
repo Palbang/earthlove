@@ -1,0 +1,137 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			2002년 겨울학기 생명의 이해
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			function showSubMenu(currMenu)
+			{		   
+			   for (i=1;i<=5;i++)
+			   {
+				menu = eval("document.all.menu" + i + ".style") 
+				if ("menu"+i == currMenu) 
+				{
+					if (menu.display == "block")
+					{
+					menu.display = "none";
+						if (currMenu == 'menu2') {		
+							parent.frames[2].location.href = "http://www.hello-crm.com/pastel/board.php3?db=2002w";}
+					}
+					else
+					{
+					menu.display = "block";
+						if (currMenu == 'menu2') {
+							parent.frames[2].location.href = "http://www.hello-crm.com/pastel/board.php3?db=2002w_q";}
+					}
+				}
+			   	else 
+				{	 
+					menu.display = "none";
+			        }
+			   }
+			}   				
+			//-->
+		</SCRIPT>
+		<STYLE TYPE="TEXT/CSS">
+			<!--
+			A.mainmenu
+			{	color:"#000000";
+				text-decoration:none;
+				font:15px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.submenu
+			{	color : "#0000dd";
+				text-decoration:none;
+				font:13px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			#menu1
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu2
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu3
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu4
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu5
+			{	display:none;
+				margin-left:8px;
+			}
+			A:Hover
+			{	color:"#FF0000";
+				text-decoration:underline;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY bgcolor="#dddddd">
+	<table border="1" bordercolor="black" bordercolordark="white" bordercolorlight="black" bgcolor="#d0d0d0" cellpadding="3">
+	<tr><td><a href="../../mainmn.html" target="_top" class="mainmenu">Home Again !</a>
+	</td></tr><tr><td valign="top" width="90" align="center">
+		<img src="img/snow_man.gif" width="90">
+	</td></tr><tr><td valign="top">
+		<A HREF ="w02_schedule.html" target="main" CLASS = "mainmenu" onClick = "showSubMenu('menu1')">
+			강의 일정</A><br>
+		<SPAN ID="menu1">
+		</SPAN>
+	</td></tr><tr><td valign="top">
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu2')" title="묻고답하기는 한번 더 클릭!">
+			알림<font size="2"><-></font>문답</A><br>
+		<SPAN ID="menu2">
+		</SPAN>
+	</td></tr><tr><td valign="top" height="40">
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu3')">
+			강의 요약</A><br>
+		<SPAN ID="menu3">
+			<A HREF = "../../space/et/et_life.html" target="main" CLASS = "submenu">외계생명</A><BR>
+			<A HREF = "sm2.html" target="main" CLASS = "submenu">생명이란</A><BR>
+			<A HREF = "../burgess/camb_frame.html" target="main" CLASS = "submenu">Cambrian</A><BR>
+			<A HREF = "../inst/inst1.html" target="main" CLASS = "submenu">진화</A><BR>
+			<A HREF = "../past/extinction.html" target="main" CLASS = "submenu">생물멸종</A><BR>
+			<A HREF = "../w2000/inst/cancer.html" target="main" CLASS = "submenu">암(Cancer)</A><BR>
+			<A HREF = "../summer/7thday.html" target="main" CLASS = "submenu">노화(Aging)</A><BR>
+			<A HREF = "../summer/14thday.html" target="main" CLASS = "submenu">인간복제</A><BR>			
+		</SPAN>
+	</td></tr><tr><td valign="top" height="50"> 
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu4')">
+			비디오 요약</A><br>
+		<SPAN ID="menu4">
+			<A HREF = "../video/video2.html" target="main" CLASS = "submenu">고생대</A><BR>
+			<A HREF = "../2001f/impact.html" target="main" CLASS = "submenu">공룡멸종</A><BR>
+			<A HREF = "../../bionind/bbcspc3.html" target="main" CLASS = "submenu">암(BBC#6)</A><BR>			
+			<A HREF = "../video/runx3.html" target="main" CLASS = "submenu">위암, RUNX3</A><BR>
+			<A HREF = "../w2000/links/aging_v.html" target="main" CLASS = "submenu">NHK, 노화</A><BR>
+			<A HREF = "../2001f/clonned_man/clonned_man.html" target="main" CLASS = "submenu">복제인간</A><BR>								
+		</SPAN>
+	</td></tr><tr><td valign="top" height="50">
+		<A HREF ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu5')">
+			관련 자료</A><br>
+		<SPAN ID="menu5">
+			<A HREF = "../2001f/animal/animal_kingdom.html" target="main" CLASS = "submenu">동물분류	</A><BR>
+			<A HREF = "../biologist/Whittington/Whittington.html" target="main" CLASS = "submenu">Whittington</A><BR>
+			<A HREF = "../summer/5thday.html" target="main" CLASS = "submenu">유전자</A><BR>
+			<A HREF = "http://www.komabiotech.com/technical/news/2002/04/news0410_02.htm" target="main" CLASS = "submenu">RUNX3</A><BR>
+			<A HREF = "http://bric.postech.ac.kr/bbs/trend/0301/030113-18.html" target="main" CLASS = "submenu">단백질결함</A><BR>
+			<A HREF = "../w2000/links/dolly/dolly_clone.html" target="main" CLASS = "submenu">돌리복제</A><BR>
+			<A HREF = "../inst/clonning/act_1st.html" target="main" CLASS = "submenu">배아세포복제</A><BR>
+		</SPAN>
+	</td></tr>
+	<tr><td valign="top"><A HREF ="../../urecord/w2002/login.html?code=iu02w" target="main" CLASS = "mainmenu"  onClick = "showSubMenu('menu6')">
+			성적 평가</A><br>
+		<SPAN ID="menu6">
+		</SPAN>
+	</td></tr><table>
+	</table></table></BODY>
+</HTML>

@@ -1,0 +1,341 @@
+
+<p><font size="5" color="#000066">제 2장 서열 수집과 저장</font></p>
+<p>1.DNA 서열분석<br>
+  2.염기 및 아미노산 표기<br>
+  3. 서열 포맷(형식)<br>
+  4. 포맷 변환<br>
+</p>
+<p> <br>
+  <font color="#FF0000"><b>1. DNA Sequencing</b></font></p>
+<p>1) Sequential Sequencing</p>
+<p>2) Whole Genome Shot Gun</p>
+<p>3) Automatic Sequencer : dNTP, ddNTP, Color matching</p>
+<p><b><font color="#FF0000">2. 염기 및 아미노산 표기</font></b></p>
+<p><font color="#0000CC"><b><font size="2">염기 서열 코드</font></b></font></p>
+<table width="400" border="0">
+  <tr bgcolor="#FFCCFF"> 
+    <td><b><font size="2">Symbol</font></b></td>
+    <td><b><font size="2">Meaning</font></b></td>
+    <td><b><font size="2">Explanation</font></b></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">G</font></td>
+    <td><font size="2">G</font></td>
+    <td><font size="2">Guanine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">A</font></td>
+    <td><font size="2">A</font></td>
+    <td><font size="2">Adenine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">T</font></td>
+    <td><font size="2">T</font></td>
+    <td><font size="2">Thymine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">C</font></td>
+    <td><font size="2">C</font></td>
+    <td><font size="2">Cytosine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">R</font></td>
+    <td><font size="2">A or G</font></td>
+    <td><font size="2">puRine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">Y</font></td>
+    <td><font size="2">T or C</font></td>
+    <td><font size="2">pYrimidine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">S</font></td>
+    <td><font size="2">C or G</font></td>
+    <td><font size="2">Strong interaction<br>
+      (3 H bonds)</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">W</font></td>
+    <td><font size="2">A or T</font></td>
+    <td><font size="2">Weak</font><font size="2"> interaction<br>
+      (2 H bonds)</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">H</font></td>
+    <td><font size="2">A, C or T<br>
+      (Not G)</font></td>
+    <td><font size="2">H follows G in alphabet</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">B</font></td>
+    <td><font size="2">C, G, T<br>
+      (Not A)</font></td>
+    <td><font size="2">B follows A in alphabet</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">V</font></td>
+    <td> 
+      <p><font size="2">A, c or G</font><br>
+        <font size="2">(not T nor U)</font></p>
+    </td>
+    <td><font size="2">V follows U in alphabet</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">D</font></td>
+    <td><font size="2">A, G or T<br>
+      (Not C)</font></td>
+    <td><font size="2">D follows C in alphabet</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">N</font></td>
+    <td><font size="2">A, C, G or T</font></td>
+    <td><font size="2">Any base</font></td>
+  </tr>
+</table>
+<p><font size="2" color="#0000CC"><b>표준 아미노산 코드</b></font><b><br>
+  </b> </p>
+<table width="400" border="0">
+  <tr bgcolor="#FFCCFF"> 
+    <td><b><font size="2">1자 코드</font></b></td>
+    <td><b><font size="2">3자 코드</font></b></td>
+    <td><b><font size="2">아미노산</font></b></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">A</font></td>
+    <td><font size="2">Ala</font></td>
+    <td><font size="2">Alanine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">C </font></td>
+    <td><font size="2">Cys</font></td>
+    <td><font size="2">Cystein</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">D </font></td>
+    <td><font size="2">Asp</font></td>
+    <td><font size="2"> Aspartic acid</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">E </font></td>
+    <td><font size="2">Glu </font></td>
+    <td><font size="2">Gultamic acid</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td height="14"><font size="2">F </font></td>
+    <td height="14"><font size="2">Phe</font></td>
+    <td height="14"><font size="2">Phenilalanine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">G </font></td>
+    <td><font size="2">Gly</font></td>
+    <td><font size="2"> Glycine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">H</font></td>
+    <td><font size="2">His</font></td>
+    <td><font size="2">Histidine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">I </font></td>
+    <td><font size="2">Ile</font></td>
+    <td><font size="2"> Isoleusine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">K </font></td>
+    <td><font size="2">Lys</font></td>
+    <td><font size="2"> Lysine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">L </font></td>
+    <td><font size="2">Leu</font></td>
+    <td><font size="2"> Leusine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">M </font></td>
+    <td><font size="2">Met </font></td>
+    <td><font size="2">Methionine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">N </font></td>
+    <td><font size="2">Asn </font></td>
+    <td><font size="2">Asparagine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">P </font></td>
+    <td><font size="2">Pro </font></td>
+    <td><font size="2">Proline</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">Q </font></td>
+    <td><font size="2">Gln </font></td>
+    <td><font size="2">Glutamine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">R </font></td>
+    <td><font size="2">Arg </font></td>
+    <td><font size="2">Arginie</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">S </font></td>
+    <td><font size="2">Ser </font></td>
+    <td><font size="2">Serine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">T </font></td>
+    <td><font size="2">Thr </font></td>
+    <td><font size="2">Theonine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">V </font></td>
+    <td><font size="2">Val </font></td>
+    <td><font size="2">Valine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">W </font></td>
+    <td><font size="2">Trp </font></td>
+    <td><font size="2">Tryptophan</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">X </font></td>
+    <td><font size="2">Xxx </font></td>
+    <td><font size="2">Undetermined</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">Y </font></td>
+    <td><font size="2">Tyr </font></td>
+    <td><font size="2">tYrosine</font></td>
+  </tr>
+  <tr bgcolor="#FFFFCC"> 
+    <td><font size="2">Z </font></td>
+    <td><font size="2">Glx </font></td>
+    <td><font size="2">Glu or Gln</font></td>
+  </tr>
+  <tr> 
+    <td colspan="3"><font size="2" color="#0000FF">* 맨 끝에 나타나는 Z 는 termination 
+      codone 을 표시. 서열에서는 삭제되어야 한다.</font></td>
+  </tr>
+</table>
+<p><b><font color="#FF0000">3. 서열 형식(Sequence Format)</font></b></p>
+<p><b><font color="#000000" size="2">1) Genbank DNA Seqeunce Entry</font></b></p>
+<table width="600" border="0">
+  <tr> 
+    <td colspan="2"><font size="2" color="#0000FF">LOCUS</font></td>
+    <td colspan="2"><font size="2">NP_414879 363 aa linear BCT 30-JUL-2003 </font></td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2"><font color="#0000FF">DEFINITION</font></font></td>
+    <td colspan="2"><font size="2">LacI [Escherichia coli K12].</font></td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2"><font color="#0000FF">ACCESSION</font></font></td>
+    <td colspan="2"><font size="2">NP_414879 VERSION NP_414879.2 GI:33347444 DBSOURCE 
+      REFSEQ: accession NC_000913.1 </font></td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2"><font color="#0000FF">KEYWORDS</font></font></td>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2"><font color="#0000FF">SOURCE ORGANISM</font></font></td>
+    <td colspan="2"><font size="2">Escherichia coli K12. </font></td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2"><font color="#0000FF">REFERENCE</font><font size="2" color="#0000FF"> 
+      1</font></font></td>
+    <td colspan="2"><font size="2"> (residues 1 to 363) </font></td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2"><font color="#0000FF">FEATURES</font></font></td>
+    <td colspan="2"><font size="2"><font color="#000000">Location/Qualifiers</font></font></td>
+  </tr>
+  <tr> 
+    <td width="28"><font size="2"><font color="#0000FF">source</font></font></td>
+    <td colspan="3"><font size="2">&nbsp;</font><font size="2">1..363 </font></td>
+  </tr>
+  <tr> 
+    <td width="28">&nbsp;</td>
+    <td colspan="3"><font size="2"><font color="#000000">/organism</font>=&quot;Escherichia 
+      coli K12&quot;</font></td>
+  </tr>
+  <tr> 
+    <td width="28"><font size="2"><font color="#0000FF">Protein</font></font></td>
+    <td colspan="3"><font size="2">&nbsp;</font><font size="2">1..363 /product=&quot;LacI&quot; 
+      /function=&quot;transcriptional repressor of the lac operon&quot; </font></td>
+  </tr>
+  <tr> 
+    <td width="28"><font size="2"><font color="#0000FF">CDS</font></font></td>
+    <td colspan="3"><font size="2">&nbsp;</font><font size="2">1..363 /gene=&quot;lacI&quot; 
+      /locus_tag=&quot;b0345&quot; /coded_by=&quot;complement(NC_000913.1:365652..366743)&quot; 
+      /transl_table=11 </font></td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2" color="#0000FF">ORIGIN</font><font size="2">&nbsp;</font></td>
+    <td width="76">&nbsp;</td>
+    <td width="397">&nbsp;</td>
+  </tr>
+  <tr> 
+    <td width="28">&nbsp;</td>
+    <td colspan="3"><font size="2">1 mvnvkpvtly dvaeyagvsy qtvsrvvnqa shvsaktrek 
+      veaamaelny ipnrvaqqla <br>
+      361 sgq </font></td>
+  </tr>
+  <tr> 
+    <td colspan="2"><font size="2"><font color="#0000FF">// </font></font></td>
+    <td width="76">&nbsp;</td>
+    <td width="397">&nbsp;</td>
+  </tr>
+</table>
+<p><font size="2">NCBI 에서 제공하는 DNA 중심 DB 인 GeneBank 입니다. 여러 자료의 한 예로 보여드립니다(그러나 
+  단백질 서열을 보여주기에 ...).</font></p>
+<p><font size="2">Locus 는 원래 유전자 위치를 나타내기 위한 것이나 지금은 타이틀(이름)로 생각하면 됩니다. 영자 2자와 
+  숫자 6자로 구성됩니다. 다음 숫자는 서열 길이입니다. 아미노산 363개입니다. 염기서열이면 DNA ,RNA, tRNA, rRNA. mRNA 
+  등을 표기합니다. 여기서는 aa linear 로 아미노산 서열임을 말해줍니다. 마지막은 GenBAnk 의 division code로 계통분류학적 
+  의미를 갖는 영문자 3자리 항목입니다.</font></p>
+<p><font size="2">Definition 은 정의항목으로 생물학적 특징을 보여줍니다.</font></p>
+<p><font size="2">Accession 은 DB 고유 번호로 이것이 유일한 ID 입니다. DB 기록을 조회하며 논문발표에 인용되는 
+  번호입니다.</font></p>
+<blockquote> 
+  <p><font size="2"> Accession number(등록번호) : Locus 사용이 문제됨에 따라 하나(나중에는 둘)의 대문자에 
+    6개 숫자를 갖는 등록번호<br>
+    <br>
+    <strong>gi number(검색번호)</strong> : 1992년 부터 NCBI는 Geneinfo Identifiers, gi 
+    번호를 부여. DDDB/EMBL/GenBank 염기서열, 코딩영역특징(CDS feature)에 의한 단백질서열, SWISS-PROT, 
+    PIR, PRF(Japan), 특허 등록 단백질 서열이 포함되었다. </font></p>
+</blockquote>
+<p><font size="2">Keywords 는 NCBI/Genbank 에서는 별로 사용되고 있지 않습니다. 잘못된 키워드로 검색의 문제점이 
+  더 크기 때문일까?</font></p>
+<p><font size="2">Reference : GenBank 기록은 최소한도 하나 이상의 참고문헌이나 인용문헌이 있어야 한다. 저자나 
+  발표 저널명 등이 표기된다.</font></p>
+<p><font size="2">Feature는 주요 특징을 요약하는 곳입니다.</font></p>
+<p><font size="2">CDS 는 CoDing Sequence 로 번역될 수 있는 영역입니다.</font></p>
+<p><font size="2">염기서열은 ORIGIN 에서 시작되며 맨 끝에 // 표시로 끝나게 됩니다.</font></p>
+<p><font color="#000000" size="2"><b>2) FASTA sequence entry format</b></font></p>
+<p><img src="img/fasta_format.gif" width="311" height="109"></p>
+<p><font size="2">아주 단순한 형식으로 보기 편합니다. &quot;&gt;&quot;로 시작하며 첫 줄만 처리하면 쉽게 텍스트 
+  형식으로 되어 여러 S/W 에서 사용될 수 있습니다.</font></p>
+<p><strong><font size="2">3) NBRF/PIR sequence format</font></strong></p>
+<blockquote> 
+  <p><strong><font size="3"><tt>&gt;P1;ILEC<br>
+    lexa repressor - Escherichia coli<br>
+    MKALTARQQEVFDLIRDHISQTGMPPTRAE<br>
+    IAQRLGFRSPNAAEEHLKALARKGVIEIVS<br>
+    --------------------<br>
+    --------------------<br>
+    LRQQSFTIEGLAVGVIRNGDWL</tt> </font></strong></p>
+</blockquote>
+<p><font size="2">FASTA 형식과 비슷, 첫줄은 &quot;&gt;&quot;로 시작, 다음 두 문자가 오며 첫자는 영어 대문자로 
+  P(전체)나 F(FRagment) 서열을 표시하며 다음 숫자 1 또는 2는 서열 타입을 말한다.세미콜론(;)이 나오고 이어 4-6 문자의 
+  unique name 이 나온다. 둘째줄은 필수적이며 서열의 정확한 이름(full name)에 이어 &quot;-&quot;이 나오고 원 
+  생물종 이름이 나온다.</font></p>
+<p><font size="2">FASTA 와 다른 점은 2째줄이고 FASTA 처럼 서열 끝에 별표(*)를 붙이지 않는다.</font></p>
+<p><font size="3" color="#FF0000"><b>4. 형식 변환</b></font></p>
+<p><font size="2" color="#ffff00"><a href="http://bimas.dcrt.nih.gov/molbio/readseq/" target="_blank">READSEQ</a> 
+  <font color="#000000">소프트웨어로 쉽게 다양한 서열 형식을 변환 할 수 있습니다. Mac, Unix, Linux S/W 
+  는 여기저기서 구할 수 있으나 Windows 용은 없는 것 같고 위의 링크 사이트에서 웹 상에서 서비스 받을 수 있습니다. 첫 줄에 &quot;&gt;&quot;만 
+  넣고 2째줄부터 염기서열을 넣어 실행시켜도 FASTA 형식으로 이해하고 변환시킬 수 있습니다. &quot;&gt;&quot; 다음에 이름을 
+  하나 더 적어 넣으면 좋고요.</font></font></p>
+<p><font size="2">하여튼 Linux 환경을 사용하면 여러모로 좋습니다. 일반인은 이를 무서워(?) 할 지 모르지만요... 쉬운 
+  방법은VmWare(Linux O/S 를 siumulation 해주는 virtual machine S/W)를 윈도우 환경에서 사용하는 것입니다.</font></p>
+<p><font size="2"><a href="http://www.cs.ucdavis.edu/%7Egusfield/seqio.html" target="_blank">SEQIO</a> 
+  는 UNIX ,LINUX 환경에서 쉽게 사용할 수 있는 전환 소프트웨어입니다.</font></p>
+<p></p>

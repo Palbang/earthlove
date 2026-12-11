@@ -1,0 +1,17 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<?
+include "user_function.inc";
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+
+
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "update $code set name='$name' where sid = '$sid'";
+$result = mysql_query($query, $dbconn);
+
+if ($result) {
+   ########## 리스트 출력화면으로 이동한다. ##########
+  echo ("<meta http-equiv='Refresh' content='0; URL=klogin_name.html?code=$code'><HTML><HEAD>
+<META content="text/html; charset=ks_c_5601-1987" http-equiv=Content-Type>
+<META content="MSHTML 5.00.2014.210" name=GENERATOR></HEAD>
+<BODY>"); } else { error("QUERY_ERROR"); exit; } ?&gt; </BODY></HTML>

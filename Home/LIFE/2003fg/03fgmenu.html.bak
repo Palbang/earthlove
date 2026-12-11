@@ -1,0 +1,201 @@
+<HTML>
+	<HEAD>
+		<TITLE>생명의 이해</TITLE>
+		<script language="JavaScript1.2"> 
+			<!--
+			menu3_width=300;menu4_width=440;menu5_width=570;
+			menu3_height=140;menu4_height=240;menu5_height=42;
+
+			function OnMenu(currentMenu)
+			{
+				cu_menu = currentMenu;
+				for( i = 1; i <= 5; i++)
+				{
+					menu = eval("document.all.menu" + i + ".style");
+					menu.visibility = "hidden";
+				}
+				menu = eval("document.all." + currentMenu + ".style");
+				menu.visibility = "Visible";
+				menu_width = eval(currentMenu + "_width");
+				menu.pixelLeft = menu_width;
+			}
+				
+			function MouseLocationCheck(e)
+			{
+				yLocation = window.event.y;
+				xLocation = window.event.x;
+				
+				menu = eval("document.all." + cu_menu + ".style");
+				menu_width = eval(cu_menu + "_width");
+				menu_height = eval(cu_menu + "_height");
+				if (xLocation < menu_width+5 || xLocation > menu_width+100 || yLocation > menu_height+100)
+					{
+						menu.visibility = "hidden";
+					}
+				
+			}
+			document.onmousemove = MouseLocationCheck;
+
+		
+
+function iframe_reset(){ 
+        dataobj=document.all? document.all.page_content : document.getElementById("page_content") 
+         
+        dataobj.style.top=0 
+        dataobj.style.left=0 
+
+        pagelength=dataobj.offsetHeight 
+        pagewidth=dataobj.offsetWidth 
+
+        parent.document.all.iframe_main.height=pagelength 
+        parent.document.all.iframe_main.width=pagewidth 
+} 
+window.onload=iframe_reset 
+			//-->
+		</SCRIPT>
+		
+		
+		<STYLE>
+			<!--
+			A.mainmenu
+			{
+				color : "#000099";
+				text-decoration:none;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.submenu
+			{
+				color:"#4444ee";
+				font:12px;
+				text-decoration:none;
+			}
+			A:Hover
+			{
+				color:"#FF0000";
+				bgcolor:"#eeffff";
+				text-decoration:none;
+			}
+			//-->
+		</STYLE>
+
+	</HEAD>
+	<BODY>
+
+<table>
+<tr><td width=800 bgcolor="#eeffff" colspan="6" align="center">
+<img src="2003fg_title.jpg">
+<tr>
+<td colspan="6">
+<table border=1 cellspacing=1 cellpadding=1 bgcolor="#bbbbff">
+<tr align=center>
+<td width=130>
+		<A HREF = "../../mainmn.html" target="_top" CLASS = "mainmenu" onMouseOver = "OnMenu('menu1')">
+			Back to Main</A>
+		<DIV ID = "menu1" STYLE = "position:absolute; visibility:hidden; top:30">
+			
+		</DIV>
+</td><td width=130>
+		<A HREF = "schedule_2003fg.html" target="inner" CLASS = "mainmenu" onMouseOver = "OnMenu('menu2')">
+			강의 일정</A>
+		<DIV ID = "menu2" STYLE = "position:absolute; visibility:hidden; top:30">
+
+		</DIV>
+</td><td width=130>
+		<A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu3')">
+			강의 요약</A>
+		<DIV ID = "menu3" STYLE = "position:absolute; visibility:hidden; top:90px; left: 150px"> 
+          <TABLE BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd" width='90'>
+				<TR>
+				<TD align="center"><A HREF = "../inst/inst0.html"  target="inner" CLASS = "submenu">
+					생물학<font size=1>의</font> 변천</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../inst/cell_stru.html" target="inner" CLASS = "submenu">
+					&nbsp;세포 구조</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../inst/gene_stru.html"  target="inner" CLASS = "submenu">
+					유전자</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../inst/dna_stru_01.html"  target="inner" CLASS = "submenu">
+					DNA 구조</A></TD></tr><tr>	
+				<TD align="center"><A HREF = "../inst/cancer.html"  target="inner" CLASS = "submenu">
+					암(Cancer)</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../inst/aging.html"  target="inner" CLASS = "submenu">
+					&nbsp;노&nbsp;&nbsp;화&nbsp;</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../inst/clonning.html"  target="inner" CLASS = "submenu">
+					생명복제</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../inst/forensic.html"  target="inner" CLASS = "submenu">
+					법의학</A></TD></TR>
+			</TABLE>
+		</DIV>
+</td><td width=130>
+		<A HREF = "./wlink.html" class = "mainmenu" onMouseOver = "OnMenu('menu4')">
+			자료 링크</A>
+		<DIV ID = "menu4" STYLE = "position:absolute; visibility:hidden; top:90px; left: 100px"> 
+          <TABLE BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd" width='90'>
+				<TR>
+				<TD align="center"><A HREF = "../video/micro_oun_1.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font>세포</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../video/genom_1.html"  target="inner" CLASS = "submenu">
+					<font size=1>비디오</font>HGP</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../video/micro_ebs_1.html"  target="inner" CLASS = "submenu" title="OUN 미생물과 인류 1, 2편">
+					<font size=1>비디오</font>생명수</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../../bionind/bbcspc3.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font> 암</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../video/runx3.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font> RUNX3</A></TD></tr><tr>					
+				<TD align="center"><A HREF = "../video/genom_4.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font> 노화</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../video/aging_11.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font> 노화(2)</A></TD></tr><tr>
+
+<TD align="center"><A HREF = "../video/clonned_man/clonned_man.html" target="inner" CLASS = "submenu">
+					<font size=1>비디오</font> 복제인간</A></TD></tr><tr>
+
+<TD align="center"><A HREF = "../links/dolly/dolly_clone.html" target="inner" CLASS = "submenu">
+					<font size=1>기사</font> 복제양</A></TD></tr><tr>
+
+<TD align="center"><A HREF = "../links/act_news/act_1st.html" target="inner" CLASS = "submenu">
+					<font size=1>기사 </font>ACT 뉴스</A></TD></tr><tr>
+				
+				<TD align="center"><A HREF = "http://www.blc.arizona.edu/Molecular_Graphics/DNA_Structure/DNA_Tutorial.HTML"  target="inner" title="DNA 구조" CLASS = "submenu">
+					DNA 구조</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../video/Q_clonning.html"  target="inner" CLASS = "submenu">
+				<font size=1>비디오</font> 복제동물</A></TD></tr><tr>
+				<TD align="center"><A HREF = "../video/tissue_culture.html"  target="inner" title="BBC special, Super Human #3
+기적의 조직 배양술" CLASS = "submenu">
+				조직배양	</A></TD></tr>
+			</TABLE>			
+		</DIV>
+</td><td width=130>
+		<A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu5')">
+			게 시 판</A>
+		<DIV ID = "menu5" STYLE = "position:absolute; visibility:hidden; top:90px; left: 550px"> 
+          <TABLE width='90' BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd">
+				<TR><TD align="center"><A HREF = "http://www.earthlove.co.kr/cgi_bin/CrazyWWWBoard.cgi?db=life03fpg" target="inner" CLASS = "submenu">
+					알 림 판</A></TD></tr><tr>
+
+				<TD align="center"><A HREF = "http://www.earthlove.co.kr/cgi_bin/CrazyWWWBoard.cgi?db=life03fqg" target="inner" CLASS = "submenu">
+					Q & A</A></TD></TR>
+				<TR><TD align="center"><A HREF = "http://www.earthlove.co.kr/urecord/w2002/video_choose.html" target="inner" CLASS = "submenu">
+					비디오투표</A></TD></tr>	
+
+			</TABLE>
+		</DIV>
+</td><td width=80>
+		<A HREF = "../../urecord/w2002/login.html?code=iu01wm" target="main" CLASS = "mainmenu">
+			평  가</A>
+		</td>
+
+</tr></table>
+
+</td></tr>
+<tr><td colspan="6">
+
+<iframe id="iframe_main" src="http://www.earthlove.co.kr/cgi_bin/CrazyWWWBoard.cgi?db=life03fpg" width=10 height=10 marginwidth=0 marginheight=0 hspace=0 vspace=0 frameborder=0 scrolling=no align="center" name="inner">		
+
+</td></tr>
+</table>
+
+	</BODY>
+</HTML>

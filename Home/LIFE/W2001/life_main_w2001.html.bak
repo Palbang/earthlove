@@ -1,0 +1,14 @@
+<html><head><title></title>
+
+<frameset cols="110,*" border="0">
+<frame src="life_menu_w2001.html" scrolling="no">
+
+<frameset rows="50,*" scrolling="no" border="0">
+<frame src="life_title_w2001.html" scrolling=no marginheight="8">
+<frame src="../../cgi-bin/CrazyWWWBoard.cgi?db=w2000" name="main" marginheight="5">
+
+</frameset></frameset>
+
+</head>
+
+</html>

@@ -1,0 +1,44 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			상태 표시줄에 메시지 출력하기
+		</TITLE>
+		<SCRIPT LANGUAGE="JavaScript">
+			<!--
+			var curMsg = 0;
+			var cntChar = 0;
+			var msg = new Array();
+			msg[0] = "안녕하세요. 만나서 반가와요....";
+			msg[1] = "제 홈페이지를 찾아 주셔서 대단히 감사합니다.";
+			msg[2] = "항상 노력하는 자세로 홈페이지 제작을 하겠습니다.";
+			msg[3] = "당신을 실망시키지 않을테니 다음에도 꼭 들려주세요.";
+			msg[4] = "그럼 항상 건강하시길 바랍니다.";
+			function Show()
+			{
+				cntChar = cntChar + 1
+				window.status = msg[curMsg].substring(0, cntChar)
+				if(cntChar > msg[curMsg].length + 10)
+				{
+					curMsg = curMsg + 1
+					cntChar = 0
+				}
+				if(curMsg > 4)
+				{
+					curMsg = 0
+				}
+				setTimeout("Show()", 100)
+			}
+			// -->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad="Show()">
+		<CENTER>
+		<H1> 아래쪽 상태 지시바를 보세요. </H1>
+		<IMG SRC="Image_06.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR="blue" SIZE="3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

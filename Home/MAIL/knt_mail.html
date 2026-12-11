@@ -1,0 +1,69 @@
+<HTML> 
+<HEAD> 
+<SCRIPT LANGUAGE='javascript'> 
+function sendmail() 
+{ 
+    if(document.MAIL.to.value == "") alert("받는분의 E-Mail 주소를 기입해주세요.");
+//    else if(document.MAIL.from.value == "") alert("보내는 사람의 E-Mail 주소를 기입해 주세요.");  
+    else if(document.MAIL.subject.value == "") alert("편지 제목을 입력하여 주세요.");
+    else if(document.MAIL.content.value == "") alert("편지 내용을 입력하여 주세요."); 
+    else document.MAIL.submit(); 
+} 
+</SCRIPT> 
+<TITLE>PHP World - Mailer</TITLE> 
+</HEAD> 
+<BODY BGCOLOR=eeeeee> 
+<CENTER>
+  <BR>
+<FORM NAME=MAIL METHOD=POST ACTION="knt_mail.php" ENCTYPE='multipart/form-data'> 
+    <TABLE border="0" CELLSPACING=1 BGCOLOR=black>
+      <TR> 
+        <TD ALIGN=CENTER BGCOLOR=ffdddd colspan="3" height="30"><font size="6"face="batang"><font size="6"face="batang"><font size="4" color="#0000FF">KNT 
+          E-</font></font><font size="4" color="#0000FF">편지 보내기</font></font></TD>
+      </TR>
+      <tr> 
+        <TD colspan="2" ALIGN=CENTER BGCOLOR=999999><font size=2 color=WHITE>받는 
+          사람 E-mail</font></TD>
+        <TD BGCOLOR='eeeeee' width="352" > 
+          <input type=TEXT name=to size=30>
+        </TD>
+      </TR>
+        <TD colspan="2" ALIGN=CENTER BGCOLOR=999999><font size="2" color="WHITE">보내는 
+          사람 E-mail</font></TD>
+        <TD BGCOLOR='eeeeee' width="352" > 
+          <input type=TEXT name=from size=30>
+      </TD>
+      </TR>
+      <TR> 
+        <TD ALIGN=CENTER BGCOLOR=999999 colspan="2"><font size="2" color="WHITE">제 
+          목</font></TD>
+        <TD BGCOLOR='eeeeee' width="352" > 
+          <input type=TEXT name=subject size=30>
+        </TD>
+      </TR>
+      <TR> 
+        <TD ALIGN=CENTER BGCOLOR=999999 colspan="2" height="146"><FONT SIZE=2 COLOR=WHITE>내 
+          용</font></TD>
+        <TD BGCOLOR='eeeeee' width="352" height="146" > 
+          <TEXTAREA NAME=content ROWS=8 COLS=60></TEXTAREA>
+        </TD>
+      </TR>
+      <TR> 
+        <TD ALIGN=CENTER BGCOLOR=999999 colspan="2"><FONT SIZE=2 COLOR=WHITE>첨부 
+          파일</font></TD>
+        <TD BGCOLOR='eeeeee' width="352" > 
+          <INPUT TYPE=FILE NAME=upfile>
+          <INPUT TYPE=hidden NAME=div VALUE="AAS">
+        </TD>
+      </tr>
+    </TABLE> 
+<TABLE> 
+<TR> 
+	<TD HEIGHT=5 ALIGN=CENTER>
+          <INPUT TYPE=BUTTON VALUE='편지 보내기' onclick='sendmail()'> 
+	&nbsp;&nbsp;<INPUT TYPE=BUTTON VALUE=' 취  소 ' onclick='self.window.close();'></TD>
+</TR> 
+</TABLE> 
+</FORM> 
+</center></BODY> 
+</HTML>

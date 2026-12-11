@@ -1,0 +1,89 @@
+<? 
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+########## 선택한 게시물의 입력값을 뽑아낸다. ##########
+$query = "SELECT sid,id, div, finalexam 
+FROM $code order by id WHERE div = $div"; 
+$result = mysql_query($query);
+$total = mysql_num_rows($result);
+
+ 
+if(!$result) 
+{
+    error("QUERY_ERROR");
+	exit; 
+}
+
+echo("
+
+<table border="1">
+<form method="post" action="kpost_all.html?code=<? echo"$code"; ?>">
+<tr>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">학 번:</font>
+</th>
+<th align="right" bgcolor="#eeeeee"><p>
+<font face="Arial" size="2" color="#000099">기말 성적:</font>
+</th>
+</tr>
+<tr>
+<td bgcolor="eeeeee"><p><font size="4">
+<input type="text" name=id width="40"></font>
+</td>
+<td><input type="text" name=finalexam width="40">
+</td>
+</tr>  
+
+<tr>
+<td colspan=2 align=center>
+<input type="submit" value="접 속">
+</td>
+</tr>
+</form>
+</table>
+
+
+$row = mysql_fetch_array($result); 
+$my_id = $row["id"]; 
+$my_div = $row["div"]; 
+$my_name = $row["name"]; 
+$my_dept = $row["dept"]; 
+$my_email = $row["email"]; 
+$my_homepage = $row["homepage"]; 
+$my_absent = 20-$row["attend"];
+$my_report = $row["report"]; 
+$my_total = $row["total"]; 
+$my_midexam = $row["midexam"]; 
+$my_finalexam = $row["finalexam"]; 
+$my_eval = $row["final_eval"]; 
+?>
+
+<?
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";
+/*########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "update $code set finalexam = '$finalexam' where id = '$id'";
+$result = mysql_query($query, $sock);
+if ($result) {
+   ########## 리스트 출력화면으로 이동한다. ##########
+  echo ("<meta http-equiv='Refresh' content='0; URL=klogin_fin.html?code=$code'>");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}*/
+?>
+<html><head></head>
+
+<body  background=images/bg-chalk.jpg>
+<br><br>
+
+<center>
+<font color=blue size=4><b>학생 성적 입력</b></font>
+<p>
+
+<p>
+<p>
+</center>
+
+</body>
+</html>

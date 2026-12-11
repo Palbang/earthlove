@@ -1,0 +1,169 @@
+<HTML>                                                                                                     
+<HEAD>                                                                                                     
+<TITLE>하이텔 회원확인</TITLE>                                                                             
+<META http-equiv="content-type" content="text/html; charset=EUC-KR">                                   
+</HEAD>                                                                                                    
+<script language="JavaScript">                                                                           
+                                                                                                           
+<!--                                                                                                       
+function init() {
+        document.login.xid.focus();
+}
+function gohome() {
+        window.parent.location= "http://www1.hitel.net/";
+}
+function inputCheck() {
+        removeChar( document.login.xid.value, ' ');
+        if( 2 > document.login.xid.value.length ) {
+                alert( "이용자번호는 4문자 이상입니다." );
+                return false;
+        }
+        removeChar( document.login.pwd.value, ' ');
+        if( 4 > document.login.pwd.value.length ) {
+                alert( "비밀번호는 4문자 이상입니다." );
+                return false;
+        }
+        document.login.submit();
+        return true;                                                                                       
+}                                                                                                          
+function removeChar( value, ch )                                                                           
+{                                                                                                          
+        /* Remove char - */                                                                                
+        var str ="";                                                                                     
+        for( var i=0 ; i < value.length ; i++ )                                                            
+        {                                                                                                  
+                if( value.charAt(i) != ch )                                                                
+                        str += value.charAt(i);                                                            
+        }                                                                                                  
+        return str;                                                                                        
+}                                                                                                          
+//-->                                                                                                      
+                                                                                                           
+</script>                                                                                                  
+                                                                                                           
+<body onLoad="init()" bgcolor="#FFFFFF">
+<center> 
+<LINK href="http://www.hitel.net/hitelcss.css" rel=stylesheet>
+ 
+
+ 
+    <table border="0" cellspacing="0" cellpadding="0" height="60">
+      <tr> 
+        <td colspan="3" width="256" height="15"></td>
+        <td rowspan="3" width="494" height="60" align="center">
+
+
+
+</td>
+      </tr>
+      <tr> 
+        <td height="10"></td>
+        <td rowspan="2" width="10">&nbsp;</td>
+        <td height="10"></td>
+      </tr>
+      <tr> 
+        <td width="103" height="35"><a href="http://www.hitel.net" target=_top><img src="http://www.hitel.net/COMMON/images/2001main/top_01.gif" width="103" height="35" border="0"></a></td>
+        <td class="ttl" width="143" height="35" valign="bottom" align="left"><b><a href=http://www1.hitel.net/cgi-bin/weblogin/login_start_sns01.cgi target=_top>로그인</a></b></td>
+      </tr>
+    </table>
+<div align=center>
+<table class=link_2 width=750 border=0 cellspacing=0 cellpadding=0>
+<tr valign=bottom>
+<td class=link_2 height=30><font color=#999999><a href="http://www.hitel.net/" target=_top>하이텔홈</a>&gt;</font><b>로그인</b></td>
+</tr>
+<tr bgcolor=#000000>
+<td height=2><img src=http://www1.hitel.net/images/space.gif width=1 height=1></td>
+</tr>
+</table>
+<table width=750 border=0 cellspacing=0 cellpadding=0>
+<tr valign=middle align=center>
+<td background="http://www1.hitel.net/images/register_01.gif" height=23><b><font color="#FFFFFF">회원확인</font></b></td>
+</tr>
+<tr valign=middle align=center>
+<td height=300>
+<form action="/cgi-bin/weblogin/weblogin_sns01.cgi" name="login" METHOD="POST" onsubmit="return inputCheck()">
+<br><br>
+<table width=303 border=0 cellspacing=0 cellpadding=0 height=156>
+<tr>
+<td height=6 width=6><img src="http://www1.hitel.net/images/register_10.gif" width=6 height=6></td>
+<td width=291 height=6 colspan=4 background="http://www1.hitel.net/images/register_11.gif"><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+<td height=6 width=6><img src="http://www1.hitel.net/images/register_12.gif" width=6 height=6></td>
+</tr>
+<tr>
+<td width=6 bgcolor="#FFEAA1" background="http://www1.hitel.net/images/register_13.gif" height=27><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+<td colspan=4 height=27 valign=middle align=center bgcolor="#FFEAA1"><img src="http://www1.hitel.net/images/register_19.gif" width=71 height=27></td>
+<td width=6 background="http://www1.hitel.net/images/register_14.gif" height=27 bgcolor="#FFEAA1"><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+</tr>
+<tr>
+<td rowspan=7 background="http://www1.hitel.net/images/register_15.gif" width=6><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+<td colspan=4 bgcolor="#FFFCD7">&nbsp;</td>
+<td rowspan=7 background="http://www1.hitel.net/images/register_20.gif" width=6><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+</tr>
+<tr>
+<td width=50 bgcolor="#FFFCD7">&nbsp;</td>
+<td width=70 bgcolor="#FFFCD7"><img src="http://www1.hitel.net/images/bullet_01.gif" width=12 height=12>회원 ID</td>
+<td width=143 bgcolor="#FFFCD7">
+<input type=text name="xid" size=12 Maxlength=12>
+</td>
+<td width=40 bgcolor="#FFFCD7">&nbsp;</td>
+</tr>
+<tr>
+<td colspan=4 bgcolor="#FFFCD7" height=5><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+</tr>
+<tr>
+<td width=50 bgcolor="#FFFCD7">&nbsp;</td>
+<td width=70 bgcolor="#FFFCD7"><img src="http://www1.hitel.net/images/bullet_01.gif" width=12 height=12>비밀번호</td>
+<td width=143 bgcolor="#FFFCD7">
+<input type=password name="pwd" size=12 Maxlength=12>
+<input type=hidden name="togowhere" value="http://himail.hitel.net/cgi-bin/hitelwebmaillogin.cgi">
+</td>
+<td width=40 bgcolor="#FFFCD7">&nbsp;</td>
+</tr>
+<tr>
+<td width=50 bgcolor="#FFFCD7">&nbsp;</td>
+<td width=70 bgcolor="#FFFCD7">&nbsp;</td>
+<td width=143 bgcolor="#FFFCD7">&nbsp;</td>
+<td width=40 bgcolor="#FFFCD7">&nbsp;</td>
+</tr>
+<tr>
+<td colspan=4 bgcolor="#FFFCD7" valign=middle align=center><a href="javascript:inputCheck();"><input src="http://www1.hitel.net/images/register_09.gif" type=image width=71 height=26 border=0></a></td>
+</tr>
+<tr>
+<td colspan=4 bgcolor="#FFFCD7" height=5><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+</tr>
+<tr>
+<td width=6 height=6><img src="http://www1.hitel.net/images/register_16.gif" width=6 height=6></td>
+<td width=291 colspan=4 height=6 background="http://www1.hitel.net/images/register_17.gif"><img src="http://www1.hitel.net/images/space.gif" width=1 height=1></td>
+<td width=6 height=6><img src="http://www1.hitel.net/images/register_18.gif" width=6 height=6></td>
+</tr>
+</table>
+<br>
+<table class=link_1 width=303 border=0 cellspacing=0 cellpadding=0>
+<tr valign=middle align=center>
+<td>[ <a href="http://auth.hitel.net/hiuser/customer/reg_check.php">가입여부 확인</a> | <a href="http://auth.hitel.net/register">가입신청</a> | <a href="http://auth.hitel.net/hiuser/customer/passwd_lost.php">비밀번호 분실 신고</a> ]</td>
+</tr>
+</table>
+<table width=410 border=0 cellspacing=0 cellpadding=0>
+<tr>
+<td colspan=2 height=20>&nbsp;</td>
+</tr>
+<tr>
+<td width=11 valign=top><img src="http://www1.hitel.net/images/register_08.gif" width=18 height=13></td>
+<td width=439>&nbsp; <u>HIMAIL(@hitel.net)회원</u>만이 이용하실수 있습니다. ID가 없으신 분들은<br>&nbsp; 가입신청 메뉴로 이동하셔서 가입 신청을 완료 하신후에 사용하실 수<br>&nbsp; 있습니다.</td>
+</tr>
+<tr>
+<td colspan=2 height=5></td>
+</tr>
+</table>
+</form></td></tr>
+<tr>
+<td>&nbsp;</td>
+</tr>
+</table>
+</div>
+
+
+
+
+</center></body>
+</HTML>

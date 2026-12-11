@@ -1,0 +1,18 @@
+<?
+########## 데이터베이스에 연결한다. ###########
+include "header.inc";
+include "dbconn.inc";
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "delete from $code";
+$result = mysql_query($query, $sock);
+if ($result) 
+{
+	echo "삭제 완료!";
+	exit;
+}
+else
+{
+	error("QUERY_ERROR");
+	exit;
+}
+?>

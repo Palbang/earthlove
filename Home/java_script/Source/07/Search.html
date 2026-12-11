@@ -1,0 +1,100 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			검색 엔진과 연결이 됩니다.
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			var keyString = "my_query";
+			var engines = new makeEngine();
+			Add("야후 코리아(www.yahoo.co.kr)", "SELECTED", "http://www.yahoo.co.kr/", "http://kr.search.yahoo.com/bin/search?p=my_query");
+			Add("심마니(www.simmani.com)", "", "http://www.simmani.com/", "http://search.simmani.com/cgi-bin/search.cgi?q=my_query");
+			Add("까치네(www.kachi.com)", "", "http://www.excite.com/", "http://www.kachi.com/bin/UserQuery.x?s=0&q=my_query");
+			Add("네이버(www.naver.com)", "", "http://www.infoseek.com/", "http://dir.naver.com/search.naver?where=2&query=my_query");
+			Add("미스다찾니(www.mochanni.com)", "", "http://www.mochanni.com/", "http://211.32.118.135/mochanni/search.cgi?lang=eng&query=my_query");
+			function makeEngine()
+			{
+				for (i = 1; i <= 5; i++)
+				{
+					this[i] = 0;
+				}
+				this.len = 0;
+				return this;
+			}
+			function Add(title, options, url, searchMethod)
+			{
+				engines.len++;
+				engines[engines.len] = new Engine(title, options, url, searchMethod);
+			}
+			function Engine(title, options, url, searchMethod)
+			{
+				this.title = title;
+				this.options = options;
+				this.url = url;
+				this.searchMethod = searchMethod;
+				keyLocation = Find_Search_Key(keyString, searchMethod);
+				this.preString = searchMethod.substring(0, keyLocation);
+			}
+			function Find_Search_Key(keySting, searchMethod)
+			{
+				for (i = 0; i <= searchMethod.length - keyString.length; i++)
+				{
+					if (keyString == searchMethod.substring(i, i + keyString.length))
+					{
+						return i;
+					}
+				}
+			}
+			function doSearch(form)
+			{
+				newQuery = form.query.value;
+				newLocation = form.engine_list.selectedIndex + 1;
+				searchEngine = engines[newLocation];
+				if (newQuery)
+				{
+					location.href = searchEngine.preString + newQuery;
+				}
+				else
+				{
+					location.href = searchEngine.url;
+				}
+			}
+			function clearQuery()
+			{
+				document.forms[0].query.value = "";
+				document.forms[0].query.focus();
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY>
+		<CENTER>
+		<H1> 검색 엔진과 연결을 시켜줍니다. </H1><P>
+		<H3> 물론 원하는 단어를 입력하면 그 단어의 검색이 자동으로 이루어지지요.</H3><P>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			document.write('<TABLE BORDER = 1>');
+			document.write('<FORM onSubmit = "doSearch(this); return false">');
+			document.write('<TR><TD ALIGN = "right">검색엔진</TD><TD><SELECT NAME = "engine_list" onChange = "document.forms[0].query.focus();">');
+			for (i = 1; i <= engines.len; i++)
+			{
+				document.write("<OPTION " + engines[i].options + ">" + engines[i].title);
+			}
+			document.write('</SELECT></TD></TR>');
+			document.write('<TR><TD ALIGN = "right">키워드</TD><TD><INPUT TYPE = "text" SIZE = 40 NAME = "query"></TD></TR>');
+			document.write('<TR><TD COLSPAN = 2 ALIGN = "center"><INPUT TYPE = "submit" VALUE = "시작">');
+			document.write('<INPUT TYPE="button" VALUE="키워드 지우기" onClick="clearQuery();"></TD></TR>');
+			document.write('</FORM></TABLE>');
+			document.forms[0].query.focus();
+			document.forms[0].query.select();
+			// -->
+		</SCRIPT>
+		<BR><BR>
+		<IMG SRC = "Image_16.gif">
+		<BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		Copyright@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

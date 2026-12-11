@@ -1,0 +1,25 @@
+Type:Bar,2D,Arial,9,FFFFFF,000000,Arial,9,FFFFFF,0000AA,FFFFFF,0000AA,0000AA,1,1,3,,,,10,0,0,{},{}
+
+Panel=Bar,300
+Background Image^^Back
+Transparent Borders^^Trans
+
+Type:Vertical,3D1,Arial,9,000000,FFFFFF,Arial,9,FFFFFF,ABCDEF,0000AA,0007EE,111111,0,1,3,images/gradient.gif,,,10,0,0,{},{}
+
+Panel=Back
+!<b>Title Item</b>
+Panel Item
+Panel Item
+Panel Item
+Panel Item
+
+Type:Vertical,2D,Arial,9,FFFFFF,000000,Arial,9,FFFFFF,000000,FFFF00,0007EE,,1,2,3,,,,10,0,0,{},{}
+
+Panel=Trans
+Panel Item
+Panel Item
+Panel Item
+Panel Item
+Panel Item
+
+

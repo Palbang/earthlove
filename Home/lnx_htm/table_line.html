@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body>
+<p><font size="2"><strong><font color="#660000">1. Table 에서 선 그려넣기</font></strong></font></p>
+<p><font size="2">HTML에서 표는 선 모양이 일반 워드나 책과는 달라 원래 표의 단일 선을 표현하고 싶은 분에게는 문제가 되었습니다. 
+  이를 나름대로 풀어보는 시간이 조금 있었습니다.</font></p>
+<p><font size="2">1) border=1 로 해도 선 굵기는 단일 선이 아닙니다. 그래서 bordercolor 를 dark와 right로 
+  구분하여 dark에는 표시하는 선 색깔로 right는 배경색(흰색 또는 배경색)으로 하여 감춥니다. 다소 모양은 다르지만 쉽게 단일 선 
+  효과를 줄 수 있습니다.</font></p>
+<font size="2">&lt;table border=&quot;1&quot;&gt;<br>
+</font>
+<table width="75%" border="1">
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+<font size="2"><br>
+&lt;table border=&quot;1&quot; bordercolordark=red bordercolorlight=&quot;#ffffff&quot;&gt;<br>
+</font>
+<table width="75%" border="1" bordercolordark=red bordercolorlight="#ffffff">
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+<p><font size="2">2) 무식하면서고 단순하고 효과적인 방법은 선을 테이블의 한 칸으로 하여 처리하는 것입니다.</font></p>
+<p><font size="2">&lt;td colspan=&quot;5&quot; bgcolor=&quot;black&quot; height=&quot;2&quot;&gt; 
+  height=&quot;2&quot; 로 하여 굵은 선을, &quot;1&quot;(또는 생략)로 하여 가는 선을 표시합니다. 세로선은 
+  copspan 이아니라 rowspan을 써서 긴 세로칸을 만들어 쓰면 됩니다. 외국책에서 자주보는 가로선 위주의 표 만들기 좋습니다. 깔끔하고요.</font></p>
+<table width="75%" border="0">
+  <tr> 
+    <td width="20%"><font size="2">이름</font></td>
+    <td width="19%"><font size="2">주소</font></td>
+    <td width="27%"><font size="2">전화번호</font></td>
+    <td width="25%"><font size="2">휴대전화</font></td>
+    <td width="9%"><font size="2">비고</font></td>
+  </tr>
+  <tr> 
+    <td colspan="5" bgcolor="black" height="2"></td>
+  </tr>
+  <tr> 
+    <td><font size="2">홍길동</font></td>
+    <td><font size="2">대한민국</font></td>
+    <td><font size="2">02-12345678</font></td>
+    <td><font size="2">010-2522-4555</font></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td><font size="2">저팔계</font></td>
+    <td><font size="2">중화민국</font></td>
+    <td><font size="2">125689755-455</font></td>
+    <td><font size="2">없음</font></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td colspan="5" bgcolor="red"></td>
+  </tr>
+</table>
+<p><font size="2">3) 좀 HTML -&gt; TABLE 안다고 하면서 어렵게 구현하는 단일 선 효과입니다.</font></p>
+<p><font size="2">&lt;table width=&quot;75%&quot; cellspacing=&quot;1&quot; cellpadding=&quot;0&quot; 
+  border=&quot;0&quot; bgcolor=&quot;#0000aa&quot;&gt; 테이블에 표시하려는 (단일) 선 칼라를 넣고<br>
+  &lt;tr bgcolor=&quot;#FFFFFF&quot;&gt; tr (또는 td)에서 배경화면 색(여기서는 흰색)을 넣어 선을 표시합니다. 
+  여러 사이트에서 이러한 표를 사용합니다만. 저처럼 무식한 수작업을 하는 사람은 사용하기가 귀찮습니다.</font></p>
+<table width="75%" cellspacing="1" cellpadding="0" border="0" bgcolor="#0000aa">
+  <tr bgcolor="#FFFFFF"> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr bgcolor="#FFFFFF"> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr bgcolor="#FFFFFF"> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+</body>
+</html>

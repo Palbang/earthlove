@@ -1,0 +1,387 @@
+sid	id	div	name	dept	mail	home	attend	report	passwd	midexam	finalexam	total	final_eval
+1	199582031	12	이준빈	일본어과	flyhotdog@naver.com	www.cyworld.com/coolclub	10	13.7	8196	19	23	65.7	
+2	199700273	12	김대현	IE	koreamayst@hotmail.com		3	13	dsc8000	22	33	71	
+3	199700625	12	김의준	전자공학과	kejgemini@hanmail.net		10	15	7959	31	31	87	
+4	199701493	12	석원경	폴란드어과	sample40@freechal.com		6	14	1001	18	27	65	
+5	199701660	12	신진식	전자공학과	artmuse@hanmail.net		10	15	1119	25.5	37	87.5	
+6	199702059	12	음성호	경제과	sunghojilong@hotmail.com			13	0p9o8i7u	20.5	32	65.5	
+7	199702723	12									15	15	
+8	199702876	12	정일화	디지털정보공학전공	ihgenius@freechal.com			12	12344	11	21	44	
+9	199703234	12	최재원	컴퓨터 공학과	conard77@hanmail.net		5	15	cjw17897	26	29	75	
+10	199703279	12	최호영	경영정보학과	aprilleo@empal.com		9	15	a0205zz	27.5	40	91.5	
+11	199703390	12	허용우	일본어과	2001hyw@hanmail.net		7	14	48655	19.5	31	71.5	
+12	199800892	12	김형배	컴퓨터공학과	nogary1017@hotmail.com		3	14	gudqoek	27	30	74	
+13	199801107	12	박대호	컴퓨터공학과	zoonoo114@hotmail.com		2	15	76085097	19	32	68	
+14	199801543	12	송성석	정보통계학과	jsarea1@hotmail.com		10	14	3420	19	32	75	
+15	199801805	12	오윤석	산업공학과	parram_zard@hanmail.net		10	14	44146529	23	34	81	
+16	199802109	12	이민성	화학과	hufs9802109@nate.com		10	13	3425	21.5	30	74.5
+17	199802404	12	이종혁	디지털정보공학과	tothebit@hotmail.com	www.cyworld.com/xlove2000	8	14	whdgurdl	20	26	68
+18	199803233	12	편지홍	경제과	zeehan@orgio.net		4	13	105	17	27	61
+19	199803336	12	허원석	디지털정보공학과	widwid@empal.com		7	14	1437	12.5	30	63.5
+20	199803565	12	이봉식	정보통신공학	littleize@hotmail.com		8	14	790425	28	32	82
+21	199900785	12	김지수	화학과	skmild7@msn.com		10	13	1024	15	33	71
+22	199901191	12	박선미	불어과	ru-sun@hanmail.net	qogpdus@hanmail.net	6	14	2585	20	34	74
+23	199901434	12	박효준	태국어과	audghktkfkd@lycos.co.kr			15	0	18	27	60
+24	199901473	12	배혜연	화학과	qogpdus@hanmail.net		7	14	as1212	20	28	69
+25	199902004	12	유인상	화학과	gran-bleu@hanmail.net		10	15	2144	27	38	90
+26	199902608	12	이해원	화학과	hae0411@hanmail.net		5	14	as1212	15.5	29	63.5
+27	199903152	12	차국환	화학과	cha0614@hanmail.net		10	15	3748	22.5	25	72.5
+28	200000367	12	김민경	인도어과	mini3372@hanmail.net		5	15	7142	29.5	32	81.5
+29	200000407	12	김병갑	산업정보공학과	hufsmouse@hotmail.com		9	15	9380	18	25	67
+30	200001023	12	남경태	체코어	keitinam@daum.net			14	3081	20	33	67
+31	200001595	12	서수영	중국어과	jd3421@hotmail.com		7	15	3421	21	26	69
+32	200001717	12	송소라	경영정&#48401;	song525@empal.com		8	15	5525	25	40	88
+33	200002109	12	유재남	중국어			7	15	1024	23	35	80
+34	200002400	12	이선희	폴란드어과	sunny836@hanmail.net		4	15	908	20.5	35	74.5
+35	200002739	12	이형진	산업정보공학과	ruuuui@wail.co.kr		9	15	70	16.5	34	74.5
+36	200003074	12	정원경	산업정보공학	ddubug@hanmail.net		10	15	6800	18	32	75
+37	200003543	12	한기제	산업정보 공학과	wesidekj@naver.com		9	15	103	30	34	88
+38	200003670	12					7	12			28	65.7
+39	200004012	12	안정희	수학과	ann7836@hanmail.net	..	4	12	ann1350	10	24	50
+40	200004132	12						12		13	0	25
+41	200067024	12				hae0411@hanmail.net		15		15.5	0	30.5
+42	200102762	12	임은정	철학과	chacha-82@hanmail.net		9	15	4740	21	35	80
+43	200103970	12	박영신	아프리카어과	0sini00@korea.com		6	14	1001	12	27	59
+44	200104260	12	장민하	영어학과	saint-mm@hanmail.net		9	15	min1818	13	15	52
+45	200104395	12	최혜경	생명공학과	282cupid@hanmail.net		6	14	6360707	16	17	53
+46	200201095	12	문혜진	이탈리아어과	ha122179@hotmail.com		3	15	2177916	23	34	75
+47	200201259	12	박용민	환경공학과	poemofsky@hitel.net		5	13	114	17.5	29	64.5
+48	200201513	12	서수원	환경학과	soowon78@shinbiro.com		10	15	12248248	21.5	31	77.5
+49	200202038	12	유진아	경제학과	angebus@lycos.co.kr		10	13	7026	27	39	89
+50	200202414	12	이용하	서반아어과	2002soccerant@hanmail.net			14	bbo9397	19	14	47
+51	200202713	12	임성빈	산업정보공학과	diget00@nate.com		4	15	317	12	20	51
+52	200202898	12	정경원	환경학과	ckw512@hanmail.net		8	15	kw512	28	30	81
+53	200203776	12	신현택	생명공학과	sht130@naver.com		3	14.7	1111	17	24	58.7
+54	200203856	12	성지환	독어과	tgb2man@naver.com	www.cyworld.com/wildsnake	6	15	70	13.5	26	60.5
+55	200203869	12	김선영	생명공학과	kshine00@hanmail.net		7	14	2568	21	24	66
+56	200203898	12	이초아	경영정보학과	xlove2000@hotmail.com			15	2162222	20	32	67
+57	200203949	12	정희은	생명공학	action-21@hanmail.net		10	14	2046111	23	19	66
+58	200203982	12	김진환	독일어	k90206382@yahoo.co.kr		6	15	6903	8	17	46
+59	200203988	12	이기훈	생명공학부	xomni@naver.com		2	15	5978	14	30	61
+60	200300127	12	고미소	화학과	smile317@hanmail.net		8	15	127	21	31	75
+61	200300128	12	고민선	화학과			9	14.4	1014	19	32	74.4
+62	200300362	12	김동주	정보통신공학과				13.7	1111	8.5	14	36.2
+63	200300615	12	김연주	컴퓨터공학과	xelis@hufs.ac.kr		5	13	1550	15.5	30	63.5
+64	200300698	12	김은애	화학과	persian1024@hanmail.net		10	13.7	white08	14	28	65.7
+65	200300817	12	김지용	생명공학과	tales_@hanmail.net			12	newtec	17.5	0	29.5
+66	200300866	12	김진환	정보통신공학과			4	13.7	056mhz	18.5	35	71.2
+67	200300883	12	김태리	화학과	taeleeya@hanmail.net		10	15	15883366	23.5	31	79.5
+68	200300918	12	김현기	산업정보공확과	sunnyclub838@hotmail.com		4	16	1293	22	29	71
+69	200300968	12	김홍익	정보통신공학과	wildsnake@nate.com			13	physician	13.5	22	48.5
+70	200301250	12	박소영	아랍어	mondshadow@hanmail.net		10	14	9170	19	33	76
+71	200301343	12	박종혁	정보통신공학과	luvstar@hufs.ac.kr			14	1080	17	15	46
+72	200301490	12	백재은	생명공학과	bje1115@hanmail.net		8	14.7	1115	20	23	65.7
+73	200301615	12	손은지	헝가리어	eunji-0906@hanmail.net		6	15	1649	21.5	30	72.5
+74	200301910	12	염지은	서반아어과	acid1984@naver.com		10	14	ravish30	23.5	30	77.5
+75	200302058	12	유종화	불어과	hamtus127@hanmail.net		10	15	850127	24	31	80
+76	200302231	12	이기현	영어학부			10	15	103574	21	27	73
+77	200302312	12	이보은	컴퓨터공학과	bbonyah@naver.com		5	15	tkfkadls	21	30	71
+78	200302351	12	이선화	체코어과	hy906@hanmail.net			13.7	1980326	17.5	1319	50.2
+79	200302423	12	이심애	프랑스어과	foever23@hanmail.net		10	15	1217	25	34	84
+80	200302425	12	이아영	ro	ahy1220@hotmail.com		6	13	2650	15	20	54
+81	200302544	12	이정운	헝가리어과	dosp83@hanmail.net		8	15	audi	26.5	38	87.5
+82	200302900	12	장태철	환경학				12	wkdxocjf	11	19	42
+83	200302976	12	정대환	환경학과	darktdh@lycos.co.kr			13	0	16	28	57
+84	200303120	12	조동현	컴퓨터공학과	cdhxelloss@lycos.co.kr		10	14	saganap	18	27	69
+85	200303162	12	조아영	화학과	jay1007@hanmail.net	www.cyworld.com/NaengEJiuny	10	15	1320	20	31	76
+86	200303318	12						13			22	35
+87	200303448	12	최정은	독일어	erinise@hanmail.net		9	15	12340325	17	30	71
+88	200400223	12	김경훈	경영정보학과	gloryhun@hanmail.net			15	jesus	17	19	51
+89	200400571	12					4	15		8	15	42
+90	200400686	12						13.7		11	0	24.7
+91	200400829	12						14		8.5	8	30.5
+92	200401092	12	문지윤	환경생명공학부	hyunycorn@hanmail.net		9	13.7	rkdsoddl	20	22	64.7
+93	200401182	12	박상민	컴정학부	hreature@hananet.net			14	mum4944	13	17	44
+94	200401378	12	박찬홍	컴퓨터정보통신공학부	hulke42@hanmail.net			12	2967	7	0	19
+95	200401547	12	서정인	환경 생명공학부	wjddls1213@hanmail.net		8	15	gksmfskfk	12	28	63
+96	200401655	12						12.7		10	0	22.7
+97	200401661	12	송은혜	환경생명공학부			5	5	vlftmd	24	30	64
+98	200402109	12	윤미	환경생명공학부	knowmi@hanmail.net		8	12.4	15	12	22	54.4
+99	200402222	12						14		21	0	35
+100	200402283	12	이미선	생명공학과	shushu111@hanmail.net		5	5	2846029	24.5	35	69.5
+101	200402298	12	이민섭	산업정보시스템 공학	l12411@hotmail.com		9	14	7913	15	34	72
+102	200402449	12	이아름	생명공학과	ajin0916@hotmail.com		8	15	sh0324	17	26	66
+103	200402483	12	이용준	산업정보 시스템			10	13	0	14	28	65
+104	200402497	12	이원희	환경학과	hello0424@hanmail.net	www.cyworld.com/hongsu41	7	12.7	7033	15	22	56.7
+105	200402560	12						15		13.5	22	50.5
+106	200402673	12	이진현	환경생명공학부	dragooni@hanmail.net		9	15	0124gw	20	24	68
+107	200402701	12						15		16.5	18	49.5
+108	200402934	12	장혜윤	독일어과	bear529@hanmail.net			14.4	gg4866	21.5	32	67.9
+109	200403085	12	정외선	환경생명공학부	dawnstar01@hanmail.net		8	12.7	7654321	15.5	22	58.2
+110	200403165	12	정현빈	컴퓨터및정보통신	sundyna16@hotmail.com			15	qlsdlwkd	9	11	35
+111	200403208	12	조석철	산업정보시스템공학과	dlias1158@hanmail.net			13	1158	9	0	22
+112	200403230	12	조아라	독일어과	-sweet_heart-@hanmail.net			16	2536318	16.5	30	62.5
+113	200403306	12	주혜성	경상계열	jjung279@hotmail.com			15.5	10302	12	0	27.5
+114	200403380	12	최민준	영어학부	BlueEyes3427@hotmail.com			13	wlgus24fkd	17	26	56
+115	200403480	12	최정은	영어학과	jc928@naver.com		9	15	candy928	19	19	62
+116	200403605	12	한평근	환경생명공학부			8	15	2604352	18.5	26	67.5
+117	200403669	12	홍수지	환경	urisuji@hanmail.net		10	14.7	whgdkgo	15	29	68.7
+118	200403703	12						13		8.5	0	21.5
+119	199667050	34	한상혁	이태리어			20		2129169	10	23	62.5
+120	199800294	34	김도균	경제학과	nukkis@hanmail.net		20	7	515	20	14	52
+121	199800798	34	김철환	컴퓨터공학과			18	6	7056	20	35	85
+122	199801031	34	맹선호	아프리카어과	mad-driving@hanmail.net		20	6	6198	13.5	26	64
+123	199801398	34	백승준	아프리카어과	cop718@hanmail.net		18	8	1079634	12	24	68
+124	199802122	34	이병열	디지털 정보 공학과	lbr98@hanmail.net		20	10	lbr1998	20	28	72
+125	199802214	34	이승주	전자공학과	kcoolboy@hanmail.net		18	2	393609	18	31	70
+126	199900450	34					18	8		18		23
+127	199901041	34					20	10		14	25	63
+128	199901163	34	박민규	영어과			20	8	1023	11	32	80
+129	199901580	34	성낙준	아프리카어과	ngruwe@hanmail.net		16		6951	7	22	67
+130	199902471	34	이정훈	노어과	soar1978@hanmail.net		18	5	2471	15	29	70
+131	199902578	34	이찬호	컴퓨터공학과	lch1106@hotmail.com		20	9	992578	19	30	70
+132	199903255	34	최영원	아프리카어과	youngwon81@hanmail.net		20	9	113	16	24	66
+133	199903423	34	함경식	아프리카어과	hamman2319@hanmail.net	www.cyworld.com/dutkddl	20	8	ham222	13	26	68
+134	200000581	34	김여상	포르투갈어	dutkddl@hanmail.net		20	6	814794	14	15	42
+135	200000644	34	김유근	산업시스템공학과	kyk00644@hanmail.net		20	6	61316131	16	28	72
+136	200001364	34	박정연	노어과		없습니다	20	5	0	17	28	78
+137	200001737	34	송정섭	컴퓨터공학과	diss11@hanmail.net		16		44144	11	27	75
+138	200001853	34	심효선	인도어과	tenshi1@hanmail.net		20	7	2058911	17	28	75
+139	200002057	34	우보라	서반아어과	anchetu@hanmail.net		20	8	5867	22	30	72.4
+140	200002088	34	유민규	헝가리어과	aboutmk@naver.com		20	10	y0183	18	32	78
+141	200002304	34	이명용	산업정보공학과	voicex@naver.com		20	7	2304	20	33	80
+142	200002910	34	장재식	생명공학과	saecula79@hotmail.com		19.4		3892	23	25	73
+143	200003022	34	정명숙	정보통신공학과	suk168@hanamil.net		18	10	1234	18	32	73
+144	200003298	34	주영식	체코어과	josefcz@hanmail.net		20	9	ju3294	18	33	86
+145	200003391	34	최선일	환경학과	giggs0101@empal.com		22	10	1081416	16	31	79.4
+146	200003438	34	최윤정	마인어과	pleasureol@hanmail.net		20	8	1015	13	26	62
+147	200003567	34	한우열	산업정보공학	hanu10@hotmail.com		20	9	1510	24	29	75.4
+148	200100328	34	김기원	체코어과	spookys@hanmail.net		19.4	10	7782	19	34	86
+149	200101069	34	류경애	헝가리어과	poeticone@hanmail.net		20		990523	16	31	85
+150	200101095	34	맹소현	아프리카어학과	nanmaeng@hotmail.com		19.4	9	36125	18	23	70
+151	200101478	34	방성영	아프리카어과	bangsungyoung@hanmail.net		20	10	486777	22		28
+152	200101947	34	연규실	생명공학과	boboo2707@hanmail.net		20	9	306093	25	27	74
+153	200102179	34	윤지영	체코어과	younjy82@hanmail.net		20	9	2233	18	32	81
+154	200102284	34				my.blogin.com/doremi	18			10	28	67
+155	200103353	34	최신원	일본어과	urakirimono@hotmail.com		20	8	okama	19	18	57
+156	200103588	34	허선	철학과	sunh66@freechal.com		20	10	0	19	21	55
+157	200103847	34	김장현	디지털정보공학과	8305-301@hanmail.net		20	5	8305301	14	34	82
+158	200103957	34	박석영	디지털정보공학과	youngps77@hanmail.net		20	8	7o111004	11	32	83
+159	200104366	34	최범식	디지털정보공학과			18	3	200104366	13	37	86
+160	200200403	34	김보라	통번역학과	minty1214@hanmail.net		20	9	kbr1214	19	28	77
+161	200200987	34	남궁설	마인어과	paboil@hotmail.com		20	9	0607asd	22	37	90
+162	200201170	34	박민정	경제학과	mj523@hanmail.net	www.cyworld.com/aeri1230	20	9	0	20		26
+163	200201433	34	배애리	생명공학과`	aeri1230@hanmail.net		20	9	634846	20	30	67
+164	200201715	34	신재윤	영어학부	shjy0723@hanmail.net		20	10	607	23	31	79
+165	200202101	34	윤아름	서반어학과			14		0	12	30	71
+166	200202166	34	이경임	언어인지과학			20	6	2079349	11	26	63
+167	200202280	34	이상인	마인어과		cyworld.net.com/hbjplsh	20	8	7622	20	23	58
+168	200202318	34	이성희	경제학과	lshhbjp0619@hotmail.com	daumsiyun@hanmail.net	20	8	dnflvhvh	13	33	81.4
+169	200202373	34	이시연	폴란드어과			20	3	7080	14	28	72
+170	200202387	34	이애나	영어		www.cyworld.com/summer4473	20	5	1357	10	29	64
+171	200202390	34	이여름	생명공학과	summer4473@hotmail.com		19.4	8	lyr4473	21	35	76
+172	200202669	34	이혜승	언어인지과학과	avrillee22@hanmail.net		20	7	2002	17	23	63
+173	200202722	34	임여진	언어과	jeanslover@hanmail.net		20	5	58163692	10	26	72
+174	200202800	34	장유진	서반어학과	robin-jang@hanmail.net		20	5	8412	16	21	61
+175	200203716	34					20	7		13	24	66
+176	200203729	34	이현주	환경학과	yiumlhj@hanmail.net		20	6	1211	20	29	77
+177	200203734	34					20	7		13	23	67
+178	200203790	34	김라영	언어인지과학과	ccolo@hanmail.net		20	10	fkdud80	12	32	79
+179	200203791	34	고민정	환경학과	ko78460@hotmail.com		20	8	k87410	20	34	88
+180	200203830	34	김미정	언어인지과학과	1injesus@hanmail.net		20	6	2149851	18	34	76.4
+181	200300055	34	강시진	경영정보학과	bonobonosj83@hotmail.com	www.cyworld..com/tpvlfntm	20	7	secret	20	29	70
+182	200300141	34	고인혜	영어학부	tpvlfntm@empal.com		20	9	821017	25	28	70.4
+183	200300286	34	김경식	경제학과	k0119888@hotmail.com	www.cyworld.com/happytoy1124	19.4	10	1234	13	24	50
+184	200300294	34	김경화	경영정보학과	babycecilia@hanmail.net		20	5	2080116	16	19	57
+185	200300328	34	김남효	아랍어과	head851@hanmail.net		19.4	4	5629	19	23	55
+186	200300341	34	김대현	정보통신공학과	1402kim@hanmail.net		14		dbflzk	12	26	70
+187	200300401	34	김민경	헝가리어과	kitami@wail.co.kr		20	8	2273723	10	20	52
+188	200300422	34	김민우	체코어과	kmwojy@hanmail.net		18	5	8479	9	28	64.5
+189	200300651	34	김용인	산업시스템공학과	dudeyong2ni@naver.com		20	6	1032018	18	21	52
+190	200300816	34	 김지영	수학과	jyk83@hotmail.com		16		7058506	16	23	64
+191	200300851	34	김진석	정보통계학과	jsclublove@daum.net		18	4	1217	14.5	34	81.4
+192	200301109	34	문기백	경영정보학과	510hyolee1004@hanmail.net		18		1228417	13	26	65
+193	200301186	34	박달래	경영정보학과	nang2-4u@hanmail.net		20	7	1004	14	15	51
+194	200301263	34	박수희	생명공학과	soohui1318@hanmail.net		19.4	9	1984	19	16	56
+195	200301395	34	박진혜	경영정보학과	jinsnarada@hanmail.net	cyworld.com/chul_joon	20	7	3361	12	26	70
+196	200301401	34	박철준	정보통신공학과	kaneblue@lycos.co.kr	www.cyworld.com/rayjaypsy	18	6	f7tgc06	12		23
+197	200301425	34	박혜원	경영정보학과	rayjaypsy@hanmail.net		20	6	123123	14	24	66
+198	200301554	34	서지혜	수학과	god0486@dreamwiz.com		22	8	jh0504	14	26	65
+199	200301645	34	윤성배	포르투갈어과	ㅛㄷ&#44375;교		14		111111	9	29	65.4
+200	200301678	34	송태규	컴퓨터공학과	undertk@hanmail.net		16	8	syncer	18	25	60
+201	200301842	34					20	6		13	27	67
+202	200302003	34	원윤영	아랍어과	wonyunyoung@hotmail.com		17.4	2	1191	17		30
+203	200302042	34	유영선	정보통계학과	lastguy84@hanmail.net		16	4	8084	15	30	75
+204	200302062	34	유지아	생명공학과			20	6	2000201	14		25
+205	200302099	34	윤두건	불어과	lafebada@hanmail.net		18		enrjsdms	12	22	57.4
+206	200302109	34	윤보람	일본어과	grin13@hanmail.net		20	9	ha6611	16	32	75
+207	200302121	34	윤성배	포르투갈어과	yy-sun00@hanmail.net		16		13341334	9		46
+208	200302186	34	원윤영	아랍어과	versace111@hanmail.net		19.4	4	1712	12	29	73
+209	200302266	34					20	5		18	13	51
+210	200302343	34	이선경	일본어과	africask@hotmail.com		19	6	2012610	21	30	82
+211	200302550	34	이정주	경영정보학과	jangju99@hanmail.net		20	6	tjdrhdgkwk	18	31	74
+212	200302563	34					20	8		10	29	73
+213	200302577	34	이주열	영어학부	pellucid7@hanmail.net		18	10	lp1020	24	17	52
+214	200302618	34	이지혜	인도어과	gsunneco@hanmail.net		18	8	dlwlgp	17	30	77
+215	200302805	34	임초롱	헝가리어과	darknymph@empal.com		18	9	30326	17	19	70
+216	200302848	34	장봉석	수학과	gueang@yahoo.co.kr	www.begool.com	20	7	5	8	28	77
+217	200302867	34	장영일	산업시스템공학과	daedoocns@hanmail.net		20	9	848754	18	28	71
+218	200302965	34	정겨운	헝가리어	wjdrudns-84@hanmail.net	www.cyworld.com/jke0126	20	10	401119	21	25	61
+219	200302968	34	정고은	경영정보학과	jke0126@hanmail.net		20	7	2272	22		25
+220	200303137	34					20	6		17	17	44
+221	200303151	34				ㄴㅇ라ㅓ	20	8		8	27	60
+222	200303354	34	최상훈	ㅁ니얼	ㅁㅇ니ㅓ		18		1111	7	20	50
+223	200303723	34					20			7	24	71
+224	200400038	34	강승한	컴퓨터및정보통신학과	tekken_tt@hotmail.com		16		909	17	19	52
+225	200401213	34	박성주	컴퓨터및정보통신공학			20		1two	10	21	58
+226	200401373	34	박진화	수학정보통계	Uoops84@hotmail.com		20	8	1q3e5t	19	27	69
+227	200401416	34	박효준	컴퓨터및정보통신학부	knighthjj@hotmail.com		20		alzard	13	22	56.4
+228	200402452	34	이아영	생명공학과	서울시		20	7	lc09lc	10	22	54
+229	200402508	34	이유진	경영정보학과			20	7	5497	15	25	62
+230	200402649	34	이지현	경상학부	ksjh14@hanmail.net		19.4	5	325	10	27	65
+231	200402786	34	임금택	컴정학부			20		8150	12	23	60
+232	200402838	34					20			17	26	69.4
+233	200403436	34	최유나	체고어과	whnanim@hanmail.net		18	6	2435	14		
+234	200403664	34	홍성준	경영정보학과			20	7	1187	10		
+235	200403709	34	황선민	수학.정보통계학부	chocolet486@hotmail.com		19.4	8	dnjscb	16		
+236	222222222	34	곽노태	우주생물학					85911	30		
+237	199701408	56	백정헌	신문방송학과	pyramid7@freechal.com	http://www.songkichol.net			100jheon	16		
+238	199701566	56	송기철	무역학과	skc@songkichol.net				1111	25		
+239	199800198	56	권태준	J	deadlyspin@hanmail.net				4649	28.5		
+240	199802603	56	임재훈	경영학과	rimjhrimjh@hanmail.net	ㅊ1			1567419	27
+241	199802623	56	임태우	무역학과	fincher7@empal.com				0147f7	15.5
+242	199900754	56	김주영	경제학과	liver13@hanmail.net				1023	16.5
+243	199903146	56	진재학	경제학과					1019227	24
+244	199903196	56	최규형	법	ㅊ1	liver13@hanmail.net			1111	29
+245	200000118	56	고병찬	행정학과	yahbyk@hotmail.com				6812	19.5
+246	200001115	56	문대창	영어학부	luz77@lycos.co.kr				dove9590	25
+247	200001261	56	박성진	일본어과	gozilla81@hanmail.net				1670117	25
+248	200001484	56	방진호	영어학	gunbangjino@hanmail.net				0	25
+249	200002760	56	이홍석	서반아어과	starry79@daum.net				e03401	28
+250	200003060	56	정승훈	영어	zade000@hotmail.com				sh112233	13
+251	200003130	56	정진승	경제	jinseung1119@hanmail.net				318	20
+252	200101162	56	민희창	일본어과	fashionmodel99@hanmail.net				qq5784	19
+253	200102595	56	이지연	서반아어과	jiyeony81@hanmail.net				780215	17
+254	200202821	56								15.5
+255	200203290	56	최문정	불어교육과	moonjung914@hotmail.com				mint0914	20
+256	200203472	56	피경지	일본어과	bonyblue7@hanmail.com				perony	18.5
+257	200204112	56								15
+258	200300444	56	김범준	중국어과	witheu@hanmail.net				68425kbj	18
+259	200300601	56	김효진	한국어교육	akahjin11@hanmail.net				2202	19.5
+260	200300740	56	김재호	네덜란드어과	hufs03kjh@hotmail.com				8417	12
+261	200301616	56	손인경	경영학과	kokokindle@hanmail.net				franky	20.5
+262	200301635	56	송민경	일본어과	escax@hanmail.net				689500	25
+263	200301736	56	신주익	무역학과	jooiki@hanmail.net				735055	11
+264	200301814	56	안은빈	중국어과					816	12
+265	200301977	56								25
+266	200302053	56	유재환	네덜란드어	create486@hanmail.net				z236196	21
+267	200302056	56	유정환	태국어과	xeltt@hotmail.com				schrentz	21
+268	200302128	56	윤순영	불어교육	voyage84@sayclub.com	cyworld.co.kr/shicer			6799	14
+269	200302607	56	이지원	독어과	tears7867@hotmail.com				2080511	18.5
+270	200302830	56				d				7
+271	200303027	56	정우미	중국어	jwm--@hanmail.net				536666	23.5
+272	200400033	56								7
+273	200400198	56				www.cyworld.com/dh0828				8
+274	200400293	56	김동현	상경계열	dh0828@hanmail.net				2460	12
+275	200400418	56	김석원	경영학과	mknow@hanmail.net				1068616	22.5
+276	200400520	56	김언임	이탈리아어	redroof16@hanmail.net	www.cyworld.com/KWHinKOR			198546	26
+277	200400579	56	김우현	상경계열	openeyes85@hanmail.net				ekwnrma	24.5
+278	200400755	56	김지은	네덜란드어과	elf-eun@hanmail.net				toy102293	23
+279	200401111	56	민성준	경영	sky84i@freechal.com				22738	18
+280	200401136	56	박근수	영어대학	soo6237@hanmail.net				1234	7
+281	200401473	56								17
+282	200401619	56	손은미	영어학부	lemonem@unitel.co.kr				dhgkdy	16
+283	200401772	56	신호섭	상경계열	holydoom@hanmail.net				522	15.5
+284	200401839	56	안진모	아랍어과	ssekkueni@hanmail.net				22738	18
+285	200401925	56								13
+286	200401972	56	옥소영	서반아어학과	freetofly27@hotmai.com				907	24
+287	200402130	56	윤소라	영어학부	yunsso2848@hanmail.net				thfkrk	18
+288	200402186	56	이가희	영어학부	lgh10433@hanmir.com				7503	25
+289	200402315	56	이보미	영어학부	babyblue_4_you@hotmail.com				dlqhal	16
+290	200402500	56	이유나	법학과	roseerose@hanmir.com				504	13
+291	200402578	56	이정용	아랍어과					22738	10
+292	200402711	56	이한희	상경계열	leehanhee@korea.com				3172120	19
+293	200402888	56	장승혁	정행					22738	19
+294	200403004	56	정규진	상경계열	secondus@hanmail.net				163769	17
+295	200403298	56								15
+296	200403517	56	최현아	영어학부	blackbeauty81@hanmail.net				3043781	14
+297	222222222	56								18.45833333
+298	199601126	78								18
+299	199701827	78	오세원	영어	daysblue@naver.com				89918991	20
+300	199900979	78	김희규	중국어과	memory-k@hanmail.net				43689k	20.5
+301	199901638	78	송수현	일본어과					soohyun	17.5
+302	199903086	78	조종호	경제학과	pride1977@hanmail.net				passion	23.5
+303	200000948	78	김형훈	무역학과	nihhil@hanmail.net				hh6539	25
+304	200001285	78	박수진	일본어과	rian@nownuri.net				gravity	21
+305	200003641	78	허휘범	영어	2pac81@hanmail.net				2534	16
+306	200003744	78								18.5
+307	200100894	78	김택현	베트남어과	rok1pct@hanmail.net				kissme	15
+308	200101159	78	민지은	러시아어과	greenlife82@korea.com				toehdir	20
+309	200104161	78	이성민	행정학과	imlsm@naver.com				9743	17.5
+310	200201050	78	류준혁	영어교육과(이문)	abaelove@hanmail.net				sh1123	22
+311	200202802	78	장윤정	네덜란드어					1320	19.5
+312	200203166	78	조현경	경영학과	chk1083@hanmail.net				7981	20
+313	200203284	78	최명근	네덜란드					1207	15.5
+314	200203560	78	허윤주	경제학과	bunny83@hanmail.net				8512	18
+315	200300005	78								10.5
+316	200300074	78								11
+317	200300086	78	강지혜	태국	kjhxx83@hanmail.net				1204	22
+318	200300302	78	김균호	경영학과	vaikal35@msn.com				rlarbsgh	18
+319	200300712	78	김은휘	중국어과	daerumk@hanmail.net				12956com	23
+320	200301005	78	나영연	영어학부	halfdeadna@hotmail.com				5555	24
+321	200301362	78								12.5
+322	200301624	78	손착희	영어학부					5555	21
+323	200301761	78	심경화	한국어교육과	applelia35@hotmail.com				dnflgurl	22
+324	200303062	78	정지윤	중국어					chltjs	16
+325	200303064	78	정지은	베트남어학과	gawibawibow@hanmail.net				3139	18
+326	200303333	78	최명주	중국어과	3seasons@hanmail.net				1225	13
+327	200303594	78	한지혜	불어교육과	puritylove04@daum.net				3111130	7
+328	200400020	78	강병수	영어학부	starpicker@freechal.com				hahaha	21
+329	200400115	78	공우정	상경계열	bittersweet__love@hotmail.com				gleldzm	12
+330	200400340	78	김민영	스칸디나비아어과	shuilian@hanmail.net				skqldus	21
+331	200400407	78	김상욱	영어학부					1231740	11
+332	200400575	78	김우영	상경	kwy0619@hanmail.net				619	9.5
+333	200400632	78	김은하	영어교육과	galaxy0531@naver.com				dptn7sk	20
+334	200401013	78	노영우	상경계열	andmisssing@hanmail.net				duddnqkqh	9.5
+335	200401104	78								10
+336	200401106	78	민경훈	네덜란드					8825	20
+337	200401240	78								16.5
+338	200401635	78	 송계원	상경계열	zx2580@hotmail.com				7200229	11.5
+339	200401720	78	신승혜	상경계열	zaeng@lycos.co.kr				219	13.5
+340	200401833	78	안정민	상경계열	bluezerg8085@hanmail.net				dks8085	14
+341	200402096	78	육세현	네덜란드	jinisehyun48@hanmail.net				666666	18
+342	200402254	78	이동일	영어대학					60519	15
+343	200402328	78	이상은	일본어과	eeva-leena@hanmail.net	cyworld.nate.com/catalinahouse			AA4098	28
+344	200402526	78	이은아	아랍어	hellparti_j2@hotmail.com				1407	9
+345	200402543	78								13
+346	200402598	78	이주석	상경계열					wntjrqkqh	12
+347	200402935	78	장혜진	불어교육과	haml2@hanmail.net				8296	12
+348	200403050	78								10
+349	200403112	78	정이슬	스칸디나비아어과	orange_flavah@hotmail.com				apfjddlek	17.5
+350	200403260	78	조장연	영어학부	korea-vj@hanmail.net				hyori486	20
+351	200403599	78	한지숙	아랍어과	js3009@hanmail.net				429	16
+352	222222222	78								16.76851852
+353	51986328	bf	박상인	미생물학과	parkbbc2@hanmai;.net				bbc2	2
+354	51996210	bf	박준영	미생물	pjymed@hanmail.net				3125	9
+355	51996318	bf	이재은	미생물학과	jsocool79@hotmail.com				316	12
+356	51996368	bf	정권진	미생물학과	winstop@daum.net				4632	20
+357	51996399	bf	진용주	미생물학과	thisplus81@hotmail.com				991358	6
+358	51996430	bf	하헌석	미생물	halee810@naver.com				30645ha	5
+359	52001147	bf	김경민	미생물학과	ulixis@hotmail.com				0	10
+360	52001148	bf	김경민	미생물학과	steviakm@hanmail.net	cyworld.com/doodugemisa			1296km	4
+361	52011190	bf	박성한	미생물과	psh0923@hotmail.com				zerocool	5
+362	52021104	bf	강경필	미생물학과	udora1011@hotmail.com				55157944	8
+363	52021114	bf	구예모	미생물학과	yemongflower@lycos.co.kr				3507	17
+364	52021129	bf	김미사	미생물학과	ccjmfamily@hanmail.net				misa2458	12
+365	52021130	bf	김미주	미생물학과					sogood	5
+366	52021143	bf	김선화	미생물학과	megsunhwa@hanmail.com				kimari	7
+367	52021178	bf	김효진	미생물학과	yojiny999@hanmail.net				668855	14
+368	52021200	bf	박은진	미생물학과	cb991315@hanmail.net				2059116	9
+369	52021236	bf	우지영	미생물	evaperon0@nate.com				lalla09	4
+370	52021237	bf	위경민	미생물학과	beautywi@hanmail.net				1120119	11
+371	52021244	bf	유주혜	미생물학과	yooion@hanmail.net				eun59890	7
+372	52021257	bf	이나영	미생물학과	na8896@hanmail.net				8896	6
+373	52021281	bf	이지선	미생물					828	2
+374	52021287	bf	이현지	미생물학과	cian004@hanmail.net				chapel	12
+375	52021290	bf	이혜진	미생물학과	yamakohj@hanmail.net				3015	9
+376	52021294	bf	인수미	미생물학과	myinsum@hanmail.net				2476018	7
+377	52021296	bf	임유지	미생물학과	yuglim@hanmail.net				112	12
+378	52021300	bf	장미	미생물학과	ddok-key@hanmail.net				rosejm4u	14
+379	52021303	bf	장한별	미생물학과	hbjjang37@hanmail.net				142	6
+380	52021309	bf	정미나	미생물학과	onlyonemina@hanmail.net				rmatjd	5
+381	52021315	bf	정지숙	미생물학과	js840106756@hotmail.com				6010	14
+382	52021327	bf	최슬기	미생물학과	27-princess@hanmail.net				ac72871	14
+383	52021332	bf	최지혜	미생물학과	ysji-hye@hanmail.net				2147	18
+384	52021343	bf								21	19	39
+385	52022839	bf	고명화	미생물학과	rhaudghk@hanmail.net				2104	9		
+386	55555555	bf	k	k					85911	9.6		

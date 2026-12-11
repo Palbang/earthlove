@@ -1,0 +1,99 @@
+<html>
+<head>
+<title>The example of dynamic alignment algolism</title>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p><b><font color="#660000" size="4"><u>동적 정열 프로그램 알고리즘의 이해</u></font></b></p>
+<p><font size="2">비교할 서열1은 &quot;aabba&quot;, 서열2는 &quot;abba&quot;이다. 치환점수는 a-a 
+  4, b-b 10, a-b 0, GOP -10 ,GEP -2 으로 한다.</font></p>
+<p><font size="2">한칸 아래, 오른 칸으로 대각선으로 가는 경로는 2 서열이 일대일로 맞춰서 가는 정렬로 우선적인 경로이며 먼저 
+  누적 계산값에 다음의 치환값(일치, 불일치에 따른 점수)을 더한다. </font></p>
+<p><font size="2">수평이나 수직으로 움직여 가는 경로는 수평이면 서열2에 수직이면 서열1에 공백을 삽입하는 정렬로 공백벌점을 
+  가산하며 그 칸의 치환값(일치, 불일치 점수)을 가산하지 않는다(두 서열이 비교되지 않고 한 서열에는 공백을 넣었으므로 공백과 비교되므로 
+  공백벌점을 대신 적용).</font></p>
+<p><img src="../img/dyn_diagram_1a.jpg"><font size="2"><b>(1)</b> 1행 3열부터 서열1(aabba)을배열한다. 
+  첫 칸은 서열2가 들어가므로 비우고 두째칸에 &quot;Gap&quot;을 넣는다. 이는 서열1의 맨 앞부터 공백(gap)을 넣는 것을 
+  고려하기 위함이다. 서열2는 1열에 아래로 배열하며 1행2열에는 역시 &quot;Gap&quot;을 녛어 서열2 맨 앞에 공백 삽입을 가능케 
+  한다.</font></p>
+<p><font size="2">2행2열(Gap-Gap)는 &quot;0&quot;이다. 두열 모두 맨 앞에 공백처리하는 것은 의미가 없다. 
+  2행3열은 서열1 맨 앞에 공백 하나를 삽입하는 것으로 공백벌점(Gap Opening Penalty) &quot;-10&quot;이 적용된다. 
+  2행3열은 서열2 맨앞에 연속한 2개의 공백을 삽입하는 것으로 GOP(-10)에 GEP(-2)하나를 더한 &quot;-12&quot;가 
+  적용된다. 2행의 나머지 칸도 마찬가지로 공백을 연속하여 하나 더 삽입할 때마다 GEP(Gap Extention Penalty) &quot;-2&quot;가 
+  더해진다.</font></p>
+<p><font size="2">2열3행은 서열1 맨 앞에 공백을 삽입하는 것으로 &quot;-10&quot;이고 2열4, 5, 6행는 공백 
+  연장에 따른 벌점이 가산된다.</font></p>
+<p><font size="2">맨 앞에 공백을 모두 넣을 필요 없이 서열1과 서열2의 첫 문자의 짝 점수는 a-a로 4점이다(Gap-Gap 
+  에서 오른쪽 아래 a-a로).</font></p>
+<p><font size="2"><b>(2) </b> 3행3열 값이 &quot;4&quot;로 어느정도 크기에 여기서 오른쪽으로 간(공백 삽입) 
+  3행4, 5, 6, 7열은 4-10, 4-12, 4-14, 4-16 이 우선 나타나는 최대값 후보이다. </font></p>
+<p><font size="2">3행4열의 값은 3행3열에서 온 값(4-10=-6)과 2행3열에서 대각선으로 온 값(-10+4=-6)이 같은 
+  최대값이므로 이 두경로 모두 기록된다. 3행7열도 마찬가지로 3행3열에서 계산하면 4-16=-12(4점에 4칸 공백 벌점 -16 가산), 
+  2행6열에서 대각선으로 계산된 값도 -16+4(a-a match) = -12로 같다. -16-&gt;-12 경로는 서열2 맨 앞에 공백을 
+  4개나 넣고 비교하여 서열2의 맨 앞자(a)와 서열1의 맨 끝자(a)만이 비교되는 정렬이다(아래 참조). </font></p>
+<p><font size="2"><b><font size="3">서열1 aabba</font></b></font><font size="3"><b><br>
+  서열2 ----abba </b><font size="2">이 상태로 점수는 -8점이며 서열1의 맨 끝부분에 공백을 놓은 것으로 하면 공백 
+  2개가 추가되어 -12-2 = -14 /점이 더해져 -8-14=-22가 되어야한다(전역정렬). 물론 이러한 정렬은 의미가 없겠지만 계산이나 
+  정렬의 이해를 돕기 위한 것이다.</font></font></p>
+<p><img src="../img/dyn_diagram_1b.jpg" width="676" height="235"></p>
+<p><font size="2">(3) 3열4, 5, 6행도 위와 같이 계산한다(4-10, 4-12, 4-14). 3열6행은 왼쪽위칸에서 대각선으로 
+  온 것(-14+4)도 같은 값이 된다.</font></p>
+<p><font size="2">(4) 4행4열은 대각선 정렬(경로)가 최대값(4+0)이 된다. 3행4열(바로 위)나 4행3열(바로 옆)에서 
+  온 경로는 모두 -6에 한카나 공백 벌점 -10을 더하면 -16이 되므로 적절치 않다. 4행7열은 대각선 경로는 -10+0=-10 이고 
+  옆에서의 경로로는 2-10(공백 하나) = -8로 이 값이 max.가 된다. </font></p>
+<p><img src="../img/dyn_diagram_1c.jpg" width="676" height="229"></p>
+<p><font size="2">(5) 4열5행은 위 경로(정렬)로는 4-10(공백 하나) = -6, 대각선 경로(정렬)로도 -6 + 0(a-b 
+  불일치) = -6 으로 같다. 따라서 2 경로 모두 기록된다.</font></p>
+<p><font size="2">(6) 5행5, 6, 7열도 같은 방법으로 최대값 경로(정렬)을 찾아 기록하고 그 최대값을 적어 놓는다. 5행7열은 
+  대각선 정렬은 2 + 0(a-b 불일치)로 최대값이 되지 못한다.</font></p>
+<p><img src="../img/dyn_diagram_1d.jpg" width="676" height="229"></p>
+<p><font size="2">(7) 6행5, 6열의 경로와 최대값이 계산되었다. 6행6열의 경우 대각선 경로는 단 하나이며 수직경로는 6열3, 
+  4, 5행에서 오는 3 경로가 있으나 이 모두 공백벌점이 크므로 최대값이 될 수는 없다. 수평경로도 마찬가지이다.</font></p>
+<p><font size="2">(8) 최종적으로 표의 맨끝 칸(6행7열)이 계산되고 이 값(18)을 전역정렬(Gobal Alignment)에서 
+  얻을 수 있는 최대값(Score)이며 역추적표(Trace back matix)로 경로(정렬)을 역추적하면 2 경로(정렬)이 나온다. </font></p>
+<p><font size="2">모두 대각선으로 연결된 졍렬(경로)는 서열2의 맨 앞에 공백을 넣어 서열1과 비교한 것이며 다른 경로(정렬)은 
+  서열1과 2의 첫 문자를 비교한(a-a) 후 서열2에 공백을 넣어(수평이동) 서열1의 두번재 문자는 비교하지 못하고 셋째 문자부터 서열2의 
+  두째 문자와 비교하였다(아래 참조).</font></p>
+<table width="503" border="0">
+  <tr> 
+    <td width="151"> 
+      <p><font size="3"><b><font size="2" color="#FF0000">정렬 하나</font><br>
+        <br>
+        서열1 aabba<br>
+        서열2 -abba</b></font></p>
+    </td>
+    <td width="176"><font size="3"><b><font size="2" color="#FF0000">정렬 둘</font><br>
+      <br>
+      서열1 aabba<br>
+      서열2 a-bba</b></font></td>
+    <td width="162"><font size="3"><b><font size="2" color="#FF0000">정렬 셋</font><br>
+      <br>
+      서열1 aabba<br>
+      서열2 abba</b></font></td>
+  </tr>
+</table>
+<p><font color="#000000" size="2">4-4-14-14 로 이어지는 경로(정렬)은 위의 정렬 셋이며 이 14 값은 맨끝의 
+  공백을 고려하지 않은 값이다. 만일 이 값이 20으로 최대값이라 하면 마지막 공백벌점을 고려하지 않은 것으로 이를 고려하면 &quot;-10&quot;이 
+  합산되어 &quot;10&quot;이되어 역시 최대값은 되지 못한다. </font></p>
+<p><font size="2" color="#000000">자 이제,</font><font size="2"><br>
+  </font><b> Sij = max { S<font size="2">i-1,j-1</font> + <i>s</i>(a<font size="2">i</font>,b<font size="2">j</font>), 
+  max(S<font size="2">i-x,j</font><font size="1"> </font>- w<font size="2">x</font>), 
+  max(S<font size="2">i,j-y</font> - w<font size="2">y</font>) } <font size="2">x&gt;=1, 
+  y&gt;=1</font></b><font size="2"><br>
+  의 의미는 위의 방법과 같음을 알 수 있다. 즉, 대각선 한 칸 움직인 경로는 전 값에 이 칸의 일치값을 더한 값과 수직, 수평 이동하여 
+  게산된 공백벌점 가산값과 비교하여 가장 큰 값을 선택하며 그 경로를 기록하는 것이다.</font></p>
+<p><img src="../img/dyn_diagram_1e.jpg" width="329" height="223"></p>
+<p><font size="2">이는 지역정렬로(Local Alignment) 연속 문자(염기나 아미노산서열) 내의 공백을 벌점처리하나 서열 
+  맨 앞과 뒤의 공백벌점을 없앴다. 서열 중간에 나타나는 상동성/유사성/일치도를 보이는 서열 부위를 찾을 수 있다. </font></p>
+<p><font size="2">이 지역정렬은 최고값(max score)을 얻는 최적정렬(optimal alignment)이 외의 여러 정렬(중복되지 
+  않는)을 얻어 생물학적 의미있는 서열부위를 찾기 위해 필요하다.</font></p>
+<p><font size="2">반면 지역정렬에서는<br>
+  <b>Sij = max { S<font size="2">i-1,j-1</font> + <i>s</i>(a<font size="2">i</font>,b<font size="2">j</font>), 
+  max(S<font size="2">i-x,j</font><font size="1"> </font>- w<font size="2">x</font>), 
+  max(S<font size="2">i,j-y</font> - w<font size="2">y</font>), 0 } <font size="2">x&gt;=1, 
+  y&gt;=1</font></b><br>
+  을 사용하여 최소값이 &quot;0&quot;이 되도록 함으로써 (연속비교)서열 앞, 뒤의 공백벌점을 무효화하여 긴 서열 중간에 나타나는 
+  서로 일치되는 서열부위를 여러개(옵션으로 선택) 찾도록 하였다.</font></p>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<?
+include "header.inc"; 
+ 
+########## 데이터베이스에 연결한다. ###########
+include "dbconn.inc";   
+switch ($my_div)
+{
+case '56' : $my_mid_100 = round($my_midexam*1000/30)/10; $my_fin_100 = round($my_finalexam*1000/40)/10; 
+		$ap = 0.15; $a = 0.3; $bp = 0.475; $b = 0.65; $cp = 0.825;
+	break;
+case '78' : $my_mid_100 = round($my_midexam*1000/30)/10; $my_fin_100 = round($my_finalexam*1000/40)/10; 
+	$ap = 0.15; $a = 0.3; $bp = 0.475; $b = 0.65; $cp = 0.825;
+	break;
+case '12' : $my_mid_100 = round($my_midexam*1000/30)/10; $my_fin_100 = round($my_finalexam*1000/40)/10; 
+	$ap = 0.15; $a = 0.3; $bp = 0.475; $b = 0.65; $cp = 0.825;
+	break;
+case '34' : $my_mid_100 = round($my_midexam*1000/30)/10; $my_fin_100 = round($my_finalexam*1000/40)/10; 
+	$ap = 0.15; $a = 0.3; $bp = 0.475; $b = 0.65; $cp = 0.825;
+	break;
+case 'bio' : $my_mid_100 = round($my_midexam*10/74)*10; $my_fin_100 = round($my_finalexam*1000/40)/10;
+		$ap = 0.15; $a = 0.3; $bp = 0.5; $b = 0.7; $cp = 0.85;
+	break;
+case 'edu' : $my_mid_100 = round($my_midexam*10/7); $my_fin_100 = round($my_finalexam*10/6);  
+		$ap = 0.25; $a = 0.5; $bp = 0.75; $b = 1.0; $cp = 1.25;	
+	break;			
+}
+
+######### 등수 정함 ##############################################
+
+$query = "select id, total, final_eval from $code where div=$div order by total desc";
+$result = mysql_query($query);
+$t_no = mysql_num_rows($result);
+
+$grade_low=0;$grade_high=0;$t_div=0;$same_no=0;$max=100;
+
+for ($i=0; $i<$t_no; $i++)
+{
+     mysql_data_seek($result,$i);
+	 $row = mysql_fetch_array($result);
+	 $id = $row["id"];
+  	$total = $row["total"]; 
+  	$eval = $row["final_eval"]; 
+
+  if ($max  > $my_total)
+	{ $grade_low = $grade_low+1;
+    	}
+  elseif ($max  == $my_total)
+	{ $same_no = $same_no + 1;
+    	}
+
+  $max = $my_total;
+  $grade_high = $grade_low + $same_no;
+  $grade_low = $grade_low +1;
+  
+  ########## 상대평가  ##########
+$eval_grade = $grade_high;
+if ($eval_grade <= round($ap * $t_div)) { $my_eval = "A+"; }
+elseif ($eval_grade <= round($a * $t_div)) { $my_eval = "A"; }
+elseif ($eval_grade <= round($bp * $t_div)) { $my_eval = "B+"; }
+elseif ($eval_grade <= round($b * $t_div)) { $my_eval = "B"; }
+elseif ($eval_grade < round($cp * $t_div)) { $my_eval = "C+"; }
+elseif ($my_total <= 50 ) { $my_eval = F; }
+else $my_eval = "C"; 
+
+########## 데이터베이스에 입력값을 삽입한다. ##########
+$query = "update $code set final_eval = $my_eval where id = $id";
+$result = mysql_query($query, $sock);
+
+if ($result) {
+   ########## 리스트 출력화면으로 이동한다. ##########
+  echo ($i." ");
+} else {
+   error("QUERY_ERROR");
+   exit;
+}
+
+}
+?> 

@@ -1,0 +1,162 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			생명의 이해
+		</TITLE>
+		<SCRIPT>
+			<!--
+			function OnMenu(currentMenu)
+			{
+				for( i = 1; i <= 6; i++)
+				{
+					menu = eval("document.all.menu" + i + ".style");
+					menu.visibility = "hidden";
+				}
+				menu = eval("document.all." + currentMenu + ".style");
+				menu.visibility = "Visible";
+				if(currentMenu == "menu3") 
+					{
+					menu.pixelLeft = event.clientX - 250;
+					}
+				else {if(currentMenu == "menu4")
+					{
+					menu.pixelLeft = event.clientX - 280;
+					} 
+				else    {
+					menu.pixelLeft = event.clientX - 100;							 }}
+			}
+			function MouseLocationCheck(e)
+			{
+				yLocation = window.event.y;
+				if(yLocation > 89)
+				{
+					for( i = 1; i <= 6; i++)
+					{
+						menu = eval("document.all.menu" + i + ".style");
+						menu.visibility = "hidden";
+					}
+				}
+			}
+			document.onmousemove = MouseLocationCheck;
+			//-->
+		</SCRIPT>
+		<STYLE>
+			<!--
+			A.mainmenu
+			{
+				color : "#000099";
+				text-decoration:none;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.submenu
+			{
+				color:"#4444ee";
+				font:12px;
+				text-decoration:none;
+			}
+			A:Hover
+			{
+				color:"#FF0000";
+				text-decoration:none;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY>
+		<CENTER>
+<img src="ws2001.gif">
+
+  <table border=1 bgcolor="#DDDD99" cellspacing=1 cellpadding=2 bordercolor="#ffffff" bordercolordark="#ffffff" bordercolorlight="#ffffff">
+    <tr align=center>
+      <td width=130> <A HREF = "../../mainmn.html" target="_top" CLASS = "mainmenu" onMouseOver = "OnMenu('menu1')"> 
+        Back to Main</A> 
+        <DIV ID = "menu1" STYLE = "position:absolute; visibility:hidden; top:30"> 
+        </DIV>
+      </td>
+      <td width=130> <A HREF = "./schedule_2001.html" target="main" CLASS = "mainmenu" onMouseOver = "OnMenu('menu2')"> 
+        강의 일정</A> 
+        <DIV ID = "menu2" STYLE = "position:absolute; visibility:hidden; top:42"> 
+        </DIV>
+      </td>
+      <td width=130> <A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu3')"> 
+        강의 요약</A> 
+        <div id = "menu3" style = "position:absolute; visibility:hidden; top:70"> 
+          <table border = "1" cellpadding = "1" cellspacing = "1"
+				bgcolor = "#dddddd" width=500>
+            <tr align=center> 
+              <td><a href = "./inst/cell.html" target="main" class = "submenu"> 
+                &nbsp;세&nbsp;&nbsp;포&nbsp;</a></td>
+              <td><a href = "./inst/gene.html"  target="main" class = "submenu"> 
+                유전자</a></td>
+              <td><a href = "./inst/cancer.html"  target="main" class = "submenu"> 
+                암(Cancer)</a></td>
+              <td><a href = "./inst/aging.html"  target="main" class = "submenu"> 
+                &nbsp;노&nbsp;&nbsp;화&nbsp;</a></td>
+              <td><a href = "./inst/gene_application.html"  target="main" class = "submenu"> 
+                <font size=1>생명공학</font> 응용</a></td>
+              <td><a href = "./inst/clonning.html"  target="main" class = "submenu"> 
+                생명복제</a></td>
+              <td><a href = "./inst/forensic.html"  target="main" class = "submenu"> 
+                법의학</a></td>
+            </tr>
+          </table>
+        </div>
+      </td>
+      <td width=130> <A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu4')"> 
+        비디오 요약</A> 
+        <DIV ID = "menu4" STYLE = "position:absolute; visibility:hidden; top:102px; left: 131px"> 
+          <TABLE BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd" width=300>
+            <TR align=center> 
+              <TD width=80><A HREF = "http://knt.speed.co.kr/bionind/bbcspc3.html" target="main" CLASS = "submenu"> 
+                <font size="1">bbc</font> 암</A></TD>
+              <TD width=90><A HREF = "./links/aging_v.html" target="main" CLASS = "submenu"> 
+                <font size=1>NHK</font> 노화</A></TD>
+              <TD width=90><A HREF = "http://knt.speed.co.kr/bionind/kbssp1.html"  target="main" CLASS = "submenu"> 
+                <font size=1>KBS</font> GMO</A></TD>
+              <TD width=110><A HREF = "../video/o_gene_2.html"  target="main" CLASS = "submenu" title="작은 세포의 놀라운 힘"> 
+                <font size=1>OUN</font>미생물<font size="1">1,2</font></A></TD>
+            </TR>
+          </TABLE>
+        </DIV>
+      </td>
+      <td width=130><a href = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu5')">자료 
+        링크</a> 
+        <div id = "menu5" style = "position:absolute; visibility:hidden; top:105px; left: 53px"> 
+          <table border = "1" cellpadding = "1" cellspacing = "1"
+				bgcolor = "#dddddd" width=400>
+            <tr align=center> 
+              <td width=70><a href = "./links/dolly/dolly_clone.html"  target="main" title="Newton 과학지에 실린 클론 양 돌리" class = "submenu"> 
+                복제 양</a></td>
+              <td width=90><a href = "./links/aging_l.html"  target="main" title="Newton 과학지에 실린 유전자가 해명하는 삶과 죽음" class = "submenu"> 
+                노화<font size=1>뉴턴잡지</font></a></td>
+              <td width=80><a href = "http://knt.speed.co.kr/bionind/insulin/dm22inh.html"  target="main" class = "submenu"> 
+                Insulin 발견 </a></td>
+              <td width=85><a href = "http://knt.speed.co.kr/bionind/Dna/do53dn.html"  target="main" class = "submenu"> 
+                DNA<font size=1>구조발견</font></a></td>
+            </tr>
+          </table>
+        </div>
+      </td>
+      <td width=130> <A HREF = "#imsi" class = "mainmenu" onMouseOver = "OnMenu('menu6')"> 
+        게 시 판</A> 
+        <DIV ID = "menu5" STYLE = "position:absolute; visibility:hidden; top:70"> 
+          <TABLE width=160 BORDER = "1" CELLPADDING = "1" CELLSPACING = "1"
+				BGCOLOR = "#dddddd">
+            <TR align=center>
+              <TD><A HREF = "http://good.gomusin.net/bbs/board_c.php3?code=ctifree" target="main" CLASS = "submenu"> 
+                알 림 판</A></TD>
+              <TD><A HREF = "http://good.gomusin.net/bbs/board_c.php3?code=w2000" target="main" CLASS = "submenu"> 
+                Q & A</A></TD>
+            </TR>
+          </TABLE>
+        </DIV>
+      <td width=80> <A HREF = "../../urecord/w2000/login2.html?code=iu00wlf" target="main" CLASS = "mainmenu"> 
+        평 가</A> </td>
+    </tr>
+  </table>
+
+		</CENTER>
+	</BODY>
+</HTML>

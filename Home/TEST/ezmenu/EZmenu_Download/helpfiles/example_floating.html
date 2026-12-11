@@ -1,0 +1,36 @@
+<html>
+<head><title>EZmenu Simple Example</title></head>
+
+<body topmargin="20" leftmargin="20" >
+
+<script language="JavaScript" src="menus_data/example_menu_divider.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+<script language="JavaScript">menusGo()</script>
+<script>showPermPanel('Bar',20,20);</script>
+
+<script>
+/* Code to detect window scroll and update menu position*/
+window.onscroll = updateMenuPosition;
+function updateMenuPosition()
+{
+var x = document.body.scrollLeft;
+var y = document.body.scrollTop;
+showPermPanel('Bar', 20, 20+y);
+}
+</script>
+
+<table width=500 style='font-size:10pt; font-family:arial; color:#000000'><tr><td>
+<img src='images/dot.gif' width=0 height=50><br>
+<p><b>Floating Menu</b>
+<p>You can keep a menu always floating at a fixed position within the browser even when it
+has scrolled. This is done by using javascript to detect when a page has been scrolled, and then
+updating the position of the menu. See the source of this page to see how it is done.
+<p><a href='helptext/example_floating.txt'>See HTML for this page</a>
+<br><img src='' width=0 height=1000>
+</td></tr></table>
+
+
+</body>
+</html>

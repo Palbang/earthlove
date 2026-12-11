@@ -1,0 +1,315 @@
+
+
+<html>
+<head>
+<title>메뉴</title>
+
+<style type='text/css'>
+<!--
+	.main:link
+	{
+	background: 7CA4CF;
+	color: FFFFFF; 
+	font-size: 12;
+	text-decoration: none; 
+	padding: 3px;
+	}
+	.main:visited
+	{
+	background: 7CA4CF; 
+	color: FFFFFF; 
+	font-size: 12;
+	text-decoration: none;
+	padding: 3px;
+	}
+	.main:hover
+	{
+	background: 7CA4CF; 
+	color: FFff00; 
+	font-size: 13;
+	text-decoration: none; 
+	padding: 3px;
+	position:relative; top:0; left:1
+	}
+
+	.main:link
+	{
+	background: dddddd;
+	color: 999999; 
+	font-size: 12;
+	text-decoration: none; 
+	padding: 3px;
+	}
+
+	.linkmenu:visited
+	{
+	background: dddddd; 
+	color: 999999; 
+	font-size: 12;
+	text-decoration: none;
+	padding: 3px;
+	}
+	.linkmenu:hover
+	{
+	background: dddddd; 
+	color: 333333; 
+	font-size: 12; 
+	text-decoration: none; 
+	padding: 3px;
+	position:relative; top:-2; left:-2
+	}
+
+	.main
+	{
+	width:90 px;
+	background: 7CA4CF; 
+	color: FFFF00; 
+	font-size: 12;
+	font-weight:bold;
+	padding: 3px;
+	}
+
+	-->
+</style>
+
+</head>
+<body bgcolor=FFFFFF marginwidth=0 marginheight=0 topmargin=0 leftmargin=0>
+
+<script language="Javascript">
+<!--
+
+var num = 7;
+
+if (document.all)
+{
+	document.body.onclick=showhide;
+	document.body.onscroll=showhide;
+}
+if (document.layers)
+{
+	document.onmousedown=showhide;
+	window.captureEvents(Event.MOUSEMOVE);
+}
+
+function showhide(j) { 
+  var i, visStr;
+
+  for (i=0; i<num; i++) { 
+    if (navigator.appName == 'Netscape') {
+      if (j == i+1) visStr = 'show'; 
+      else visStr = 'hide';
+      if (document.layers != null) eval("document.layers['m"+ (i+1) +"']"+".visibility = '"+visStr+"'");
+    }
+      else { 
+      if (j == i+1) visStr = 'visible'; 
+      else visStr = 'hidden';
+      if (document.all != null) eval("document.all['m"+ (i+1) +"']"+".style.visibility = '"+visStr+"'");
+      }
+  }
+}
+
+//-->
+</script>
+
+<!-- 스타일시트는 head 사이에 자바스크립은 body 태그 아래(그래야 다른 곳을 클릭하면 서브메뉴가 사라집니다.)에 위치해야 합니다. -->
+
+<br><br><br><br>
+
+<!-- 여기서부터 메뉴 시작입니다. 메뉴 위쪽에 추가 하고 싶으신 내용은 위에 추가하시면 됩니다. -->
+
+<table width=780 align=center border=0 cellpadding=0 cellspacing=1>
+
+<!-- 메인 메뉴 -->
+	<tr align=center>
+		<td bgcolor=7CA4CF height=28>&nbsp;</td>	
+
+		<td class=main><a href='http://' class=main Onfocus="blur()" onmouseover="showhide(1)">집으로</a></td>
+	
+		<td class=main><a href='http://' class=main Onfocus="blur()" onmouseover="showhide(2)">얘기 흐름</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(3)">여러 이야기</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(4)">다큐 비디오</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(5)">참고 야그</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(6)">알림/물음</a></td>
+	
+		<td class=main><a href='#' class=main Onfocus="blur()" onmouseover="showhide(7)">살펴보기</a></td>
+	
+		<td bgcolor=7CA4CF>&nbsp;</td>
+	</tr>
+<!-- 메인 메뉴 -->
+
+	<tr bgcolor=FFFFFF>
+
+<!-- 서브 메뉴 -->
+		<td>&nbsp;</td>
+		
+		<td>&nbsp;
+			<div id="m1" style="position:absolute; visibility:hidden;" onmouseover="showhide(1)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m2" style="position:absolute; visibility:hidden;" onmouseover="showhide(2)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m3" style="position:absolute; visibility:hidden;" onmouseover="showhide(3)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">삶이란?</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">세포 구조</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">생물 분류</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">동물 분류</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">&nbsp;</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">공룡 시대</a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m4" style="position:absolute; visibility:hidden;" onmouseover="showhide(4)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">Microbes & human #2</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">BBC Cancer</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">DR Bae's Story</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">NGC Cancer</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">NHK Aging</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">NGC Aging</a></td>
+				</tr>
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">Aging</a></td>
+				</tr>
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">BBC Clonning</a></td>
+				</tr>
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">SuperHuman #1. Creation</a></td>
+				</tr>
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:160;padding-left:7px' Onfocus="blur()">Tissue Eninigeering</a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m5" style="position:absolute; visibility:hidden;" onmouseover="showhide(5)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">DNA structure</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()"></a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m6" style="position:absolute; visibility:hidden;" onmouseover="showhide(6)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">Unilateral/Simplex</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:120;padding-left:7px' Onfocus="blur()">Bilateral/Duplex</a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+		<td>&nbsp;
+			<div id="m7" style="position:absolute; visibility:hidden;" onmouseover="showhide(7)" onmouseout="showhide()">
+			<table border=0 cellpadding=0 cellspacing=0>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">Records</a></td>
+				</tr>
+		
+				<tr>
+					<td><a href='http://' class=linkmenu style='width:100;padding-left:7px' Onfocus="blur()">Review</a></td>
+				</tr>
+		
+			</table>
+			</div>
+		</td>
+		
+<!-- 서브 메뉴 -->
+		<td>&nbsp;</td>
+	</tr>
+</table>
+<!-- 여기까지가 메뉴입니다. 메뉴 아래로 덧 붙이고픈 내용은 아래에 붙이세요. -->
+
+</body>
+</html>
+
+
+

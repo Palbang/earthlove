@@ -1,0 +1,125 @@
+
+<p><font size="5" color="#660000">제 6장 계통발생학적 예측 (Phylogenic Prediction)</font></p>
+<p><b>개요</b></p>
+<p>Phylogenic analysis</p>
+<blockquote> 
+  <p>Rapidely changing species (virus) - natural selection</p>
+  <p>Sequences - Common and/or variable sequences needed</p>
+  <p>S/W : </p>
+  <blockquote>
+    <p><a href="http://evolution.genetics.washington.edu/phylip.html" target="_blank">PHYLIP</a>(PHYLogenic 
+      Inference Package)</p>
+    <p><a href="http://paup.csit.fsu.edu/" target="_blank">PAUP</a>(Pylogenic 
+      Analysis Using Parsimoney)</p>
+    <p><a href="http://hades.biochem.dal.ca/Rogerlab/Software/software.html#likelihood" target="_blank">PUZZLE</a></p>
+  </blockquote>
+</blockquote>
+<p><a href="http://www.anseo.dankook.ac.kr/%7Emeco/study/phylo/phylo.htm" target="_blank">Pylogenesis</a></p>
+<p><b>계통발생학적 분석과 서열 정렬과의 관계</b></p>
+<blockquote> 
+  <p>가정</p>
+  <p><img src="img/fig61.gif" width="300" height="166"></p>
+  <p><img src="img/pha021.gif" width="600" height="593"></p>
+  <p>Ortholog(종 분화), paralog(중복 복사, 기능 변화), genolog(horizontal/laterl transfer)</p>
+  <blockquote>
+    <p><font size="2">Genolog : 수평적 유전자 전이로 인해 발생하는 상동체. 확인 작업은 어렵지만 G+C 량이 너무 
+      다른 경우 외부 유입 유전자로 생각될 수 있다. 일반적으로 그 기능은 비슷한 경우가 많다.</font></p>
+  </blockquote>
+  <p><img src="img/pha022.gif" width="600" height="434"></p>
+  <p><font size="2">그림 14.2 Peudomonas aeruginosa 항생제내성 단백질(OprJm OprM, OprN)과 
+    상동성 단백질 14종(Opm_) 그리고 대장균의 분비단백질(AprF, TolC)의 계통분류학적 분석 결과; Ortholog -&gt; 
+    AprF vs. OpmF, TolC vs. OpmH.</font></p>
+</blockquote>
+<p><b>게놈 복잡성과 계통발생학적 분석</b></p>
+<p><img src="img/pha001.gif" width="600" height="254"></p>
+<p><img src="img/pha002.gif" width="600" height="384"></p>
+<p><img src="img/pha003.gif" width="600" height="732"></p>
+<p><b>진화계통수 개념</b></p>
+<p><img src="img/pha004.gif" width="600" height="491"></p>
+<p><img src="img/pha005.gif" width="600" height="350"></p>
+<p><b>방법, 과정</b></p>
+<p><img src="img/pha006.gif" width="600" height="447"></p>
+<p>MP(Maximum Parsimony) 최대 절약형(최대 단순형)</p>
+<blockquote> 
+  <p>PAUP(Pylogenic Analysis Using Parsimony)</p>
+  <p><img src="img/pha007.gif" width="600" height="544"></p>
+  <p><img src="img/pha008.gif" width="600" height="1024"></p>
+</blockquote>
+<p><b>DM(Distance Methods) 거리 계산법</b></p>
+<blockquote> 
+  <p>PHYLIP</p>
+  <blockquote> 
+    <p>DNADIST</p>
+    <p>PRODIS</p>
+    <p>FITCH</p>
+    <p>KTICH</p>
+    <p>NEIGHBOR</p>
+    <p><img src="img/pha009.gif" width="600" height="728"></p>
+  </blockquote>
+  <p>FM(Fitch &amp; Margolish Method)</p>
+  <blockquote> 
+    <p><img src="img/pha010.gif" width="600" height="582"></p>
+    <p><img src="img/pha011.gif" width="600" height="189"></p>
+    <p><img src="img/pha012.gif" width="600" height="205"></p>
+  </blockquote>
+  <p>NJ(Neighbor Joining) Method</p>
+  <blockquote> 
+    <p><img src="img/pha013.gif" width="600" height="308"></p>
+    <p><img src="img/pha014.gif" width="600" height="308"></p>
+    <p><img src="img/pha025.gif" width="600" height="410"></p>
+  </blockquote>
+  <p>NR(Neighbor Relation) Method</p>
+  <blockquote> 
+    <p><img src="img/pha015.gif" width="600" height="460"></p>
+  </blockquote>
+  <p>UPGMA(Unweighted Pair Group Method with Arithmetic Mean)</p>
+  <blockquote> 
+    <p><img src="img/pha016.gif" width="600" height="889"></p>
+  </blockquote>
+  <p>Outgrop 선택</p>
+  <p>유사성 계수와 거리 점수의 환산</p>
+</blockquote>
+<p><b>ML(Maxium Likelihood) Approach 최대 확률 모델</b></p>
+<blockquote> 
+  <p>S/W : </p>
+  <blockquote> 
+    <p>PHYLIP - DNAML, DNAMLK(with molecular clock)</p>
+    <p>PUZZLE</p>
+  </blockquote>
+  <p><img src="img/pha019.gif" width="600" height="311"></p>
+  <p><img src="img/pha024.gif" width="600" height="419"></p>
+  <p><img src="img/pha020.gif" width="600" height="869"></p>
+</blockquote>
+<p><b>치환모델 선정(결정)</b></p>
+<p>염기</p>
+<blockquote>
+  <p>ORF by Distance Methods</p>
+  <p>Synonymous substitution(silent mutation), Nonsynonymous substitution</p>
+  <p>Nondegenerate(변이), 2fold degenerate(1/3 치환 침묵), 4fold degenerate(침묵) by GCG 
+    DIVERGE</p>
+  <p>2 folds : transition - silent, tansversion - a.a transfer</p>
+  <p>Exception : Arg.(CGN, AGA, AGG), Ile(AUU, AUC, AUA)</p>
+</blockquote>
+<p>아미노산 : 단순치환, 그룹치환, 실제치환확율(PAM), codon 치환 단계</p>
+<blockquote> 
+  <p>UUU(Phe) -&gt;CUU(Leu) -&gt; CUA(Leu) -&gt; CAA(Glu) : 3 단계</p>
+</blockquote>
+<p>&nbsp;</p>
+<p>PHLIP 를 이용한 계통발생학적 분석 예</p>
+<p>1) <a href="http://www.earthlove.co.kr/bioinfo/down/phylip95.exe" target="_blank">PHYLIP 
+  프로그램(win 용)</a></p>
+<p>2) <a href="http://www.earthlove.co.kr/bioinfo/down/infile_phylip.txt" target="_blank">Data</a> 
+  는 David 책 273페이지에서 몇 개 적어 넣었습니다.</p>
+<p>3) <a href="http://www.earthlove.co.kr/bioinfo/down/treev32.zip" target="_blank">Tree_View</a> 
+  가 있어야 분지도를 잘 볼 수 있습니다.</p>
+<p>4) PHYLIP 를 풀고(풀면 실행 가능하다, 도스틱하다),</p>
+<p>5) Tree_View 는 프로그램을 설치하고</p>
+<p>6) DATA 를 받아 PHYLIP 에서 DNADIST 를 실행하면 인파일을 묻고 infile_phylip.txt 를 입력하면 다음 옵션 
+  단계가나타나며 대충 Y 를 치면 outfile 이 생성된다.</p>
+<p>7) 이 아웃파일을 다른 이름으로 저장하고 FITCH 를 실행하면 또 outfile과 treefile을 생성한다. outfile에는 TXT 
+  기반의 계통수가 있는데 보기가 조금 좋지 않으면</p>
+<p>8) Tree_view 프로그램을 실행시켜 최종 treefile 을 불러 읽으면 여러 계통수를 만들 수 있다.</p>
+<p>&nbsp;</p>
+<p><a href="problems/p61.html" target="_blank">제 6장 문제 풀어 보기</a></p>
+<p>&nbsp;</p>
+<p><font color="#999999" size="2">2003.11.2 곽 처음 정리, 2004.5.6 조금 추가.</font></p>

@@ -1,0 +1,70 @@
+<html>
+
+<head>
+<title>보통생물과무생물적환경이서로영향을주고받는범위를생태계라한다.지구를하나의지구생태계로보기도하고육지생태계,바다생태계등으로나누어보기도한다.연못생태계,보리밭생태계등의더작은것도거론된다.</title>
+
+<?
+include "./fix_menu.inc";
+?>
+
+</head>
+
+<body bgcolor="#F0F0F0" text="black" link="blue" vlink="purple" alink="red">
+
+
+<P><FONT face=굴림체 size=2><br><br></FONT><FONT face="굴림체" size="4" color="blue">3장 
+생태계</FONT>
+<p><FONT face=굴림체 size=2>보통 생물과 무생물적 환경이 서로 영향을 주고 받는 범위를 생태계라 한다. 지구를 하나의 지구 생태계로 보기도하고 육지 생태계, 바다 
+생태계 등으로 나누어 보기도 한다. 연못 생태계, 보리밭 생태계 등의 더 작은 것도 거론된다. </FONT></p>
+<p><font color=blue size="2"><b>생태학(Ecology)</b></font><font size="2"> : </font><FONT face=굴림체 size="2">생물과 생물, 생물과 
+(무생물)환경 간의 영향을 연구하는 학문(다소 고전적인 해석)</FONT></p>
+<ul><li><font size="2">Ecolgy : Eco = Home, 지구(생태계, 환경)의 경제학(생물과 무생물 사이의 물질과 에너지 움직임에 대한).
+<br></font><li><font size="2">Economy = 경제학(돈의 흐름이 중요)
+    </font></ul>
+<p><font size="2">환경 문제를 무생물적인 환경에서만 파악하고 해결할 수 없으므로, 생물과 무생물적인 환경과의 상호 작용을 이해하고 파악해야 환경 문제 해결의 실마리를 풀 수 있다.
+</font>
+<p><font size="2" color="blue"><b>생태계 구성 요소</b></font></p>
+<p><b><font size="2">(1) 생물 요소</b> 
+		</font></p>
+<ul type="disc">
+    <li><font size="2">생산자 - 무기물을 유기물로 전화, (주로 태양)에너지 이용, 식물</font></li>
+</ul>
+<ul type="disc">
+    <li><font size="2">소비자 - 초식동물, 육식 동물, 곰팡이 등, 다른 생물이 만든 유기물을 이용</font></li>
+</ul>
+<ul type="disc">
+    <li><font size="2">분해자 - 주로 미생물(박테리아), 유기물을 분해하여 무기물로 환원시킨다. 그러므로 다시 생산자가 무기물을 이용하게하여 물질순환을 지속시킨다.
+		</font></li>
+</ul>
+<p><font size="2"><b>(2) 무생물 요소   
+		</b></font></p>
+<ul type="disc">
+    <li><font size="2">유형 :  무기물(산소, 암모니아, 인산 등) + 유기물(당류, 
+    아미노산, 부식질 등)</font></li>
+    </ul>
+<ul type="disc">
+    <li><font size="2">무형 : 환경 요인 - 온도, 압력(기압, 수압 등), pH, 바람, 파도, 해류, 빛(의 세기, 색깔 등) 등
+    </font></li>
+    </ul>
+<p><font size="2"><b>(3) 공간 요소 </b></font></p>
+<ul type="disc">
+    <li><font size="2"><b> </b>Media(매체) - 생물체를 담는 물질 개념 - 에 따라 
+    구분되며 지구 생태계, 바다 생태계, 육지 생태계, 호수 생턔계 등으로 공간적 한계를 갖는다. 나무 뿌리 생태계 등의 작은 규모 도 
+    생각해 볼 수 있다. </font></li>
+</ul>
+<p><FONT face="굴림체" size="2" color="blue"><b>생태계의 역할/기능(중요성)</b></FONT></p>
+<p><FONT face="굴림체" size="2"><b>(1) 물질 순환</b></FONT><FONT face=굴림체 size=2>(Meterials cycle) : </FONT><font size="2">생태계 내 생물과 생물, 생물과 무생물적 
+환경 사이에서
+	</font></p>
+<p><FONT face="굴림체" size="2"><b>(2) 에너지 전달</b></FONT><FONT face=굴림체 size=2>(Energy flow) : 태양에너지에서 시작되나 
+열수분출구 생태계처럼 그렇지 않은 곳도 있다.</FONT></p>
+<p><FONT face="굴림체" size="2"><b>(3) </FONT><font size="2">생태계 </font><FONT face="굴림체" size="2">안정성</b></FONT><FONT face=굴림체 size=2>(Stability) 
+: 생태계 구성요소 중 일부가 기능을 발휘하지 못하여 생태계 내의 상호작용이 문제되어 
+전체 생태계의 안정성과 항상성(Homeosis)이 보장되지 못한다. 야생동식물을 포함한 자연환경을 
+보호하는 이유 중 하나는 생태계 안정성을 위해서이다. 현재 생각되는 것보다 더 
+중요한 생태계 내의 역할이 있을 수 있기 때문이다.</FONT></p>
+<p><FONT face=굴림체 size=2>사람이나 생물은 이러한 생태계의 역할에 생존을 전적으로 
+의존하기에 생태계 이해와 연구는 중요하다.</FONT></p>
+</body>
+
+</html>

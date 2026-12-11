@@ -1,0 +1,115 @@
+<HTML>
+<HEAD>
+<TITLE>곽노태 홈페이지 메인</TITLE>
+
+<script>
+
+function OnMenu(currentMenu)
+	{
+		for (i=1; i<=8; i++)
+  			{
+   				menu = eval("document.all.menu" + i + ".style");
+   				menu.visibility = "hidden";
+  			}
+   		menu = eval("document.all." + currentMenu + ".style");
+   		menu.visibility = "Visible";
+  		menu.pixelTop = event.clientY - 15;
+	}
+function MouseLocationCheck(e)
+	{
+   		xLocation=window.event.x;
+   			if(xLocation >150)
+   				{
+   					for (i=1; i<=8; i++)
+    					{
+     						menu=eval("document.all.menu" + i + ".style");
+    						menu.visibility = "hidden";
+    					}
+   				}
+	}
+document.onmousemove=MouseLocationCheck;
+
+</script>
+
+<STYLE type=text/css>BODY {}
+A:link {COLOR: #cccccc; TEXT-DECORATION: none}
+A:visited {COLOR: #cccccc; TEXT-DECORATION: none}
+A:active {COLOR: #ddffdd; TEXT-DECORATION: none}
+A:hover {COLOR: #444444; TEXT-DECORATION: underline}
+A:hover {COLOR: #444444; TEXT-DECORATION: overline}
+</STYLE>
+
+</HEAD>
+<BODY  bgColor=#ddffdd>
+<font size=2>
+<P>&nbsp;
+<a href="../mainmn.html" target="_top"><FONT color=#33aaff >[Main] </FONT></a>
+<P>
+
+      <A href="life_schedule.html" target="main"><font color=#444444 size=2>
+    강의 일정</FONT></A> <P>
+    강의 요약<BR>
+      <A href="inst/inst1.html" target="main">&nbsp;탄생, 진화</A><br>
+
+      <A href="inst/taxanomy.html" target="main">&nbsp;생물 분류</A><BR>
+      <A href="inst/blood_immune.html" target="main">&nbsp;면&nbsp;&nbsp; 역&nbsp;&nbsp;</A><br>
+      <A href="inst/genom_newton.html" target="main">&nbsp;인간 게놈</A><br>
+      <A href="../bionind/genrecom.html" target="main">&nbsp;생명 공학</A><br>
+      <A href="../space/et/et_life.html" target="main">&nbsp;외계 생명</A><br><P>
+ 
+    비 디 오 <BR>
+      <A href="video/video0.html" onMouseOver="OnMenu('menu1')" title="생명체 그 화려한 역사 #1 : 지구생명 탄생">&nbsp;탄&nbsp;&nbsp;생</A>
+<br>
+<DIV ID="menu1" Style="position:absolute; visibility:hidden; left:40"></div>
+      <A href="#imsi" onMouseOver="OnMenu('menu2')">&nbsp;진&nbsp;&nbsp;화</A>
+<DIV ID="menu2" Style="position:absolute; visibility:hidden; left:50">
+   <table border=0 bordercolor=red bgcolor="#ccffcc" cellpadding=2>
+   <tr><td><a href="video/video2.html" target="main" title="생명체 그 화려한 역사 #2 : 어류의 상륙 작전">
+      <font size=2 color=red>뭍으로</font></a></td></tr>
+   <tr><td><a href="video/video1.html" target="main" title="BBC #4 돌연변이=진화">
+      <font size=2 color=red>진&nbsp;화</font></a></td></tr>
+   </table>
+</DIV>  
+<br>
+      <A href="video/immuno.html" target="main" onMouseOver="OnMenu('menu3')">&nbsp;면&nbsp;&nbsp; 역&nbsp;&nbsp;</A><br>
+<DIV ID="menu3" Style="position:absolute; visibility:hidden; left:40"></div>
+      <A href="#imsi" onMouseOver="OnMenu('menu4')">&nbsp;게&nbsp;&nbsp;놈</A><br>
+<DIV ID="menu4" Style="position:absolute; visibility:hidden; left:40">
+   <table border=0 bordercolor=red bgcolor="#ccffcc" cellpadding=2>
+   <tr><td><a href="video/genom_1.html" target="main" title="YTN #1 요약">
+      <font size=2 color=red>게놈1</font></a></td></tr>
+   <tr><td><a href="video/genom_4.html" target="main" title="NHK #4 노화,죽음">
+      <font size=2 color=red>게놈2</font></a></td></tr>
+   <tr><td><a href="video/genom_5.html" target="main" title="NHK #5 인간정신의 청사진">
+      <font size=2 color=red>게놈3</font></a></td></tr>
+   </table>
+</DIV>  
+
+      <A href="../bionind/kbssp1.html" target="main" onMouseOver="OnMenu('menu5')">&nbsp;G.M.O&nbsp;</A><br>
+<DIV ID="menu5" Style="position:absolute; visibility:hidden; left:60"></div>
+      <A href="video/et/video_et.html" target="main" onMouseOver="OnMenu('menu6')">&nbsp;외계 생명?</A><p>
+<DIV ID="menu6" Style="position:absolute; visibility:hidden; left:40"></div>
+      <A href="#imsi" onMouseOver="OnMenu('menu7')"><font color=black>과 학 자</font></A><br>
+<DIV ID="menu7" Style="position:absolute; visibility:hidden; left:35">
+   <table border=0 bordercolor=red bgcolor="#ccffcc" cellpadding=2>
+   <tr><td><a href="biologist/Lamarck.html" target="main">
+      <font size=2 color=blue>라마르크</font></a></td></tr>
+   <tr><td><a href="biologist/Arrhenius.html" target="main">
+      <font size=2 color=blue>아레니..</font></a></td></tr>
+   <tr><td><a href="../bionind/Dna/do53dn.html" target="main">
+      <font size=2 color=blue>왓슨과..</font></a></td></tr>
+   <tr><td><a href="biologist/wegener/plate.html" target="main">
+      <font size=2 color=blue>베 게 너</font></a></td></tr>
+   </table>
+</DIV>  
+<P>  
+
+      <A href="http://knt.speed.co.kr/bbs/board.php3?code=ntlife" 
+      target="main" onMouseOver="OnMenu('menu8')"><font color="#444444">
+    게 시 판</font></A> <BR>
+<DIV ID="menu8" Style="position:absolute; visibility:hidden; left:60"></div>
+      <A href="../urecord/login.html" target="main"><P><font color="#444444">
+    평&nbsp;&nbsp;&nbsp;&nbsp; 가&nbsp; </font>
+      </A> <BR></P>
+</font>
+</BODY></HTML>

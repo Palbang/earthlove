@@ -1,0 +1,18 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "gd/gd.h"
+#define DATAfILE"/home/youknow/data/shacnt.bak"
+#define WRTFILE "/home/youknow/data/shant.dat"
+#define MAX_ENTRIES 100000
+typedef struct {
+	char *f_name;
+	char *f_val;
+}entry;
+main(argc, argv)
+int argc; char *argv[];
+{
+	register int *, i=0;
+	int cnt, tgcnt, width1, prtno;
+	FILE *fp, *wp, *ip, *imgf[10];
+	char *whip. ip1[16], ipfile[150], imistr[2];
+entry inpar[MAX_ENTRIES];

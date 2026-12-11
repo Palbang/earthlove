@@ -1,0 +1,53 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			시계
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			function Clock()
+			{
+			 	var nowTime = new Date();
+			 	var hours = nowTime.getHours();
+			 	var minutes = nowTime.getMinutes();
+			 	var seconds = nowTime.getSeconds();
+			 	var AmPm = "AM";
+			 	if (hours > 12)
+				{
+					amPm = "PM";
+			 		hours = hours - 12;
+			 	}
+				if (hours == 0)
+				{
+			 		hours = 12;
+				}
+			 	if (minutes <= 9)
+				{
+					minutes = "0" + minutes;
+				}
+				if (seconds <= 9)
+				{
+					seconds = "0" + seconds;
+				}
+				digclock = "<FONT SIZE='5' FACE='Arial' COLOR='red'><B>" + hours + ":" + minutes + ":" + seconds + " " + AmPm + "</B></FONT>";
+				displayClock.innerHTML = digclock;
+				setTimeout("Clock()", 1000);
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad="Clock()">
+		<SPAN ID="displayClock" STYLE="position:absolute; left:330px; top:60px; width:200px; height:50px; filter:Shadow(color=0A0A0A, Direction=135);">
+		</SPAN>
+		<CENTER>
+		<H1> 현재 시간을 알려줍니다.</H1>
+		<BR><BR>
+		<IMG SRC="Image_02.gif">
+		<IMG SRC="Image_03.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		CopyRight@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

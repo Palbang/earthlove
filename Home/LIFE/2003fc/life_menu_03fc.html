@@ -1,0 +1,211 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>생명의 이해C 메뉴</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=ks_c_5601-1987">
+<SCRIPT language=JavaScript>
+			<!--
+			function OnMenu(currentMenu)
+			{
+				for( i = 1; i <= 7; i++)
+				{
+					menu = eval("document.all.menu" + i + ".style");
+					menu.visibility = "hidden";
+				}
+				menu = eval("document.all." + currentMenu + ".style");
+				menu.visibility = "Visible";
+				if(currentMenu == "menu3") 
+					{
+					menu.pixelLeft = event.clientX - 260;
+					}
+				else if(currentMenu == "menu4")
+					{
+					menu.pixelLeft = event.clientX - 320;
+					}
+						 
+				else    
+					{
+					menu.pixelLeft = event.clientX - 110;
+					}
+			}
+			function OnMenu2(currentMenu)
+			{
+				for( i = 6; i <= 7; i++)
+				{
+					menu = eval("document.all.menu" + i + ".style");
+					menu.visibility = "hidden";
+				}
+				menu = eval("document.all." + currentMenu + ".style");
+				menu.visibility = "Visible";
+				if(currentMenu == "menu6")
+					{
+					menu.pixelLeft = event.clientX-190;
+					menu.visibility = "Visible";
+					} 
+					 
+				else    
+					{
+					menu.pixelLeft = event.clientX - 160;
+					}
+			}
+			function MouseLocationCheck(e)
+			{
+				yLocation = window.event.y;
+				if(yLocation > 89)
+				{
+					for( i = 1; i <= 7; i++)
+					{
+						menu = eval("document.all.menu" + i + ".style");
+						menu.visibility = "hidden";
+					}
+				}
+			}
+			document.onmousemove = MouseLocationCheck;
+			//-->
+		</SCRIPT>
+
+<STYLE>A.mainmenu {
+	COLOR: #ffffff; TEXT-DECORATION: none
+}
+A.submenu {
+	FONT-WEIGHT: normal; FONT-SIZE: 12px; COLOR: #4444ee; LINE-HEIGHT: normal; FONT-STYLE: normal; FONT-VARIANT: normal; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #ff0000; TEXT-DECORATION: none
+}
+</STYLE>
+
+</HEAD>
+<BODY bgColor=#ccccff>
+
+<TABLE borderColor=#ffffff cellSpacing=1 borderColorDark=#ffffff cellPadding=2 
+align=left bgColor=#0000dd borderColorLight=#ffffff border=1 width=780>
+  <TBODY>
+  <TR>
+    <TD align=middle width=800 bgColor=#0000ff colSpan=6><IMG 
+      src="2003fc_title.jpg" width="400" height="40"></TD></TR>
+  <P>
+  <TR align=middle>
+    <TD width=130><A class=mainmenu onmouseover="OnMenu('menu1')" 
+      href="../../mainmn_2003_board.html" target=_top>Back 
+      to Main</A> 
+      <DIV id=menu1 
+      style="VISIBILITY: hidden; POSITION: absolute; TOP: 30px"></DIV></TD>
+    <TD width=130><A class=mainmenu onmouseover="OnMenu('menu2')" 
+      href="schedule_2003fc.html" 
+      target=main>강의 일정</A> 
+      <DIV id=menu2 
+      style="VISIBILITY: hidden; POSITION: absolute; TOP: 42px"></DIV></TD>
+    <TD width=130><A class=mainmenu onmouseover="OnMenu('menu3')" 
+      href="#imsi">강의 
+      요약</A> 
+      <DIV id=menu3 style="VISIBILITY: hidden; POSITION: absolute; TOP: 80px">
+      <TABLE cellSpacing=1 cellPadding=1 width=640 bgColor=#dddddd border=1>
+        <TBODY>
+        <TR align=middle>
+          <TD width="85"><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/life/inst/life_history.html" 
+            target=main>생명의 역사</A></TD>
+          <TD width="85"><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/life/inst/inst1.html" 
+            target=main>탄생과 진화</A></TD>
+          <TD width="82"><A class=submenu onmouseover="OnMenu2('menu6')" 
+      	    href="#imsi">세포/생물분류</A>
+
+            <DIV id=menu6 style="VISIBILITY: hidden; POSITION: absolute; TOP: -10px">
+            
+      			<TABLE cellSpacing=1 cellPadding=1 bgColor=#000055 border=0>
+				<td width=55 align=center><A class=submenu 
+            		href="https://www.earthlove.co.kr/OldELove/Home_older/life/inst/cell_stru.html" 
+            		target=main><font color="#ffff00">세포구조</font></A></td>
+				<td width=55 align=center><A class=submenu 
+            		href="https://www.earthlove.co.kr/OldELove/Home_older/life/inst/life_class.html" 
+            		target=main><font color="#ffff00">생물분류</font></A></td>
+			</table>	            
+			</DIV>
+		</td>
+          <TD width="93"><A class=submenu onmouseover="OnMenu2('menu7')" 
+      	    href="#imsi">동식물,세균분류</A>
+            
+                        
+            <DIV id=menu7 style="VISIBILITY: hidden; POSITION: absolute; TOP: -10px">
+            
+      			<TABLE cellSpacing=1 cellPadding=1 bgColor=#000055 border=0>
+				<td width=30 align=center><A class=submenu 
+            		href="https://www.earthlove.co.kr/OldELove/Home_older/life/inst/animal/animal_kingdom.html" 
+            		target=main><font color="#ffff00">동물</font></A></td>
+				<td width=30 align=center><A class=submenu 
+            		href="https://www.earthlove.co.kr/OldELove/Home_older/life/inst/plant/plant_kingdom.html" 
+            		target=main><font color="#ffff00">식물</font></A></td>
+				<td width=30 align=center><A class=submenu 
+            		href="https://www.earthlove.co.kr/OldELove/Home_older/life/inst/microbes/Bergys_2nd.html" 
+            		target=main><font color="#ffff00">세균</font></A></td>
+            		</table>	            
+			</DIV>
+            
+            </TD>
+          <TD width="72"><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/life/burgess/camb_frame.html" 
+            target=main>캠브리아기</A></TD>
+          <TD width="79"><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/life/past/extiction.html" 
+            target=main>대량멸종설</A></TD>
+
+          <TD width="58"><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/space/et/et_life.html" 
+            target=main>ET 탐색</A></TD></TR></TBODY></TABLE></DIV></TD> 
+    <TD width=130><A class=mainmenu onmouseover="OnMenu('menu4')" 
+      href="#imsi">자료 
+      링크</A> 
+      <DIV id=menu4 style="VISIBILITY: hidden; POSITION: absolute; TOP: 70px">
+      <TABLE cellSpacing=1 cellPadding=1 bgColor=#dddddd border=1>
+        <TBODY>
+        <TR align=middle>
+          <TD width=40><A class=submenu 
+            href="../video/video0.html" 
+            target=main><FONT size=1>비</FONT> 탄생</A></TD>
+          <TD width=55><A class=submenu 
+            href="../video/dv_evolution_1.html" 
+            target=main><FONT size=1>비</FONT>진화 (1)</A></TD> 
+          <TD width=60><A class=submenu title="OUN 미생물과 인류 1, 2편" 
+            href="../video/micro_oun_1.html" 
+            target=main><FONT size=1>비</FONT>미생물</A></TD>
+          <TD width=60><A class=submenu 
+            href="../video/evolution_6.html" 
+            target=main><FONT size=1>비</FONT>연체동물</A></TD>
+	  <TD width=60><A class=submenu 
+            href="../video/deep_sea/deep_sea.html" 
+            target=main><FONT size=1>비</FONT>심해생물</A></TD>
+          <TD width=60><A class=submenu 
+            href="../video/impact.html" 
+            target=main><FONT size=1>비</FONT>공룡멸종</A></TD>
+	  <TD width="65"><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/life/video/dinosaur/evolutntobird.html" 
+            target=main><FONT size=1>비</FONT>공룡->새</A></TD>
+          <TD width="60"><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/life/video/dinosaur/pterasaurs.html" 
+            target=main>공룡->새</A></TD>
+          <TD width=60><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/life/video/dv_evolution_4.html" 
+            target=main><font size=1>비</font>공진화</A></TD>
+          </TR></TBODY></TABLE></DIV></TD>
+    <TD width=130><A class=mainmenu onmouseover="OnMenu('menu5')" 
+      href="#imsi">게 
+      시 판</A> 
+      <DIV id=menu5 style="VISIBILITY: hidden; POSITION: absolute; TOP: 70px">
+      <TABLE cellSpacing=1 cellPadding=1 width=160 bgColor=#dddddd border=1>
+        <TBODY>
+        <TR align=middle>
+          <TD><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/bbs/board.php3?code=life_03fc" 
+            target=main>알 림 판</A></TD>
+          <TD><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/bbs/board.php3?code=life03fcq" 
+            target=main>Q &amp; A</A></TD>
+			<TD><A class=submenu 
+            href="https://www.earthlove.co.kr/OldELove/Home_older/urecord/w2002/video_choose.html" 
+            target=main>비디오 투표</A></TD>
+			
+			</TR></TBODY></TABLE></DIV> 
+    <TD width=80><A class=mainmenu 
+      href="../../urecord/w2002/login.html?code=iu01wm" 
+      target=main>평 가</A> </TD></TR></TBODY></TABLE>
+</BODY></HTML> 

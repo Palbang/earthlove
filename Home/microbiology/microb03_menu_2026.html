@@ -1,0 +1,143 @@
+<HTML>
+	<HEAD>
+		<TITLE>Mycrobilogy 미생물학			2003년 여름학기 생명의 이해
+		</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+	sw = 1;
+		
+	function showSubMenu(currMenu) {		   
+		for (var i = 1; i <= 4; i++) {
+			var target = document.getElementById("menu" + i);
+			if (!target) continue;
+
+			if ("menu" + i == currMenu) {
+				if (target.style.display == "block") {
+					target.style.display = "none";
+				} else {	 
+					target.style.display = "block";
+				}
+			} else {	 
+				target.style.display = "none";
+			}
+		}
+	}
+
+	function changeBoard() {		   
+		if (sw == 1) {
+			sw = 2;	
+			parent.frames[2].location.href = "http://www.earthlove.co.kr/cgi_bin/CrazyWWWBoard.cgi?db=mb03qna";
+		} else if (sw == 2) {
+			sw = 1;
+			parent.frames[2].location.href = "http://www.earthlove.co.kr/cgi_bin/CrazyWWWBoard.cgi?db=mb03pub";
+		}
+	}
+</SCRIPT>
+		<STYLE TYPE="TEXT/CSS">
+			<!--
+			A.mainmenu
+			{	color:"#000000";
+				text-decoration:none;
+				font:15px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.submenu
+			{	color : "#0000dd";
+				text-decoration:none;
+				font:13px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			A.susubmenu
+			{	color : "#0000dd";
+				text-decoration:none;
+				font:12px;
+				font:Verdana, Arial, Helvetica, sans-serif;
+				font-weight:none;
+			}
+			#menu1
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu2
+			{	display:none;
+				margin-left:20px;
+			}
+			#menu3
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu4
+			{	display:none;
+				margin-left:10px;
+			}
+			#menu5
+			{	display:none;
+				margin-left:8px;
+			}
+			A:Hover
+			{	color:"#FF0000";
+				text-decoration:underline;
+			}
+			//-->
+		</STYLE>
+	</HEAD>
+	<BODY bgcolor="#dddddd">
+	<table border="1" bordercolor="black" bordercolordark="white" bordercolorlight="black" bgcolor="#d0d0d0" cellpadding="3">
+	<tr>
+    <td width="89"><a href="../../mainmn.html" target="_top" class="mainmenu">Home 
+      Again !</a> </td>
+  </tr><tr>
+    <td valign="top" width="89" align="center" height="128"> <img src="rod_1.jpg" width="89" height="128"> 
+    </td>
+  </tr><tr>
+    <td valign="top" width="89"> <A href ="microb03_schedule.html" target="main" CLASS = "mainmenu" onClick = "showSubMenu('menu1')"> 
+      강의 일정</A><br>
+		<SPAN ID="menu1">
+		</SPAN>
+	</td></tr><tr>
+    <td valign="top" width="89"> <A href ="#imsi" CLASS = "mainmenu" onClick = "changeBoard()" title="묻고답하기는 한번 더 클릭!"> 
+      알림<font size="2"><-></font>문답</A><br>
+	</td></tr><tr>
+    <td valign="top" height="40" width="89"> <A href ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu2')"> 
+      강의 요약</A><br>
+      <SPAN ID="menu2"> 
+	  <a href = "microb_1.html" target="main" class = "submenu">세포구조</a><br>
+      <A href = "microb_2.html" target="main" CLASS = "submenu">영 양</A><BR>
+      <A href = "microb_3.html" target="main" CLASS = "submenu">대 사</A><BR>
+      <A href = "microb_4.html" target="main" CLASS = "submenu">유전자</A><BR>
+      <A href = "microb_5.html" target="main" CLASS = "submenu">세균분류</A><BR>
+      <A href = "microb_6.html" target="main" CLASS = "submenu">V-I, II</A><BR>
+      <A href = "microb_7.html" target="main" CLASS = "submenu">V-III,IV,V</A><BR>
+      </SPAN> </td>
+  </tr><tr>
+    <td valign="top" height="50" width="89"> <A href ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu3')"> 
+      다큐 비디오</A><br>
+      <SPAN ID="menu3"> <A href = "../life/video/micro_oun_1.html" target="main" CLASS = "susubmenu">미생물과인류<BR>
+			<A href = "../life/video/micro_ebs_1.html" target="main" CLASS = "susubmenu">세포구조</A><BR>
+			<A href = "../../bionind/bbcspc3.html" target="main" CLASS = "susubmenu">물질대사</A><BR>
+			<A href = "../life/video/runx3.html" target="main" CLASS = "susubmenu">생물분류</A><BR>
+			<A href = "../life/video/genom_4.html" target="main" CLASS = "susubmenu">유전체</A><BR>
+			<A href = "../life/video/aging_11.html" target="main" CLASS = "susubmenu">노 화</A><BR>
+			<A href = "../life/video/superhuman_6.html" target="main" CLASS = "susubmenu">NGC 배아복제</A><BR>
+		</SPAN>
+	</td></tr><tr>
+    <td valign="top" height="50" width="89"> <A href ="#imsi" CLASS = "mainmenu" onClick = "showSubMenu('menu4')"> 
+      관련 자료</A><br>
+		<SPAN ID="menu4">
+			<A href = "http://www.earthlove.co.kr/life/links/dolly/dolly_clone.html" target="main" CLASS = "submenu">복제양 돌리
+				</A><BR>
+		<A href = "http://www.earthlove.co.kr/life/inst/clonning/act_1st.html" target="main" CLASS = "submenu">배아세포복제
+				</A><BR>
+		</SPAN>
+	</td></tr>
+<tr>
+    <td valign="top" width="89"> <A href ="../urecord/w2002/login.html?code=iu01wm&div=edu" target="main" CLASS = "mainmenu" onClick = "showSubMenu('menu1')"> 
+      성적 평가</A><br>
+		<SPAN ID="menu1">
+		</SPAN>
+	</td></tr>
+
+<table>
+	</table></table></BODY>
+</HTML>

@@ -1,0 +1,37 @@
+<html>
+<head><title>EZmenu Demo</title>
+</head>
+<body topmargin="20" leftmargin="20" background="images/bgimg.gif" >
+
+<script language="JavaScript" src="menus_data/examples.js"></script>
+<script language="JavaScript"> ez_codePath = "../code/" </script>
+<script language="JavaScript"> 
+document.write("<SCR" + "IPT SRC='" + ez_codePath + "ezloader.js'><\/SCR" + "IPT>"); </script> 
+
+<script>menusGo()</script>
+<script>showPermPanel('Types', 20, 25) </script>
+<script>showPermPanel('Div', 20, 150) </script>
+<script>showPermPanel('VertMode', 20, 250) </script>
+<script>showPermPanel('Special', 200, 250) </script>
+
+<table style='font-size:10pt; font-family:arial; color:#000000'>
+<tr>
+<td width=350><img src='images/dot.gif' width=350 height=0></td>
+<td>
+<img src='images/dot.gif' width=0 height=250><br>
+<a href=# onmouseover="showRelativePanel('Inset',event)" onmouseout="hidePanel()">Move Mouse Here</a>
+</td>
+</tr>
+<tr> 
+<td colspan=2>
+<img src='images/dot.gif' width=0 height=240><br>
+<i>Note: Special and Animation Effects are only activated for IE5.5 and above</i>
+<p><a href='helptext/examples_js.txt'>See Menu Maker input for this menu</a>
+
+</td>
+</tr>
+</table>
+
+
+</body>
+</html>

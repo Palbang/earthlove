@@ -1,0 +1,112 @@
+<HTML>
+	<HEAD>
+		<TITLE>
+			콤보 상자를 이용한 서브 메뉴
+		</TITLE>
+		<SCRIPT LANGUAGE = "JavaScript">
+			<!--
+			var sub_menu = new Array();
+			function Link(form)
+			{
+				index = form.sub.selectedIndex;
+				targetURL = form.sub.options[index].value;
+				window.open(targetURL);
+			}
+			function Sub_List()
+			{
+				this.showText = new Array();
+				this.url = new Array();
+			}
+			function Sub_Menu_Change(select)
+			{
+				index = document.myForm.main.selectedIndex;
+				select.sub.length = sub_menu[index].showText.length;
+				for (i = 0; i < select.sub.length; i++)
+				{
+					select.sub.options[i].text = sub_menu[index].showText[i];
+					select.sub.options[i].value = sub_menu[index].url[i]; 
+				}
+				select.sub.selectedIndex = 0;
+			}
+			function Menu_Setting ()
+			{
+				var temp1 = new Array();
+				var temp2 = new Array();
+				var main_menu = new Array("신문사", "ISP업체", "한글검색엔진",
+					"영문검색엔진", "홈쇼핑업체");
+				var sub_list = new Array("http://www.joins.com|중앙일보#" + 
+					"http://www.donga.com|동아일보#" +
+					"http://www.chosun.com|조선일보#" +
+					"http://www.khan.co.kr|경향신문#" +
+					"http://www.hk.co.kr|한국일보",
+					"http://channel.shinbiro.com|신비로#" +
+					"http://www.netsgo.com|레츠고#" +
+					"http://www.channeli.net|채널아이#" +
+					"http://www.unitel.co.kr|유니텔#" + 
+					"http://www.chollian.net|천리안",
+					"http://www.simmani.com|심마니#" + 
+					"http://www.kachi.com|까치네#" + 
+					"http://www.mochanni.com|미스다찾니#" + 
+					"http://www.hanmir.com|한미르#" +
+					"http://www.naver.com|네이버",
+					"http://www.altavista.com|알타비스타#" +
+					"http://www.excite.com|엑사이트#" + 
+					"http://www.lycos.com|라이코스#" + 
+					"http://www.yahoo.com|야후#" + 
+					"http://magellan.excite.com|마젤란",
+					"http://www.hansolcs.co.kr|한솔 CS 클럽#" +
+					"http://www.isarang.com|아이사랑#" + 
+					"http://www.art2000.co.kr|아트 2000#" +
+					"http://shinbimall.com|신비몰#" +
+					"http://www.ebye.com|e-Bye");
+				for (i = 0; i < main_menu.length; i++ )
+				{
+					temp1[i] = sub_list[i].split("#");
+					temp_sub = new Sub_List();
+					sub_menu[i] = temp_sub;
+					for (j = 0; j < temp1[i].length; j++)
+					{
+						temp2[j] = temp1[i][j].split("|");
+						sub_menu[i].url[j] = temp2[j][0];
+						sub_menu[i].showText[j] = temp2[j][1];
+					}
+				}
+				document.myForm.main.length = main_menu.length;
+				document.myForm.sub.length = sub_menu[0].showText.length;
+				for (i = 0; i < main_menu.length; i++ )
+				{
+					document.myForm.main.options[i].text = main_menu[i];
+				}
+				for (i = 0; i < sub_menu[0].url.length; i++)
+				{
+					document.myForm.sub.options[i].text = sub_menu[0].showText[i];
+					document.myForm.sub.options[i].value = sub_menu[0].url[i];
+				}
+			}
+			//-->
+		</SCRIPT>
+	</HEAD>
+	<BODY onLoad = "Menu_Setting()">
+		<CENTER>
+		<H1> 주메뉴를 선택하면 부메뉴에 내용이 달라져요.</H1><P>
+		<H3> 물론 해당 사이트로 연결도 가능하고요. </H3><P>
+		<FORM NAME = "myForm">
+			주메뉴
+			<SELECT NAME = "main" size = "1" onChange = 
+			"Sub_Menu_Change(this.form)">
+				<OPTION>
+			</SELECT><P>
+			부메뉴
+			<SELECT NAME="sub" SIZE=1>
+				<OPTION>
+			</SELECT>
+			<INPUT TYPE = "button" VALUE = "연결" onClick = "Link(this.form)">
+		</FORM><P>
+		<IMG SRC="Image_26.gif">
+		<BR><BR><BR><BR><BR>
+		<FONT COLOR = "blue" SIZE = "3"><CODE>
+		Copyright@2000 Kim, Myoung Whan
+		</CODE></FONT>
+		</CENTER>
+	</BODY>
+</HTML>

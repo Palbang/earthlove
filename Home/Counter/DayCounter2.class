@@ -1,0 +1,69 @@
+<?php		//	DayCounter.class
+
+class DayCounter
+{
+	var $DataFile;
+	var $AllCount;
+	var $Count;
+	var $DayCount;
+	var $Wtday;
+	
+	function Counter()
+	{
+		$this->DataFile="counter.data";
+		$this->Count=0;
+	}
+	function DayCounter()
+	{
+		$this->DataFile="counter.data";
+		$this->DayCount=0;
+	}
+	
+	function ReadDataFile()
+	{
+		if (file_exists ($this->DataFile))
+		{
+			$fp=fopen($this->DataFile, 'r');
+			$buffer = fread($fp, filesize($this->DataFile));
+			fclose($fp);
+			$this->AllCount = intval($buffer);
+			$this->Count = round(($this->AllCount)/1000);
+			$this->Wtday = $this->AllCount - round(($this->AllCount)/10) * 10;
+			$this->DayCount = $this->AllCount - $this->Count * 1000 - $this->Wtday;
+		}
+	}
+
+	function Increment()
+	{
+		$this->Count = $this->Count + 1;
+		$gd = getdate(timestamp);
+		if ($this->Wtday==$gd["wday"])
+		{
+			$this->DayCount = $this->DayCount + 1;
+		}
+		else
+		{
+			$this->DayCount = 0;
+			$this->Wtday = $gd["wday"];
+		}
+		$this->AllCount = $this->Count * 1000 + $this->DayCount * 100 + $this->Wtday;
+	}
+
+	function writeDataFile()
+	{
+		$fp=fopen($this->DataFile, 'w');
+		fwrite ($fp, $this->AllCount);
+		fclose($fp);
+	}
+
+	function GetCount()
+	{
+		return $this->Count;
+	}
+	function GetDayCount()
+	{
+		return $this->DayCount;
+	}
+}
+
+?>
